@@ -1,0 +1,10 @@
+name: Sports & Play
+description: Balls, games and playgrounds
+author: crayon-castle
+order: 110
+words: [sport, ball, game, play, team, win]
+cover: trophy
+hr:
+  name: Sport i igra
+  description: Lopte, igre i igrališta
+  words: [sport, lopta, igra, igranje, momčad, pobjeda, igralište]

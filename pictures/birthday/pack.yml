@@ -1,0 +1,9 @@
+name: Birthday Party
+description: Cakes, balloons, presents and party games
+author: crayon-castle
+order: 65
+words: [birthday, party, cake, balloons, presents, candles]
+hr:
+  name: Rođendan
+  description: Torte, baloni, darovi i rođendanske igre
+  words: [rođendan, zabava, torta, baloni, darovi, pokloni, svjećice]

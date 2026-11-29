@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Crayon Castle logo">
+  <g stroke="#2A2350" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M30 108 V62 H38 V56 H46 V62 H74 V56 H82 V62 H90 V108 Z" fill="#FFFFFF"/>
+    <rect x="12" y="50" width="24" height="58" rx="3" fill="#FF5C8A"/>
+    <polygon points="12,50 24,22 36,50" fill="#FFD3DF"/>
+    <polygon points="20.5,30 24,22 27.5,30" fill="#FF5C8A"/>
+    <path d="M12 62 H36 M12 96 H36" fill="none"/>
+    <rect x="84" y="50" width="24" height="58" rx="3" fill="#FFC83D"/>
+    <polygon points="84,50 96,22 108,50" fill="#FFF0C2"/>
+    <polygon points="92.5,30 96,22 99.5,30" fill="#FFC83D"/>
+    <path d="M84 62 H108 M84 96 H108" fill="none"/>
+    <rect x="46" y="36" width="28" height="72" rx="3" fill="#3AA8F0"/>
+    <polygon points="46,36 60,6 74,36" fill="#CDEBFF"/>
+    <polygon points="56,15 60,6 64,15" fill="#3AA8F0"/>
+    <path d="M46 48 H74" fill="none"/>
+    <path d="M52 108 V92 A8 8 0 0 1 68 92 V108 Z" fill="#FFFFFF"/>
+    <circle cx="60" cy="68" r="5" fill="#FFFFFF"/>
+    <path d="M4 108 H116" fill="none"/>
+  </g>
+</svg>

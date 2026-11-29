@@ -1,0 +1,10 @@
+name: Cars & Rockets
+description: Cars, trucks, trains, boats and rockets
+author: crayon-castle
+order: 50
+words: [car, truck, train, rocket, vehicle, transport, space]
+cover: car
+hr:
+  name: Auti i rakete
+  description: Auti, kamioni, vlakovi, brodovi i rakete
+  words: [auto, kamion, vlak, raketa, vozilo, promet, brod, avion]

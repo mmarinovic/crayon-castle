@@ -1,0 +1,10 @@
+name: Croatian Alphabet
+description: Every letter of the Croatian alphabet from A to Ž, each with a picture
+author: crayon-castle
+order: 140
+words: [abeceda, slova, slovo, hrvatski, croatian, alphabet, letters]
+cover: hr-a
+hr:
+  name: Hrvatska abeceda
+  description: Sva slova hrvatske abecede od A do Ž, svako sa svojom slikom
+  words: [abeceda, slova, slovo, hrvatski, čitanje]

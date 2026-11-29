@@ -1,0 +1,51 @@
+export const AppConfig = {
+  canvasSize: 800,
+  soundCooldown: 150,
+  art: {
+    folder: "/art/",
+    relativeFolder: "art/",
+    coversFolder: "covers/",
+    examplesFolder: "examples/",
+    guidesFolder: "guides/"
+  },
+  canvasMaxSize: 2048,
+  undoMemoryBytes: 160_000_000,
+  undoMinimum: 4,
+  thumbnailSize: 300,
+  storagePrefix: "crayon-castle:",
+  undoLimit: 12,
+  autosaveDelay: "700 millis",
+  tapSlop: 24,
+  pen: { width: 7, snapRadius: 26 },
+  fill: { snapRadius: 8, tuck: 3, noiseFloor: 18, wallThreshold: 100 },
+  zoom: { min: 1, max: 4, wheelSensitivity: 100 },
+  gallery: { maxItems: 40, imageSize: 600, imageType: "image/jpeg", imageQuality: 0.85 },
+  download: { imageType: "image/png", fileSuffix: "crayon-castle.png", galleryFileSuffix: "crayon-castle.jpg" },
+  confetti: { pieces: 140, durationMs: 2200 },
+  reveal: { stars: 22, durationMs: 2400, dialogDelay: "1600 millis" },
+  pictureOfTheDay: { skipPacks: ["alphabet-hr", "alphabet-en"] },
+  appIconSize: 256,
+  serviceWorkerUrl: "/sw.js",
+  rainbowPeriod: 240,
+  ombrePeriod: 160,
+  neonPeriod: 36,
+  tracing: {
+    gridSize: 200,
+    colors: 6,
+    minRegion: 140,
+    blurRadius: 2,
+    simplify: 0.8,
+    smoothing: 2,
+    cleanup: 3,
+    minThickness: 2.5,
+    outputSize: 400
+  },
+  customPictures: { maxItems: 12, idPrefix: "custom-" },
+  queryStaleTime: "1 minute",
+  search: {
+    oneTypoFrom: 4,
+    twoTyposFrom: 7,
+    subsequenceFrom: 3,
+    weights: { exact: 10, prefix: 8, contains: 6, typo: 5, subsequence: 2, tagFactor: 0.45, themeFactor: 0.4 }
+  }
+} as const

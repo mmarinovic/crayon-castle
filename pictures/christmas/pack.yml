@@ -1,0 +1,13 @@
+name: Christmas
+description: Trees, presents, snowmen and Santa
+author: crayon-castle
+order: 10
+words: [xmas, santa, winter, snow, holiday, present, gift]
+season:
+  from: "12-01"
+  to: "01-06"
+cover: xmas-tree
+hr:
+  name: Božić
+  description: Borovi, darovi, snjegovići i Djed Božićnjak
+  words: [božić, djed božićnjak, djed mraz, zima, snijeg, blagdani, dar, poklon]

@@ -1,0 +1,9 @@
+name: Seasons & Weather
+description: Rain, snow, sunshine, wind and rainbows
+author: crayon-castle
+order: 75
+words: [seasons, weather, rain, snow, sun, wind, autumn, spring, summer, winter]
+hr:
+  name: Godišnja doba i vrijeme
+  description: Kiša, snijeg, sunce, vjetar i duge
+  words: [godišnja doba, vrijeme, kiša, snijeg, sunce, vjetar, jesen, zima]

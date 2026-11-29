@@ -1,0 +1,23 @@
+name: Picture request
+description: Ask for a new coloring picture
+title: "Picture: "
+labels: [picture request]
+body:
+  - type: input
+    id: subject
+    attributes:
+      label: What should we draw?
+      placeholder: A fire truck with a ladder
+    validations:
+      required: true
+  - type: input
+    id: category
+    attributes:
+      label: Which pack?
+      description: See the folders in pictures/, or suggest a new pack.
+      placeholder: vehicles
+  - type: textarea
+    id: details
+    attributes:
+      label: Anything else?
+      description: Details, age of the child, how detailed it should be.

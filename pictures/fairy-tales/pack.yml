@@ -1,0 +1,9 @@
+name: Fairy Tales
+description: Classic stories from long ago, freshly drawn
+author: crayon-castle
+order: 20
+words: [fairy tale, story, wolf, pigs, giant, beanstalk, gingerbread, frog]
+hr:
+  name: Bajke
+  description: Stare, dobro poznate priče u novim crtežima
+  words: [bajka, bajke, priča, vuk, praščići, div, medenjak, žaba]

@@ -1,0 +1,10 @@
+name: Animals
+description: Pets, farm friends and wild animals
+author: crayon-castle
+order: 30
+words: [animal, pet, zoo, farm, cute]
+cover: cat
+hr:
+  name: Životinje
+  description: Ljubimci, domaće i divlje životinje
+  words: [životinja, životinje, ljubimac, zoo, farma, šuma]

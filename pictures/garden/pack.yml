@@ -1,0 +1,10 @@
+name: Garden
+description: Flowers, bugs, houses and rainbows
+author: crayon-castle
+order: 70
+words: [garden, flower, nature, outside, spring]
+cover: flowers
+hr:
+  name: Vrt
+  description: Cvijeće, kukci, kućice i duge
+  words: [vrt, cvijet, cvijeće, priroda, dvorište, proljeće]

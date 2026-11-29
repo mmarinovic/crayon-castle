@@ -1,0 +1,10 @@
+name: Dinosaurs
+description: Friendly dinosaurs and volcanoes
+author: crayon-castle
+order: 60
+words: [dinosaur, dino, prehistoric, rex]
+cover: trex
+hr:
+  name: Dinosauri
+  description: Dobroćudni dinosauri i vulkani
+  words: [dinosaur, dinosauri, dino, prapovijest, tiranosaur, vulkan]

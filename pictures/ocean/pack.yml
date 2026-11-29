@@ -1,0 +1,10 @@
+name: Under the Sea
+description: Fish, whales, turtles and treasure under the sea
+author: crayon-castle
+order: 40
+words: [sea, ocean, water, fish, beach, underwater]
+cover: fish
+hr:
+  name: Pod morem
+  description: Ribe, kitovi, kornjače i blago na dnu mora
+  words: [more, ocean, voda, riba, ribe, plaža, podmorje]

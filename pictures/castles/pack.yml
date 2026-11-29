@@ -1,0 +1,10 @@
+name: Castles & Princesses
+description: Princesses, knights, dragons and castles
+author: crayon-castle
+order: 20
+words: [castle, princess, prince, king, queen, knight, fairy tale, royal]
+cover: castle
+hr:
+  name: Dvorci i princeze
+  description: Princeze, vitezovi, zmajevi i dvorci
+  words: [dvorac, princeza, princ, kralj, kraljica, vitez, bajka, zmaj]

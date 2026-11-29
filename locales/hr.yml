@@ -1,0 +1,181 @@
+name: Hrvatski
+ui:
+  searchLabel: Traži slike
+  searchPlaceholder: Traži slike
+  clearSearch: Obriši traženje
+  searchNothing: Za "{query}" nema ničega. Pokušaj s drugom riječi.
+  searchResults:
+    one: '{count} slika za "{query}"'
+    few: '{count} slike za "{query}"'
+    other: '{count} slika za "{query}"'
+  galleryTab: Moja galerija
+  packsLabel: Paketi slika
+  homeTitle: Što želiš danas bojati?
+  homeIntro: Odaberi paket, pa sliku. Dodirni dio slike da ga obojiš ili slikaj prstom. Sve što obojiš ostaje na ovom uređaju i nikamo se ne šalje.
+  sourceCode: Izvorni kod na GitHubu
+  aboutTitle: O aplikaciji Crayon Castle
+  aboutBody: Besplatna igra bojanja za djecu, bez reklama i bez računa. Otvorenog je koda i svatko može dodati nove slike, cijele pakete ili novi jezik.
+  clearAll: Obriši sve spremljeno
+  clearAllTitle: Obrisati sve?
+  clearAllBody: Ovo s uređaja briše sve započeto bojanje, galeriju i tvoje slike. Ne može se vratiti.
+  clearAllConfirm: Obriši sve
+  homeLabel: Svi paketi
+  pictureCount:
+    one: "{count} slika"
+    few: "{count} slike"
+    other: "{count} slika"
+  keepGoing: Nastavi
+  newBadge: Novo
+  noPictures: Ovdje još nema slika. Pokušaj s drugim paketom.
+  noStarted: Još ništa nije obojeno. Odaberi sliku i tvoje bojanje spremit će se ovdje.
+  emptyGallery: Gotove slike dolaze ovdje. Dodirni "Gotovo!" kad je slika spremna.
+  installApp: Instaliraj aplikaciju
+  language: Jezik
+  back: Slike
+  backLabel: Natrag na slike
+  undo: Poništi
+  startOver: Ispočetka
+  done: Gotovo!
+  zoomOut: Umanji
+  magic: Čarolija
+  penDraw: Crtaj crte
+  penErase: Briši crte
+  mixPot: Lonac za miješanje
+  mixUse: Uzmi ovu boju
+  mixEmpty: Isprazni lonac
+  mixEmptyPot: Lonac je prazan
+  mixedColor:
+    one: Pomiješana boja, {count} kap
+    few: Pomiješana boja, {count} kapi
+    other: Pomiješana boja, {count} kapi
+  addPaint: Dodaj kap {paint}
+  inspire: Ideja
+  inspireOn: Sakrij primjer
+  inspireExample: Obojeni primjer ove slike
+  inspireGrow: Povećaj primjer
+  inspireShrink: Smanji primjer
+  pictureOfTheDay: Slika dana
+  pictureOfTheDayAction: Oboji je!
+  colorPicture: "Oboji: {name}"
+  openPicture: "Otvori: {name}"
+  coloringPage: Slika za bojanje
+  more: Više
+  howToColor: Kako bojati
+  crayons: Bojice
+  stickers: Naljepnice
+  brush: Kist
+  size: Veličina
+  soundOn: Zvuk uključen
+  soundOff: Zvuk isključen
+  eraser: Gumica
+  moreColors: Odaberi bilo koju boju
+  startOverTitle: Počети ovu sliku ispočetka?
+  startOverBody: Sve boje, crte i naljepnice na ovoj slici bit će obrisane.
+  startOverConfirm: Da, ispočetka
+  cancel: Zadrži
+  finishedTitle: Ta-da! Prekrasno je!
+  finishedBody: Tvoja slika je u Mojoj galeriji.
+  savePicture: Spremi sliku
+  printPicture: Ispiši
+  colorAgain: Oboji ponovno
+  keepColoring: Nastavi bojati
+  morePictures: Još slika
+  close: Zatvori
+  delete: Obriši
+  saved: Spremljeno. Možeš je ispisati iz fotografija ili preuzimanja.
+  saveDeclined: Nije spremljeno.
+  saveBusy: Drugo spremanje je još otvoreno. Pokušaj ponovno za trenutak.
+  saveUnavailable: Spremanje ovdje nije moguće. Otvori ovu stranicu u pregledniku da je spremiš.
+  galleryFull: Galerija je puna, pa su najstarije slike napravile mjesta za ovu.
+  makeYourOwn: Napravi svoju
+  makeYourOwnHint: Pretvori fotografiju ili crtež u sliku za bojanje
+  importing: Radim tvoju sliku za bojanje…
+  importFailed: Ta slika nije uspjela. Pokušaj s drugom fotografijom ili crtežom.
+  loadFailed: Ova se slika nije učitala. Vrati se i pokušaj ponovno.
+  myColoring: Moje bojanje
+  myPictures: Moje slike
+modes:
+  fill:
+    title: Dodirni i oboji
+    short: Boja
+    hint: Dodirni bojicu, pa dodirni dio slike da ga obojiš. Uhvati s dva prsta za povećanje.
+  brush:
+    title: Slikanje prstom
+    short: Kist
+    hint: Dodirni bojicu, pa slikaj prstom. Pokušaj ostati unutar crta!
+  pen:
+    title: Crtanje crta
+    short: Olovka
+    hint: Crtaj crte prstom. Zatvori oblik i onda ga možeš obojiti.
+  sticker:
+    title: Naljepnice
+    short: Naljepnice
+    hint: Odaberi naljepnicu, pa dodirni sliku. Drži prst da je pomakneš.
+crayons:
+  red: Crvena
+  coral: Koraljna
+  orange: Narančasta
+  gold: Zlatna
+  yellow: Žuta
+  lemon: Limun
+  lime: Limeta
+  green: Zelena
+  teal: Tirkizna
+  mint: Metvica
+  sky-blue: Nebeskoplava
+  blue: Plava
+  baby-blue: Svijetloplava
+  navy: Tamnoplava
+  purple: Ljubičasta
+  lavender: Lavanda
+  pink: Ružičasta
+  light-pink: Svijetloružičasta
+  peach: Breskva
+  tan: Bež
+  brown: Smeđa
+  dark-brown: Tamnosmeđa
+  gray: Siva
+  black: Crna
+  neon-pink: Neon ružičasta
+  neon-orange: Neon narančasta
+  neon-yellow: Neon žuta
+  neon-green: Neon zelena
+  neon-blue: Neon plava
+  neon-purple: Neon ljubičasta
+sizes:
+  thin-brush: Tanki kist
+  medium-brush: Srednji kist
+  fat-brush: Debeli kist
+  small-sticker: Mala naljepnica
+  medium-sticker: Srednja naljepnica
+  big-sticker: Velika naljepnica
+finishes:
+  plain: Obična bojica
+  rainbow: Duga
+  glitter: Šljokice
+  stripes: Pruge
+  dots: Točkice
+  hearts: Srca
+  stars: Zvjezdice
+  checks: Kockice
+  ombre: Prijelaz
+  neon: Neonski sjaj
+stickerNames:
+  star: Zlatna zvijezda
+  heart: Srce
+  flower: Cvijet
+  rainbow: Duga
+  sun: Sunce
+  crown: Kruna
+  butterfly: Leptir
+  snowflake: Pahulja
+  candy-cane: Božićni štapić
+  gift: Poklon
+  tree: Drvce
+  paw: Šapa
+paints:
+  red: crvene boje
+  yellow: žute boje
+  blue: plave boje
+  white: bijele boje
+  black: crne boje

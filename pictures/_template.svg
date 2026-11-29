@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>Happy Snail</title>
+  <metadata>
+    level: simple
+    tags: [snail, shell, leaf]
+    author: your-github-name
+  </metadata>
+  <g fill="#fff" stroke="#000" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M0 330 Q200 316 400 330 V400 H0 Z"/>
+    <path d="M90 320 Q90 280 140 282 H300 Q330 284 330 320 Z"/>
+    <circle cx="220" cy="230" r="70"/>
+    <circle cx="220" cy="230" r="44"/>
+    <circle cx="220" cy="230" r="20"/>
+    <circle cx="320" cy="270" r="26"/>
+    <path d="M310 246 L300 210 M330 246 L340 210" fill="none"/>
+    <circle cx="300" cy="206" r="6"/>
+    <circle cx="340" cy="206" r="6"/>
+    <circle cx="328" cy="266" r="4" fill="#000"/>
+  </g>
+</svg>

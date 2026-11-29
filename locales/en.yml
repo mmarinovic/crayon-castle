@@ -1,0 +1,178 @@
+name: English
+ui:
+  searchLabel: Search pictures
+  searchPlaceholder: Search pictures
+  clearSearch: Clear search
+  searchNothing: Nothing found for "{query}". Try another word.
+  searchResults:
+    one: '{count} picture for "{query}"'
+    other: '{count} pictures for "{query}"'
+  galleryTab: My gallery
+  packsLabel: Picture packs
+  homeTitle: What do you want to color today?
+  homeIntro: Pick a pack, then a picture. Tap an area to fill it with color, or paint with your finger. Everything you color is saved on this device, and nothing is sent anywhere.
+  sourceCode: Source code on GitHub
+  aboutTitle: About Crayon Castle
+  aboutBody: A free coloring game for kids, with no ads and no accounts. It's open source, and anyone can add new pictures, whole packs or a new language.
+  clearAll: Delete everything saved
+  clearAllTitle: Delete everything?
+  clearAllBody: This removes all coloring in progress, the gallery and your own pictures from this device. It can't be undone.
+  clearAllConfirm: Delete everything
+  homeLabel: All packs
+  pictureCount:
+    one: "{count} picture"
+    other: "{count} pictures"
+  keepGoing: Keep going
+  newBadge: New
+  noPictures: No pictures here yet. Try another pack.
+  noStarted: Nothing colored yet. Pick a picture and your coloring is saved here.
+  emptyGallery: Finished pictures land here. Tap "I'm done!" when a picture is ready.
+  installApp: Install app
+  language: Language
+  back: Pictures
+  backLabel: Back to pictures
+  undo: Undo
+  startOver: Start over
+  done: I'm done!
+  zoomOut: Zoom out
+  magic: Magic
+  penDraw: Draw lines
+  penErase: Rub out lines
+  mixPot: Mixing pot
+  mixUse: Use this color
+  mixEmpty: Empty the pot
+  mixEmptyPot: The pot is empty
+  mixedColor:
+    one: Mixed color, {count} drop
+    other: Mixed color, {count} drops
+  addPaint: Add a drop of {paint}
+  inspire: Inspire me
+  inspireOn: Hide the example
+  inspireExample: A colored example of this picture
+  inspireGrow: Make the example bigger
+  inspireShrink: Make the example smaller
+  pictureOfTheDay: Picture of the day
+  pictureOfTheDayAction: Color it!
+  colorPicture: Color the {name}
+  openPicture: Open {name}
+  coloringPage: Coloring page
+  more: More
+  howToColor: How to color
+  crayons: Crayons
+  stickers: Stickers
+  brush: Brush
+  size: Size
+  soundOn: Sound on
+  soundOff: Sound off
+  eraser: Eraser
+  moreColors: Pick any color
+  startOverTitle: Start this picture over?
+  startOverBody: All the colors, lines and stickers on this picture will be erased.
+  startOverConfirm: Yes, start over
+  cancel: Keep it
+  finishedTitle: Ta-da! It's beautiful!
+  finishedBody: Your picture is in My gallery.
+  savePicture: Save picture
+  printPicture: Print
+  colorAgain: Color it again
+  keepColoring: Keep coloring
+  morePictures: More pictures
+  close: Close
+  delete: Delete
+  saved: Saved. You can print it from your photos or downloads.
+  saveDeclined: Not saved.
+  saveBusy: Another save is still open. Try again in a moment.
+  saveUnavailable: Saving isn't available here. Open this page in a browser to save it.
+  galleryFull: The gallery is full, so the oldest pictures made room for this one.
+  makeYourOwn: Make your own
+  makeYourOwnHint: Turn a photo or drawing into a coloring page
+  importing: Making your coloring page…
+  importFailed: That picture didn't work. Try a different photo or drawing.
+  loadFailed: This picture didn't load. Go back and try again.
+  myColoring: My coloring
+  myPictures: My pictures
+modes:
+  fill:
+    title: Tap to fill
+    short: Fill
+    hint: Tap a crayon, then tap a part of the picture to fill it. Pinch with two fingers to zoom.
+  brush:
+    title: Finger paint
+    short: Paint
+    hint: Tap a crayon, then paint with your finger. Try to stay inside the lines!
+  pen:
+    title: Draw lines
+    short: Pen
+    hint: Draw lines with your finger. Close a shape and then you can fill it with color.
+  sticker:
+    title: Stickers
+    short: Stickers
+    hint: Pick a sticker, then tap the picture. Keep your finger down to slide it around.
+crayons:
+  red: Red
+  coral: Coral
+  orange: Orange
+  gold: Gold
+  yellow: Yellow
+  lemon: Lemon
+  lime: Lime
+  green: Green
+  teal: Teal
+  mint: Mint
+  sky-blue: Sky blue
+  blue: Blue
+  baby-blue: Baby blue
+  navy: Navy
+  purple: Purple
+  lavender: Lavender
+  pink: Pink
+  light-pink: Light pink
+  peach: Peach
+  tan: Tan
+  brown: Brown
+  dark-brown: Dark brown
+  gray: Gray
+  black: Black
+  neon-pink: Neon pink
+  neon-orange: Neon orange
+  neon-yellow: Neon yellow
+  neon-green: Neon green
+  neon-blue: Neon blue
+  neon-purple: Neon purple
+sizes:
+  thin-brush: Thin brush
+  medium-brush: Medium brush
+  fat-brush: Fat brush
+  small-sticker: Small sticker
+  medium-sticker: Medium sticker
+  big-sticker: Big sticker
+finishes:
+  plain: Plain crayon
+  rainbow: Rainbow
+  glitter: Glitter
+  stripes: Stripes
+  dots: Polka dots
+  hearts: Hearts
+  stars: Stars
+  checks: Checks
+  ombre: Ombre
+  neon: Neon glow
+stickerNames:
+  star: Gold star
+  heart: Heart
+  flower: Flower
+  rainbow: Rainbow
+  sun: Sunshine
+  crown: Crown
+  butterfly: Butterfly
+  snowflake: Snowflake
+  candy-cane: Candy cane
+  gift: Present
+  tree: Little tree
+  paw: Paw print
+paints:
+  red: red paint
+  yellow: yellow paint
+  blue: blue paint
+  white: white paint
+  black: black paint

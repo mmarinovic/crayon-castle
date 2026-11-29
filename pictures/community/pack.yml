@@ -1,0 +1,9 @@
+name: From Friends
+description: Pictures shared by people who color with Crayon Castle
+author: community
+order: 900
+words: [community, friends, shared]
+hr:
+  name: Od prijatelja
+  description: Slike koje su podijelili prijatelji Crayon Castlea
+  words: [zajednica, prijatelji, podijeljeno, crteži]

@@ -1,0 +1,10 @@
+name: ABC
+description: Every letter from A to Z, each with a picture
+author: crayon-castle
+order: 150
+words: [alphabet, letters, letter, abc, english]
+cover: en-a
+hr:
+  name: Engleska abeceda
+  description: Sva slova od A do Z, svako sa svojom slikom
+  words: [abeceda, slova, slovo, abc, engleski]

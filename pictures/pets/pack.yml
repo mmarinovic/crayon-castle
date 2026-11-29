@@ -1,0 +1,9 @@
+name: Pets
+description: Puppies, kittens, bunnies and other friends at home
+author: crayon-castle
+order: 60
+words: [pets, pet, puppy, kitten, dog, cat, bunny, hamster, home]
+hr:
+  name: Kućni ljubimci
+  description: Psići, mačići, zečići i drugi prijatelji kod kuće
+  words: [ljubimac, ljubimci, psić, mačić, pas, mačka, zec, hrčak]

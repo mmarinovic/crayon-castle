@@ -1,0 +1,10 @@
+name: Yummy Food
+description: Cakes, ice cream, pizza and fruit
+author: crayon-castle
+order: 80
+words: [food, yummy, snack, sweet, treat, candy, dessert, eat]
+cover: ice-cream-cone
+hr:
+  name: Fina hrana
+  description: Torte, sladoled, pizza i voće
+  words: [hrana, fino, jelo, slatkiši, kolači, desert, užina, voće]

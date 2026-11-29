@@ -1,0 +1,12 @@
+name: Halloween
+description: Friendly pumpkins, costumes and a not-so-spooky night
+author: crayon-castle
+order: 5
+words: [halloween, pumpkin, costume, ghost, witch, bat, trick or treat, autumn]
+season:
+  from: "10-01"
+  to: "11-01"
+hr:
+  name: Noć vještica
+  description: Vesele bundeve, kostimi i nimalo strašna noć
+  words: [noć vještica, halloween, bundeva, kostim, duh, vještica, šišmiš, jesen]

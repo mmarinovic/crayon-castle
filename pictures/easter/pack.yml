@@ -1,0 +1,12 @@
+name: Easter & Spring
+description: Eggs, bunnies, chicks and spring blossoms
+author: crayon-castle
+order: 6
+words: [easter, egg, eggs, bunny, chick, spring, blossom]
+season:
+  from: "03-15"
+  to: "04-30"
+hr:
+  name: Uskrs i proljeće
+  description: Pisanice, zečići, pilići i proljetno cvijeće
+  words: [uskrs, jaje, jaja, pisanica, zec, zeko, pile, proljeće]

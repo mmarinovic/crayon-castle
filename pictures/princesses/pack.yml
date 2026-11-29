@@ -1,0 +1,10 @@
+name: Princesses
+description: Simple princesses for little ones and detailed royal scenes for big kids
+author: crayon-castle
+order: 15
+words: [princess, princesses, queen, crown, tiara, royal, gown, fairy tale]
+cover: princess
+hr:
+  name: Princeze
+  description: Jednostavne princeze za najmlađe i raskošni prizori za veću djecu
+  words: [princeza, princeze, kraljica, kruna, tijara, haljina, dvorac, bajka]

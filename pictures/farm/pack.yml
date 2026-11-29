@@ -1,0 +1,9 @@
+name: Farm
+description: Cows, pigs, tractors and harvest time
+author: crayon-castle
+order: 72
+words: [farm, cow, pig, sheep, horse, chicken, tractor, barn]
+hr:
+  name: Farma
+  description: Krave, svinje, traktori i vrijeme berbe
+  words: [farma, selo, krava, svinja, ovca, konj, kokoš, traktor]
