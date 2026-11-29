@@ -14,8 +14,6 @@ Children from about 3 to 10. Little ones tap an area to fill it with color, and 
 
 Everything is saved on the device. It works offline and can be installed like an app.
 
-It speaks English and Croatian, and it's built so any family can add their own language.
-
 ## Contributing
 
 ### Add pictures
