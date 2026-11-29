@@ -16,6 +16,8 @@ Everything is saved on the device. It works offline and can be installed like an
 
 ## Contributing
 
+### Add pictures
+
 The most helpful thing you can add is a picture, or a whole pack of them.
 
 - A picture is one SVG file in `pictures/<pack>/`.
@@ -24,7 +26,16 @@ The most helpful thing you can add is a picture, or a whole pack of them.
 
 Pictures must be kid-friendly and original: no characters, logos or brands from films, TV or games.
 
-The app speaks English and Croatian. Adding a language is one file: see [`locales/README.md`](locales/README.md).
+### Add a language
+
+The app speaks English and Croatian. A new language is one file:
+
+- Copy `locales/en.yml` to `locales/<code>.yml`, such as `de.yml`, and translate the values.
+- Picture and pack names are translated in the pictures themselves, with a block named after your language code.
+- Anything you haven't translated yet shows in English, so you can start small.
+- [`locales/README.md`](locales/README.md) has the details.
+
+### Other ways to help
 
 Can't draw it yourself? Open an issue and describe the picture you'd like.
 
