@@ -1,14 +1,5 @@
-const CACHE = "crayon-castle-v2"
-const SHELL = [
-  "/",
-  "/manifest.webmanifest",
-  "/icons/icon-192.png",
-  "/icons/icon-512.png",
-  "/fonts/baloo-2-latin-wght-normal.woff2",
-  "/fonts/baloo-2-latin-ext-wght-normal.woff2",
-  "/fonts/nunito-latin-wght-normal.woff2",
-  "/fonts/nunito-latin-ext-wght-normal.woff2"
-]
+const CACHE = "crayon-castle-v1"
+const SHELL = ["/", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png"]
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
