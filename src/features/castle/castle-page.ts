@@ -28,9 +28,17 @@ const CastleHeader = (h: Html.H<CastleMessage>, text: Text) =>
       .on("click", CastleMessage.ClickedRoute({ route: AppRoute.Home() }))
       .children(
         h.img.class("size-12").attrs({ src: logoUrl, alt: "" }),
-        h.span.class("font-display text-[1.5rem] whitespace-nowrap small:text-[1.2rem]").children(AppName)
+        h.span.class("font-display text-[1.5rem] whitespace-nowrap small:sr-only").children(AppName)
       ),
-    LocalBadge(h, text)
+    LocalBadge(h, text),
+    h.button
+      .class(
+        "hidden small:grid place-items-center flex-none size-11 border-3 border-ink rounded-2xl shadow-hard-3 transition-transform duration-120 active:translate-[3px] active:shadow-press motion-reduce:transition-none",
+        RoomTones.mine.badge
+      )
+      .attrs({ type: "button", "aria-label": text.strings.rooms.mine.name, title: text.strings.rooms.mine.name })
+      .on("click", CastleMessage.ClickedRoute({ route: AppRoute.Room({ params: { room: "mine" } }) }))
+      .children(Icon(h, "heart", "size-7"))
   )
 
 const Home = (h: Html.H<CastleMessage>, text: Text) => [

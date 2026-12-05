@@ -6,7 +6,6 @@ import type { Text } from "../../../i18n/text.ts"
 import { AppRoute } from "../../../routes.ts"
 import { NavMessage } from "../castle-nav-message.ts"
 import { barShown, HideBarButton } from "./bar-toggle.ts"
-import { RoomTones } from "./room-tones.ts"
 import type { NavPlace } from "../castle-nav-message.ts"
 
 const inRoom = (place: NavPlace | null) => place !== null && place !== "castle" && place !== "mine"
@@ -29,15 +28,9 @@ const Item = (
     .on("click", options.message)
     .children(
       options.icon === "logo"
-        ? h.img
-            .class("size-9", options.current && "rounded-xl outline-3 outline-offset-1 outline-pink")
-            .attrs({ src: logoUrl, alt: "" })
+        ? h.img.class("size-9").attrs({ src: logoUrl, alt: "" })
         : h.span
-            .class(
-              "grid place-items-center size-9 border-2 border-ink rounded-xl",
-              options.tile,
-              options.current && "outline-3 outline-offset-1 outline-pink"
-            )
+            .class("grid place-items-center size-9 border-2 border-ink rounded-xl", options.tile)
             .children(Icon(h, options.icon, "size-6")),
       h.span.class("truncate max-w-full").children(options.label)
     )
@@ -61,8 +54,7 @@ export const MobileBar = (h: Html.H<NavMessage>, place: NavPlace | null, bar: bo
       h.span.class("flex flex-1 justify-center").children(
         h.button
           .class(
-            "grid place-items-center size-16 border-3 border-ink rounded-3xl bg-sun shadow-hard-3 transition-transform duration-120 active:translate-[3px] active:shadow-press motion-reduce:transition-none",
-            inRoom(place) && "outline-3 outline-offset-2 outline-pink"
+            "grid place-items-center size-16 border-3 border-ink rounded-3xl bg-sun shadow-hard-3 transition-transform duration-120 active:translate-[3px] active:shadow-press motion-reduce:transition-none"
           )
           .attrs({
             type: "button",
@@ -74,18 +66,11 @@ export const MobileBar = (h: Html.H<NavMessage>, place: NavPlace | null, bar: bo
           .children(Icon(h, "gate", "size-8"))
       ),
       Item(h, {
-        icon: "heart",
-        label: text.strings.rooms.mine.name,
-        current: place === "mine",
-        tile: RoomTones.mine.badge,
-        message: NavMessage.ClickedRoute({ route: AppRoute.Room({ params: { room: "mine" } }) })
-      }),
-      Item(h, {
         icon: "settings",
         label: text.strings.ui.settings,
         current: false,
         tile: "bg-snow text-ink",
         message: NavMessage.OpenedSheet({ sheet: "settings" })
       }),
-      HideBarButton(h, text)
+      HideBarButton(h, text, "tab")
     )
