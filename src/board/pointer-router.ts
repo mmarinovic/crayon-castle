@@ -40,8 +40,7 @@ export class PointerRouter {
     this.#listeners.abort()
   }
 
-  #toCanvas(clientX: number, clientY: number): Point {
-    const rect = this.#options.zoomer.getBoundingClientRect()
+  #toCanvas(clientX: number, clientY: number, rect: DOMRect = this.#options.zoomer.getBoundingClientRect()): Point {
     const size = this.#options.canvasSize
     return { x: ((clientX - rect.left) / rect.width) * size, y: ((clientY - rect.top) / rect.height) * size }
   }
@@ -95,8 +94,9 @@ export class PointerRouter {
     }
     const tool = this.#options.tool()
     const coalesced = event.getCoalescedEvents?.() ?? []
+    const rect = this.#options.zoomer.getBoundingClientRect()
     for (const sample of coalesced.length > 0 ? coalesced : [event]) {
-      tool.drag(this.#toCanvas(sample.clientX, sample.clientY))
+      tool.drag(this.#toCanvas(sample.clientX, sample.clientY, rect))
     }
   }
 

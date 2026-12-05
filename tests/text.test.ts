@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import { test } from "bun:test"
-import { detectLanguage, fill, plural, textFor } from "../src/i18n/text.ts"
+import { detectLanguage, fill, linkedLanguage, plural, textFor } from "../src/i18n/text.ts"
 
 test("placeholders are filled in and unknown ones are left alone", () => {
   assert.equal(fill("Color the {name}", { name: "cat" }), "Color the cat")
@@ -23,4 +23,13 @@ test("the browser's language picks a language the app has, or English", () => {
   assert.equal(detectLanguage(["de-DE", "hr"]), "hr")
   assert.equal(detectLanguage(["de-DE", "fr"]), "en")
   assert.equal(detectLanguage([]), "en")
+})
+
+test("a ?lang= link picks a language the app has, and ignores anything else", () => {
+  assert.equal(linkedLanguage("?lang=hr"), "hr")
+  assert.equal(linkedLanguage("?lang=HR-hr&x=1"), "hr")
+  assert.equal(linkedLanguage("?x=1&lang=en"), "en")
+  assert.equal(linkedLanguage("?lang=de"), undefined)
+  assert.equal(linkedLanguage("?lang="), undefined)
+  assert.equal(linkedLanguage(""), undefined)
 })

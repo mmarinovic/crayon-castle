@@ -8,10 +8,14 @@ import type { Drops } from "../../../engine/mix.ts"
 import type { SizeOption } from "../../../constants/palette.ts"
 import type { Ink, ToolSettings } from "../../../domain/coloring.ts"
 import { Icon } from "../../../components/icon.ts"
-import { Stickers } from "../../../constants/stickers.ts"
+import type { Sticker } from "../../../constants/stickers.ts"
+import { isMyStickerId } from "../../../services/my-sticker-store.ts"
 import { finishPreviewUrl } from "../finish-preview.ts"
 import { ui } from "../../../styles/ui.ts"
 import { StudioMessage } from "../studio-message.ts"
+import type { StickerId } from "../../../domain/ids.ts"
+import { White } from "../../../constants/basic-colors.ts"
+import { BrandPink } from "../../../constants/brand.ts"
 
 const swatch =
   "size-11 aspect-square max-w-full p-0 border-3 border-ink rounded-full transition-transform duration-120 data-pressed:z-1 data-pressed:scale-108 data-pressed:shadow-picked motion-reduce:transition-none"
@@ -69,7 +73,7 @@ const MixingPot = (h: Html.H<StudioMessage>, drops: Drops, text: Text) => {
         .class(
           "grid place-items-center size-16 rounded-full border-3 border-ink shadow-hard-3 font-display text-lg motion-safe:animate-swirl"
         )
-        .style({ background: color ?? "#fff" })
+        .style({ background: color ?? White })
         .attrs({
           role: "img",
           "aria-label": count === 0 ? text.strings.ui.mixEmptyPot : plural(text, text.strings.ui.mixedColor, count)
@@ -115,7 +119,7 @@ const PenPicker = (h: Html.H<StudioMessage>, erase: boolean, text: Text) =>
         h.button
           .key(option.label)
           .class(
-            "flex items-center gap-2 min-h-12 px-3 border-3 border-ink rounded-[14px] shadow-hard-3",
+            "flex items-center gap-2 min-h-12 px-3 border-3 border-ink rounded-2xl shadow-hard-3",
             option.erase === erase ? "bg-sun" : "bg-card"
           )
           .attrs({ type: "button", "aria-pressed": String(option.erase === erase) })
@@ -152,7 +156,7 @@ const CrayonPicker = (
               sheet,
               "grid-cols-[repeat(3,44px)] tall:grid-rows-[repeat(3,44px)] tall:auto-cols-[44px] compact:gap-2"
             )
-            .attr("aria-label", "Crayons")
+            .attr("aria-label", text.strings.ui.crayons)
         )
         .children(
           Crayons.map((crayon) =>
@@ -194,7 +198,7 @@ const CrayonPicker = (
               h.input
                 .attrs({ type: "color", "aria-label": text.strings.ui.moreColors })
                 .class("sr-only")
-                .value(ink === Eraser ? "#ff5c8a" : ink)
+                .value(ink === Eraser ? BrandPink : ink)
                 .on("change", ({ value }) => StudioMessage.PickedCustomColor({ color: value }))
             ),
           MixButton(h, mixOpen, text),
@@ -236,13 +240,16 @@ const FinishPicker = (h: Html.H<StudioMessage>, settings: ToolSettings, text: Te
         )
   })
 
-const StickerPicker = (h: Html.H<StudioMessage>, sticker: string, text: Text) =>
+const stickerName = (text: Text, id: StickerId): string =>
+  isMyStickerId(id) ? text.strings.games["sticker-maker"].mySticker : nameOf(text.strings.stickerNames, id)
+
+const StickerPicker = (h: Html.H<StudioMessage>, sticker: StickerId, stickers: ReadonlyArray<Sticker>, text: Text) =>
   ToggleGroup(h, {
     key: "stickers",
-    props: { value: [sticker], items: Stickers.map((item) => ({ value: item.id })) },
+    props: { value: [sticker], items: stickers.map((item) => ({ value: item.id })) },
     onEmit: ({ value }) => {
-      const picked = first(value)
-      return picked ? StudioMessage.PickedSticker({ sticker: picked }) : undefined
+      const picked = stickers.find((item) => item.id === first(value))
+      return picked ? StudioMessage.PickedSticker({ sticker: picked.id }) : undefined
     },
     view: (toggleGroup) =>
       toggleGroup
@@ -252,18 +259,18 @@ const StickerPicker = (h: Html.H<StudioMessage>, sticker: string, text: Text) =>
               sheet,
               "grid-cols-[repeat(2,64px)] tall:grid-rows-[repeat(2,64px)] tall:auto-cols-[64px] compact:grid-rows-[repeat(2,56px)] compact:auto-cols-[56px]"
             )
-            .attr("aria-label", "Stickers")
+            .attr("aria-label", text.strings.ui.stickers)
         )
         .children(
-          Stickers.map((item) =>
+          stickers.map((item) =>
             toggleGroup
               .item({
                 element: h.button.class(
-                  "aspect-square max-w-full p-1 border-3 border-ink rounded-[14px] bg-card transition-transform duration-120 data-pressed:z-1 data-pressed:scale-108 data-pressed:shadow-picked motion-reduce:transition-none compact:w-14"
+                  "aspect-square max-w-full p-1 border-3 border-ink rounded-2xl bg-card transition-transform duration-120 data-pressed:z-1 data-pressed:scale-108 data-pressed:shadow-picked motion-reduce:transition-none compact:w-14"
                 ),
                 value: item.id
               })
-              .attr("aria-label", nameOf(text.strings.stickerNames, item.id))
+              .attr("aria-label", stickerName(text, item.id))
               .children(h.img.class("block w-full h-auto").attrs({ src: item.url, alt: "" }))
           )
         )
@@ -293,9 +300,7 @@ const SizePicker = (
         options.sizes.map((size) =>
           toggleGroup
             .item({
-              element: h.button.class(
-                "grid place-items-center size-12 border-3 border-ink rounded-[14px] bg-card shadow-hard-3 data-pressed:bg-sun"
-              ),
+              element: h.button.class(`grid place-items-center size-12 ${ui.tile} data-pressed:bg-sun`),
               value: String(size.px)
             })
             .attr("aria-label", nameOf(text.strings.sizes, size.id))
@@ -310,11 +315,12 @@ export const Tray = (
   customColors: ReadonlyArray<Exclude<Ink, "eraser">>,
   magicOpen: boolean,
   mix: MixState,
-  text: Text
+  text: Text,
+  stickers: ReadonlyArray<Sticker>
 ) =>
   h.aside
     .class(
-      `[grid-area:tray] flex flex-col gap-3.5 w-[196px] min-h-0 p-3 overflow-y-auto border-3 border-ink rounded-[22px] bg-card shadow-hard tall:w-auto tall:gap-1.5 tall:p-1 tall:overflow-visible ${ui.hideScrollbar}`
+      `[grid-area:tray] flex flex-col gap-3.5 w-[196px] min-h-0 p-3 overflow-y-auto ${ui.tray} tall:w-auto tall:gap-1.5 tall:p-1 tall:overflow-visible ${ui.hideScrollbar}`
     )
     .children(
       settings.mode === "brush" &&
@@ -344,7 +350,7 @@ export const Tray = (
       settings.mode === "pen" && PenPicker(h, settings.penErase, text),
       settings.mode !== "sticker" && settings.mode !== "pen" && magicOpen && FinishPicker(h, settings, text),
       settings.mode !== "sticker" && settings.mode !== "pen" && mix.open && MixingPot(h, mix.drops, text),
-      settings.mode === "sticker" && StickerPicker(h, settings.sticker, text),
+      settings.mode === "sticker" && StickerPicker(h, settings.sticker, stickers, text),
       (settings.mode === "fill" || settings.mode === "brush") &&
         CrayonPicker(h, settings, customColors, magicOpen, mix.open, text),
       h.p

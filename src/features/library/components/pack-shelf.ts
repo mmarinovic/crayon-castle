@@ -27,7 +27,7 @@ export const PackShelf = (h: Html.H<LibraryMessage>, options: PackShelfOptions, 
           return h.button
             .key(theme.id)
             .class(
-              "relative flex flex-col items-center gap-1.5 pt-[18px] px-3 pb-4 border-3 border-ink rounded-[28px] shadow-hard-5 text-center cursor-pointer transition-transform duration-120 active:translate-[3px] active:shadow-hard-2",
+              "relative flex flex-col items-center gap-1.5 pt-[18px] px-3 pb-4 border-3 border-ink rounded-5xl shadow-hard-5 text-center cursor-pointer transition-transform duration-120 active:translate-[3px] active:shadow-hard-2",
               SeasonalThemes.includes(theme.id) ? "bg-leaf" : "bg-card"
             )
             .attr("type", "button")

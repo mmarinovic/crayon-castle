@@ -96,6 +96,13 @@ for (const id of folders) {
     }
     seen.set(result.entry.id, path)
     entries.push(result.entry)
+    const examples = `${id}/examples/${result.entry.id}`
+    if (existsSync(new URL(`${examples}.png`, folder)) && !existsSync(new URL(`${examples}.webp`, folder))) {
+      problems.push({
+        file: `pictures/${examples}.png`,
+        message: "run bun run examples to build the sharp version of this example"
+      })
+    }
     if (result.entry.level === "simple") {
       const report = measureAreas(result.entry.svg, FingerArea, SpeckArea)
       if (report.tiny > TinyAllowed || report.tiny > report.areas * TinyShareAllowed) {
@@ -149,9 +156,13 @@ const catalog = []
 for (const { svg, guide: guideShapes, ...entry } of pictures) {
   const version = versionOf(svg)
   const exampleFile = new URL(`${entry.theme}/examples/${entry.id}.png`, folder)
-  const example = existsSync(exampleFile) ? versionOf((await readFile(exampleFile)).toString("base64")) : null
+  const sharpFile = new URL(`${entry.theme}/examples/${entry.id}.webp`, folder)
+  const example = existsSync(exampleFile)
+    ? versionOf(Buffer.concat([await readFile(exampleFile), await readFile(sharpFile)]).toString("base64"))
+    : null
   if (example !== null) {
     await copyFile(exampleFile, new URL(`examples/${entry.id}.png`, artFolder))
+    await copyFile(sharpFile, new URL(`examples/${entry.id}.webp`, artFolder))
   }
   await writeFile(new URL(`${entry.id}.svg`, artFolder), toSvgDocument(svg, ArtSize))
   if (coverIds.has(entry.id)) {
@@ -177,7 +188,7 @@ await writeFile(
     ``,
     `export const Categories = ${JSON.stringify(packList)} as const`,
     ``,
-    `export const BuiltInPictures: ReadonlyArray<Omit<Picture, "art">> = ${JSON.stringify(catalog)}`,
+    `export const BuiltInPictures: ReadonlyArray<Omit<Picture, "art" | "id" | "exampleThumb"> & { readonly id: string }> = ${JSON.stringify(catalog)}`,
     ``
   ].join("\n")
 )

@@ -78,7 +78,7 @@ export const GalleryViewer = (h: Html.H<LibraryMessage>, options: GalleryViewerO
                           options.confirmingDelete
                             ? Button(h, { onPress: LibraryMessage.ClickedConfirmDeleteGalleryItem() })
                                 .class(button("warn"))
-                                .children(`${text.strings.ui.delete}?`)
+                                .children(text.strings.ui.deleteAsk)
                             : Button(h, { onPress: LibraryMessage.ClickedDeleteGalleryItem() })
                                 .class(button())
                                 .children(Icon(h, "trash"), h.span(text.strings.ui.delete)),

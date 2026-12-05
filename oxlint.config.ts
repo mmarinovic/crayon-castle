@@ -11,6 +11,18 @@ export default defineConfig({
   },
   overrides: [
     { files: ["scripts/**"], rules: { "no-console": "off" } },
-    { files: ["src/engine/**", "src/board/**", "scripts/**"], rules: { "typescript/no-non-null-assertion": "off" } }
+    {
+      files: [
+        "src/engine/**",
+        "src/services/**",
+        "src/commands/**",
+        "src/queries/**",
+        "src/domain/**",
+        "src/catalog/**",
+        "src/platform/**",
+        "src/board/**"
+      ],
+      rules: { "typescript/explicit-module-boundary-types": "error" }
+    }
   ]
 })

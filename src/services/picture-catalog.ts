@@ -1,10 +1,12 @@
-import { Context, Effect, Layer, Option, Schema } from "effect"
+import { Context, Effect, Layer, Option, Schema, Semaphore } from "effect"
 import { AppConfig } from "../config.ts"
 import { StorageKeys } from "../constants/storage-keys.ts"
 import { CustomPictures, toPicture } from "../domain/custom-picture.ts"
 import type { CustomPicture } from "../domain/custom-picture.ts"
 import { UnknownPicture } from "../domain/errors.ts"
-import type { StorageFull } from "../domain/errors.ts"
+import { CustomPictureId } from "../domain/ids.ts"
+import type { PictureId } from "../domain/ids.ts"
+import type { StorageError } from "../domain/errors.ts"
 import type { Picture } from "../domain/picture.ts"
 import { findPicture } from "../catalog/pictures.ts"
 import { KeyValueStore } from "./key-value-store.ts"
@@ -18,16 +20,17 @@ export const isCustomPictureId = (id: string): boolean => id.startsWith(AppConfi
 export class PictureCatalog extends Context.Service<
   PictureCatalog,
   {
-    get(id: string): Effect.Effect<Picture, UnknownPicture>
+    get(id: PictureId): Effect.Effect<Picture, UnknownPicture>
     readonly custom: Effect.Effect<ReadonlyArray<Picture>>
-    addCustom(name: string, svg: string): Effect.Effect<Picture, StorageFull>
-    removeCustom(id: string): Effect.Effect<void, StorageFull>
+    addCustom(name: string, svg: string): Effect.Effect<Picture, StorageError>
+    removeCustom(id: PictureId): Effect.Effect<void, StorageError>
   }
 >()("pictures/PictureCatalog") {
   static readonly layer = Layer.effect(
     PictureCatalog,
     Effect.gen(function* () {
       const store = yield* KeyValueStore
+      const writing = yield* Semaphore.make(1)
 
       const stored = store.get(StorageKeys.customPictures).pipe(
         Effect.map((raw) =>
@@ -43,7 +46,7 @@ export class PictureCatalog extends Context.Service<
 
       const custom = stored.pipe(Effect.map((items) => items.map(toPicture)))
 
-      const get = (id: string) => {
+      const get = (id: PictureId) => {
         const builtIn = findPicture(id)
         if (builtIn) {
           return Effect.succeed(builtIn)
@@ -60,7 +63,8 @@ export class PictureCatalog extends Context.Service<
         stored.pipe(
           Effect.flatMap((items) => {
             const item: CustomPicture = {
-              id: `${AppConfig.customPictures.idPrefix}${crypto.randomUUID()}`,
+              _tag: "SvgPicture",
+              id: CustomPictureId.make(`${AppConfig.customPictures.idPrefix}${crypto.randomUUID()}`),
               name,
               svg,
               createdAt: Date.now()
@@ -69,10 +73,15 @@ export class PictureCatalog extends Context.Service<
           })
         )
 
-      const removeCustom = (id: string) =>
+      const removeCustom = (id: PictureId) =>
         stored.pipe(Effect.flatMap((items) => write(items.filter((item) => item.id !== id))))
 
-      return PictureCatalog.of({ get, custom, addCustom, removeCustom })
+      return PictureCatalog.of({
+        get,
+        custom,
+        addCustom: (...args) => writing.withPermit(addCustom(...args)),
+        removeCustom: (...args) => writing.withPermit(removeCustom(...args))
+      })
     })
   )
 }

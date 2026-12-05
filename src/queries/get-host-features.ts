@@ -7,7 +7,7 @@ import { Host } from "../services/host.ts"
 export const NoHostFeatures: HostFeatures = { canSave: false, canPrint: false }
 
 export class GetHostFeatures extends Query.Service<GetHostFeatures>()("platform/GetHostFeatures", {
-  staleTime: AppConfig.queryStaleTime,
+  staleTime: AppConfig.queryStaleTimeMs,
   success: HostFeatures
 }) {
   static readonly layer = this.toLayer(

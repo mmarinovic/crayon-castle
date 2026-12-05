@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>Cat Mask</title>
+  <metadata>
+    level: simple
+    tags: [cat, kitten, mask, craft, dress up]
+    author: crayon-castle
+    hr:
+      name: Maska mačke
+      tags: [mačka, mače, maca, maska, maškare]
+  </metadata>
+  <g fill="#fff" stroke="#000" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M 66 180 L 74 46 L 162 112 Q 200 102 238 112 L 326 46 L 334 180 Q 356 240 320 296 Q 272 352 200 352 Q 128 352 80 296 Q 44 240 66 180 Z"/>
+    <path d="M 92 150 L 96 86 L 142 120 Z"/>
+    <path d="M 308 150 L 304 86 L 258 120 Z"/>
+    <path d="M 176 116 Q 200 110 224 116 L 214 166 Q 200 174 186 166 Z"/>
+    <path d="M 108 204 Q 146 164 184 204 Q 146 232 108 204 Z" fill="none" stroke-dasharray="10 9"/>
+    <path d="M 216 204 Q 254 164 292 204 Q 254 232 216 204 Z" fill="none" stroke-dasharray="10 9"/>
+    <path d="M 176 246 L 224 246 Q 214 270 200 272 Q 186 270 176 246 Z"/>
+    <path d="M 200 272 Q 200 296 172 298 M 200 272 Q 200 296 228 298" fill="none"/>
+    <path d="M 160 262 L 92 250 M 160 278 L 94 290 M 240 262 L 308 250 M 240 278 L 306 290" fill="none"/>
+    <circle cx="82" cy="226" r="7" fill="none" stroke-dasharray="4 5"/>
+    <circle cx="318" cy="226" r="7" fill="none" stroke-dasharray="4 5"/>
+  </g>
+</svg>

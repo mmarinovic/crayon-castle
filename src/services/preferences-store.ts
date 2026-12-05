@@ -1,5 +1,6 @@
 import { Context, Effect, Layer, Option, Schema } from "effect"
 import { StorageKeys } from "../constants/storage-keys.ts"
+import type { StorageError } from "../domain/errors.ts"
 import { DefaultPreferences, Preferences, StoredPreferences } from "../domain/preferences.ts"
 import { detectLanguage } from "../i18n/text.ts"
 import { KeyValueStore } from "./key-value-store.ts"
@@ -13,7 +14,7 @@ export class PreferencesStore extends Context.Service<
   PreferencesStore,
   {
     readonly load: Effect.Effect<Preferences>
-    save(preferences: Preferences): Effect.Effect<void>
+    save(preferences: Preferences): Effect.Effect<void, StorageError>
   }
 >()("preferences/PreferencesStore") {
   static readonly layer = Layer.effect(
@@ -33,8 +34,7 @@ export class PreferencesStore extends Context.Service<
         )
       )
 
-      const save = (preferences: Preferences) =>
-        store.set(StorageKeys.preferences, encodePreferences(preferences)).pipe(Effect.ignore)
+      const save = (preferences: Preferences) => store.set(StorageKeys.preferences, encodePreferences(preferences))
 
       return PreferencesStore.of({ load, save })
     })

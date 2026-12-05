@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>Thank You Card</title>
+  <metadata>
+    level: simple
+    tags: [thank you, card, flowers, bouquet, craft]
+    author: crayon-castle
+    hr:
+      name: Čestitka zahvale
+      tags: [hvala, čestitka, cvijeće, buket]
+  </metadata>
+  <g fill="#fff" stroke="#000" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="14" y="14" width="372" height="372" rx="26"/>
+    <rect x="40" y="40" width="320" height="320" rx="14"/>
+    <path d="M 116 190 L 170 236 M 200 150 L 200 236 M 284 190 L 230 236" fill="none"/>
+    <ellipse cx="160" cy="176" rx="14" ry="32" transform="rotate(-40 160 176)"/>
+    <ellipse cx="240" cy="176" rx="14" ry="32" transform="rotate(40 240 176)"/>
+    <path d="M 136 186 L 264 186 L 216 344 L 184 344 Z"/>
+    <path d="M 154 246 L 246 246 L 234 286 L 166 286 Z"/>
+    <ellipse cx="116" cy="123" rx="13" ry="21" transform="rotate(0 116 123)"/>
+    <ellipse cx="135.9" cy="134.5" rx="13" ry="21" transform="rotate(60 135.9 134.5)"/>
+    <ellipse cx="135.9" cy="157.5" rx="13" ry="21" transform="rotate(120 135.9 157.5)"/>
+    <ellipse cx="116" cy="169" rx="13" ry="21" transform="rotate(180 116 169)"/>
+    <ellipse cx="96.1" cy="157.5" rx="13" ry="21" transform="rotate(240 96.1 157.5)"/>
+    <ellipse cx="96.1" cy="134.5" rx="13" ry="21" transform="rotate(300 96.1 134.5)"/>
+    <circle cx="116" cy="146" r="15"/>
+    <ellipse cx="284" cy="123" rx="13" ry="21" transform="rotate(0 284 123)"/>
+    <ellipse cx="303.9" cy="134.5" rx="13" ry="21" transform="rotate(60 303.9 134.5)"/>
+    <ellipse cx="303.9" cy="157.5" rx="13" ry="21" transform="rotate(120 303.9 157.5)"/>
+    <ellipse cx="284" cy="169" rx="13" ry="21" transform="rotate(180 284 169)"/>
+    <ellipse cx="264.1" cy="157.5" rx="13" ry="21" transform="rotate(240 264.1 157.5)"/>
+    <ellipse cx="264.1" cy="134.5" rx="13" ry="21" transform="rotate(300 264.1 134.5)"/>
+    <circle cx="284" cy="146" r="15"/>
+    <ellipse cx="200" cy="81" rx="13" ry="21" transform="rotate(0 200 81)"/>
+    <ellipse cx="219.9" cy="92.5" rx="13" ry="21" transform="rotate(60 219.9 92.5)"/>
+    <ellipse cx="219.9" cy="115.5" rx="13" ry="21" transform="rotate(120 219.9 115.5)"/>
+    <ellipse cx="200" cy="127" rx="13" ry="21" transform="rotate(180 200 127)"/>
+    <ellipse cx="180.1" cy="115.5" rx="13" ry="21" transform="rotate(240 180.1 115.5)"/>
+    <ellipse cx="180.1" cy="92.5" rx="13" ry="21" transform="rotate(300 180.1 92.5)"/>
+    <circle cx="200" cy="104" r="15"/>
+    <path d="M 78 330 C 48 310, 60 286, 78 302 C 96 286, 108 310, 78 330 Z"/>
+    <path d="M 322 330 C 292 310, 304 286, 322 302 C 340 286, 352 310, 322 330 Z"/>
+  </g>
+</svg>

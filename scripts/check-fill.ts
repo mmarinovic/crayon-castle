@@ -33,13 +33,15 @@ for (const pack of readdirSync(folder, { withFileTypes: true }).filter((entry) =
     if (problems.length === 0) {
       continue
     }
-    const summary = Object.entries(Labels)
-      .map(([kind, label]) => [problems.filter((problem) => problem.kind === kind), label] as const)
-      .filter(([list]) => list.length > 0)
-      .map(
-        ([list, label]) =>
-          `${list.length} ${label} (first at ${Math.round((list[0]!.x * 400) / FillCheck.size)}, ${Math.round((list[0]!.y * 400) / FillCheck.size)})`
-      )
+    const summary = Object.entries(Labels).flatMap(([kind, label]) => {
+      const list = problems.filter((problem) => problem.kind === kind)
+      const first = list[0]
+      return first === undefined
+        ? []
+        : [
+            `${list.length} ${label} (first at ${Math.round((first.x * 400) / FillCheck.size)}, ${Math.round((first.y * 400) / FillCheck.size)})`
+          ]
+    })
     failing.push(`  ${path}: ${summary.join("; ")}`)
   }
 }

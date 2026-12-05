@@ -3,17 +3,17 @@ import { Schema } from "effect"
 import { BoardChange, ColoringMode, Finish, Ink } from "../../domain/coloring.ts"
 import { SaveFailureReason } from "../../domain/host.ts"
 import { Preferences } from "../../domain/preferences.ts"
+import { StickerId } from "../../domain/ids.ts"
 
 export const StudioMessage = UiSchema.TaggedEnum({
-  ClickedBack: {},
   PickedMode: { mode: ColoringMode },
   PickedCrayon: { ink: Ink },
   PickedCustomColor: { color: Schema.String },
   PickedFinish: { finish: Finish },
   PickedBrushSize: { px: Schema.Number },
-  PickedSticker: { sticker: Schema.String },
+  PickedSticker: { sticker: StickerId },
   PickedStickerSize: { px: Schema.Number },
-  ToggledSound: { pressed: Schema.Boolean },
+  ToggledSound: { sound: Schema.Boolean },
   ToggledMenu: {},
   ToggledMagic: {},
   ToggledMix: {},

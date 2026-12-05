@@ -1,12 +1,14 @@
 import assert from "node:assert/strict"
 import { test } from "bun:test"
 import { MaxPaintDrops, PaintCorners } from "../src/constants/palette.ts"
+import { hexToRgb } from "../src/engine/color.ts"
 import { addDrop, mixPaint, NoDrops } from "../src/engine/mix.ts"
 import type { Drops } from "../src/engine/mix.ts"
 
 const rgb = (hex: string | null) => {
   assert.ok(hex)
-  return [1, 3, 5].map((i) => Number.parseInt(hex.slice(i, i + 2), 16))
+  const { r, g, b } = hexToRgb(hex)
+  return [r, g, b]
 }
 const sum = (hex: string | null) => rgb(hex).reduce((a, b) => a + b, 0)
 const drops = (change: Partial<Drops>): Drops => ({ ...NoDrops, ...change })

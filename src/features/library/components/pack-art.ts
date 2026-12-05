@@ -13,7 +13,7 @@ const FilterIcons = { all: "gallery", mine: "brush", custom: "plus" } as const
 
 const isFilter = (theme: ThemeFilter): theme is keyof typeof FilterIcons => theme in FilterIcons
 
-export const coverFor = (theme: ThemeFilter, pictures: ReadonlyArray<Picture>): Picture | undefined => {
+const coverFor = (theme: ThemeFilter, pictures: ReadonlyArray<Picture>): Picture | undefined => {
   const inPack = pictures.filter((picture) => picture.theme === theme)
   const named = theme === "all" || theme === "mine" ? undefined : PackCovers[theme]
   return inPack.find((picture) => picture.id === named) ?? inPack[0]

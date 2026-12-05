@@ -1,5 +1,6 @@
 import { AppConfig } from "../config.ts"
 import type { Picture } from "../domain/picture.ts"
+import type { PictureId } from "../domain/ids.ts"
 
 export const dayKey = (today: Date): string =>
   [today.getFullYear(), today.getMonth() + 1, today.getDate()].map((part) => String(part).padStart(2, "0")).join("-")
@@ -15,7 +16,7 @@ const hash = (text: string): number => {
 export const pickPictureOfTheDay = (
   pictures: ReadonlyArray<Picture>,
   day: string,
-  isColored: (pictureId: string) => boolean,
+  isColored: (pictureId: PictureId) => boolean,
   seasonalThemes: ReadonlyArray<string> = []
 ): Picture | undefined => {
   const skipped: ReadonlyArray<string> = AppConfig.pictureOfTheDay.skipPacks

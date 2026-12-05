@@ -8,7 +8,7 @@ export class PrintImage extends Command.Service<PrintImage>()("shared/PrintImage
   static readonly layer = this.toLayer(
     Effect.gen(function* () {
       const host = yield* Host
-      return ({ image }) => host.print(image)
+      return ({ image }) => host.print(image).pipe(Effect.catchTag("ImageLoadFailed", () => Effect.void))
     })
   )
 }

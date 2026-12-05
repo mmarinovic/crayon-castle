@@ -1,4 +1,5 @@
 import { AppConfig } from "../config.ts"
+import { NeighbourCount, neighbourAt } from "./grid.ts"
 import type { LineLayer } from "./line-layer.ts"
 
 export const REGION = 1
@@ -17,10 +18,15 @@ export function snapToOpen(layer: LineLayer, x: number, y: number, radius: numbe
   }
   for (let r = 1; r <= radius; r++) {
     for (let dy = -r; dy <= r; dy++) {
-      for (let dx = -r; dx <= r; dx++) {
+      const yy = y + dy
+      if (yy < 0 || yy >= size) {
+        continue
+      }
+      const edgeRow = dy === -r || dy === r
+      const step = edgeRow ? 1 : 2 * r
+      for (let dx = -r; dx <= r; dx += step) {
         const xx = x + dx
-        const yy = y + dy
-        if (xx < 0 || yy < 0 || xx >= size || yy >= size) {
+        if (xx < 0 || xx >= size) {
           continue
         }
         const i = yy * size + xx
@@ -31,24 +37,6 @@ export function snapToOpen(layer: LineLayer, x: number, y: number, radius: numbe
     }
   }
   return -1
-}
-
-function neighbours(i: number, size: number): Array<number> {
-  const x = i % size
-  const out: Array<number> = []
-  if (x > 0) {
-    out.push(i - 1)
-  }
-  if (x < size - 1) {
-    out.push(i + 1)
-  }
-  if (i >= size) {
-    out.push(i - size)
-  }
-  if (i < size * size - size) {
-    out.push(i + size)
-  }
-  return out
 }
 
 export function regionAt(layer: LineLayer, x: number, y: number, opts: FillOptions = {}): Uint8Array | null {
@@ -68,8 +56,12 @@ export function regionAt(layer: LineLayer, x: number, y: number, opts: FillOptio
   let edge: Array<number> = []
 
   while (sp) {
-    const i = stack[--sp]!
-    for (const n of neighbours(i, size)) {
+    const i = stack[--sp] ?? 0
+    for (let side = 0; side < NeighbourCount; side++) {
+      const n = neighbourAt(i, size, side)
+      if (n < 0) {
+        continue
+      }
       if (mask[n]) {
         continue
       }
@@ -88,7 +80,11 @@ export function regionAt(layer: LineLayer, x: number, y: number, opts: FillOptio
   for (let pass = 0; pass < (opts.tuck ?? AppConfig.fill.tuck); pass++) {
     const next: Array<number> = []
     for (const i of edge) {
-      for (const n of neighbours(i, size)) {
+      for (let side = 0; side < NeighbourCount; side++) {
+        const n = neighbourAt(i, size, side)
+        if (n < 0) {
+          continue
+        }
         if (!mask[n] && wall[n]) {
           mask[n] = TUCK
           next.push(n)

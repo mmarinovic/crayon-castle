@@ -1,6 +1,7 @@
 import { AppConfig } from "../config.ts"
 import { themeWords } from "./packs.ts"
 import { pictureName, pictureTags } from "../i18n/content.ts"
+import { textFor } from "../i18n/text.ts"
 import type { Text } from "../i18n/text.ts"
 import type { Picture } from "../domain/picture.ts"
 
@@ -18,7 +19,9 @@ const normalize = (text: string): string =>
     .replaceAll(/[^a-z0-9]+/g, " ")
     .trim()
 
-export const tokenize = (text: string): ReadonlyArray<string> => normalize(text).split(" ").filter(Boolean)
+const English = textFor("en")
+
+const tokenize = (text: string): ReadonlyArray<string> => normalize(text).split(" ").filter(Boolean)
 
 export const editDistance = (a: string, b: string): number => {
   const rows = a.length + 1
@@ -57,7 +60,7 @@ const isSubsequence = (needle: string, haystack: string): boolean => {
 const allowedTypos = (term: string): number =>
   term.length >= AppConfig.search.twoTyposFrom ? 2 : term.length >= AppConfig.search.oneTypoFrom ? 1 : 0
 
-export const scoreTerm = (term: string, word: string): number => {
+const scoreTerm = (term: string, word: string): number => {
   const weights = AppConfig.search.weights
   if (word === term) {
     return weights.exact
@@ -85,13 +88,15 @@ interface SearchEntry {
   readonly extraWords: ReadonlyArray<string>
 }
 
+const levelWords = (picture: Picture, text: Text): ReadonlyArray<string> => {
+  const key = picture.level === "detailed" ? "searchDetailedWords" : "searchSimpleWords"
+  return [...new Set([...tokenize(English.strings.ui[key]), ...tokenize(text.strings.ui[key])])]
+}
+
 const entryFor = (picture: Picture, text: Text): SearchEntry => ({
   picture,
   nameWords: [...new Set([...tokenize(pictureName(picture, text.language)), ...tokenize(picture.name)])],
-  tagWords: [
-    ...pictureTags(picture, text.language).flatMap(tokenize),
-    ...(picture.level === "detailed" ? ["detailed", "hard"] : ["simple", "easy"])
-  ],
+  tagWords: [...pictureTags(picture, text.language).flatMap(tokenize), ...levelWords(picture, text)],
   extraWords: themeWords(picture.theme, text).flatMap(tokenize)
 })
 

@@ -1,4 +1,5 @@
 import { AppConfig } from "../config.ts"
+import { PictureId } from "../domain/ids.ts"
 import type { Picture } from "../domain/picture.ts"
 import { BuiltInPictures } from "../generated/catalog.ts"
 import { runsAsClaudeArtifact } from "../platform/claude.ts"
@@ -7,8 +8,8 @@ const folder = (): string => (runsAsClaudeArtifact() ? AppConfig.art.relativeFol
 
 const pictureArtUrl = (id: string, version: string): string => `${folder()}${id}.svg?v=${version}`
 
-const exampleArtUrl = (id: string, version: string): string =>
-  `${folder()}${AppConfig.art.examplesFolder}${id}.png?v=${version}`
+const exampleArtUrl = (id: string, version: string, type: "webp" | "png"): string =>
+  `${folder()}${AppConfig.art.examplesFolder}${id}.${type}?v=${version}`
 
 const guideArtUrl = (id: string, version: string): string =>
   `${folder()}${AppConfig.art.guidesFolder}${id}.svg?v=${version}`
@@ -18,8 +19,10 @@ const coverArtUrl = (id: string, version: string): string =>
 
 export const Pictures: ReadonlyArray<Picture> = BuiltInPictures.map((entry) => ({
   ...entry,
+  id: PictureId.make(entry.id),
   art: pictureArtUrl(entry.id, entry.version),
-  example: entry.example === null ? null : exampleArtUrl(entry.id, entry.example),
+  example: entry.example === null ? null : exampleArtUrl(entry.id, entry.example, "webp"),
+  exampleThumb: entry.example === null ? null : exampleArtUrl(entry.id, entry.example, "png"),
   guide: entry.guide === null ? null : guideArtUrl(entry.id, entry.guide)
 }))
 

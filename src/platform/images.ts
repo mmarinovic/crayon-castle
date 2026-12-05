@@ -1,5 +1,5 @@
 import { Effect } from "effect"
-import { ImageLoadFailed } from "../domain/errors.ts"
+import { CanvasContextUnavailable, CanvasExportFailed, ImageLoadFailed } from "../domain/errors.ts"
 
 const describe = (source: string): string =>
   source.startsWith("data:") ? source.slice(0, source.indexOf(",")) : source
@@ -10,16 +10,29 @@ export const loadImage = (source: string): Effect.Effect<HTMLImageElement, Image
     image.onload = () => resume(Effect.succeed(image))
     image.onerror = () => resume(Effect.fail(new ImageLoadFailed({ source: describe(source) })))
     image.src = source
+    return Effect.sync(() => {
+      image.onload = null
+      image.onerror = null
+      image.removeAttribute("src")
+    })
   })
 
-export const canvasToBlob = (canvas: HTMLCanvasElement, type: string, quality?: number): Effect.Effect<Blob> =>
-  Effect.callback<Blob>((resume) => {
-    canvas.toBlob(
-      (blob) => resume(blob ? Effect.succeed(blob) : Effect.die(new Error("The picture could not be exported"))),
-      type,
-      quality
-    )
-  })
+export const canvasToBlob = (
+  canvas: HTMLCanvasElement,
+  type: string,
+  quality?: number
+): Effect.Effect<Blob, CanvasExportFailed> =>
+  Effect.try({
+    try: () =>
+      Effect.callback<Blob, CanvasExportFailed>((resume) => {
+        canvas.toBlob(
+          (blob) => resume(blob ? Effect.succeed(blob) : Effect.fail(new CanvasExportFailed())),
+          type,
+          quality
+        )
+      }),
+    catch: () => new CanvasExportFailed()
+  }).pipe(Effect.flatten)
 
 export const resizeCanvas = (source: HTMLCanvasElement, size: number): HTMLCanvasElement => {
   const target = document.createElement("canvas")
@@ -28,16 +41,36 @@ export const resizeCanvas = (source: HTMLCanvasElement, size: number): HTMLCanva
   return target
 }
 
-export const dataUrlToBlob = (dataUrl: string): Blob => {
-  const [header = "", payload = ""] = dataUrl.split(",")
-  const type = /data:([^;]+)/.exec(header)?.[1] ?? "application/octet-stream"
-  const binary = atob(payload)
-  const bytes = new Uint8Array(binary.length)
-  for (let index = 0; index < binary.length; index++) {
-    bytes[index] = binary.charCodeAt(index)
+export const squareCanvas = (source: HTMLCanvasElement, mat: string): HTMLCanvasElement => {
+  if (source.width === source.height) {
+    return source
   }
-  return new Blob([bytes], { type })
+  const side = Math.max(source.width, source.height)
+  const target = document.createElement("canvas")
+  target.width = target.height = side
+  const ctx = target.getContext("2d")
+  if (ctx) {
+    ctx.fillStyle = mat
+    ctx.fillRect(0, 0, side, side)
+    ctx.drawImage(source, Math.round((side - source.width) / 2), Math.round((side - source.height) / 2))
+  }
+  return target
 }
+
+export const dataUrlToBlob = (dataUrl: string): Effect.Effect<Blob, ImageLoadFailed> =>
+  Effect.try({
+    try: () => {
+      const [header = "", payload = ""] = dataUrl.split(",")
+      const type = /data:([^;]+)/.exec(header)?.[1] ?? "application/octet-stream"
+      const binary = atob(payload)
+      const bytes = new Uint8Array(binary.length)
+      for (let index = 0; index < binary.length; index++) {
+        bytes[index] = binary.charCodeAt(index)
+      }
+      return new Blob([bytes], { type })
+    },
+    catch: () => new ImageLoadFailed({ source: describe(dataUrl) })
+  })
 
 export const fileNameFor = (name: string, suffix: string): string =>
   `${name
@@ -45,26 +78,32 @@ export const fileNameFor = (name: string, suffix: string): string =>
     .replaceAll(/[^a-z0-9]+/g, "-")
     .replaceAll(/^-|-$/g, "")}-${suffix}`
 
-export const fileToCanvas = (file: Blob, size: number): Effect.Effect<HTMLCanvasElement, ImageLoadFailed> =>
-  Effect.tryPromise({
-    try: () => createImageBitmap(file),
-    catch: () => new ImageLoadFailed({ source: "upload" })
-  }).pipe(
-    Effect.flatMap((bitmap) => {
-      const canvas = document.createElement("canvas")
-      canvas.width = canvas.height = size
-      const context = canvas.getContext("2d", { willReadFrequently: true })
-      if (!context) {
-        bitmap.close()
-        return Effect.fail(new ImageLoadFailed({ source: "upload" }))
-      }
-      context.fillStyle = "#fff"
-      context.fillRect(0, 0, size, size)
-      const scale = Math.min(size / bitmap.width, size / bitmap.height)
-      const width = bitmap.width * scale
-      const height = bitmap.height * scale
-      context.drawImage(bitmap, (size - width) / 2, (size - height) / 2, width, height)
-      bitmap.close()
-      return Effect.succeed(canvas)
-    })
+const drawFitted = (bitmap: ImageBitmap, size: number): Effect.Effect<HTMLCanvasElement, CanvasContextUnavailable> =>
+  Effect.suspend(() => {
+    const canvas = document.createElement("canvas")
+    canvas.width = canvas.height = size
+    const context = canvas.getContext("2d", { willReadFrequently: true })
+    if (!context) {
+      return Effect.fail(new CanvasContextUnavailable())
+    }
+    context.fillStyle = "#fff"
+    context.fillRect(0, 0, size, size)
+    const scale = Math.min(size / bitmap.width, size / bitmap.height)
+    const width = bitmap.width * scale
+    const height = bitmap.height * scale
+    context.drawImage(bitmap, (size - width) / 2, (size - height) / 2, width, height)
+    return Effect.succeed(canvas)
+  })
+
+export const fileToCanvas = (
+  file: Blob,
+  size: number
+): Effect.Effect<HTMLCanvasElement, ImageLoadFailed | CanvasContextUnavailable> =>
+  Effect.acquireUseRelease(
+    Effect.tryPromise({
+      try: () => createImageBitmap(file),
+      catch: () => new ImageLoadFailed({ source: "upload" })
+    }),
+    (bitmap) => drawFitted(bitmap, size),
+    (bitmap) => Effect.sync(() => bitmap.close())
   )

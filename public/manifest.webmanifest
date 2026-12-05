@@ -1,7 +1,7 @@
 {
   "name": "Crayon Castle",
   "short_name": "Crayon Castle",
-  "description": "A coloring game for kids: tap to fill, finger paint, stickers and magic crayons.",
+  "description": "Play and learn through color and music: coloring, magic paints, music painting and brain puzzles for kids.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

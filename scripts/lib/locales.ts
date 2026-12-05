@@ -1,4 +1,4 @@
-export const PluralForms = ["zero", "one", "two", "few", "many", "other"] as const
+const PluralForms = ["zero", "one", "two", "few", "many", "other"] as const
 
 export type Messages = { readonly [key: string]: string | Messages }
 
@@ -11,7 +11,7 @@ export interface LocaleCheck {
 export const isMessages = (value: unknown): value is Messages =>
   typeof value === "object" && value !== null && !Array.isArray(value)
 
-export const isPlural = (value: Messages): boolean =>
+const isPlural = (value: Messages): boolean =>
   "other" in value && Object.keys(value).every((key) => PluralForms.some((form) => form === key))
 
 const placeholders = (text: string): string =>

@@ -1,6 +1,7 @@
-import { readFile, writeFile } from "node:fs/promises"
+import { readFile, rm, writeFile } from "node:fs/promises"
 
-const source = new URL("../dist/index.html", import.meta.url)
+const folder = new URL("../dist/.artifact/", import.meta.url)
+const source = new URL("index.html", folder)
 const target = new URL("../dist/artifact.html", import.meta.url)
 
 const html = await readFile(source, "utf8")
@@ -17,5 +18,10 @@ const page = [
   body.trim()
 ].join("\n")
 
+if (/<script[^>]*\ssrc=|<link rel="(?:modulepreload|stylesheet)" [^>]*href="\/assets\//.test(page)) {
+  throw new Error("dist/artifact.html links to a separate file, so it isn't self-contained")
+}
+
 await writeFile(target, page)
+await rm(folder, { recursive: true, force: true })
 console.log(`dist/artifact.html  ${(page.length / 1024).toFixed(1)} KB`)

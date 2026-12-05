@@ -6,15 +6,16 @@ import type { BoardChange } from "../../../domain/coloring.ts"
 import { Boards } from "../../../services/boards.ts"
 import { StudioMessage } from "../studio-message.ts"
 import type { Text } from "../../../i18n/text.ts"
+import { PictureId } from "../../../domain/ids.ts"
 
 type BoardSignal =
   | { readonly _tag: "Attached" }
   | { readonly _tag: "Failed" }
   | { readonly _tag: "Changed"; readonly change: BoardChange }
 
-export const AttachBoard = Mount.makeStream(
+const AttachBoard = Mount.makeStream(
   "AttachBoard",
-  { args: { pictureId: Schema.String, settings: ToolSettings, zoomOutLabel: Schema.String } },
+  { args: { pictureId: PictureId, settings: ToolSettings, zoomOutLabel: Schema.String } },
   (node: HTMLElement, { pictureId, settings, zoomOutLabel }, changes) =>
     Stream.callback<BoardSignal, never, Boards>(
       Effect.fnUntraced(function* (queue) {
@@ -52,12 +53,12 @@ const toMessage = (signal: BoardSignal): StudioMessage => {
 
 export const BoardCanvas = (
   h: Html.H<StudioMessage>,
-  options: { readonly pictureId: string; readonly settings: ToolSettings },
+  options: { readonly pictureId: PictureId; readonly settings: ToolSettings },
   text: Text
 ) =>
   h.div
     .class(
-      "relative w-[min(100cqw-10px,100cqh-10px)] aspect-square max-w-full overflow-hidden border-3 border-ink rounded-[20px] bg-white shadow-hard-6 touch-none cursor-crosshair"
+      "relative w-[min(100cqw-10px,100cqh-10px)] aspect-square max-w-full overflow-hidden border-3 border-ink rounded-3xl bg-white shadow-hard-6 touch-none cursor-crosshair"
     )
     .attr("data-board", "")
     .attr("role", "img")
