@@ -2,7 +2,10 @@ import type { ThemeId } from "../domain/picture.ts"
 import type { ThemeFilter } from "../domain/preferences.ts"
 import { Categories } from "../generated/catalog.ts"
 import { packName, packWords } from "../i18n/content.ts"
+import { textFor } from "../i18n/text.ts"
 import type { Text } from "../i18n/text.ts"
+
+const English = textFor("en")
 
 export interface ThemeLabel {
   readonly id: ThemeFilter
@@ -48,7 +51,13 @@ export const SeasonalThemes: ReadonlyArray<ThemeFilter> = seasonal.map((category
 
 export const themeWords = (theme: ThemeId, text: Text): ReadonlyArray<string> => {
   if (theme === "custom") {
-    return [...tokenizeLabel(text.strings.ui.myPictures), "mine", "my", "photo", "own"]
+    return [
+      ...tokenizeLabel(text.strings.ui.myPictures),
+      ...new Set([
+        ...tokenizeLabel(English.strings.ui.searchMineWords),
+        ...tokenizeLabel(text.strings.ui.searchMineWords)
+      ])
+    ]
   }
   const category = Categories.find((candidate) => candidate.id === theme)
   return category ? [packName(category, text.language), category.label, ...packWords(category, text.language)] : []

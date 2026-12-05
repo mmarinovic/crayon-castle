@@ -1,3 +1,8 @@
+import { AppConfig } from "../config.ts"
+
+export const historyLimit = (limit: number, frameBytes: number): number =>
+  Math.max(AppConfig.undoMinimum, Math.min(limit, Math.floor(AppConfig.undoMemoryBytes / Math.max(1, frameBytes))))
+
 export class History<T> {
   readonly #items: Array<T> = []
   readonly #limit: number

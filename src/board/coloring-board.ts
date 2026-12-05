@@ -1,4 +1,6 @@
+import { Effect } from "effect"
 import { AppConfig } from "../config.ts"
+import type { CanvasContextUnavailable } from "../domain/errors.ts"
 import type { Artwork } from "../domain/artwork.ts"
 import type { BoardChange, ColoringMode, Point, ToolSettings } from "../domain/coloring.ts"
 import { BrushTool } from "./tools/brush-tool.ts"
@@ -7,7 +9,7 @@ import { PenTool } from "./tools/pen-tool.ts"
 import { OutlineInk } from "../constants/brand.ts"
 import { StickerTool } from "./tools/sticker-tool.ts"
 import type { ColoringTool, ToolContext } from "./tools/tool.ts"
-import { History } from "../engine/history.ts"
+import { History, historyLimit } from "../engine/history.ts"
 import { compose, restoreSnapshot, snapshotOf } from "./layers.ts"
 import type { Layers, Snapshot } from "./layers.ts"
 import type { LineArt } from "./line-art.ts"
@@ -48,24 +50,29 @@ export class ColoringBoard {
   #lineLayer: LineLayer | null = null
   #baseLines: Uint8Array | null = null
 
-  constructor(options: ColoringBoardOptions) {
+  static make(options: ColoringBoardOptions): Effect.Effect<ColoringBoard, CanvasContextUnavailable> {
+    return Effect.gen(function* () {
+      const size = options.size
+      const paint = yield* PaintSurface.open(canvas(Layer, size))
+      const ink = yield* PaintSurface.open(canvas(`${Layer} pointer-events-none`, size))
+      const stickers = yield* PaintSurface.open(canvas(`${Layer} pointer-events-none`, size))
+      const lines = canvas(`${Layer} pointer-events-none invisible`, size)
+      return new ColoringBoard(options, { paint, lines, ink, stickers })
+    })
+  }
+
+  private constructor(options: ColoringBoardOptions, layers: Layers) {
     const size = options.size
     const scale = size / AppConfig.canvasSize
     this.size = size
     const layerBytes = size * size * 4 * 2
-    this.#history = new History<Snapshot>(
-      Math.max(AppConfig.undoMinimum, Math.min(AppConfig.undoLimit, Math.floor(AppConfig.undoMemoryBytes / layerBytes)))
-    )
+    this.#history = new History<Snapshot>(historyLimit(AppConfig.undoLimit, layerBytes))
     this.#host = options.host
     this.#settings = options.settings
     this.#stickers = options.stickers
 
     const zoomer = document.createElement("div")
     zoomer.className = "absolute inset-0 origin-top-left"
-    const paint = canvas(Layer, size)
-    const lines = canvas(`${Layer} pointer-events-none invisible`, size)
-    const ink = canvas(`${Layer} pointer-events-none`, size)
-    const stickers = canvas(`${Layer} pointer-events-none`, size)
     const art = document.createElement("img")
     art.className = `${Layer} pointer-events-none mix-blend-multiply select-none [-webkit-user-drag:none]`
     art.alt = ""
@@ -77,7 +84,7 @@ export class ColoringBoard {
     if (options.guideUrl !== null) {
       guide.src = options.guideUrl
     }
-    zoomer.append(paint, lines, art, guide, ink, stickers)
+    zoomer.append(layers.paint.canvas, layers.lines, art, guide, layers.ink.canvas, layers.stickers.canvas)
 
     const resetButton = document.createElement("button")
     resetButton.type = "button"
@@ -87,12 +94,7 @@ export class ColoringBoard {
     resetButton.hidden = true
     this.#host.replaceChildren(zoomer, resetButton)
 
-    this.#layers = {
-      paint: new PaintSurface(paint),
-      lines,
-      ink: new PaintSurface(ink),
-      stickers: new PaintSurface(stickers)
-    }
+    this.#layers = layers
 
     const context: ToolContext = {
       layers: this.#layers,
@@ -183,12 +185,8 @@ export class ColoringBoard {
     }
   }
 
-  compose(size: number): HTMLCanvasElement {
+  compose(size: number): Effect.Effect<HTMLCanvasElement, CanvasContextUnavailable> {
     return compose(this.#layers, size)
-  }
-
-  resetZoom(): void {
-    this.#router.resetZoom()
   }
 
   destroy(): void {

@@ -1,31 +1,30 @@
 import { Command, Component, Subscription } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Effect, Layer, Schema, Stream } from "effect"
+import { Duration, Effect, Layer, Schema, Stream } from "effect"
 import { AsyncResult } from "effect/reactivity"
 import { AppConfig } from "../../config.ts"
 import { saveNotice, textFor } from "../../i18n/text.ts"
 import type { Text } from "../../i18n/text.ts"
 import { pictureFinish, pictureName as localName } from "../../i18n/content.ts"
-import { FinishesFollowingCrayon, MaxCustomColors, MaxPaintDrops, PaintCorners } from "../../constants/palette.ts"
+import { FinishesFollowingCrayon, MaxPaintDrops, PaintCorners } from "../../constants/palette.ts"
 import { addDrop, mixPaint, NoDrops } from "../../engine/mix.ts"
-import { asHexColor } from "../../engine/color.ts"
 import { ArtworkTag } from "../../domain/artwork.ts"
 import type { BoardChange, Finish, ToolSettings } from "../../domain/coloring.ts"
 import { GalleryTag } from "../../domain/gallery.ts"
 import type { Picture } from "../../domain/picture.ts"
-import { Preferences } from "../../domain/preferences.ts"
-import { canvasToBlob, fileNameFor, resizeCanvas } from "../../platform/images.ts"
-import { confetti } from "./confetti.ts"
-import { magicReveal } from "./magic-reveal.ts"
+import { withCustomColor, Preferences } from "../../domain/preferences.ts"
+import { PlayCue, cueIf } from "../../commands/play-cue.ts"
 import { GetPicture } from "../../queries/get-picture.ts"
+import { ListMyStickers } from "../../queries/list-my-stickers.ts"
+import { Stickers } from "../../constants/stickers.ts"
+import type { Sticker } from "../../constants/stickers.ts"
+import type { MySticker } from "../../services/my-sticker-store.ts"
 import { GetHostFeatures, NoHostFeatures } from "../../queries/get-host-features.ts"
 import { PrintImage } from "../../commands/print-image.ts"
 import { ArtworkStore } from "../../services/artwork-store.ts"
 import { Boards } from "../../services/boards.ts"
 import { GalleryStore } from "../../services/gallery-store.ts"
 import { Host } from "../../services/host.ts"
-import { PictureCatalog } from "../../services/picture-catalog.ts"
-import { Sound } from "../../services/sound.ts"
 import { BoardCanvas } from "./components/board-canvas.ts"
 import { InspireCard } from "./components/inspire-card.ts"
 import { FinishHint } from "./components/finish-hint.ts"
@@ -33,11 +32,12 @@ import { FinishedDialog, StartOverDialog } from "./components/studio-dialogs.ts"
 import { StudioHead, StudioRail } from "./components/studio-rail.ts"
 import { Tray } from "./components/tray.ts"
 import { StudioEvents, StudioMessage } from "./studio-message.ts"
+import { CelebrateBoard } from "../../commands/celebrate.ts"
+import { exportFile, galleryImage, saveToGallery } from "../../commands/save-artwork.ts"
+import { PictureId } from "../../domain/ids.ts"
 
-const Cue = Schema.Literals(["blip", "pop", "fanfare"])
-
-export class SaveArtwork extends Command.Service<SaveArtwork>()("studio/SaveArtwork", {
-  args: { pictureId: Schema.String },
+class SaveArtwork extends Command.Service<SaveArtwork>()("studio/SaveArtwork", {
+  args: { pictureId: PictureId },
   mode: "queue",
   invalidates: () => [ArtworkTag]
 }) {
@@ -48,13 +48,17 @@ export class SaveArtwork extends Command.Service<SaveArtwork>()("studio/SaveArtw
       return ({ pictureId }) =>
         boards.artwork.pipe(
           Effect.flatMap((artwork) => store.save(pictureId, artwork)),
-          Effect.ignore
+          Effect.catchTags({
+            BoardNotReady: () => Effect.void,
+            StorageFull: () => Effect.void,
+            StorageUnavailable: () => Effect.void
+          })
         )
     })
   )
 }
 
-export class UndoStroke extends Command.Service<UndoStroke>()("studio/UndoStroke", {}) {
+class UndoStroke extends Command.Service<UndoStroke>()("studio/UndoStroke", {}) {
   static readonly layer = this.toLayer(
     Effect.gen(function* () {
       const boards = yield* Boards
@@ -63,7 +67,7 @@ export class UndoStroke extends Command.Service<UndoStroke>()("studio/UndoStroke
   )
 }
 
-export class ClearBoard extends Command.Service<ClearBoard>()("studio/ClearBoard", {}) {
+class ClearBoard extends Command.Service<ClearBoard>()("studio/ClearBoard", {}) {
   static readonly layer = this.toLayer(
     Effect.gen(function* () {
       const boards = yield* Boards
@@ -72,43 +76,29 @@ export class ClearBoard extends Command.Service<ClearBoard>()("studio/ClearBoard
   )
 }
 
-export class StartFresh extends Command.Service<StartFresh>()("studio/StartFresh", {
-  args: { pictureId: Schema.String },
+class StartFresh extends Command.Service<StartFresh>()("studio/StartFresh", {
+  args: { pictureId: PictureId },
   invalidates: () => [ArtworkTag]
 }) {
   static readonly layer = this.toLayer(
     Effect.gen(function* () {
       const boards = yield* Boards
       const store = yield* ArtworkStore
-      return ({ pictureId }) => boards.clear.pipe(Effect.andThen(store.remove(pictureId)))
+      return ({ pictureId }) =>
+        boards.clear.pipe(
+          Effect.andThen(store.remove(pictureId)),
+          Effect.catchTag("StorageUnavailable", () => Effect.void)
+        )
     })
   )
 }
 
-export class PlayCue extends Command.Service<PlayCue>()("studio/PlayCue", {
-  args: { cue: Cue }
-}) {
-  static readonly layer = this.toLayer(
-    Effect.gen(function* () {
-      const sound = yield* Sound
-      return ({ cue }) => sound[cue]
-    })
-  )
-}
-
-export const Celebrate = Command.make("Celebrate", {}, () =>
-  Effect.sync(() => {
-    magicReveal(document.querySelector("[data-board]"))
-    confetti()
-  }).pipe(Effect.as(Component.noop))
+const ShowFinished = Command.make("ShowFinished", {}, () =>
+  Effect.sleep(Duration.millis(AppConfig.reveal.dialogDelayMs)).pipe(Effect.as(StudioMessage.RevealedFinished()))
 )
 
-export const ShowFinished = Command.make("ShowFinished", {}, () =>
-  Effect.sleep(AppConfig.reveal.dialogDelay).pipe(Effect.as(StudioMessage.RevealedFinished()))
-)
-
-export class FinishPicture extends Command.Service<FinishPicture>()("studio/FinishPicture", {
-  args: { pictureId: Schema.String, name: Schema.String },
+class FinishPicture extends Command.Service<FinishPicture>()("studio/FinishPicture", {
+  args: { pictureId: PictureId, name: Schema.String },
   success: StudioMessage,
   invalidates: () => [GalleryTag, ArtworkTag]
 }) {
@@ -120,20 +110,19 @@ export class FinishPicture extends Command.Service<FinishPicture>()("studio/Fini
       return ({ pictureId, name }) =>
         Effect.gen(function* () {
           const canvas = yield* boards.compose
-          const image = resizeCanvas(canvas, AppConfig.gallery.imageSize).toDataURL(
-            AppConfig.gallery.imageType,
-            AppConfig.gallery.imageQuality
-          )
+          const image = galleryImage(canvas)
           const artwork = yield* boards.artwork
-          yield* artworks.save(pictureId, artwork).pipe(Effect.ignore)
-          const added = yield* gallery.add({ id: crypto.randomUUID(), pictureId, name, savedAt: Date.now(), image })
-          return StudioMessage.SucceededFinishPicture({ image, droppedOldest: added.droppedOldest })
+          yield* artworks
+            .save(pictureId, artwork)
+            .pipe(Effect.catchTags({ StorageFull: () => Effect.void, StorageUnavailable: () => Effect.void }))
+          const added = yield* saveToGallery(gallery, { pictureId, name, image })
+          return StudioMessage.SucceededFinishPicture(added)
         }).pipe(Effect.orElseSucceed(() => StudioMessage.FailedFinishPicture()))
     })
   )
 }
 
-export class SavePicture extends Command.Service<SavePicture>()("studio/SavePicture", {
+class SavePicture extends Command.Service<SavePicture>()("studio/SavePicture", {
   args: { name: Schema.String },
   success: StudioMessage
 }) {
@@ -143,8 +132,7 @@ export class SavePicture extends Command.Service<SavePicture>()("studio/SavePict
       const host = yield* Host
       return ({ name }) =>
         boards.compose.pipe(
-          Effect.flatMap((canvas) => canvasToBlob(canvas, AppConfig.download.imageType)),
-          Effect.flatMap((blob) => host.saveFile(fileNameFor(name, AppConfig.download.fileSuffix), blob)),
+          Effect.flatMap((canvas) => exportFile(host, canvas, name)),
           Effect.match({
             onSuccess: () => StudioMessage.SucceededSavePicture(),
             onFailure: (error) =>
@@ -169,7 +157,7 @@ const settingsOf = (preferences: Preferences, penErase: boolean): ToolSettings =
 
 const StudioDef = Html.component({
   name: "StudioPage",
-  props: Schema.Struct({ pictureId: Schema.String, preferences: Preferences }),
+  props: Schema.Struct({ pictureId: PictureId, preferences: Preferences }),
   model: Schema.Struct({
     edits: Schema.Number,
     status: Schema.Literals(["loading", "ready", "failed"]),
@@ -178,8 +166,7 @@ const StudioDef = Html.component({
     finished: Schema.NullOr(Schema.String),
     notice: Schema.NullOr(Schema.String),
     menuOpen: Schema.Boolean,
-    magicOpen: Schema.Boolean,
-    mixOpen: Schema.Boolean,
+    panel: Schema.Literals(["none", "magic", "mix"]),
     penErase: Schema.Boolean,
     drops: Schema.Struct({
       red: Schema.Number,
@@ -194,9 +181,23 @@ const StudioDef = Html.component({
   events: StudioEvents,
   queries: {
     picture: { query: GetPicture, args: ({ props }) => ({ id: props.pictureId }) },
-    hostFeatures: { query: GetHostFeatures, args: () => ({}) }
+    hostFeatures: { query: GetHostFeatures, args: () => ({}) },
+    myStickers: { query: ListMyStickers, args: () => ({}) }
   }
 })
+
+const trayStickers = (result: AsyncResult.AsyncResult<ReadonlyArray<MySticker>, unknown>): ReadonlyArray<Sticker> => [
+  ...Stickers,
+  ...AsyncResult.getOrElse(result, (): ReadonlyArray<MySticker> => []).map((item) => ({ id: item.id, url: item.image }))
+]
+
+const withKnownSticker = (
+  preferences: Preferences,
+  result: AsyncResult.AsyncResult<ReadonlyArray<MySticker>, unknown>
+): Preferences =>
+  AsyncResult.isSuccess(result) && !trayStickers(result).some((item) => item.id === preferences.sticker)
+    ? { ...preferences, sticker: Stickers[0]?.id ?? preferences.sticker }
+    : preferences
 
 const pictureName = (result: AsyncResult.AsyncResult<Picture, unknown>, text: Text): string =>
   AsyncResult.match(result, {
@@ -212,21 +213,6 @@ const exampleOf = (result: AsyncResult.AsyncResult<Picture, unknown>): string | 
     onSuccess: ({ value }) => value.example
   })
 
-const customColorChange = (
-  preferences: Preferences,
-  color: string
-): Pick<Preferences, "ink" | "customColors"> | null => {
-  const ink = asHexColor(color)
-  if (ink === null) {
-    return null
-  }
-  const customColors = [ink, ...preferences.customColors.filter((existing) => existing !== ink)].slice(
-    0,
-    MaxCustomColors
-  )
-  return { ink, customColors }
-}
-
 const finishOf = (result: AsyncResult.AsyncResult<Picture, unknown>, text: Text): string | null =>
   AsyncResult.match(result, {
     onInitial: () => null,
@@ -238,11 +224,11 @@ const requestPreferences = (preferences: Preferences, change: Partial<Preference
   StudioEvents.RequestedPreferences({ preferences: { ...preferences, ...change } })
 
 const finishForNewCrayon = ($: {
-  readonly model: { readonly magicOpen: boolean }
+  readonly model: { readonly panel: "none" | "magic" | "mix" }
   readonly props: { readonly preferences: Preferences }
 }): Finish => {
   const current = $.props.preferences.finish
-  return $.model.magicOpen && FinishesFollowingCrayon.includes(current) ? current : "plain"
+  return $.model.panel === "magic" && FinishesFollowingCrayon.includes(current) ? current : "plain"
 }
 
 export const StudioPageNoDeps = StudioDef.make({
@@ -254,45 +240,45 @@ export const StudioPageNoDeps = StudioDef.make({
     finished: null,
     notice: null,
     menuOpen: false,
-    magicOpen: false,
-    mixOpen: false,
+    panel: "none",
     penErase: false,
     drops: NoDrops,
     inspireBig: false
   }),
   update: {
-    ClickedBack: ($) => $.emit(StudioEvents.RequestedClose()),
     PickedMode: ($, { mode }) => $.emit(requestPreferences($.props.preferences, { mode })),
     PickedCrayon: ($, { ink }) =>
       $.emit(requestPreferences($.props.preferences, { ink, finish: finishForNewCrayon($) })),
     PickedCustomColor: ($, { color }) => {
-      const change = customColorChange($.props.preferences, color)
+      const change = withCustomColor($.props.preferences, color)
       return change === null
         ? $.model
         : $.emit(requestPreferences($.props.preferences, { ...change, finish: finishForNewCrayon($) }))
     },
     PickedFinish: ($, { finish }) =>
-      $.evolve({ magicOpen: false }).emit(requestPreferences($.props.preferences, { finish })),
+      $.evolve({ panel: "none" }).emit(requestPreferences($.props.preferences, { finish })),
     PickedBrushSize: ($, { px }) => $.emit(requestPreferences($.props.preferences, { brushSize: px })),
     PickedSticker: ($, { sticker }) => $.emit(requestPreferences($.props.preferences, { sticker })),
     PickedStickerSize: ($, { px }) => $.emit(requestPreferences($.props.preferences, { stickerSize: px })),
-    ToggledSound: ($, { pressed }) =>
-      $.evolve({ menuOpen: false }).emit(requestPreferences($.props.preferences, { sound: pressed })),
+    ToggledSound: ($, { sound }) =>
+      $.evolve({ menuOpen: false }).emit(requestPreferences($.props.preferences, { sound })),
     ToggledMenu: ($) => $.evolve({ menuOpen: (open) => !open }),
-    ToggledMagic: ($) => $.evolve({ magicOpen: (open) => !open, mixOpen: false }),
+    ToggledMagic: ($) => $.evolve({ panel: (panel) => (panel === "magic" ? "none" : "magic") }),
     PickedPenErase: ($, { erase }) => $.evolve({ penErase: erase }),
-    ToggledMix: ($) => $.evolve({ mixOpen: (open) => !open, magicOpen: false }),
+    ToggledMix: ($) => $.evolve({ panel: (panel) => (panel === "mix" ? "none" : "mix") }),
     AddedDrop: ($, { pigment }) => {
       const step = $.evolve({ drops: (drops) => addDrop(drops, pigment, MaxPaintDrops) })
-      return $.props.preferences.sound ? step.run(PlayCue.make({ cue: "blip" })) : step
+      return step.run(...cueIf($.props.preferences.sound, "blip"))
     },
     ClickedEmptyMix: ($) => $.evolve({ drops: NoDrops }),
     ClickedUseMix: ($) => {
       const color = mixPaint($.model.drops, PaintCorners)
-      const change = color === null ? null : customColorChange($.props.preferences, color)
+      const change = color === null ? null : withCustomColor($.props.preferences, color)
       return change === null
         ? $.model
-        : $.evolve({ mixOpen: false }).emit(requestPreferences($.props.preferences, { ...change, finish: "plain" }))
+        : $.evolve({ panel: (panel) => (panel === "mix" ? "none" : panel) }).emit(
+            requestPreferences($.props.preferences, { ...change, finish: "plain" })
+          )
     },
     ToggledInspire: ($) =>
       $.evolve({ inspireBig: false }).emit(
@@ -310,7 +296,7 @@ export const StudioPageNoDeps = StudioDef.make({
     ChangedBoard: ($, { change }) => {
       const step = $.evolve({ edits: (edits) => edits + 1 })
       const cue = cueFor(change)
-      return cue !== null && $.props.preferences.sound ? step.run(PlayCue.make({ cue })) : step
+      return step.run(...cueIf(cue !== null && $.props.preferences.sound, cue))
     },
     RequestedSave: ($) => $.run(SaveArtwork.make({ pictureId: $.props.pictureId })),
     ClickedDone: ($) =>
@@ -325,9 +311,9 @@ export const StudioPageNoDeps = StudioDef.make({
         finished: image,
         notice: droppedOldest ? textFor($.props.preferences.language).strings.ui.galleryFull : null
       })
-        .run(Celebrate.make())
+        .run(CelebrateBoard.make())
         .run(ShowFinished.make())
-      return $.props.preferences.sound ? step.run(PlayCue.make({ cue: "fanfare" })) : step
+      return step.run(...cueIf($.props.preferences.sound, "fanfare"))
     },
     FailedFinishPicture: ($) => $.evolve({ notice: textFor($.props.preferences.language).strings.ui.saveUnavailable }),
     RequestedCloseFinished: ($) => $.evolve({ finishedOpen: false }),
@@ -346,19 +332,22 @@ export const StudioPageNoDeps = StudioDef.make({
   subscriptions: ({ model }) => [
     model.edits > 0 &&
       Subscription.make("autosave", model.edits, () =>
-        Stream.fromEffect(Effect.as(Effect.sleep(AppConfig.autosaveDelay), StudioMessage.RequestedSave()))
+        Stream.fromEffect(
+          Effect.as(Effect.sleep(Duration.millis(AppConfig.autosaveDelayMs)), StudioMessage.RequestedSave())
+        )
       )
   ],
   view: (h, model) => {
-    const preferences = h.props.preferences
+    const preferences = withKnownSticker(h.props.preferences, h.queries.myStickers)
     const text = textFor(preferences.language)
     const title = pictureName(h.queries.picture, text)
     const features = AsyncResult.getOrElse(h.queries.hostFeatures, () => NoHostFeatures)
     const example = exampleOf(h.queries.picture)
     const finish = finishOf(h.queries.picture, text)
     return h.section
+      .attr("data-playing", "")
       .class(
-        "fixed inset-0 grid [grid-template-areas:'rail_head_tray'_'rail_stage_tray'] grid-cols-[auto_minmax(0,1fr)_auto] grid-rows-[auto_minmax(0,1fr)] gap-x-4 gap-y-3 pt-[calc(env(safe-area-inset-top,0px)+12px)] pb-[calc(env(safe-area-inset-bottom,0px)+12px)] pl-(--gutter-left) pr-(--gutter-right) bg-bg tall:[grid-template-areas:'rail_head'_'rail_stage'_'rail_tray'] tall:grid-cols-[auto_minmax(0,1fr)] tall:grid-rows-[auto_minmax(0,1fr)_auto] compact:[grid-template-areas:'head'_'stage'_'rail'_'tray'] compact:grid-cols-[minmax(0,1fr)] compact:grid-rows-[auto_minmax(0,1fr)_auto_auto] compact:gap-2.5"
+        "fixed inset-x-0 top-0 bottom-(--bar-space) mx-auto max-w-[calc(100dvh-var(--bar-space)+264px)] tall:max-w-none compact:max-w-none grid [grid-template-areas:'rail_head_tray'_'rail_stage_tray'] grid-cols-[auto_minmax(0,1fr)_auto] grid-rows-[auto_minmax(0,1fr)] gap-x-4 gap-y-3 pt-[calc(env(safe-area-inset-top,0px)+12px)] pb-[calc(env(safe-area-inset-bottom,0px)+12px)] pl-(--gutter-left) pr-(--gutter-right) bg-bg tall:[grid-template-areas:'rail_head'_'rail_stage'_'rail_tray'] tall:grid-cols-[auto_minmax(0,1fr)] tall:grid-rows-[auto_minmax(0,1fr)_auto] compact:[grid-template-areas:'head'_'stage'_'rail'_'tray'] compact:grid-cols-[minmax(0,1fr)] compact:grid-rows-[auto_minmax(0,1fr)_auto_auto] compact:gap-2.5 compact:pt-[calc(env(safe-area-inset-top,0px)+8px)] compact:pb-[calc(env(safe-area-inset-bottom,0px)+8px)] compact:pl-[max(10px,env(safe-area-inset-left,0px))] compact:pr-[max(10px,env(safe-area-inset-right,0px))]"
       )
       .children(
         StudioHead(h, title, text),
@@ -380,7 +369,7 @@ export const StudioPageNoDeps = StudioDef.make({
             finish !== null && FinishHint(h, finish, preferences.mode === "pen"),
             model.status === "failed" &&
               h.p
-                .class("absolute px-[18px] py-3 border-3 border-ink rounded-[14px] bg-card")
+                .class("absolute px-[18px] py-3 border-3 border-ink rounded-2xl bg-card")
                 .attr("role", "alert")
                 .children(text.strings.ui.loadFailed)
           ),
@@ -388,12 +377,13 @@ export const StudioPageNoDeps = StudioDef.make({
           h,
           settingsOf(preferences, model.penErase),
           preferences.customColors,
-          model.magicOpen,
+          model.panel === "magic",
           {
-            open: model.mixOpen,
+            open: model.panel === "mix",
             drops: model.drops
           },
-          text
+          text,
+          trayStickers(h.queries.myStickers)
         ),
         StartOverDialog(h, model.startOverOpen, text),
         FinishedDialog(
@@ -424,10 +414,8 @@ export const StudioPage = StudioPageNoDeps.pipe(
       SavePicture.layer,
       GetHostFeatures.layer,
       PrintImage.layer,
-      GetPicture.layer
-    ).pipe(
-      Layer.provideMerge(Boards.layer),
-      Layer.provide(Layer.mergeAll(ArtworkStore.layer, GalleryStore.layer, PictureCatalog.layer))
-    )
+      GetPicture.layer,
+      ListMyStickers.layer
+    ).pipe(Layer.provideMerge(Boards.layer))
   )
 )

@@ -9,13 +9,14 @@ import { findPicture, Pictures } from "../catalog/pictures.ts"
 import { ArtworkStore } from "../services/artwork-store.ts"
 import { GalleryStore } from "../services/gallery-store.ts"
 import { KeyValueStore } from "../services/key-value-store.ts"
+import { PictureId } from "../domain/ids.ts"
 
-const DailyPick = Schema.fromJsonString(Schema.Struct({ day: Schema.String, pictureId: Schema.String }))
+const DailyPick = Schema.fromJsonString(Schema.Struct({ day: Schema.String, pictureId: PictureId }))
 const decodePick = Schema.decodeUnknownOption(DailyPick)
 const encodePick = Schema.encodeSync(DailyPick)
 
 export class GetPictureOfTheDay extends Query.Service<GetPictureOfTheDay>()("library/GetPictureOfTheDay", {
-  staleTime: AppConfig.queryStaleTime,
+  staleTime: AppConfig.queryStaleTimeMs,
   success: Schema.NullOr(Picture)
 }) {
   static readonly layer = this.toLayer(
@@ -44,7 +45,9 @@ export class GetPictureOfTheDay extends Query.Service<GetPictureOfTheDay>()("lib
           if (picked === undefined) {
             return null
           }
-          yield* store.set(StorageKeys.pictureOfTheDay, encodePick({ day, pictureId: picked.id })).pipe(Effect.ignore)
+          yield* store
+            .set(StorageKeys.pictureOfTheDay, encodePick({ day, pictureId: picked.id }))
+            .pipe(Effect.catchTags({ StorageFull: () => Effect.void, StorageUnavailable: () => Effect.void }))
           return picked
         })
     })

@@ -27,5 +27,5 @@ export const colorize = (svg: string, palette: ReadonlyArray<string>, seed: stri
     const rest = attributes.replace(/\s*\bfill="[^"]*"/, "")
     return `<${name}${rest} fill="${color}"${close}>`
   })
-  return colored.replaceAll(/\uE000(\d+)\uE000/g, (_, slot: string) => kept[Number(slot)]!)
+  return colored.replaceAll(/\uE000(\d+)\uE000/g, (_, slot: string) => kept[Number(slot)] ?? "")
 }

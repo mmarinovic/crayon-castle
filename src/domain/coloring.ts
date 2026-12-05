@@ -1,9 +1,13 @@
 import { Schema } from "effect"
+import { StickerId } from "./ids.ts"
 
 export const ColoringMode = Schema.Literals(["fill", "brush", "pen", "sticker"])
 export type ColoringMode = typeof ColoringMode.Type
 
-export const Ink = Schema.Union([Schema.Literal("eraser"), Schema.TemplateLiteral(["#", Schema.String])])
+export const HexColor = Schema.TemplateLiteral(["#", Schema.String]).check(Schema.isPattern(/^#[0-9a-f]{6}$/i))
+export type HexColor = typeof HexColor.Type
+
+export const Ink = Schema.Union([Schema.Literal("eraser"), HexColor])
 export type Ink = typeof Ink.Type
 
 export const Finish = Schema.Literals([
@@ -27,7 +31,7 @@ export const ToolSettings = Schema.Struct({
   ink: Ink,
   finish: Finish,
   brushSize: Schema.Number,
-  sticker: Schema.String,
+  sticker: StickerId,
   stickerSize: Schema.Number,
   penErase: Schema.Boolean
 })
@@ -38,10 +42,13 @@ export interface Point {
   readonly y: number
 }
 
-export interface Rgba {
+export interface Rgb {
   readonly r: number
   readonly g: number
   readonly b: number
+}
+
+export interface Rgba extends Rgb {
   readonly a: number
 }
 

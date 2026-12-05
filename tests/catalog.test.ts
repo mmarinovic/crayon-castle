@@ -43,5 +43,5 @@ test("a season can cross New Year", async () => {
   assert.equal(isInSeason(christmas, new Date(2027, 0, 3)), true)
   assert.equal(isInSeason(christmas, new Date(2027, 6, 1)), false)
   assert.equal(isInSeason({ from: "06-01", to: "08-31" }, new Date(2027, 6, 1)), true)
-  assert.equal(isInSeason(null, new Date()), false)
+  assert.equal(isInSeason(null, new Date(2027, 6, 1)), false)
 })

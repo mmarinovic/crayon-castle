@@ -1,10 +1,12 @@
 import type { Html } from "@effect/ui/html"
+import { HowToPlayButton } from "../../../components/how-to-play.ts"
 import { Button, ToggleGroup } from "@effect/ui-kit"
 import type { Text } from "../../../i18n/text.ts"
 import { ColoringMode } from "../../../domain/coloring.ts"
 import { Icon } from "../../../components/icon.ts"
+import { soundLook } from "../../../components/game-kit/sound-toggle.ts"
 import type { IconName } from "../../../components/icon.ts"
-import { button } from "../../../styles/ui.ts"
+import { button, ui } from "../../../styles/ui.ts"
 import { StudioMessage } from "../studio-message.ts"
 
 const railItem =
@@ -28,10 +30,11 @@ const RailButton = (h: Html.H<StudioMessage>, icon: IconName, label: string, mes
     .attr("aria-label", label)
     .children(Icon(h, icon, railIcon), h.span.class(railLabel).children(label))
 
-const Menu = (h: Html.H<StudioMessage>, sound: boolean, text: Text) =>
-  h.div
+const Menu = (h: Html.H<StudioMessage>, sound: boolean, text: Text) => {
+  const look = soundLook(sound, text)
+  return h.div
     .class(
-      "absolute bottom-0 left-[calc(100%+14px)] z-21 flex flex-col gap-1 min-w-[190px] p-2 border-3 border-ink rounded-[18px] bg-card shadow-hard compact:left-auto compact:right-0 compact:bottom-[calc(100%+12px)]"
+      "absolute bottom-0 left-[calc(100%+14px)] z-21 flex flex-col gap-1 min-w-[190px] p-2 border-3 border-ink rounded-3xl bg-card shadow-hard compact:left-auto compact:right-0 compact:bottom-[calc(100%+12px)]"
     )
     .attr("role", "menu")
     .children(
@@ -39,12 +42,13 @@ const Menu = (h: Html.H<StudioMessage>, sound: boolean, text: Text) =>
         .class(menuItem)
         .attr("role", "menuitem")
         .children(Icon(h, "trash"), text.strings.ui.startOver),
-      Button(h, { onPress: StudioMessage.ToggledSound({ pressed: !sound }) })
+      Button(h, { onPress: StudioMessage.ToggledSound({ sound: !sound }) })
         .class(menuItem)
         .attr("role", "menuitemcheckbox")
         .attr("aria-checked", String(sound))
-        .children(Icon(h, sound ? "soundOn" : "soundOff"), sound ? text.strings.ui.soundOn : text.strings.ui.soundOff)
+        .children(Icon(h, look.icon), look.label)
     )
+}
 
 export interface StudioRailOptions {
   readonly mode: ColoringMode
@@ -56,7 +60,7 @@ export interface StudioRailOptions {
 export const StudioRail = (h: Html.H<StudioMessage>, options: StudioRailOptions, text: Text) =>
   h.nav
     .class(
-      "[grid-area:rail] self-center flex flex-col items-center gap-1.5 py-2 px-1.5 border-3 border-ink rounded-[22px] bg-card shadow-hard compact:flex-row compact:self-stretch compact:justify-around compact:py-1 compact:rounded-[18px]"
+      `[grid-area:rail] self-center flex flex-col items-center gap-1.5 py-2 px-1.5 ${ui.tray} compact:flex-row compact:self-stretch compact:justify-around compact:py-1 compact:rounded-3xl`
     )
     .children(
       ToggleGroup(h, {
@@ -108,16 +112,13 @@ export const StudioHead = (h: Html.H<StudioMessage>, title: string, text: Text) 
   h.header
     .class("[grid-area:head] flex items-center gap-2.5 min-w-0")
     .children(
-      Button(h, { onPress: StudioMessage.ClickedBack() })
-        .class(button())
-        .attr("aria-label", text.strings.ui.backLabel)
-        .children(Icon(h, "back"), h.span.class("compact:hidden").children(text.strings.ui.back)),
       h.h2
         .class(
-          "flex-1 min-w-0 mx-1 my-0 overflow-hidden font-display text-[1.4rem] text-ellipsis whitespace-nowrap compact:hidden"
+          "flex-1 min-w-0 m-0 overflow-hidden font-display text-[1.4rem] text-ellipsis whitespace-nowrap compact:text-[1.15rem]"
         )
         .children(title),
+      HowToPlayButton(h, text.strings.ui.howToPlay),
       Button(h, { onPress: StudioMessage.ClickedDone() })
-        .class(button("done"), "compact:ml-auto")
+        .class(button("done"))
         .children(Icon(h, "check"), h.span(text.strings.ui.done))
     )

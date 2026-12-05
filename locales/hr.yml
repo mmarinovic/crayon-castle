@@ -8,13 +8,16 @@ ui:
     one: '{count} slika za "{query}"'
     few: '{count} slike za "{query}"'
     other: '{count} slika za "{query}"'
+  searchSimpleWords: jednostavno lako
+  searchDetailedWords: detaljno teško
+  searchMineWords: moje moja moj fotografija vlastito
   galleryTab: Moja galerija
   packsLabel: Paketi slika
   homeTitle: Što želiš danas bojati?
   homeIntro: Odaberi paket, pa sliku. Dodirni dio slike da ga obojiš ili slikaj prstom. Sve što obojiš ostaje na ovom uređaju i nikamo se ne šalje.
   sourceCode: Izvorni kod na GitHubu
   aboutTitle: O aplikaciji Crayon Castle
-  aboutBody: Besplatna igra bojanja za djecu, bez reklama i bez računa. Otvorenog je koda i svatko može dodati nove slike, cijele pakete ili novi jezik.
+  aboutBody: Besplatne igre u kojima djeca uče kroz boje, glazbu, slova i zagonetke, bez reklama i bez računa. Otvorenog je koda i svatko može dodati nove slike, igre ili novi jezik.
   clearAll: Obriši sve spremljeno
   clearAllTitle: Obrisati sve?
   clearAllBody: Ovo s uređaja briše sve započeto bojanje, galeriju i tvoje slike. Ne može se vratiti.
@@ -69,11 +72,13 @@ ui:
   soundOff: Zvuk isključen
   eraser: Gumica
   moreColors: Odaberi bilo koju boju
+  changeColor: Promijeni boju
+  changeTool: Promijeni kist
   startOverTitle: Počети ovu sliku ispočetka?
   startOverBody: Sve boje, crte i naljepnice na ovoj slici bit će obrisane.
   startOverConfirm: Da, ispočetka
   cancel: Zadrži
-  finishedTitle: Ta-da! Prekrasno je!
+  finishedTitle: Ta-da! Gotovo je!
   finishedBody: Tvoja slika je u Mojoj galeriji.
   savePicture: Spremi sliku
   printPicture: Ispiši
@@ -81,7 +86,15 @@ ui:
   keepColoring: Nastavi bojati
   morePictures: Još slika
   close: Zatvori
+  howToPlay: Kako se igra
+  hideBar: Sakrij traku
+  showBar: Prikaži traku
+  grownUpTitle: Za odrasle
+  grownUpHint: Postavke su za odrasle. Odgovori da ih otvoriš.
+  grownUpQuestion: "Koliko je {a} + {b}?"
+  letsPlay: Igrajmo se!
   delete: Obriši
+  deleteAsk: Obrisati?
   saved: Spremljeno. Možeš je ispisati iz fotografija ili preuzimanja.
   saveDeclined: Nije spremljeno.
   saveBusy: Drugo spremanje je još otvoreno. Pokušaj ponovno za trenutak.
@@ -92,8 +105,72 @@ ui:
   importing: Radim tvoju sliku za bojanje…
   importFailed: Ta slika nije uspjela. Pokušaj s drugom fotografijom ili crtežom.
   loadFailed: Ova se slika nije učitala. Vrati se i pokušaj ponovno.
+  gameLoading: Pripremamo igru…
+  gameLoadFailed: Ova se igra nije učitala. Provjeri internet i pokušaj ponovno.
   myColoring: Moje bojanje
   myPictures: Moje slike
+  castleLabel: Dvorac
+  castleTitle: Dobro došli u dvorac!
+  castleIntro: Igre u kojima djeca uče kroz boje, glazbu, slova i zagonetke. Odaberi sobu i igraj se!
+  roomsLabel: Sobe
+  appCount:
+    one: "{count} igra"
+    few: "{count} igre"
+    other: "{count} igara"
+  menu: Izbornik
+  mixChallenge: Izazov s bojama
+  mixFree: Slobodno miješanje
+  mixTarget: Napravi ovu boju
+  mixYours: Tvoj lonac
+  mixHint: Pokaži mi
+  mixNext: Sljedeća boja
+  mixKeep: Spremi ovu boju
+  mixKept: Tvoje boje
+  mixTryAgain: Ponovno pomiješaj ovu boju
+  mixUseColor: Boji s njom
+  mixAdded: Sad je među tvojim bojicama. Otvori sliku za bojanje i iskoristi je.
+  mixSolved: Uspjelo je!
+  mixClose: Skoro! Još jednu kap?
+  mixFull: Lonac je pun. Isprazni ga i pokušaj ponovno.
+  mixProgress: "{done} od {total} boja napravljeno"
+  browse: Pregledaj
+  browseTitle: Sve u dvorcu
+  settings: Postavke
+  localBadge: Za djecu
+  authorLinks:
+    x: X
+    github: Izvorni kod
+  languageNames:
+    en: Engleski
+    hr: Hrvatski
+  localTitle: Napravljeno za djecu, ostaje na ovom uređaju
+  localIntro: Crayon Castle je besplatan poklon djeci za igru i učenje bojama. Najljepše je zajedno, zato sjednite blizu, igrajte se i razgovarajte o bojama koje otkrijete.
+  localTogether: Zajedno je bolje
+  localTogetherBody: U izborniku svake igre čeka savjet za zajedničku igru, s pitanjima i temama za razgovor.
+  localFree: Besplatno, zauvijek
+  localFreeBody: Svaka soba i svaka igra, bez ičega za kupiti.
+  localNoAccounts: Bez prijave i računa
+  localNoAccountsBody: Nitko ne traži ime, e-mail ni lozinku.
+  localNoTracking: Bez reklama i praćenja
+  localNoTrackingBody: Bez reklama, bez analitike, ništa ne prati što dijete radi.
+  localOnDevice: Sve ostaje ovdje
+  localOnDeviceBody: Nema poslužitelja. Slike, boje i crteži spremaju se samo na ovom uređaju.
+  localOpenSource: Otvoreni kod
+  localOpenSourceBody: Svatko može čitati kod, dodati slike ili ga prevesti.
+  contributeTitle: Pomozi dvorcu da raste
+  contributeIntro: Crayon Castle rade ljudi poput tebe. Sve se dodaje na GitHubu, pa ostaje besplatno za sve.
+  contributePack: Dodaj paket slika
+  contributePackBody: Nacrtaj svoje slike i pošalji ih kao novi paket.
+  contributeLanguage: Prevedi dvorac
+  contributeLanguageBody: Dodaj svoj jezik da se igra više djece.
+  recent: Nedavno
+  speak: Poslušaj
+  voiceLabel: Čitaj upute naglas
+  soundsLabel: Zvukovi dodira
+  soundsBody: Tihi zvuk kad dodirneš gumb, i zvukovi bojanja.
+  voiceBody: U svakoj igri pokazuje gumb sa zvučnikom. Dodirni ga i upute će se čuti glasom ovog uređaja. Ništa ne napušta uređaj.
+  togetherTitle: Igrajmo zajedno
+  togetherFor: Savjeti za odrasle
 modes:
   fill:
     title: Dodirni i oboji
@@ -179,3 +256,2840 @@ paints:
   blue: plave boje
   white: bijele boje
   black: crne boje
+rooms:
+  color:
+    name: Bojanje
+    hint: Slike za bojanje, bojanje po brojevima, prave boje, duge, krila leptira i slušaj i oboji.
+  paint:
+    name: Slikanje
+    hint: Čarobni kistovi, vrt koji raste, mramorni papir, vrtuljak boja i vitraji.
+  draw:
+    name: Crtanje
+    hint: Crtaj prstom. Zrcalne slike, spajanje točkica, slova i slike od crta.
+  make:
+    name: Radionica
+    hint: Napravi svoje slike za bojanje, naljepnice i bojanke. Peci torte, sastavljaj robote i slaži snjegoviće.
+  learn:
+    name: Učenje
+    hint: Upoznaj boje. Krug boja, svijetlo i tamno, toplo i hladno.
+  think:
+    name: Razmišljanje
+    hint: Igre razmišljanja s bojama. Pronađi uzorke, planiraj korake, zapamti i gradi svjetlom i kockama.
+  play:
+    name: Igre
+    hint: Slagalice, memori, pronađi razlike, nizanje perlica, zvončići, ribolov i pronađi uljeza.
+  mine:
+    name: Moje
+    hint: Tvoja galerija i sve što bojaš.
+howToPlay:
+  coloring-pages:
+    goal: "Oboji svoju sliku kako god želiš."
+    step1: "Dodirni bojicu, pa dodirni dio slike da ga obojiš."
+    step2: "Slikaj Kistom ili dodaj Naljepnice."
+    step3: "Kad završiš, dodirni Gotovo! i slika se sprema."
+  color-by-number:
+    goal: "Oboji svaki dio bojicom koja ima njegov broj."
+    step1: "Dodirni sliku i kreni."
+    step2: "Dodirni bojicu s brojem."
+    step3: "Dodirni svaki dio s tim brojem da ga obojiš."
+  mystery-picture:
+    goal: "Otkrij skrivenu sliku i pogodi što je."
+    step1: "Dodiruj sive dijelove i gledaj što se skriva."
+    step2: "Pogledaj boje i oblike koji proviruju."
+    step3: "Dodirni sliku za koju misliš da je to."
+  mirror-drawing:
+    goal: "Crtaj s jedne strane i gledaj kako te druga strana prati."
+    step1: "Odaberi ogledalo: Lijevo i desno, Gore i dolje ili Na četiri strane."
+    step2: "Dodirni bojicu koja ti se sviđa."
+    step3: "Crtaj prstom i gledaj kako se crta kopira."
+  kaleidoscope:
+    goal: "Crtaj crte koje postaju lijep uzorak."
+    step1: "Odaberi Uzorak s 4, 6 ili 8 dijelova."
+    step2: "Dodirni bojicu ili Dugin kist."
+    step3: "Crtaj bilo gdje i gledaj kako uzorak raste."
+  dot-to-dot:
+    goal: "Spoji točkice redom i otkrij skrivenu sliku."
+    step1: "Pronađi točkicu broj 1."
+    step2: "Dodirni točkicu 1, pa 2, pa 3, ili kliži prstom od točkice do točkice."
+    step3: "Spoji zadnju točkicu i vidi što je na slici."
+  trace-letters:
+    goal: "Piši slova i brojeve tako da pratiš strelice."
+    step1: "Pronađi strelicu na slovu."
+    step2: "Stavi prst na strelicu i prati crtu."
+    step3: "Prati svaku crtu dok slovo ne bude gotovo."
+  scratch-art:
+    goal: "Ogrebi crnu boju i otkrij boje ispod nje."
+    step1: "Trljaj crnu boju prstom i grebi."
+    step2: "Pronađi boje skrivene ispod."
+    step3: "Dodirni Pokaži sve! i vidi cijelu karticu."
+  sticker-maker:
+    goal: "Nacrtaj svoju naljepnicu i lijepi je na slike."
+    step1: "Nacrtaj naljepnicu Bojicama i Naljepnicama."
+    step2: "Dodirni Napravi naljepnicu."
+    step3: "Naći ćeš je među naljepnicama kad bojiš sliku."
+  coloring-book:
+    goal: "Napravi svoju bojanku i ispiši je."
+    step1: "Dodirni Nova bojanka, pa dodiruj slike da ih staviš unutra."
+    step2: "Dodirni Dalje i napravi korice sa slikom i bojom."
+    step3: "Dodirni Ispiši bojanku."
+  cards-and-masks:
+    goal: "Oboji čestitku ili masku, pa je ispiši i izreži."
+    step1: "Dodirni Maske ili Čestitke, pa dodirni Oboji."
+    step2: "Oboji svoju čestitku ili masku bojicama."
+    step3: "Ispiši je i izreži po isprekidanim crtama."
+  switch-track:
+    goal: "Pošalji svaki vagon u pravi tunel."
+    step1: "Dodirni Kreni! i vlak kreće."
+    step2: "Pogledaj znak i razvrstaj po boji ili po obliku."
+    step3: "Dodirni tunel u koji vagon pripada."
+  tint-scale:
+    goal: "Napravi u svojoj posudi istu boju, kap po kap."
+    step1: "Pogledaj boju koju trebaš napraviti u prvoj posudi."
+    step2: "Dodiruj kapaljke i dodaj kapi boje u svoju posudu."
+    step3: "Napuni posudu do vrha. Previše? Dodirni Izlij."
+  sunbeam-split:
+    goal: "Pošalji svjetlo do svakog dragulja da zasvijetli u svojoj boji."
+    step1: "Pronađi svjetlo koje izlazi iz svjetiljke."
+    step2: "Dodirni svjetlucavo zrcalo, staklo ili blok da ga okreneš."
+    step3: "Okreći dok svi dragulji ne zasvijetle."
+  loom-weaver:
+    goal: "Pronađi uzorak boja na tkalačkom stanu i istkaj što slijedi."
+    step1: "Pogledaj niti i pronađi uzorak."
+    step2: "Dodirni boju niti koja ide na prazno mjesto."
+    step3: "Popuni sva prazna mjesta pa dodirni Dalje."
+  lantern-ripple:
+    goal: "Zapamti koji lampioni svijetle i ponovno ih upali."
+    step1: "Dodirni Kreni! i gledaj kako lampioni svijetle."
+    step2: "Kad piše Sad ti!, dodiruj lampione istim redom."
+    step3: "Ako zaboraviš, dodirni Pokaži opet."
+  color-conveyor:
+    goal: "Složi stroj za boje da bijela kuglica izađe prave boje."
+    step1: "Pogledaj kutiju i vidi koju kuglicu traži."
+    step2: "Dodiruj strojeve da ih redom staviš na traku."
+    step3: "Povuci ručicu Kreni! i gledaj kako se kuglica kotrlja."
+  neighbor-quilt:
+    goal: "Oboji pokrivač tako da komadići koji se dodiruju nisu iste boje."
+    step1: "Dodirni špulu konca da odabereš boju."
+    step2: "Dodirni komadić da ga sašiješ tom bojom."
+    step3: "Pazi da susjedni komadići budu različitih boja."
+  ink-press:
+    goal: "Slaži prozirne pečate jedan preko drugoga i otisni sliku."
+    step1: "Pogledaj sliku za otisak."
+    step2: "Povuci pečate na stol. Dodirni pečat da ga okreneš."
+    step3: "Dodirni Otisni i vidi je li otisak isti."
+  painted-towers:
+    goal: "Složi toranj da izgleda točno kao na kartici."
+    step1: "Dodirni Okreni lijevo ili Okreni desno da okreneš stol."
+    step2: "Kad kamera vidi isto kao kartica, dodirni Škljoc!"
+    step3: "Poslije odaberi boju kocke i dodiruj stol da gradiš."
+  sneaky-shades:
+    goal: "Pronađi skrivene boje i vidi kako boje varaju oči."
+    step1: "Dobro pogledaj boje."
+    step2: "Dodirni onu koja je malo drukčija."
+    step3: "U drugim trikovima pomiči ili povuci dok boja ne nestane."
+  color-market:
+    goal: "Napuni košaru bojama s popisa za kupnju."
+    step1: "Pogledaj koje su boje na popisu za kupnju."
+    step2: "Dodirni stvar na polici koja je jedne od tih boja."
+    step3: "Kupuj dok ne kupiš sve s popisa i košara se napuni."
+  mood-stage:
+    goal: "Oboji i osvijetli pozornicu da odgovara licu."
+    step1: "Pogledaj lice. Je li veselo ili pospano?"
+    step2: "Dodirni nebo ili tlo, a zatim dodirni boju."
+    step3: "Pomakni sunce i mjesec pa dodirni Gotovo! kad ti se svidi."
+  rainbow-road:
+    goal: "Baci kocku, broji skokove i utrkuj se do dvorca."
+    step1: "Dodirni kocku i vidi koliko skokova dobiješ."
+    step2: "Za svaki skok dodirni sljedeće polje i broji naglas."
+    step3: "Budi prvi u dvorcu!"
+  paint-drops:
+    goal: "Prebroji kapi boje i stavi pravi broj u okvir."
+    step1: "Poslušaj koliko kapi trebaš."
+    step2: 'Dodirni kapaljku da dodaš kap. "Vrati jednu" makne kap.'
+    step3: 'Dodirni "Gotovo!" kad je u okviru pravi broj kapi.'
+  shape-mosaic:
+    goal: "Složi staklene oblike u prozor i napravi sliku."
+    step1: "Odaberi oblik među staklenim oblicima."
+    step2: "Dodirni oblik da ga okreneš, pa ga povuci u prozor."
+    step3: "Popuni sva prazna mjesta i slika je gotova."
+  copy-cat-mosaic:
+    goal: "Prepiši šareni uzorak u svoju mrežu."
+    step1: "Pažljivo pogledaj uzorak za kopiranje."
+    step2: "Dodirni boju."
+    step3: "Dodiruj pločice u svojoj mreži i oboji ih isto."
+  squiggle-together:
+    goal: "Pretvori škrabotinu u sliku."
+    step1: "Nacrtaj jednu brzu škrabotinu."
+    step2: "Dodaj tablet prijatelju."
+    step3: "Od škrabotine napravi sliku, pa zamijenite uloge."
+  story-strips:
+    goal: "Složi sličice priče po redu i nacrtaj što se dalje događa."
+    step1: "Pogledaj sličice. Što se događa prvo?"
+    step2: "Povuci svaku sličicu na njezino mjesto u priči."
+    step3: "Nacrtaj sličicu koja nedostaje i ispričaj svoju priču."
+  treasure-map:
+    goal: "Pročitaj kartu i pronađi blago skriveno u vrtu."
+    step1: "Pogledaj kartu i pronađi X."
+    step2: "Pronađi isto mjesto u vrtu."
+    step3: "Dodirni ga i iskopaj blago."
+  shadow-puppets:
+    goal: "Pomiči svjetiljku i lutku i gledaj kako se sjena mijenja."
+    step1: "Poslušaj zadatak."
+    step2: "Povuci svjetiljku ili lutku da pomakneš sjenu."
+    step3: "Napravi divovsku ili malenu sjenu, ili je smjesti u točkasti oblik."
+  beat-painter:
+    goal: "Lupkaj u ritmu glazbe i slikaj cvjetove."
+    step1: 'Dodirni "Pokreni glazbu" i osluškuj bum.'
+    step2: "Lupni po papiru kad točkice zasvijetle."
+    step3: "Kad lupneš u ritmu, naslikaš cvijet."
+  freeze-paint:
+    goal: "Slikaj dok glazba svira, a kad utihne, zamrzni se."
+    step1: 'Dodirni "Pokreni glazbu".'
+    step2: "Slikaj prstom dok glazba svira."
+    step3: "Kad glazba stane, zamrzni se! Ruke mirno."
+  jigsaw:
+    goal: "Složi dijelove slagalice i ponovno napravi sliku."
+    step1: "Pogledaj blijedu sliku na ploči."
+    step2: "Povuci dio na mjesto gdje pristaje."
+    step3: "Stavi svaki dio na mjesto i slika je opet cijela."
+  memory:
+    goal: "Pronađi sve parove istih kartica."
+    step1: "Dodirni dvije kartice da ih okreneš."
+    step2: "Iste sličice su par i ostaju otvorene."
+    step3: "Zapamti gdje su ostale i pronađi sve parove!"
+  spot-the-difference:
+    goal: "Pronađi što se promijenilo između dvije slike."
+    step1: "Pogledaj obje slike. Što je drukčije?"
+    step2: "Dodirni svaku razliku na drugoj slici."
+    step3: 'Ne ide? Dodirni "Pomoć".'
+  magic-brushes:
+    goal: "Slikaj što god želiš čarobnim kistovima."
+    step1: "Dodirni Kistovi i odaberi jedan, npr. Šljokice ili Dugu."
+    step2: "Dodirni Papir i odaberi bijeli, crni, smeđi ili točkasti."
+    step3: "Prelazi prstom po papiru i slikaj."
+  garden-brush:
+    goal: "Posadi sjemenke i gledaj kako ti vrt raste."
+    step1: "Odaberi Sjemenke i prstom nacrtaj trag."
+    step2: "Gledaj kako cvijeće niče uz tvoj trag."
+    step3: "Dodaj Kišu i Sunce da cvijeće naraste."
+  spin-art:
+    goal: "Kapaj boju na karticu koja se vrti i gledaj kako leti."
+    step1: "Odaberi boju i oblik kartice."
+    step2: "Drži prst na kartici i boja će kapati."
+    step3: "Dodirni Zaustavi i pogledaj da vidiš svoju sliku."
+  marbling:
+    goal: "Zavrti boju na vodi i otisni je na papir."
+    step1: "Dodirni vodu i kapni boju."
+    step2: "Odaberi Češalj ili Štapić i povuci prstom da zavrtiš boju."
+    step3: "Dodirni Spusti papir i otisni svoj uzorak."
+  music-painting:
+    goal: "Slikaj bojama koje pjevaju i složi pjesmu."
+    step1: "Odaberi boju. Svaka boja ima svoj zvuk."
+    step2: "Slikaj crte po papiru i slušaj kako pjevaju."
+    step3: "Dodirni Sviraj moju pjesmu i poslušaj cijelu sliku."
+  stained-glass:
+    goal: "Ispuni prozor staklom koje svijetli."
+    step1: "Odaberi boju stakla."
+    step2: "Dodirni okno da ga ispuniš staklom."
+    step3: "Kad su sva okna puna, povuci sunce i gledaj kako svijetle."
+  fold-and-snip:
+    goal: "Presavij papir, izreži ga i otvori iznenađenje."
+    step1: "Odaberi kako ćeš presaviti papir, npr. Pahuljica ili Na pola."
+    step2: "Povuci prstom preko papira i izreži komadiće."
+    step3: "Dodirni Otvori! i pogledaj svoj oblik."
+  color-wheel:
+    goal: "Stavi svaku boju na njezino mjesto u krugu boja."
+    step1: "Pogledaj prazna mjesta u krugu."
+    step2: "Povuci svaku boju na mjesto u krugu koje joj sliči."
+    step3: "Ubaci dvije boje u zdjelu i pomiješaj novu boju."
+  light-and-dark:
+    goal: "Bijelom napravi boju svjetlijom, a crnom tamnijom."
+    step1: "Dodirni bijelu za svjetliju boju ili crnu za tamniju."
+    step2: "Dodirni Prelij i stavi staklenku na policu."
+    step3: "Poredaj staklenke na polici, od svijetle do tamne."
+  warm-and-cool:
+    goal: "Tople boje stavi uz sunce, a hladne uz snijeg."
+    step1: "Pogledaj boju. Je li topla ili hladna?"
+    step2: "Povuci toplu boju na sunčanu stranu."
+    step3: "Povuci hladnu boju na ledenu stranu."
+  color-hunt:
+    goal: "Pronađi sve što ima boju iz mjehurića."
+    step1: "Pogledaj koja je boja u mjehuriću."
+    step2: "Dodirni svaku stvar na slici koja je te boje."
+    step3: "Pronađi ih sve i potraga je gotova."
+  color-steps:
+    goal: "Poredaj pločice da se boje mijenjaju korak po korak."
+    step1: "Pogledaj sliku cilja."
+    step2: "Povuci pločicu na drugu pločicu da ih zamijeniš."
+    step3: "Mijenjaj ih dok boje lijepo ne prelaze jedna u drugu."
+  mixing-lab:
+    goal: "Miješaj boje u loncu i napravi nove boje."
+    step1: "Dodirni bočicu boje i dodaj kap u lonac."
+    step2: "Dodaj još kapi dok lonac ne bude kao zadana boja."
+    step3: "Dodirni Spremi ovu boju i boji s njom poslije."
+  bead-patterns:
+    goal: "Dovrši niz perlica tako da se uzorak nastavi."
+    step1: "Pogledaj perlice i naglas izgovori uzorak."
+    step2: "Dodirni posudicu s perlicom koja dolazi sljedeća."
+    step3: "Popuni sve praznine i niz je gotov."
+  echo-bells:
+    goal: "Poslušaj zvončiće, pa ih odzvoni istim redom."
+    step1: "Gledaj i slušaj dok zvončići sviraju kratku melodiju."
+    step2: "Kad piše Tvoj red!, dodirni zvončiće istim redom."
+    step3: "Zaboravio si? Dodirni Poslušaj ponovno."
+  color-sort:
+    goal: "Stavi svaku igračku u pravu košaru."
+    step1: "Pogledaj igračku na vrhu."
+    step2: "Dodirni košaru u koju pripada: ista boja ili svijetlo i tamno."
+    step3: "Razvrstaj sve igračke i košare su pune."
+  real-colors:
+    goal: "Daj svakoj stvari njezinu pravu boju."
+    step1: "Pogledaj sivu sliku i reci što je to."
+    step2: "Dodirni bojicu njezine prave boje."
+    step3: "Oboji šest stvari i gotovo je."
+  rainbow-maker:
+    goal: "Oboji dugu pravim redom boja."
+    step1: "Pronađi luk s točkastom crtom. On je sljedeći."
+    step2: "Dodirni bojicu koja slijedi: crvena, narančasta, žuta, zelena, plava, ljubičasta."
+    step3: "Oboji sve lukove i izaći će sunce."
+  butterfly-wings:
+    goal: "Neka oba krila leptira budu jednaka."
+    step1: "Pogledaj obojeno krilo s lijeve strane."
+    step2: "Dodirni bojicu, pa isto mjesto na sivom krilu."
+    step3: "Kad su krila jednaka, leptir može poletjeti."
+  listen-and-color:
+    goal: "Pažljivo slušaj i oboji sliku baš kako čuješ."
+    step1: "Poslušaj što treba obojiti ili dodirni zvučnik da čuješ ponovno."
+    step2: "Dodirni bojicu prave boje."
+    step3: "Zatim dodirni dio slike da ga obojiš."
+  cake-bakery:
+    goal: "Ispeci tortu s narudžbe."
+    step1: "Pogledaj narudžbu. Koji je sloj na dnu?"
+    step2: "Dodiruj okuse i slaži slojeve, od dna prema gore."
+    step3: "Dodaj svjećice plusom dok ih ne bude dovoljno, pa dodirni Posluži."
+  robot-workshop:
+    goal: "Sastavi robota s nacrta."
+    step1: "Pogledaj plavi nacrt. Koji oblik dolazi sljedeći?"
+    step2: "Dodirni dio istog oblika i on će se spojiti."
+    step3: "Sastavi cijelog robota i gledaj kako zasvijetli."
+  snowman-stack:
+    goal: "Složi snjegovića od najveće kugle do najmanje."
+    step1: "Pronađi najveću snježnu kuglu i dodirni je prvu."
+    step2: "Zatim dodirni sljedeću po veličini, sve do najmanje."
+    step3: "Odaberi šal i snjegović je gotov."
+  fish-pond:
+    goal: "Ulovi baš one ribe koje su na kartici."
+    step1: "Pogledaj karticu: koliko riba i koje boje?"
+    step2: "Dodirni ribu u jezercu da je uloviš."
+    step3: "Broji dok loviš. Stani kad je kartica puna."
+  odd-one-out:
+    goal: "Pronađi onaj koji ne pripada ostalima."
+    step1: "Pogledaj sve oblike. Po čemu su isti?"
+    step2: "Dodirni onaj koji je drukčiji."
+    step3: "Može biti druge boje, drugog oblika ili druge veličine."
+  line-pictures:
+    goal: "Crtaj crte koje postaju cijela slika."
+    step1: "Stavi prst na zelenu točku."
+    step2: "Prati točkasti put prstom, bez podizanja."
+    step3: "Svaka dovršena crta oživi: duga, more, planine i još mnogo toga."
+together:
+  color-by-number:
+    ask: "Pitajte: koji broj ima najviše polja? Prebrojite ih zajedno."
+    talk: "Imenujte boju svake bojice prije dodira: „broj 3 je zelena boja.”"
+  mystery-picture:
+    ask: "Pitajte: što misliš da je to? Zašto tako misliš?"
+    talk: "Pogađajte naglas nakon nekoliko polja. Odgovor se smije mijenjati."
+  mirror-drawing:
+    ask: "Pitajte: ako crtaš uz rub, gdje će se pojaviti kopija?"
+    talk: "Koristite riječi lijevo, desno, gore i dolje dok crtate."
+  kaleidoscope:
+    ask: "Pitajte: koliko se puta tvoja crta ponovi?"
+    talk: "Razgovarajte o okretima i uzorcima: „vrti se ukrug, kao cvijet.”"
+  dot-to-dot:
+    ask: "Brojite točkice naglas dok ih spajate."
+    talk: "Pitajte: što misliš, koja će slika ispasti?"
+  trace-letters:
+    ask: "Pitajte: koje riječi počinju ovim slovom?"
+    talk: "Izgovarajte pokrete zajedno: „dolje, okolo i gore.”"
+  scratch-art:
+    ask: "Pitajte: što misliš, koja se boja krije ovdje?"
+    talk: "Imenujte boje kako se pojavljuju i tražite gdje se mijenjaju."
+  sticker-maker:
+    ask: "Pitajte: kome je naljepnica namijenjena? Gdje će stajati?"
+    talk: "Zajedno opišite oblike i boje na naljepnici."
+  coloring-book:
+    ask: "Pitajte: kojim redom idu stranice? Zašto?"
+    talk: "Smislite zajedno naslov i razgovarajte o tome kome je bojanka namijenjena."
+  cards-and-masks:
+    ask: "Pitajte: tko će dobiti ovu čestitku i što treba pisati na njoj?"
+    talk: "Nakon ispisa izrežite je zajedno i opisujte svaki rez."
+  jigsaw:
+    ask: "Pitajte: koji dijelovi imaju ravan rub? Gdje idu?"
+    talk: "Koristite riječi kut, rub, iznad i pokraj."
+  memory:
+    ask: "Isprobajte igru u dvoje i izmjenjujte se. Sljedeći put neka prvi krene drugi tim."
+    talk: "Pitajte: gdje je bila ova slika? Izgovarajte nazive slika naglas."
+  spot-the-difference:
+    ask: "Pitajte: po čemu se razlikuje? Po boji, veličini ili mjestu?"
+    talk: "Izmjenjujte se, svatko pronađe po jednu razliku."
+  magic-brushes:
+    ask: "Pitajte: koji kist pristaje kišnom danu? Zašto?"
+    talk: "Opišite kako svaki kist izgleda: svjetlucavo, mekano, jarko, hrapavo."
+  garden-brush:
+    ask: "Pitajte: što cvijeću treba da raste vani?"
+    talk: "Prebrojite cvjetove i zajedno imenujte njihove boje."
+  spin-art:
+    ask: "Pitajte: što će se dogoditi ako se brže vrti?"
+    talk: "Razgovarajte o oblicima koje boja stvara: spirale, mrlje, crte."
+  marbling:
+    ask: "Pitajte: što se dogodi kad se dvije boje zavrte zajedno?"
+    talk: "Koristite riječi kapni, zavrti, pluta i otisni."
+  music-painting:
+    ask: "Pitajte: zvuči li ova boja visoko ili nisko? Veselo ili pospano?"
+    talk: "Zajedno pjevušite pjesmu kad bude naslikana."
+  stained-glass:
+    ask: "Pitajte: koje boje najviše svijetle jedna uz drugu?"
+    talk: "Zajedno potražite pravo obojeno staklo, poput prozora ili boce."
+  fold-and-snip:
+    ask: "Pitajte: kakav će oblik dati ovaj rez kad se papir otvori?"
+    talk: "Poslije zajedno presavijte i izrežite pravu papirnatu pahulju."
+  color-wheel:
+    ask: "Pitajte: koja je boja između crvene i žute?"
+    talk: "Razgovarajte o bojama koje su susjedi i bojama koje su suprotne."
+  light-and-dark:
+    ask: "Pitajte: što će se dogoditi ako dodaš još bijele?"
+    talk: "Koristite riječi svjetlije, tamnije, najsvjetlije i najtamnije."
+  warm-and-cool:
+    ask: "Pitajte: djeluje li ova boja toplo kao sunce ili hladno kao led?"
+    talk: "Zajedno pronađite tople i hladne stvari u sobi."
+  color-hunt:
+    ask: "Pitajte: što je još u ovoj sobi iste boje?"
+    talk: "Imenujte svaku stvar s njezinom bojom: „crvena jabuka, crveni auto.”"
+  color-steps:
+    ask: "Pitajte: koja boja dolazi sljedeća? Kako to znaš?"
+    talk: "Koristite riječi malo svjetlije, malo tamnije i između."
+  mixing-lab:
+    ask: "Pitajte: što misliš, što će nastati od plave i žute?"
+    talk: "Prvo pogađajte, pa miješajte, pa razgovarajte o tome što se stvarno dogodilo."
+  switch-track:
+    ask: "Pitajte: kamo će ovaj vagon? Kako znaš?"
+    talk: "Izgovorite pravilo zajedno: „crveni vagoni idu lijevo.”"
+  tint-scale:
+    ask: "Pitajte: koliko još kapi treba da bude jednako?"
+    talk: "Brojite kapi zajedno i koristite riječi više, manje i jednako."
+  sunbeam-split:
+    ask: "Pitajte: kamo će svjetlo ako okreneš ovo zrcalo?"
+    talk: "Koristite riječi odbija se, okreni, iza i ravno."
+  loom-weaver:
+    ask: "Pitajte: što slijedi u uzorku? Može li se izgovoriti kao pjesmica?"
+    talk: "Plješćite ili izgovarajte uzorak zajedno: „crvena, plava, crvena, plava.”"
+  lantern-ripple:
+    ask: "Pitajte: kako pamtiš redoslijed? Ponavljaš li ga u sebi?"
+    talk: "Izgovarajte boje lampiona naglas dok svijetle."
+  color-conveyor:
+    ask: "Pitajte: što će stroj napraviti ako dodaš ovaj korak?"
+    talk: "Prvo zajedno isplanirajte: „prvo žuta, pa plava.”"
+  neighbor-quilt:
+    ask: "Pitajte: koji su kvadrati susjedi? Koje boje još mogu ovdje?"
+    talk: "Kad zapne, razgovarajte o tome koji kvadrat isprobati prvi."
+  ink-press:
+    ask: "Pitajte: koja će boja nastati gdje se ova dva pečata preklope?"
+    talk: "Pogađajte prije pritiska, a zatim zajedno provjerite."
+  painted-towers:
+    ask: "Pitajte: kako bi izgledalo sa strane? A odozgo?"
+    talk: "Sagradite toranj od pravih kocaka ili čaša i pogledajte ga sa svih strana."
+  sneaky-shades:
+    ask: "Pitajte: izgledaju li stvarno različito ili je to trik?"
+    talk: "Pokrijte pozadinu rukom i zajedno pogledajte ponovno."
+  color-market:
+    ask: "Pitajte: koliko još treba? Brojite dalje od onoga što je u košari."
+    talk: "Poslije se igrajte trgovine pravim stvarima kod kuće."
+  mood-stage:
+    ask: "Pitajte: kako se osjećaš uz ovu boju? Zašto?"
+    talk: "Zajedno imenujte osjećaje: veselo, mirno, pospano, sablasno."
+  rainbow-road:
+    ask: "Brojite svaki skok naglas zajedno: „5, 6, 7!”"
+    talk: "Pitajte: koliko je još polja do dvorca?"
+  paint-drops:
+    ask: "Pitajte: koliko kapi? Kako to znaš bez brojanja?"
+    talk: "Poslije zajedno prebrojite prave stvari: žlice, gumbe, stepenice."
+  shape-mosaic:
+    ask: "Pitajte: koji oblik pristaje ovdje? A ako ga okreneš?"
+    talk: "Koristite riječi trokut, kvadrat, kut, stranica, okreni i prevrni."
+  copy-cat-mosaic:
+    ask: "Pitajte: gdje ide ova pločica? Iznad, ispod ili pokraj?"
+    talk: "Izmjenjujte se, svatko postavi po jednu pločicu."
+  squiggle-together:
+    ask: "Pitajte: što bi ova škrabotina mogla postati? Što radi?"
+    talk: "Izmjenjujte se i ispričajte kratku priču o svakoj slici."
+  story-strips:
+    ask: "Pitajte: što se dogodilo prvo? Što će se dogoditi poslije?"
+    talk: "Ispričajte priču zajedno riječima prvo, zatim i na kraju."
+  treasure-map:
+    ask: "Pitajte: kamo sada? Lijevo, desno, gore ili dolje?"
+    talk: "Sakrijte pravo blago kod kuće i zajedno nacrtajte jednostavnu kartu."
+  shadow-puppets:
+    ask: "Pitajte: što se dogodi sa sjenom kad se svjetiljka približi?"
+    talk: "Zajedno radite sjene rukama na pravom zidu uz svjetiljku."
+  beat-painter:
+    ask: "Zajedno pljeskajte ritam prije dodirivanja."
+    talk: "Pitajte: je li glazba brza ili spora? Glasna ili tiha?"
+  freeze-paint:
+    ask: "Igrajte se i vi: svi se umire kad glazba stane!"
+    talk: "Pitajte: kojim bojama slikaš kad je glazba brza?"
+  bead-patterns:
+    ask: "Pitajte: što dolazi nakon crvene, plave, crvene, plave? Kako znaš?"
+    talk: "Zajedno plješćite uzorak, jedan pljesak za svaku perlicu."
+  echo-bells:
+    ask: "Pitajte: je li melodija bila visoka ili niska? Možeš li je otpjevušiti?"
+    talk: "Izmjenjujte se: jedan svira melodiju, drugi je ponavlja."
+  color-sort:
+    ask: "Pitajte: je li ova igračka svijetla ili tamna? Što je svjetlije od nje?"
+    talk: "Imenujte svaku boju dok igračka ide u košaru."
+  real-colors:
+    ask: "Pitajte: što je još crveno, kao jagoda?"
+    talk: "Razgovarajte o stvarima koje mogu biti različitih boja, poput zelenih i crvenih jabuka."
+  rainbow-maker:
+    ask: "Pitajte: koja je boja na vanjskom rubu duge? Koja je unutra?"
+    talk: "Zajedno pjevajte boje: crvena, narančasta, žuta, zelena, plava, ljubičasta."
+  butterfly-wings:
+    ask: "Pitajte: gdje je velika točka na ovoj strani? Gdje treba biti na drugoj?"
+    talk: "Razgovarajte o tome kako su obje strane leptira jednake, kao u ogledalu."
+  listen-and-color:
+    ask: "Pitajte: što je trebalo obojiti? Kojom bojom?"
+    talk: "Izmjenjujte se i zadajte jedno drugome što obojiti, na primjer: oboji vrata plavom bojom."
+  cake-bakery:
+    ask: "Pitajte: koliko je svjećica na narudžbi? Prebrojite ih zajedno."
+    talk: "Igrajte se slastičarnice: jedan naručuje tortu, drugi je peče."
+  robot-workshop:
+    ask: "Pitajte: koliko vrhova ima trokut? A kvadrat?"
+    talk: "Zajedno imenujte svaki oblik dok se spaja na robota."
+  snowman-stack:
+    ask: "Pitajte: koja je kugla najveća? A koja najmanja?"
+    talk: "Koristite riječi velik, veći i najveći, malen, manji i najmanji."
+  fish-pond:
+    ask: "Pitajte: koliko ti još riba treba?"
+    talk: "Zajedno naglas brojite svaku ulovljenu ribu."
+  odd-one-out:
+    ask: "Pitajte: zašto taj ne pripada? Po čemu je drukčiji?"
+    talk: "Razgovarajte o boji, obliku i veličini: isto ili drukčije?"
+  line-pictures:
+    ask: "Pitajte: je li ova crta ravna, valovita, cik-cak ili s petljama?"
+    talk: "Dok crtate, izgovarajte pokret: „gore-dolje, gore-dolje.”"
+apps:
+  coloring-pages:
+    name: Slike za bojanje
+    hint: Odaberi sliku i oboji je.
+  color-by-number:
+    name: Bojanje po brojevima
+    hint: Svaki broj ima svoju bojicu.
+  mystery-picture:
+    name: Tajanstvena slika
+    hint: Oboji je i pogodi što je.
+  mirror-drawing:
+    name: Zrcalno crtanje
+    hint: Crtaj s jedne strane, a druga strana te prati.
+  kaleidoscope:
+    name: Kaleidoskop
+    hint: Svaka crta postaje uzorak.
+  dot-to-dot:
+    name: Spoji točkice
+    hint: Spoji točkice i otkrij sliku.
+  trace-letters:
+    name: Piši slova
+    hint: Prati strelice i napiši slova i brojeve.
+  scratch-art:
+    name: Grebalica
+    hint: Ogrebi crnu boju i otkrij dugu.
+  make-your-own:
+    name: Napravi svoju
+    hint: Pretvori fotografiju ili crtež u sliku za bojanje.
+  sticker-maker:
+    name: Izrada naljepnica
+    hint: Nacrtaj svoje naljepnice i lijepi ih na slike.
+  coloring-book:
+    name: Izrada bojanke
+    hint: Odaberi stranice, dodaj korice i ispiši svoju bojanku.
+  cards-and-masks:
+    name: Čestitke i maske
+    hint: Oboji, ispiši i izreži.
+  switch-track:
+    name: Skretnica
+    hint: Pošalji svaki vagon u pravi tunel. Pazi na znak!
+  tint-scale:
+    name: Vaga boja
+    hint: Uravnoteži recepte boja, kap po kap.
+  sunbeam-split:
+    name: Sunčeva zraka
+    hint: Skreni svjetlost zrcalima i prizmama i upali dragulje.
+  loom-weaver:
+    name: Tkalački stan
+    hint: Pronađi uzorak boja i istkaj što slijedi.
+  lantern-ripple:
+    name: Lampioni
+    hint: Zapamti lampione koji svijetle i upali ih ponovno.
+  color-conveyor:
+    name: Tvornica boja
+    hint: Složi stroj za boje, korak po korak, da dobiješ pravu boju.
+  neighbor-quilt:
+    name: Pokrivač susjeda
+    hint: Oboji pokrivač tako da susjedi nisu iste boje.
+  ink-press:
+    name: Tiskara
+    hint: Slaži prozirne pečate i otkrij nove boje.
+  painted-towers:
+    name: Obojeni tornjevi
+    hint: Složi toranj koji vidiš odozgo i sa strane.
+  sneaky-shades:
+    name: Skrivene nijanse
+    hint: Pronađi skrivenu boju i vidi kako se boje šale.
+  color-market:
+    name: Tržnica boja
+    hint: Kupi točno one boje s popisa.
+  mood-stage:
+    name: Pozornica
+    hint: Osvijetli i oboji pozornicu da bude veselo, pospano ili sablasno.
+  rainbow-road:
+    name: Duga staza
+    hint: Utrkujte se zajedno po obojenoj stazi s brojevima.
+  paint-drops:
+    name: Kapi boje
+    hint: Broji kapi boje, puni okvire od deset i prepoznaj brojeve na prvi pogled.
+  shape-mosaic:
+    name: Mozaik oblika
+    hint: Slaži staklene oblike u slike.
+  copy-cat-mosaic:
+    name: Kopiraj me
+    hint: Prepiši šareni uzorak pločicu po pločicu.
+  squiggle-together:
+    name: Škrabotine zajedno
+    hint: Naizmjence pretvarajte škrabotine u slike s odraslom osobom.
+  story-strips:
+    name: Priče u sličicama
+    hint: Složi priču po redu, a onda nacrtaj što se dalje događa.
+  treasure-map:
+    name: Karta s blagom
+    hint: Prati kartu i pronađi skriveno blago.
+  shadow-puppets:
+    name: Kazalište sjena
+    hint: Pomiči svjetiljku i gledaj kako sjene rastu, smanjuju se i izdužuju.
+  beat-painter:
+    name: Ritam slikar
+    hint: Lupkaj mrlje boje u ritmu glazbe.
+  freeze-paint:
+    name: Stani i slikaj
+    hint: Slikaj dok glazba svira, stani kad utihne!
+  jigsaw:
+    name: Slagalica
+    hint: Tvoja slika postaje slagalica.
+  memory:
+    name: Memori
+    hint: Pronađi parove.
+  spot-the-difference:
+    name: Pronađi razlike
+    hint: Što se promijenilo između dvije slike?
+  magic-brushes:
+    name: Čarobni kistovi
+    hint: Slikaj šljokicama, neonom, dugom, sprejem i pečatima.
+  garden-brush:
+    name: Vrtni kist
+    hint: Slikaj sjemenkama i gledaj kako cvijeće raste.
+  spin-art:
+    name: Vrtuljak boja
+    hint: Kapaj boju na karticu koja se vrti.
+  marbling:
+    name: Mramorni papir
+    hint: Kapaj boju na vodu, zavrti je i otisni.
+  music-painting:
+    name: Glazbeno slikanje
+    hint: Svaka boja svira zvuk. Naslikaj pjesmu!
+  stained-glass:
+    name: Vitraj
+    hint: Ispuni prozor svjetlucavim staklom.
+  fold-and-snip:
+    name: Presavij i izreži
+    hint: Presavij papir, izreži ga i otvori pahuljicu.
+  color-wheel:
+    name: Krug boja
+    hint: Složi krug boja, boju po boju.
+  light-and-dark:
+    name: Svijetlo i tamno
+    hint: Dodaj bijelu ili crnu i složi nijanse.
+  warm-and-cool:
+    name: Toplo i hladno
+    hint: Razvrstaj tople sunčane i hladne ledene boje.
+  color-hunt:
+    name: Lov na boje
+    hint: Pronađi sve što je crveno, plavo ili zeleno.
+  color-steps:
+    name: Stepenice boja
+    hint: Poredaj boje od jedne do druge.
+  mixing-lab:
+    name: Miješanje boja
+    hint: Miješaj boje i dobij nove.
+  gallery:
+    name: Moja galerija
+    hint: Tvoje gotove slike.
+  my-coloring:
+    name: Moje bojanje
+    hint: Nastavi bojati ondje gdje je ostalo.
+  bead-patterns:
+    name: Nizanje perlica
+    hint: Nizaj perlice da se uzorak boja nastavi.
+  echo-bells:
+    name: Zvončići jeke
+    hint: Poslušaj zvončiće u boji i odsviraj melodiju natrag.
+  color-sort:
+    name: Razvrstaj boje
+    hint: Razvrstaj igračke u košare po boji, pa po svijetlom i tamnom.
+  real-colors:
+    name: Prave boje
+    hint: Oboji voće, životinje i druge stvari njihovim pravim bojama.
+  rainbow-maker:
+    name: Napravi dugu
+    hint: Oboji lukove duge pravim redom.
+  butterfly-wings:
+    name: Krila leptira
+    hint: Oboji sivo krilo da oba krila budu jednaka.
+  listen-and-color:
+    name: Slušaj i oboji
+    hint: Slušaj i oboji kuću, sunce i drvo baš kako čuješ.
+  cake-bakery:
+    name: Slastičarnica
+    hint: Složi slojeve i prebroji svjećice za svaku narudžbu.
+  robot-workshop:
+    name: Radionica robota
+    hint: Sastavi robote od krugova, kvadrata, trokuta i drugih oblika.
+  snowman-stack:
+    name: Složi snjegovića
+    hint: Složi snježne kugle od velike do male i daj snjegoviću šal.
+  fish-pond:
+    name: Ribolov
+    hint: Prebroji i ulovi pravi broj riba u boji.
+  odd-one-out:
+    name: Pronađi uljeza
+    hint: Pronađi oblik koji je drukčije boje, oblika ili veličine.
+  line-pictures:
+    name: Slike od crta
+    hint: Crtaj ravne, valovite, cik-cak crte i petlje koje postaju slika.
+games:
+  color-by-number:
+    intro: Dodirni broj, pa dodirni svaki dio s tim brojem.
+    pickTitle: Odaberi sliku
+    crayon: Bojica {number}
+    crayonDone: Bojica {number}, sve obojeno
+    tryOther: Potraži broj {number}!
+    loading: Pripremamo brojeve…
+    solved: Svako polje ima svoju boju!
+    nextPicture: Sljedeća slika
+  mystery-picture:
+    tapHint: Dodiruj sive dijelove i otkrij što se skriva.
+    question: Što je to?
+    keepLooking: Nije to. Traži dalje!
+    solved: Da! To je {name}!
+    nextMystery: Nova tajna slika
+    loading: Skrivamo tajnu sliku…
+    choice: Je li to {name}?
+  mirror-drawing:
+    intro: Crtaj s jedne strane i gledaj kako te druga strana prati.
+    board: Ploča za crtanje u ogledalu
+    mirror: Ogledalo
+    sides: Lijevo i desno
+    updown: Gore i dolje
+    four: Na četiri strane
+    hint: Nacrtaj crtu i gledaj kako se kopira!
+    startOverBody: Cijeli crtež će se obrisati.
+    drawAgain: Crtaj ponovno
+    keepDrawing: Nastavi crtati
+  kaleidoscope:
+    intro: Crtaj bilo gdje i svaka crta postaje uzorak.
+    board: Ploča kaleidoskopa
+    slices: Uzorak
+    fourSlices: 4 dijela
+    sixSlices: 6 dijelova
+    eightSlices: 8 dijelova
+    rainbow: Dugin kist
+    hint: Crtaj bilo gdje i napravi uzorak!
+    startOverBody: Cijeli uzorak će se obrisati.
+    drawAgain: Crtaj ponovno
+    keepDrawing: Nastavi crtati
+  dot-to-dot:
+    intro: Kreni od 1 i spoji točkice da otkriješ sliku.
+    choose: Odaberi sliku koju ćeš otkriti
+    easy: Malo točkica
+    hard: Puno točkica
+    numbers: 1 2 3
+    letters: A B C
+    next: Sljedeća slika
+    again: Ponovno
+    all: Sve slike
+    board: Ploča za spajanje točkica. Sljedeća je {label}.
+    nextDot: Sljedeća točkica
+    solved: "To je {name}!"
+    done: Gotovo
+    puzzles:
+      star: zvijezda
+      heart: srce
+      house: kuća
+      fish: riba
+      cat: mačka
+      rocket: raketa
+      butterfly: leptir
+      tree: bor
+      sailboat: jedrilica
+      crown: kruna
+      moon: mjesec
+      apple: jabuka
+  trace-letters:
+    intro: Prati strelice prstom i piši.
+    letters: Slova
+    numbers: Brojevi
+    next: Sljedeće
+    again: Ponovno
+    all: Sva slova
+    board: Piši {glyph}. Prati strelicu prstom.
+    traced: "Napisano: {glyph}!"
+    strokes: Crta {done} od {total}
+    pick: Piši {glyph}
+    done: Gotovo
+  scratch-art:
+    intro: Ogrebi crnu boju i otkrij boje ispod.
+    board: Kartica za grebanje
+    pickTitle: Što se skriva ispod crne boje?
+    rainbow: Duga
+    stars: Zvjezdano nebo
+    confetti: Konfeti
+    tip: Grebalica
+    hint: Trljaj prstom i grebi!
+    keepScratching: Samo nastavi grepsti! Proviruje sve više boja.
+    ready: Gotovo sve je otkriveno! Dodirni gumb i vidi sve!
+    revealAll: Pokaži sve!
+    progress: "Ogrebeno {percent}%"
+    newCard: Nova kartica
+    startOverBody: Kartica će ponovno biti prekrivena crnom bojom.
+    scratchAgain: Ogrebi novu karticu
+    keepScratchingButton: Nastavi grepsti
+  sticker-maker:
+    intro: Nacrtaj naljepnicu, pa je koristi na slikama za bojanje.
+    make: Crtaj
+    mine: Moje naljepnice
+    draw: Bojice
+    parts: Naljepnice
+    pad: Ploča za crtanje naljepnice
+    makeSticker: Napravi naljepnicu
+    drawFirst: Prvo nešto nacrtaj, pa dodirni Napravi naljepnicu.
+    made: Naljepnica je gotova!
+    madeHint: Naći ćeš je među naljepnicama kad bojiš sliku.
+    makeAnother: Napravi još jednu
+    printSheet: Ispiši arak naljepnica
+    deleteSticker: Obriši ovu naljepnicu
+    confirmDelete: Dodirni još jednom za brisanje
+    empty: Još nema naljepnica. Nacrtaj prvu!
+    droppedOldest: Kutija za naljepnice bila je puna, pa je najstarija naljepnica napravila mjesta.
+    noRoom: Nema mjesta za još jednu naljepnicu. Obriši jednu i pokušaj ponovno.
+    mySticker: Moja naljepnica
+    count:
+      one: "{count} naljepnica"
+      few: "{count} naljepnice"
+      other: "{count} naljepnica"
+  coloring-book:
+    intro: Odaberi stranice, napravi korice i ispiši svoju bojanku.
+    myBooks: Moje bojanke
+    newBook: Nova bojanka
+    noBooks: Još nema bojanki. Dodirni „Nova bojanka” i napravi prvu.
+    steps: Koraci izrade
+    stepPages: Stranice
+    stepCover: Korice
+    stepPrint: Ispis
+    pagesChosen:
+      one: "{count} od {max} stranica"
+      few: "{count} od {max} stranica"
+      other: "{count} od {max} stranica"
+    pageCount:
+      one: "{count} stranica"
+      few: "{count} stranice"
+      other: "{count} stranica"
+    needMore: Odaberi barem {min} stranice.
+    bookFull: Bojanka je puna. Izvadi jednu stranicu da dodaš novu.
+    chosenPages: Tvoja bojanka
+    emptyChosen: Dodirni slike da ih staviš u bojanku.
+    shelves: Police sa slikama
+    finishedPictures: Gotove slike
+    emptyShelf: Ovdje još nema slika.
+    addPage: Dodaj sliku {name} u bojanku
+    removeFromBook: Izvadi sliku {name} iz bojanke
+    moveLeft: Pomakni stranicu {number} ulijevo
+    moveRight: Pomakni stranicu {number} udesno
+    removePage: Izvadi stranicu {number}
+    next: Dalje
+    titleLabel: Naslov bojanke (za odrasle)
+    titlePlain: Moja bojanka
+    titleNamed: "Bojanka: {name}"
+    nameLabel: Ime djeteta
+    namePlaceholder: Ime
+    byline: "Boja: {name}"
+    coverPicture: Slika na koricama
+    coverColor: Boja korica
+    coverColorLabel: Boja korica {number}
+    paper: Papir
+    paperA4: A4
+    paperLetter: Letter
+    belongsToggle: Dodaj stranicu „Ova bojanka pripada”
+    belongsLabel: Ova bojanka pripada
+    coverPreview: Pregled korica
+    sheetCover: Korice
+    sheetBelongs: Stranica s imenom
+    sheetOf: Stranica {current} od {total}
+    previousSheet: Prethodna stranica
+    nextSheet: Sljedeća stranica
+    printBook: Ispiši bojanku
+    saveImages: Spremi kao slike
+    savingImages: Spremanje stranica…
+    imagesSaved:
+      one: "Spremljena je {count} stranica."
+      few: "Spremljene su {count} stranice."
+      other: "Spremljeno je {count} stranica."
+    savedBook: Bojanka je spremljena u Moje bojanke.
+    saveBookFailed: Nema mjesta za ovu bojanku. Obriši neku staru pa pokušaj ponovno.
+    printHint: Ispis radi kad je dvorac otvoren u pregledniku.
+    finish: Gotovo!
+    openBook: Otvori {title}
+    editBook: Uredi
+    deleteBook: Obriši
+    deleteTitle: Obrisati ovu bojanku?
+    deleteBody: Briše se samo bojanka. Slike ostaju.
+    deleteConfirm: Da, obriši
+  cards-and-masks:
+    intro: Oboji čestitku ili masku, pa je ispiši i izreži.
+    masks: Maske
+    cards: Čestitke
+    color: Oboji
+    print: Ispiši
+    howTitle: Ispiši i izreži
+    howColor: Oboji.
+    howPrint: Ispiši.
+    howCut: Izreži po isprekidanim crtama.
+    cutLine: Ovdje reži
+    grownUp: Zamoli odraslu osobu da pomogne sa škarama.
+  jigsaw:
+    morePieces: Svi dijelovi su na mjestu, pa sljedeća slagalica ima više dijelova.
+    fewerPieces: Sljedeća slagalica ima manje dijelova, da se lakše složi.
+    intro: Povuci dijelove i ponovno složi sliku.
+    piecesLabel: Koliko dijelova?
+    pieces:
+      one: "{count} dio"
+      few: "{count} dijela"
+      other: "{count} dijelova"
+    pickPicture: Odaberi sliku
+    yourPictures: Tvoje slike
+    morePictures: Pokaži druge slike
+    progress: "Složeno {placed} od {total}"
+    solved: Svi su dijelovi na mjestu. Slika je opet cijela.
+    again: Ponovno izmiješaj
+    newPicture: Nova slika
+    tableLabel: Stol za slagalicu. Povuci dijelove na blijedu sliku.
+  memory:
+    intro: Okreni dvije kartice i pronađi parove.
+    cardsLabel: Koliko kartica?
+    cards:
+      one: "{count} kartica"
+      few: "{count} kartice"
+      other: "{count} kartica"
+    playersLabel: Tko igra?
+    onePlayer: Jedna osoba
+    twoPlayers: Dvije osobe
+    teamBlue: Plavi tim
+    teamPink: Ružičasti tim
+    turnOf: "{team}, tvoj red!"
+    passTitle: "{team} je na redu!"
+    passBody: Dodaj uređaj dalje. Dodirni gumb kad možeš igrati.
+    passReady: Moj red!
+    teamPairs:
+      one: "{team}: {count} par"
+      few: "{team}: {count} para"
+      other: "{team}: {count} parova"
+    moves:
+      one: "{count} potez"
+      few: "{count} poteza"
+      other: "{count} poteza"
+    hiddenCard: Skrivena kartica {number}
+    won: Svi parovi su pronađeni!
+    togetherWon: Zajedno su pronađeni svi parovi!
+    togetherBody: Svaki par se broji. U sljedećoj igri prvi kreće drugi tim.
+    moreCards: Parovi su brzo pronađeni, pa sljedeća igra ima više kartica.
+    fewerCards: Sljedeća igra ima manje kartica, da ih je lakše zapamtiti.
+    again: Igraj ponovno
+    newGame: Promijeni igru
+    start: Igrajmo!
+  spot-the-difference:
+    moreDifferences: Razlike su pronađene bez pomoći, pa sljedeća slika skriva više.
+    fewerDifferences: Sljedeća slika skriva manje razlika.
+    intro: Dodirni ono što je drukčije na drugoj slici.
+    countLabel: Koliko razlika?
+    differences:
+      one: "{count} razlika"
+      few: "{count} razlike"
+      other: "{count} razlika"
+    pickPicture: Odaberi sliku
+    yourPictures: Tvoje slike
+    morePictures: Pokaži druge slike
+    hint: Pomoć
+    found: "Pronađeno {found} od {total}"
+    firstLabel: Prva slika
+    secondLabel: Druga slika
+    loading: Skrivamo razlike…
+    failed: Ta slika nije uspjela. Probaj neku drugu.
+    won: Sve razlike su pronađene!
+    newPicture: Nova slika
+    again: Nove razlike
+  magic-brushes:
+    intro: Odaberi čarobni kist i naslikaj bilo što.
+    board: Čarobni papir za slikanje
+    hint: Odaberi kist i slikaj!
+    brushes: Kistovi
+    paper: Papir
+    startOverBody: Cijela slika bit će obrisana.
+    paintAgain: Nova slika
+    keepPainting: Slikaj dalje
+    brushNames:
+      crayon: Voštana bojica
+      marker: Flomaster
+      watercolor: Vodene boje
+      glitter: Šljokice
+      neon: Neonski sjaj
+      rainbow: Duga
+      spray: Sprej
+      chalk: Kreda
+      ribbon: Vrpca sa zvjezdicama
+      fireworks: Vatromet
+      eraser: Gumica
+    paperNames:
+      white: Bijeli papir
+      black: Crni papir
+      kraft: Smeđi papir
+      dotted: Papir s točkicama
+  garden-brush:
+    intro: Naslikaj trag sjemenki i gledaj kako vrt raste.
+    board: Tvoj vrt
+    brushes: Vrtni kistovi
+    seeds: Sjemenke
+    vine: Puzavica
+    grass: Trava
+    flower: Pečat cvijeta
+    rain: Kiša
+    sunshine: Sunce
+    flowers: Cvijeće
+    daisy: Tratinčica
+    tulip: Tulipan
+    rose: Ruža
+    star: Zvjezdasti cvijet
+    poppy: Mak
+    seedsHint: Nacrtaj trag sjemenki
+    vineHint: Nacrtaj puzavicu koja se uvija
+    grassHint: Povuci prstom za travu
+    flowerHint: Dodirni i utisni cvijet
+    rainHint: Kiša pomaže biljkama da narastu
+    sunshineHint: Sunce širom otvara cvjetove
+    startOverBody: Očistiti vrt i posaditi novi?
+    newGarden: Novi vrt
+    keepGrowing: Neka raste dalje
+  spin-art:
+    intro: Kapaj boju na karticu koja se vrti i gledaj kako leti.
+    board: Kartica koja se vrti
+    hint: Drži prst na kartici
+    speed: Brzina
+    stop: Stani
+    slow: Polako
+    fast: Brzo
+    shape: Kartica
+    circle: Krug
+    square: Kvadrat
+    star: Zvijezda
+    heart: Srce
+    paint: Boja
+    drip: Kapanje
+    splat: Pljus
+    look: Zaustavi i pogledaj
+    startOverBody: Obrisati karticu i početi novu?
+    newCard: Nova kartica
+    keepSpinning: Vrti dalje
+  marbling:
+    intro: Kapaj boju na vodu, zavrti je pa spusti papir.
+    board: Posuda s vodom
+    hint: Dodirni vodu i kapni boju
+    combHint: Povuci kroz boju i zavrti je
+    tools: Alati
+    drop: Kapni boju
+    stylus: Štapić
+    rake: Češalj
+    colors: Boje
+    ocean: Ocean
+    sunset: Zalazak sunca
+    candy: Bomboni
+    forest: Šuma
+    crayons: Moja bojica
+    layPaper: Spusti papir
+    pressing: Papir upija boju…
+    startOverBody: Očistiti vodu i početi novi uzorak?
+    newWater: Nova voda
+    backToWater: Natrag na vodu
+  music-painting:
+    intro: Slikaj bojama koje pjevaju pa pritisni svirku.
+    board: Papir za glazbeno slikanje
+    hint: Naslikaj crtu i čuj kako pjeva!
+    playHint: Sad pritisni svirku!
+    instruments: Instrumenti
+    tempo: Brzina
+    slow: Polako kao kornjača
+    fast: Brzo kao zec
+    play: Sviraj moju pjesmu
+    stop: Stani
+    soundOffTitle: Zvuk je isključen
+    soundOffBody: Uključi ga da čuješ kako slika pjeva.
+    turnSoundOn: Uključi zvuk
+    startOverBody: Cijela pjesma bit će obrisana.
+    paintAgain: Nova pjesma
+    keepPainting: Slikaj dalje
+    songs: Pjesme
+    songsTitle: Odaberi pjesmu
+    songsBody: Dodirni pjesmu i gledaj kako se sama naslika. Onda slikaj preko nje!
+    songNow: Sada svira
+    songNames:
+      twinkle: Blistaj, blistaj, zvjezdice mala
+      mary: Marija ima malo janje
+      odeToJoy: Oda radosti
+      oldMacdonald: Stari MacDonald imao je farmu
+      jingleBells: Zvončići
+      frereJacques: Bratec Martin
+      rowYourBoat: Vesla, vesla, veslaj čamac
+      happyBirthday: Sretan rođendan
+      hotCrossBuns: Vrući kolačići
+      londonBridge: Londonski most se ruši
+    instrumentNames:
+      piano: Klavir
+      marimba: Marimba
+      bells: Zvončići
+      flute: Flauta
+      harp: Harfa
+      musicBox: Glazbena kutija
+      kalimba: Kalimba
+      drum: Bubanj
+  stained-glass:
+    intro: Ispuni prozor staklom pa pusti sunce da zasja.
+    pickTitle: Odaberi prozor i ispuni ga staklom
+    rose: Rozeta
+    flower: Cvijet
+    sun: Sunce
+    butterfly: Leptir
+    castle: Dvorac
+    fish: Riba
+    rainbow: Duga
+    heart: Srce
+    star: Zvijezda
+    custom: Moj prozor
+    board: Vitraj
+    hint: Dodirni okno i ispuni ga staklom!
+    leadHint: Povuci crte preko prozora!
+    colorHint: Sad odaberi boju stakla i dodirni okno!
+    dragSun: Povuci sunce!
+    dragMoon: Povuci mjesec!
+    glass: Staklo
+    clearGlass: Prozirno staklo
+    leadTool: Crtanje crta
+    sunLight: Sunce
+    moonLight: Mjesečina
+    allFilled: Sva su okna puna stakla! Pomakni sunce i gledaj kako svijetle.
+    startOverBody: Ovo vadi sve staklo iz prozora.
+    newWindow: Novi prozor
+    keepColoring: Bojanje dalje
+    progress: "Staklena okna: {filled} od {total}"
+  fold-and-snip:
+    intro: Presavij papir, izreži komadiće pa ga otvori.
+    pickTitle: Kako ćemo presaviti papir?
+    paperColor: Boja papira
+    half: Na pola
+    quarter: Na četiri
+    snowflake: Pahuljica
+    accordion: Lanac lutkica
+    board: Presavijeni papir
+    hint: Reži od ruba do ruba ili nacrtaj petlju!
+    punchHint: Dodirni papir i probuši oblik!
+    dollHint: Dodirni lutkicu i izreži lanac prijatelja!
+    tools: Škare i bušilice
+    scissors: Škare
+    circle: Krug
+    heart: Srce
+    star: Zvijezda
+    triangle: Trokut
+    doll: Lutkica
+    unfold: Otvori!
+    missed: Kreni izvan papira i reži preko njega ili nacrtaj petlju.
+    keepSome: Ostavi malo papira!
+    folding: Papir se presavija…
+    opened: Ta-da! Pogledaj što je nastalo!
+    toGallery: Stavi u moju galeriju
+    refold: Presavij opet
+    newPaper: Novi papir
+    startOverBody: Ovo vraća sve izrezane komadiće.
+    whitePaper: Bijela
+  color-wheel:
+    intro: Stavi svaku boju na njezino mjesto u krugu.
+    pick: Odaberi igru
+    levels:
+      primaries: Tri glavne boje
+      secondaries: Miješaj nove boje
+      tertiaries: Boje između
+      friends: Najbolji prijatelji
+    tips:
+      primaries: Povuci svaku boju na mjesto koje joj sliči.
+      secondaries: Povuci dvije boje u zdjelu, a novu boju stavi između njih.
+      tertiaries: Popuni praznine bojama između.
+      friends: Dodirni boju točno preko puta u krugu.
+    colors:
+      red: Crvena
+      red-orange: Crveno-narančasta
+      orange: Narančasta
+      yellow-orange: Žuto-narančasta
+      yellow: Žuta
+      yellow-green: Žuto-zelena
+      green: Zelena
+      blue-green: Plavo-zelena
+      blue: Plava
+      blue-violet: Plavo-ljubičasta
+      purple: Ljubičasta
+      red-violet: Crveno-ljubičasta
+    wheel: Krug boja
+    slot: Mjesto za boju {color}
+    paint: "Boja: {color}"
+    tray: Boje za slaganje
+    bowl: Zdjela za miješanje
+    bowlEmpty: Ubaci ovdje dvije boje
+    emptyBowl: Isprazni
+    made: "Nova boja: {color}! Stavi je između njezine dvije boje."
+    sameColor: Probaj s dvije različite boje.
+    already: Ta boja je već u krugu.
+    findFriend: Tko je najbolji prijatelj boje {color}?
+    friends: "{color} i {friend} su najbolji prijatelji!"
+    hint: Pokaži mi
+    levelDone: Svaka je boja na svom mjestu u krugu!
+    wheelDone: Cijeli krug boja je gotov!
+    tapWedge: Dodirni boju da zaiskri.
+    next: Sljedeća igra
+    again: Igraj opet
+    spin: Zavrti
+    allLevels: Sve igre
+    progress: "{done} od {total}"
+  light-and-dark:
+    intro: Dodaj bijelu za svjetlije, a crnu za tamnije.
+    pick: Odaberi igru
+    modes:
+      make: Svijetlo i tamno
+      order: Poredaj ih
+      match: Pogodi boju
+    tips:
+      make: Dodirni bijelu ili crnu, a onda prelij staklenku na policu.
+      order: Povuci staklenke na policu, od svijetle do tamne.
+      match: Dodaj kapi bijele ili crne dok staklenke ne budu iste.
+    pickColor: Odaberi boju
+    addWhite: Dodaj kap bijele
+    addBlack: Dodaj kap crne
+    white: Bijela
+    black: Crna
+    jar: "Tvoja staklenka: bijela {white}, crna {black}"
+    pour: Prelij
+    poured: "{done} od {total} staklenki na polici"
+    shelf: Polica, od svijetle do tamne
+    tint: Svjetlija nijansa! Bijela posvjetljuje.
+    shade: Tamnija nijansa! Crna potamnjuje.
+    full: Staklenka je puna. Prelij je ili kreni ispočetka.
+    shelfDone: Cijela polica, od svijetle do tamne!
+    light: Svijetlo
+    dark: Tamno
+    rung: Mjesto {number} na polici
+    jars:
+      one: "{count} staklenka"
+      few: "{count} staklenke"
+      other: "{count} staklenki"
+    lineDone: Od svijetle do tamne, korak po korak.
+    target: Napravi ovu boju
+    yours: Tvoja staklenka
+    close: Skoro! Još jedna kap?
+    matched: Pogođeno!
+    empty: Isprazni
+    hint: Pokaži mi
+    next: Dalje
+    again: Igraj opet
+    allModes: Sve igre
+  warm-and-cool:
+    intro: Tople boje idu suncu, a hladne snijegu.
+    pick: Odaberi igru
+    levels:
+      basics: Sunce ili snijeg?
+      tricky: Lukave boje
+      warm-picture: Topla slika
+      cool-picture: Hladna slika
+    tips:
+      basics: Povuci svaku boju na sunčanu ili ledenu stranu.
+      tricky: Neke boje su lukave. Mogu ići na obje strane!
+      warm-picture: Oboji sliku samo toplim bojama.
+      cool-picture: Oboji sliku samo hladnim bojama.
+    warmSide: Topla strana, sunčana i ugodna
+    coolSide: Hladna strana, ledena i svježa
+    warm: Toplo
+    cool: Hladno
+    basket: Boje za razvrstavanje
+    items:
+      balloon: "Balon, boja: {color}"
+      leaf: "List, boja: {color}"
+      fish: "Riba, boja: {color}"
+      blob: "Mrlja boje, boja: {color}"
+      crayon: "Bojica, boja: {color}"
+    warmColor: Topla boja
+    coolColor: Hladna boja
+    trickyColor: Lukava boja
+    either: Ta može ići na obje strane!
+    progress: "{done} od {total} razvrstano"
+    sorted: Sve je razvrstano! Toplo uz sunce, hladno uz snijeg.
+    picture: Slika za bojanje. Dodirni dio da ga obojiš.
+    part: Dio {number}
+    warmDone: Baš toplo i sunčano!
+    coolDone: Baš hladno i ledeno!
+    next: Sljedeća igra
+    again: Igraj opet
+    allLevels: Sve igre
+    hint: Pokaži mi
+  color-hunt:
+    intro: Pronađi sve što ima boju iz mjehurića.
+    choose: Gdje želiš tražiti?
+    who: Tko traži?
+    little: Za najmlađe
+    big: Za veće
+    levelLabel:
+      one: "{scene}, {count} boja"
+      few: "{scene}, {count} boje"
+      other: "{scene}, {count} boja"
+    scenes:
+      room: Soba s igračkama
+      park: Park
+      beach: Plaža
+      kitchen: Kuhinja
+    colors:
+      red: Crvena
+      blue: Plava
+      yellow: Žuta
+      green: Zelena
+      orange: Narančasta
+      purple: Ljubičasta
+      pink: Ružičasta
+      brown: Smeđa
+      black: Crna
+      white: Bijela
+      gray: Siva
+    find: "Pronađi: {color}"
+    left:
+      one: "Još {count}"
+      few: "Još {count}"
+      other: "Još {count}"
+    sceneLabel: "{scene}. Dodirni sve što je ove boje: {color}."
+    object: Stvar {number}
+    hint: Pomozi mi
+    newRound: Nove boje
+    all: Sva mjesta
+    next: Sljedeće mjesto
+    again: Igraj opet
+    great: "Da! {color}!"
+    won: Pronađene su sve boje!
+  color-steps:
+    intro: Pomakni pločice da se boje mijenjaju korak po korak.
+    choose: Odaberi slagalicu
+    names:
+      sunrise: Izlazak sunca
+      lagoon: Laguna
+      berries: Bobice
+      meadow: Livada
+      candy: Bombon
+      jungle: Džungla
+      sunset: Zalazak sunca
+      aurora: Polarna svjetlost
+      rainbow: Duga
+    board: Pločice u boji. Zamijeni dvije pločice da boje budu po redu.
+    tile: Pločica {number}
+    lockedTile: Pločica {number} ostaje na mjestu
+    progress: "{done} od {total} na mjestu"
+    goal: Cilj
+    hint: Pomoć
+    shuffle: Promiješaj
+    all: Sve slagalice
+    next: Sljedeća slagalica
+    again: Igraj opet
+    won: Svaka boja glatko prelazi u sljedeću!
+  switch-track:
+    intro: "Pogledaj znak: razvrstaj po boji ili po obliku."
+    play: Kreni!
+    age: "Dob {band}"
+    ageLabel: "Dob {band}. Odrasla osoba može dodirom promijeniti dob."
+    level: "Razina {level}"
+    tunnel: "Tunel {number}"
+    stage: Željeznička skretnica. Dodirni tunel i vagon će otići onamo.
+    car: "Vagon: {color}, {shape}"
+    signColor: Razvrstaj po boji
+    signShape: Razvrstaj po obliku
+    signPattern: Razvrstaj po uzorku
+    signBan: "Razvrstaj po boji, ali nikad u prekriženi tunel"
+    carsLeft:
+      one: "Još {count} vagon"
+      few: "Još {count} vagona"
+      other: "Još {count} vagona"
+    won: Svi su stigli! Svaki vagon je u svom tunelu.
+    levelUp: Nova razina!
+    next: Sljedeći vlak
+    newTrain: Novi vlak
+    hint: Pomoć
+    colors:
+      red: crvena
+      blue: plava
+      yellow: žuta
+    shapes:
+      star: zvijezda
+      circle: krug
+      triangle: trokut
+  tint-scale:
+    intro: "Napravi istu boju s više kapi: recept mora ostati u ravnoteži."
+    target: Napravi ovu boju
+    secret: Tajni recept
+    addDrop: Dodaj kap boje {paint}
+    paints:
+      red: crvena
+      yellow: žuta
+      blue: plava
+      milk: mlijeko
+    pourOut: Izlij
+    hint: Pomoć
+    same: Ista boja! Sad napuni do vrha.
+    solved: Tvoja posuda ima istu boju, kap po kap!
+    spoiled: Ups, previše. Izlij i pokušaj ponovno.
+    full: Posuda je puna. Izlij i pokušaj ponovno.
+    jar:
+      one: "Tvoja posuda: {count} kap od {total}"
+      few: "Tvoja posuda: {count} kapi od {total}"
+      other: "Tvoja posuda: {count} kapi od {total}"
+    round: Posuda {done} od {total}
+    level: Razina {level}
+    age: "Dob: {band}. Odrasla osoba može dodirom promijeniti."
+    won: Sve se boje slažu!
+    again: Igraj ponovno
+  sunbeam-split:
+    intro: Okreni zrcala i filtre da svaki dragulj dobije svoju boju svjetla.
+    board: Svjetlosni stol
+    tapHere: Dodirni svjetlucave dijelove
+    hint: Pomoć
+    restart: Ispočetka
+    next: Sljedeća zagonetka
+    again: Igraj opet
+    won: Svi dragulji svijetle!
+    level: Razina {level}
+    agesBand: "Dob {band}, dodirni za promjenu"
+    lightRule: Svjetlo se miješa u bijelo
+    inkRule: Tinta se miješa u tamno
+    gemLit: "{color} dragulj svijetli"
+    gemGets: "{color} dragulj, dobiva {light}"
+    colors:
+      red: Crveni
+      green: Zeleni
+      blue: Plavi
+      yellow: Žuti
+      magenta: Ružičasti
+      cyan: Svijetloplavi
+      white: Bijeli
+      dark: bez svjetla
+    pieces:
+      lamp: "Svjetiljka, boja: {color}"
+      mirror: Zrcalo
+      splitter: Polu-zrcalo
+      prism: Prizma
+      filter: "Staklo, boja: {color}"
+      shutter: Drveni blok
+      shutterOpen: Drveni blok, otvoren
+      wall: Kamen
+  loom-weaver:
+    intro: Pronađi uzorak i istkaj sljedeće niti.
+    board: Tkalački stan
+    slot: Prazno mjesto {number}
+    slotFilled: Mjesto {number}, {color}
+    threads: Niti
+    reference: Ponovi ovaj uzorak novim bojama
+    yours: Tvoj tkalački stan
+    play: Poslušaj
+    hint: Pomoć
+    fresh: Novi uzorak
+    age: Dob
+    ageBand: Dob {band}
+    round: Uzorak {done} od {total}
+    level: Razina {level}
+    woven: Istkano!
+    next: Dalje
+    finished: Tapiserija je gotova!
+    again: Tkaj ponovno
+    done: Gotovo
+    nope: Ne ta. Pogledaj uzorak još jednom!
+  lantern-ripple:
+    intro: Gledaj kako lampioni svijetle pa ih upali isto tako.
+    play: Kreni!
+    age: "Dob {band}"
+    ageLabel: "Dob {band}. Odrasla osoba može dodirom promijeniti dob."
+    level: "Razina {level}"
+    lantern: "Lampion {number}"
+    litLantern: "Lampion {number}, {color}"
+    stage: Lampioni iznad vode. Gledaj kako svijetle pa ih ponovno upali.
+    watch: Gledaj!
+    yourTurn: Sad ti!
+    backwards: Unatrag!
+    turning: Pomiču se!
+    bright: Prekrasno!
+    pickColor: "Odaberi: {color}"
+    showAgain: Pokaži opet
+    newLanterns: Novi lampioni
+    trials:
+      one: "Još {count} nebo"
+      few: "Još {count} neba"
+      other: "Još {count} neba"
+    won: Cijelo nebo svijetli!
+    levelUp: Nova razina!
+    next: Još lampiona
+    colors:
+      red: crvena
+      orange: narančasta
+      yellow: žuta
+      green: zelena
+      blue: plava
+      purple: ljubičasta
+  color-conveyor:
+    intro: Poredaj strojeve da kantica izađe u pravoj boji.
+    tip: Stavi strojeve na traku, pa povuci ručicu.
+    tipGate: Oko šalje kuglice svoje boje kamo pokazuje strelica.
+    lever: Kreni!
+    hint: Pomoć
+    clear: Očisti
+    again: Igraj opet
+    done: Gotovo
+    level: Razina {level}
+    age: Dob
+    ageBand: Dob {band}
+    pickAge: Početna dob, za odrasle
+    rounds: "{done} od {total} kuglica"
+    solved: Kuglica je izašla točno prave boje!
+    oops: Ups! Pogledaj gdje se kuglica promijenila.
+    levelUp: Nova razina!
+    finished: Svaka boja ima svoj stroj!
+    board: Traka tvornice boja
+    hopper: Bijele kuglice
+    box: Kutija koja traži ovu kuglicu
+    reject: Žlijeb za novi pokušaj
+    slot: Mjesto na traci {number}
+    gate: Mjesto za oko
+    tray: Strojevi
+    remove: Skini s trake ({machine})
+    machines:
+      dip: "Kada s bojom: {color}"
+      dots: "Pečat s točkicama: {color}"
+      stripes: "Valjak s prugama: {color}"
+      cap: Pola kapice
+      sensor: "Oko za boju: {color}"
+    paints:
+      red: Crvena
+      yellow: Žuta
+      blue: Plava
+      green: Zelena
+      orange: Narančasta
+      purple: Ljubičasta
+      pink: Ružičasta
+      white: Bijela
+  neighbor-quilt:
+    intro: Komadići koji se dodiruju ne smiju biti iste boje.
+    board: Pokrivač
+    patch: Komadić {number}
+    patchColored: Komadić {number}, {color}
+    pinned: Komadić {number} je već sašiven, {color}
+    spools: Špule konca
+    hint: Pomoć
+    fresh: Novi pokrivač
+    age: Dob
+    ageBand: Dob {band}
+    round: Pokrivač {done} od {total}
+    level: Razina {level}
+    sewn: Sašiveno!
+    next: Dalje
+    finished: Pokrivači su gotovi!
+    again: Šij ponovno
+    done: Gotovo
+    clash: Komadići koji se dodiruju ne smiju biti isti!
+    linked: Komadići povezani zlatnom niti moraju biti isti.
+  ink-press:
+    intro: Otiskuj prozirne boje jednu preko druge da dobiješ sliku.
+    bed: Stol za tiskanje
+    rack: Pečati
+    target: Slika za otisak
+    dragHere: Povuci pečat na stol
+    turnHint: Dodirni pečat na stolu da ga okreneš
+    print: Otisni
+    hint: Pomoć
+    restart: Ispočetka
+    next: Sljedeći otisak
+    again: Igraj opet
+    won: Tvoji pečati napravili su novi otisak!
+    almost: Skoro! Prati točkaste oblike.
+    newColor: Nova boja!
+    level: Razina {level}
+    agesBand: "Dob {band}, dodirni za promjenu"
+    lightRule: Svjetlo se miješa u bijelo
+    inkRule: Tinta se miješa u tamno
+    stamp: "{shape}, boja: {color}"
+    onTable: "{shape} na stolu, boja: {color}"
+    inks:
+      cyan: svijetloplava
+      magenta: ružičasta
+      yellow: žuta
+      paper: papir
+    shapes:
+      circle: Krug
+      square: Kvadrat
+      triangle: Trokut
+      bar: Pruga
+      crescent: Mjesec
+      leaf: List
+  painted-towers:
+    intro: Složi toranj da izgleda točno sa svake strane.
+    tipSpin: Okreći stol dok kamera ne vidi kao na kartici.
+    tipBuild: Složi kocke da svaka kartica bude točna.
+    tipNet: Koji kvadrat dođe nasuprot zvjezdici kad se presavije?
+    hint: Pomoć
+    undo: Vrati
+    snap: Škljoc!
+    spinLeft: Okreni lijevo
+    spinRight: Okreni desno
+    eraser: Makni kocku
+    again: Igraj opet
+    done: Gotovo
+    level: Razina {level}
+    age: Dob
+    ageBand: Dob {band}
+    pickAge: Početna dob, za odrasle
+    rounds: "{done} od {total} tornjeva"
+    solved: Točno je!
+    oops: Još ne, okreći dalje!
+    levelUp: Nova razina!
+    finished: Svaki toranj odgovara svojim pogledima!
+    table: Okretni stol s kockama
+    floor: Mjesto na stolu {number}
+    block: "Kocka: {color}"
+    camera: Kamera
+    views:
+      front: Sprijeda
+      side: Sa strane
+      top: Odozgo
+    matched: Ova kartica je točna
+    net: Ravna papirnata kocka
+    square: "Kvadrat: {color}"
+    blocks:
+      red: Crvena
+      orange: Narančasta
+      yellow: Žuta
+      green: Zelena
+      blue: Plava
+      purple: Ljubičasta
+  sneaky-shades:
+    intro: Pronađi skrivene nijanse i vidi kako boje varaju oči.
+    pick: Odaberi trik
+    mix: Svi trikovi
+    mixTip: Svaki krug novi trik s bojama.
+    kinds:
+      spot: Koja je drukčija?
+      vanish: Neka nestane
+      twins: Blizanci ili trik?
+      lamp: Trik sa svjetiljkama
+      craft: Čarobni okviri
+    tips:
+      spot: Dodirni onu koja je malo drukčija.
+      vanish: Pomiči dok se oblik ne stopi s pozadinom.
+      twins: Jesu li dva kvadratića u sredini iste boje?
+      lamp: Koja pločica ima istu boju kao ona na suncu?
+      craft: Oboji okvire tako da blizanci izgledaju drukčije.
+    age: Dob
+    ages: Dob {band}
+    ageHelp: Za odrasle, odaberite dob da igra počne na pravoj razini.
+    level: Razina {level}
+    rounds: Krug {done} od {total}
+    same: Isti
+    different: Drukčiji
+    dragHint: Povuci jedan kvadratić na drugi!
+    join: Spoji ih
+    twinsSame: Blizanci! Oči su se dale prevariti.
+    twinsDifferent: Stvarno su drukčiji. Dobro gledaš!
+    twinsRight: Trik je otkriven!
+    found: Pronađeno!
+    lookAgain: Pogledaj opet, skriva se!
+    vanished: Nestalo je!
+    keepSliding: Pomiči još, još malo viri.
+    lighter: Svjetlije
+    darker: Tamnije
+    duller: Blaže
+    brighter: Jarče
+    otherWay: Druga boja
+    lampRight: Svjetla! Potpuno ista boja.
+    lampTricked: Svjetiljke su napravile trik! Ovo je prava boja.
+    craftDone: Ista siva, a izgleda drukčije!
+    craftMore: Neka okviri budu još drukčiji.
+    leftFrame: Lijevi okvir
+    rightFrame: Desni okvir
+    magic: Snaga trika
+    hint: Pomoć
+    next: Dalje
+    skip: Novi
+    tile: Pločica {number}
+    shape: Skriveni oblik
+    sunLamp: Svjetiljka zalaska
+    moonLamp: Mjesečeva svjetiljka
+    finished: Pronađena je svaka skrivena nijansa!
+    reached: Dosegnuta razina {level}!
+    playAgain: Igraj opet
+    allTricks: Svi trikovi
+  color-market:
+    intro: Napuni košaru bojama s popisa.
+    list: Popis za kupnju
+    find: Pronađi nešto što je {color}.
+    between: Između boja {one} i {two}
+    shelf: Polica na tržnici
+    item: Stvar {number}
+    basket: Košara
+    round: Popis {done} od {total}
+    level: Razina {level}
+    age: "Dob: {band}. Odrasla osoba može dodirom promijeniti."
+    hint: Pomoć
+    won: Košara je puna boja!
+    tapColor: Dodirni boju i vidi kako se zove
+    again: Kupuj ponovno
+    colors:
+      red: crveno
+      blue: plavo
+      yellow: žuto
+      green: zeleno
+      orange: narančasto
+      purple: ljubičasto
+      pink: ružičasto
+      brown: smeđe
+      lightBlue: svijetloplavo
+      darkBlue: tamnoplavo
+      lightGreen: svijetlozeleno
+      darkGreen: tamnozeleno
+      lightPurple: svijetloljubičasto
+      darkPurple: tamnoljubičasto
+      lightPink: svijetloružičasto
+      darkPink: tamnoružičasto
+      turquoise: tirkizno
+      lime: žutozeleno
+      amber: jantarno
+      magenta: magenta
+      violet: modroljubičasto
+      crimson: grimizno
+      vermilion: cinober
+      coral: koraljno
+      marigold: zlatnožuto
+      ochre: oker
+      terracotta: terakota
+      emerald: smaragdno
+      teal: petrolejsko
+      indigo: indigo
+      lavender: boja lavande
+      slate: sivoplavo
+      olive: maslinasto
+      plum: boja šljive
+      mint: boja mente
+  mood-stage:
+    intro: Oboji i osvijetli pozornicu da odgovara licu.
+    pickScene: Odaberi pozornicu
+    scenes:
+      harbor: Svjetionik
+      mountain: Brdo zvijezda
+      rooftops: Krovovi
+      deepSea: Duboko more
+    moods:
+      happy: Veselo
+      sleepy: Pospano
+      spooky: Sablasno
+      calm: Mirno
+      party: Zabava
+      stormy: Olujno
+    layers:
+      sky: Nebo
+      world: Zemlja
+      far: Brda
+      ground: Tlo
+      glow: Svjetla
+    colors: Boje
+    time: Sunce i mjesec
+    day: Dan
+    night: Noć
+    newMood: Novo lice
+    hearFace: Poslušaj lice
+    harmony: Prijatelji boja
+    harmonies:
+      free: Bilo koje boje
+      mono: Jedna obitelj
+      analogous: Susjedi
+      complementary: Suprotnosti
+      triadic: Tri prijatelja
+    depth: Daleko izgleda blijedo
+    script: Priča u bojama
+    snap: Dodaj u priču
+    play: Pokreni priču
+    stop: Stani
+    panel: Prizor {number}
+    match: Pogođeno raspoloženje
+    stage: Pozornica
+    allScenes: Sve pozornice
+    again: Nova predstava
+    keep: Nastavi bojiti
+    unlocked: Novi alati za pozornicu!
+    age: Dob
+    ages: Dob {band}
+    ageHelp: Za odrasle, odaberite dob da se pokažu pravi alati.
+    music: Glazba pozornice
+  rainbow-road:
+    intro: Baci kocku, broji skokove i utrkuj se do dvorca!
+    together: "Igrajte zajedno: naglas izgovarajte svaki broj dok bojica skakuće."
+    pickTitle: Tko se utrkuje?
+    modeDuo: Dva igrača
+    modeDuoHint: Dijete i odrasla osoba ili prijatelj. Nakon svakog poteza dodajte tablet.
+    modeKnight: Ja i Vitez
+    modeKnightHint: Utrkuj se s dragim Vitezom iz dvorca.
+    age: "Dob {band}"
+    ageLabel: "Dob {band}. Odrasli mogu dodirnuti za promjenu."
+    level: "Razina {level}"
+    player1: Bojica 1
+    player2: Bojica 2
+    you: Ti
+    knight: Vitez
+    yourTurn: Tvoj red!
+    playerTurn: "{player}, na redu!"
+    knightTurn: Vitez je na redu
+    passTablet: "Tablet ide dalje: {player}."
+    spin: Zavrti
+    roll: Baci
+    spinPrompt: Dodirni kotač!
+    rollPrompt: Dodirni kocku!
+    rolled:
+      one: "{count}! Skoči {count} polje."
+      few: "{count}! Skoči {count} polja."
+      other: "{count}! Skoči {count} polja."
+    rolledTwo: "{first} i {second} je {sum}. Skoči {sum}!"
+    tapNext: Dodirni sljedeće polje
+    tapNextOrJump: Skači polje po polje ili dodirni gdje ćeš stati
+    hopsLeft:
+      one: "Još {count} skok"
+      few: "Još {count} skoka"
+      other: "Još {count} skokova"
+    square: "Polje {number}"
+    castle: Dvorac
+    wonYou: Dvorac je tvoj!
+    wonPlayer: "{player} je u dvorcu!"
+    wonKnight: Vitez je prvi u dvorcu!
+    praise:
+      one: "{count} skok i brojanje sve do {top}!"
+      few: "{count} skoka i brojanje sve do {top}!"
+      other: "{count} skokova i brojanje sve do {top}!"
+    levelUp: Sljedeći put duža staza!
+    playAgain: Igraj opet
+    newPlayers: Promijeni igrače
+    awayTitle: Izvan ekrana
+    away1: Napravi 10 velikih skokova po sobi i naglas broji svaki.
+    away2: Sljedeći put na stepenicama naglas broji svaku stepenicu.
+    away3: Poredaj 5 igračaka i prebroji ih, pa bojicom projuri pokraj njih.
+    speakAgain: Ponovi
+    spinner: Kotač. Dodirni da se zavrti.
+    dice: Kocka. Dodirni za bacanje.
+  paint-drops:
+    intro: Koliko kapi? Prebroji ih i popuni okvir!
+    together: "Igrajte zajedno: naglas brojite svaku kap i pokažite je prstom."
+    play: Idemo slikati!
+    age: "Dob {band}"
+    ageLabel: "Dob {band}. Odrasli mogu dodirnuti za promjenu."
+    level: "Razina {level}"
+    round: "Staklenka {done} od {total}"
+    colors:
+      red: crvena
+      yellow: žuta
+      blue: plava
+    fill:
+      one: "Kapni {count} kap u okvir. Boja: {color}."
+      few: "Kapni {count} kapi u okvir. Boja: {color}."
+      other: "Kapni {count} kapi u okvir. Boja: {color}."
+    partner: "{have} kapi ({color}). Dodaj kapi ({other}) da bude {whole}!"
+    snapshot: Pogledaj brzo! Koliko kapi?
+    snapshotChoose: Koliko je kapi bilo?
+    compareMore: Koja mrlja ima više kapi?
+    compareFewer: Koja mrlja ima manje kapi?
+    add: "{first} kapi ({color}) i {second} kapi ({other}). Koliko ih je ukupno?"
+    takeAway: "{start} kapi. Spužva upije {remove}. Koliko je ostalo?"
+    pipette: "Dodaj kap. Boja: {color}"
+    takeBack: Vrati jednu
+    check: Gotovo!
+    few: "To je {have}. Treba {need}. Dodaj još!"
+    many: "To je {have}. Treba {need}. Vrati neke!"
+    countTogether: Prebrojimo zajedno.
+    peek: Pogledaj opet
+    goodFill:
+      one: "{count} kap u okviru!"
+      few: "{count} kapi u okviru!"
+      other: "{count} kapi u okviru!"
+    goodPartner: "{have} i {added} je {whole}!"
+    goodSnapshot:
+      one: "Da, {count} kap! Na prvi pogled."
+      few: "Da, {count} kapi! Na prvi pogled."
+      other: "Da, {count} kapi! Na prvi pogled."
+    goodMore: "{big} je više od {small}!"
+    goodFewer: "{small} je manje od {big}!"
+    goodAdd: "{first} i {second} je {sum}!"
+    goodTakeAway: "{start} manje {remove} je {left}!"
+    finished: Pet staklenki boje!
+    praise:
+      one: "Danas: {count} prebrojena kap."
+      few: "Danas: {count} prebrojene kapi."
+      other: "Danas: {count} prebrojenih kapi."
+    levelUp: Sljedeći put veći brojevi!
+    playAgain: Igraj opet
+    awayTitle: Izvan ekrana
+    away1: Prebroji 5 crvenih stvari u sobi.
+    away2: Stavi 3 žlice na stol. Vidiš li 3 bez brojanja?
+    away3: Pljesni 10 puta, pa skoči 10 puta.
+    speakAgain: Ponovi
+    frame:
+      one: "Okvir od deset: {count} kap"
+      few: "Okvir od deset: {count} kapi"
+      other: "Okvir od deset: {count} kapi"
+    splat:
+      one: "Mrlja: {count} kap"
+      few: "Mrlja: {count} kapi"
+      other: "Mrlja: {count} kapi"
+    covered: Mrlja se skriva.
+    choose:
+      one: "{count} kap"
+      few: "{count} kapi"
+      other: "{count} kapi"
+  shape-mosaic:
+    intro: Složi oblike u prozor!
+    play: Slažemo!
+    age: "Dob {band}"
+    ageLabel: "Dob {band}. Odrasla osoba može dodirom promijeniti."
+    level: "Razina {level}"
+    board: Prozor od stakla u boji. Povuci staklene oblike u prozor.
+    tray: Stakleni oblici
+    piece: "{shape}, dodirni za okretanje, povuci za pomicanje"
+    placedPiece: "{shape} u prozoru"
+    shapes:
+      hexagon: šesterokut
+      trapezoid: trapez
+      rhombus: romb
+      triangle: trokut
+      square: kvadrat
+      tanLarge: veliki trokut
+      tanMedium: srednji trokut
+      tanSmall: mali trokut
+      tanSquare: kvadrat
+      tanParallelogram: kosi oblik
+    designs:
+      sun: sunce
+      boat: brod
+      house: kuća
+      tree: drvo
+      rocket: raketa
+      castle: dvorac
+      cat: mačka
+      fish: riba
+      flower: cvijet
+      square: kvadrat
+      kite: zmaj
+      mountain: planina
+      sailboat: jedrilica
+    sayMatch: "Složimo: {design}! Povuci svaki oblik na mjesto s istim oblikom."
+    sayTurn: "Složimo: {design}! Dodirni oblik da ga okreneš, a onda ga povuci u prozor."
+    saySilhouette: "Ispuni cijeli lik ({design}) oblicima. Možeš li sa samo {count}?"
+    sayTangram: "Ispuni lik ({design}) sa svih sedam dijelova. Dodirni dio da ga okreneš."
+    sayFree: Složi svoj prozor! Povuci oblike bilo kamo i spoji ih.
+    turnMe: Dodirni ga da ga okreneš!
+    turn: Okreni
+    flip: Preokreni
+    hint: Pomoć
+    speak: Ponovi
+    makeOwn: Složi svoj
+    puzzles: Zagonetke
+    clear: Očisti
+    save: Spremi
+    progress: "{count} od {total} oblika"
+    used:
+      one: "{count} oblik"
+      few: "{count} oblika"
+      other: "{count} oblika"
+    goal: "Cilj: {count}"
+    won:
+      one: "Lik ({design}) ispunjen je s {count} oblikom!"
+      few: "Lik ({design}) ispunjen je s {count} oblika!"
+      other: "Lik ({design}) ispunjen je s {count} oblika!"
+    fewest: Upotrijebljeno je najmanje oblika!
+    recolor: Dodirni staklo da mu promijeniš boju.
+    levelUp: Sljedeći prozori su zahtjevniji!
+    next: Sljedeći prozor
+    freeTitle: Tvoj prozor od stakla u boji
+    together: "Igrajte zajedno: pitajte „Koji oblik ovdje pristaje? Što ako ga okreneš?”"
+  copy-cat-mosaic:
+    intro: Pogledaj pažljivo i prepiši uzorak!
+    play: Kopiramo!
+    age: "Dob {band}"
+    ageLabel: "Dob {band}. Odrasla osoba može dodirom promijeniti."
+    level: "Razina {level}"
+    model: Uzorak za kopiranje
+    yours: Tvoja mreža
+    tile: "Red {row}, pločica {column}: {color}"
+    blank: prazno
+    colors:
+      red: crvena
+      blue: plava
+      yellow: žuta
+      green: zelena
+      purple: ljubičasta
+    paint: "Boja: {color}"
+    palette: Boje
+    sayCopy: Prepiši uzorak! Odaberi boju, a onda dodiruj pločice.
+    sayMirror: Ovo je ogledalo! Oboji uzorak kako izgleda u ogledalu.
+    sayTurn: Okreni ga! Oboji uzorak okrenut za četvrtinu kruga, kamo pokazuje strelica.
+    sayLook: Pogledaj pažljivo i zapamti uzorak. Uskoro će se sakriti!
+    sayMemory: Sad ga oboji napamet. Dodirni oko da proviriš.
+    sayWobbly: Pogledaj opet pločice koje se klimaju.
+    sayTogether: "Prvo odrasla osoba: oboji uzorak u ljubičastoj mreži. Onda predaj tablet!"
+    sayCopyTogether: Sad ti! Prepiši uzorak.
+    twist:
+      copy: Prepiši
+      mirror: Zrcali
+      turn: Okreni
+      memory: Zapamti
+    peek: Proviri
+    hint: Pomoć
+    speak: Ponovi
+    together: Zajedno
+    solo: Samo ja
+    passIt: Predaj dalje!
+    check: Provjeri
+    won:
+      one: "Prepisana je {count} pločica!"
+      few: "Prepisane su sve {count} pločice!"
+      other: "Prepisano je svih {count} pločica!"
+    wonMirror: "Zrcaljeno je svih {count} pločica!"
+    wonTurn: "Okrenuto je svih {count} pločica!"
+    wonMemory: "Zapamćeno je svih {count} pločica!"
+    levelUp: Sljedeći uzorci su veći!
+    next: Sljedeći uzorak
+    round: "Uzorak {done} od {total}"
+    sessionDone: "Prepisano je uzoraka: {count}!"
+    tip: "Igrajte zajedno: izmjenjujte se. Jedan oboji uzorak, drugi ga prepiše."
+  squiggle-together:
+    intro: Jedan nacrta škrabotinu, drugi od nje napravi sliku!
+    age: "Dob {band}"
+    ageLabel: "Dob {band}. Odrasla osoba može dodirom promijeniti dob."
+    together: Igrajmo zajedno
+    togetherHint: Izmjenjujte se s odraslom osobom ili prijateljem.
+    solo: Dvorac crta škrabotinu
+    soloHint: Dvorac nacrta škrabotinu za tebe.
+    modesLabel: Kako se želiš igrati?
+    tip: "Igrajte zajedno: brzo nacrtajte škrabotinu i pitajte što bi to moglo biti. Svaki krug zamijenite uloge."
+    tipLittle: "Igrajte zajedno: odrasla osoba crta škrabotinu, a dijete od nje napravi nešto i da tome ime."
+    tipBig: "Igrajte zajedno: probajte izazov s tri stvari ili neka se dvoje djece igra samo."
+    star: Zvjezdica
+    heart: Srce
+    turnOf: "Na redu: {player}"
+    squiggleHint: Nacrtaj jednu brzu škrabotinu!
+    squiggleSay: "{player}, nacrtaj jednu brzu škrabotinu. Onda je dodaj dalje!"
+    pass: Dodaj dalje
+    passTitle: Dodaj dalje!
+    passBody: "Na redu: {player}!"
+    passSay: "Dodaj dalje! Na redu: {player}. Što bi mogla biti ova škrabotina?"
+    ready: Spremno!
+    pictureHint: Što bi to moglo biti?
+    pictureSay: Što bi to moglo biti? Pretvori škrabotinu u sliku!
+    soloSay: Dvorac ti je nacrtao škrabotinu. Što bi to moglo biti? Pretvori je u sliku!
+    newSquiggle: Nova škrabotina
+    challenge: "Dodaj: {things}"
+    things:
+      eyes: oči
+      hat: šešir
+      sun: sunce
+      wheels: kotače
+      wings: krila
+      flowers: cvijeće
+      tail: rep
+      house: kuću
+      friend: prijatelja
+    talkTitle: Razgovarajmo o tome!
+    prompts:
+      what: Što je to?
+      doing: Što to radi?
+      story: Ispričaj priču o tome!
+      name: Kako se zove?
+      where: Gdje živi?
+      feel: Kako se osjeća?
+    caption: Naslov slike
+    captionPlaceholder: Odrasla osoba može upisati naslov
+    keep: Spremi u galeriju
+    speak: Ponovi
+    finishedTitle: Od škrabotine je nastala slika!
+    finishedBody: Slika je u Mojoj galeriji, uz druge škrabotine.
+    swap: Zamijenite uloge
+    another: Nova škrabotina
+    modes: Promijeni igru
+    board: Papir za škrabotine
+    startOverBody: Škrabotina i crtež na njoj bit će obrisani.
+  story-strips:
+    intro: Što se dogodilo prvo? Složi priču po redu!
+    age: "Dob {band}"
+    ageLabel: "Dob {band}. Odrasla osoba može dodirom promijeniti dob."
+    level: "Razina {level}"
+    play: Sljedeća priča
+    pickTitle: Ili odaberi priču
+    panels:
+      one: "{count} sličica"
+      few: "{count} sličice"
+      other: "{count} sličica"
+    tip: "Igrajte zajedno: pitajte što se događa prvo, zatim i na kraju. Onda neka dijete ispriča priču."
+    orderHint: Što se događa prvo?
+    orderSay: Koja sličica ide prva? Složi priču po redu!
+    slot: "Mjesto {number}"
+    blankSlot: "Mjesto {number}: ovu sličicu crtaš ti"
+    tray: Sličice priče
+    strip: Priča u sličicama
+    hint: Pokaži mi
+    speak: Ponovi
+    drawNext: Što se događa poslije?
+    drawMiddle: Što se ovdje dogodilo?
+    drawNextSay: Što se događa poslije? Nacrtaj!
+    drawMiddleSay: Jedna sličica nedostaje. Što se ovdje dogodilo? Nacrtaj!
+    readToMe: Pročitaj mi
+    iTellIt: Pričam ja
+    tellYourself: Što se događa na ovoj sličici? Ispričaj!
+    yourEnding: A onda… što se događa na tvojoj sličici? Ispričaj!
+    next: Sljedeća sličica
+    previous: Prethodna sličica
+    finish: Kraj
+    picture: "Sličica {number} od {total}"
+    finishedTitle:
+      one: "Složena je {count} sličica po redu i nacrtana još jedna!"
+      few: "Složene su {count} sličice po redu i nacrtana još jedna!"
+      other: "Složeno je {count} sličica po redu i nacrtana još jedna!"
+    finishedBody: Tvoja priča u sličicama je u Mojoj galeriji.
+    levelUp: Sljedeće priče su duže!
+    nextStory: Sljedeća priča
+    board: Papir za tvoju sličicu
+    startOverBody: Tvoj crtež bit će obrisan.
+    stories:
+      snowman:
+        name: Snjegović
+        p1: Mia kotrlja malu grudu snijega.
+        p2: Grude su sve veće. Mia ih slaže jednu na drugu.
+        p3: Šešir, nos od mrkve… snjegović!
+      paint-spill:
+        name: Kantica boje
+        p1: Leo nosi kanticu plave boje.
+        p2: Ups! Leo se spotakne o loptu.
+        p3: Pljus! Plava boja je po cijelom podu.
+      ice-cream:
+        name: Sladoled
+        p1: Ana ima ružičasti sladoled.
+        p2: Sunce jako grije. Sladoled počinje kapati.
+        p3: Joj! Sladoled pada na pod.
+      rain-puddle:
+        name: Lokva
+        p1: Pada kiša. Sam drži kišobran.
+        p2: Kiša stane i ostavi veliku lokvu.
+        p3: Pljus! Sam skače u lokvu.
+      seed:
+        name: Malena sjemenka
+        p1: Nina sadi sjemenku.
+        p2: Kiša je zalije. Izraste klica.
+        p3: Klica raste i dobije pupoljak.
+        p4: Cvijet se otvori, a pčela dolazi u posjet.
+      cake:
+        name: Rođendanska torta
+        p1: Prvo u zdjeli miješamo jaja i brašno.
+        p2: Torta se peče u vrućoj pećnici.
+        p3: Svjećice na vrhu. Sretan rođendan!
+        p4: Vrijeme je za komadić torte. Njam!
+      balloon:
+        name: Crveni balon
+        p1: Tom ima crveni balon i veseli se.
+        p2: Fiju! Vjetar odnese balon.
+        p3: Balon leti visoko. Tomu je tužno.
+        p4: Prijatelj dijeli plavi balon. Sad se oboje vesele.
+      block-tower:
+        name: Visoki toranj
+        p1: Zara gradi toranj od kocaka.
+        p2: Sve više i više. Klima se!
+        p3: Bum! Toranj padne. Zari je tužno.
+        p4: Zara pokuša opet i sagradi čvrsti, široki toranj. Ponosi se!
+      kite:
+        name: Zmaj od papira
+        p1: Max ima zmaja, ali nema vjetra.
+        p2: Vjetar zapuše. Max trči!
+        p3: Zmaj leti visoko.
+        p4: Joj, zmaj zapne u krošnji.
+        p5: Prijatelj pomogne i zmaj opet leti.
+      sandcastle:
+        name: Dvorac od pijeska
+        p1: Lena ide na plažu s kanticom.
+        p2: Lena gradi dvorac od pijeska sa zastavicom.
+        p3: Pazi! Dolazi veliki val.
+        p4: Val odnese dvorac. Leni je tužno.
+        p5: Lena gradi novi dvorac daleko od vode. Ponosi se!
+  treasure-map:
+    play: Traži blago
+    hide: Sakrij blago za odraslu osobu
+    together: "Igrajte se zajedno: pitajte „Što je pokraj stabla? Što je iza živice?”"
+    age: "Dob {band}"
+    ageLabel: "Dob {band}. Odrasla osoba može dodirnuti i promijeniti."
+    level: "Razina {level}"
+    garden: Dvorski vrt odozgo. Dodirni neko mjesto.
+    map: Karta s blagom
+    key: Legenda karte
+    cell: "Red {row}, mjesto {col}"
+    gate: Vrata
+    turned: Karta je okrenuta
+    speak: Ponovi
+    hint: Pomoć
+    newMap: Nova karta
+    found:
+      one: "Pronađeno {count} blago"
+      few: "Pronađena {count} blaga"
+      other: "Pronađeno {count} blaga"
+    askFind: Pogledaj kartu. Pronađi X, a onda dodirni to mjesto u vrtu.
+    askPath: Prati točkasti put od vrata. Dodirni svaki korak.
+    askTurned: Karta je okrenuta. Najprije pronađi vrata na karti!
+    clue: "Blago je {where}."
+    notHere: Nije ovdje. Pogledaj kartu ponovno.
+    stepAgain: Pronađi sljedeću točku na putu po karti.
+    foundIt: "Blago je pronađeno! Bilo je {where}."
+    walked: "Put je praćen sve do blaga!"
+    askHide: Dodirni vrt i sakrij blago.
+    askMark: Sada dodirni kartu ondje gdje je blago skriveno.
+    markAgain: Pogledaj vrt. Gdje je blago? Pronađi to mjesto na karti.
+    marked: Karta odgovara vrtu!
+    pass: Daj tablet odrasloj osobi. Bez virenja!
+    passGrownUp: Vrati tablet djetetu. Bez virenja!
+    readyGrownUp: Ja sam odrasla osoba
+    readyChild: Krećemo!
+    askSeekGrownUp: "Odrasla osobo: pročitaj kartu i pronađi blago!"
+    askSeekChild: Pročitaj kartu i pronađi gdje je odrasla osoba sakrila blago!
+    swap: Sada skriva odrasla osoba
+    again: Sakrij ponovno
+    findGame: Igra s kartom
+    won:
+      one: "Pronađeno je {count} blago!"
+      few: "Pronađena su {count} blaga!"
+      other: "Pronađeno je {count} blaga!"
+    wonPath: Karta je pročitana kao prava istraživačka karta.
+    levelUp: Karte postaju zahtjevnije!
+    next: Još karata
+    where:
+      on: "na {at}"
+      under: "ispod {of}"
+      next: "pokraj {of}"
+      behind: "iza {of}"
+      left: "lijevo od {of}"
+      right: "desno od {of}"
+    things:
+      tree:
+        name: stablo
+        of: stabla
+        at: stablu
+      bench:
+        name: klupa
+        of: klupe
+        at: klupi
+      rock:
+        name: kamen
+        of: kamena
+        at: kamenu
+      tower:
+        name: toranj
+        of: tornja
+        at: tornju
+      flowers:
+        name: cvijeće
+        of: cvijeća
+        at: cvijeću
+      fountain:
+        name: fontana
+        of: fontane
+        at: fontani
+      pond:
+        name: jezerce
+        of: jezerca
+        at: jezercu
+      well:
+        name: bunar
+        of: bunara
+        at: bunaru
+      hedge:
+        name: živica
+        of: živice
+        at: živici
+  shadow-puppets:
+    play: Izazovi sa sjenama
+    show: Predstava lutaka
+    together: "Igrajte se zajedno: pitajte „Kamo će otići sjena ako pomaknemo svjetiljku?”"
+    age: "Dob {band}"
+    ageLabel: "Dob {band}. Odrasla osoba može dodirnuti i promijeniti."
+    level: "Razina {level}"
+    stage: Pozornica za lutke. Povuci svjetiljku ili lutku.
+    lamp: Svjetiljka
+    speak: Ponovi
+    hint: Pomoć
+    skip: Novi izazov
+    puppet: Lutka
+    lamps: Svjetiljke
+    addLamp: "Svjetiljka: {color}"
+    challenges:
+      one: "Riješen {count} izazov"
+      few: "Riješena {count} izazova"
+      other: "Riješeno {count} izazova"
+    askGiant: Napravi divovsku sjenu! Neka dosegne zvijezde.
+    askTiny: Napravi malenu sjenu! Spusti je ispod točkaste crte.
+    askSide: Svjetiljka će otići na mjesto koje svijetli. Kamo će otići sjena?
+    askSize: Lutka će otići na mjesto koje svijetli. Hoće li sjena biti veća ili manja?
+    askMatch: Pomakni svjetiljku tako da sjena stane u točkasti oblik.
+    askMatchAll: Pomakni svjetiljku i lutku tako da sjena stane u točkasti oblik.
+    askColor: "Koje je boje sjena s upitnikom?"
+    hintGiant: Primakni lutku svjetiljci. Blizu svjetla sjena raste!
+    hintTiny: Odmakni lutku do zida. Daleko od svjetla sjena se smanjuje.
+    hintMatch: Probaj mjesto koje svijetli.
+    left: Lijevo
+    right: Desno
+    bigger: Veća
+    smaller: Manja
+    giantDone: Divovska sjena! Lutka je blizu svjetiljke pa je sjena narasla.
+    tinyDone: Malena sjena! Lutka je daleko od svjetiljke pa se sjena smanjila.
+    sideLeft: Svjetiljka je otišla desno pa je sjena otišla lijevo.
+    sideRight: Svjetiljka je otišla lijevo pa je sjena otišla desno.
+    sizeBigger: Bliže svjetiljci sjena je postala veća.
+    sizeSmaller: Dalje od svjetiljke sjena je postala manja.
+    matched: Sjena stane u oblik!
+    colorWhy: "Ondje je zaklonjeno svjetlo ove boje: {blocked}. Zato svijetli samo: {rest}."
+    colorDark: "Ondje je zaklonjeno sve svjetlo pa je tamno."
+    showAsk: Predstava lutaka! Povuci svjetiljku i lutku. Probaj svjetiljke u boji.
+    won:
+      one: "Riješen je {count} izazov sa sjenama!"
+      few: "Riješena su {count} izazova sa sjenama!"
+      other: "Riješeno je {count} izazova sa sjenama!"
+    wonWhy: Svjetlo putuje ravno. Kad ga lutka zakloni, nastane sjena.
+    levelUp: Izazovi postaju zahtjevniji!
+    next: Još izazova
+    colors:
+      red: crvena
+      green: zelena
+      blue: plava
+      yellow: žuta
+      sky: svijetloplava
+      pink: ružičasta
+      white: bijela
+      dark: tamna
+    puppets:
+      bunny: Zeko
+      cat: Mačka
+      bird: Ptica
+      dino: Dino
+  beat-painter:
+    intro: Lupkaj u ritmu i slikaj glazbom!
+    board: Papir za slikanje. Lupkaj u ritmu.
+    start: Pokreni glazbu
+    ages: "Dob {band}"
+    agePick: Odaberi dob
+    together: "Igrajte zajedno: plješćite ritam s djetetom, pa se izmjenjujte u lupkanju."
+    listen: Slušaj… pa lupkaj uz bum!
+    tapHint: Lupni po papiru kad točkice zasvijetle!
+    steady: Lupkanje je bilo u ritmu!
+    wobbly: Poslušaj bum, pa lupni.
+    quiet: Lupni bilo gdje po papiru!
+    faster: Ritam je sad brži!
+    slower: Ritam je sad sporiji!
+    speakAgain: Ponovi
+    level: "Ritam {level}"
+    song: "Dio {done} od {total}"
+    praise:
+      one: "Na slici je {count} ritam-cvijet!"
+      few: "Na slici su {count} ritam-cvijeta!"
+      other: "Na slici je {count} ritam-cvjetova!"
+    painted: Slikanje uz glazbu!
+    newPainting: Nova slika
+    anotherSong: Još jedna pjesma
+    startOverBody: Svi ritam-cvjetovi na ovoj slici bit će obrisani.
+    spokenStart: Lupkaj po papiru uz bum, bum, bum!
+  freeze-paint:
+    board: Papir za slikanje.
+    start: Pokreni glazbu
+    ages: "Dob {band}"
+    agePick: Odaberi dob
+    together: "Igrajte zajedno: vi ste glazba! Pjevušite, zastanite i gledajte tko će se zamrznuti."
+    ready: Slikaj dok glazba svira. Kad utihne, zamrzni se!
+    cuePaint: Slikaj!
+    cueSlow: Slikaj polako, kao kornjača.
+    cueBlue: Slikaj samo po plavom!
+    cueFreeze: Zamrzni se!
+    frozen: Mirno kao kip!
+    slipped: Zamrzni se! Ruke mirno.
+    rushed: Polako, polako…
+    strayed: Samo po plavom!
+    speakAgain: Ponovi
+    level: "Razina {level}"
+    round: "Zamrzavanje {done} od {total}"
+    praise:
+      one: "{count} mirno zamrzavanje kad je glazba stala!"
+      few: "{count} mirna zamrzavanja kad je glazba stala!"
+      other: "{count} mirnih zamrzavanja kad je glazba stala!"
+    painted: Slikanje uz glazbu!
+    newPainting: Nova slika
+    playAgain: Igraj ponovno
+    startOverBody: Sve što je naslikano na ovom papiru bit će obrisano.
+  bead-patterns:
+    intro: Što dolazi sljedeće? Pogledaj perlice i dovrši niz.
+    tip: Što dolazi sljedeće? Dodirni perlicu koja pristaje u prazninu.
+    tipMiddle: Jedna praznina je u sredini! Pogledaj perlice s obje strane.
+    pots: Posudice s perlicama
+    string: Niz perlica
+    bead: "Perlica {number}, {color}"
+    gap: "Praznina {number}"
+    pick: "{color} perlica"
+    hint: Savjet
+    again: Igraj opet
+    done: Gotovo
+    level: Razina {level}
+    age: Dob
+    ageBand: Dob {band}
+    pickAge: Početna dob, za odrasle
+    rounds: "{done} od {total} nizova"
+    solved: Uzorak se nastavlja. Prekrasno!
+    oops: Ne ta. Naglas izgovori uzorak i pokušaj opet.
+    levelUp: Nova razina!
+    finished: Kakva ogrlica od uzoraka!
+    colors:
+      red: Crvena
+      yellow: Žuta
+      blue: Plava
+      green: Zelena
+      orange: Narančasta
+      purple: Ljubičasta
+      pink: Ružičasta
+  echo-bells:
+    intro: Poslušaj zvončiće, pa ih odzvoni istim redom.
+    listen: Slušaj zvončiće…
+    yourTurn: Tvoj red! Odzvoni zvončiće istim redom.
+    listenFirst: Sviraj melodiju
+    replay: Poslušaj ponovno
+    bells: Zvončići
+    bell: "{color} zvončić"
+    again: Igraj opet
+    done: Gotovo
+    level: Razina {level}
+    age: Dob
+    ageBand: Dob {band}
+    pickAge: Početna dob, za odrasle
+    rounds: "{done} od {total} melodija"
+    notes: "{done} od {total} tonova"
+    solved: Odsvirao si je točno!
+    oops: Ups! Poslušaj još jednom i pokušaj opet.
+    levelUp: Nova razina! Melodija je duža.
+    finished: Kakav koncert zvončića!
+    colors:
+      red: Crveni
+      orange: Narančasti
+      yellow: Žuti
+      green: Zeleni
+      blue: Plavi
+      purple: Ljubičasti
+  color-sort:
+    intro: Stavi svaku igračku u košaru u koju pripada.
+    tipHue: Koja košara je iste boje? Dodirni je.
+    tipShade: Je li igračka svijetla ili tamna? Dodirni njezinu košaru.
+    tipShades: Svijetla, srednja ili tamna? Dodirni njezinu košaru.
+    toy: Igračka za razvrstavanje
+    baskets: Košare
+    basket: "Košara {name}, igračaka: {count}"
+    again: Igraj opet
+    done: Gotovo
+    level: Razina {level}
+    age: Dob
+    ageBand: Dob {band}
+    pickAge: Početna dob, za odrasle
+    rounds: "{done} od {total} hrpica"
+    left: "Još igračaka: {count}"
+    solved: Sve igračke su u košarama!
+    oops: Ne ta košara. Pogledaj boju još jednom.
+    levelUp: Nova razina!
+    finished: Sve je pospremljeno i razvrstano!
+    names:
+      red: crvena
+      blue: plava
+      yellow: žuta
+      green: zelena
+      orange: narančasta
+      purple: ljubičasta
+      light: svijetla
+      middle: srednja
+      dark: tamna
+  real-colors:
+    crayons: Bojice
+    again: Igraj opet
+    done: Gotovo
+    level: Razina {level}
+    age: Dob
+    ageBand: Dob {band}
+    pickAge: Početna dob, za odrasle
+    rounds: "{done} od {total} stvari"
+    oops: Ne ta bojica. Pogledaj opet i probaj drugu!
+    levelUp: Nova razina!
+    finished: Sve ima svoju pravu boju!
+    things:
+      strawberry:
+        name: Jagoda
+        ask: Koje je boje jagoda?
+        fact: Jagoda je crvena!
+      apple:
+        name: Jabuka
+        ask: Koje je boje ova jabuka?
+        fact: Ova jabuka je crvena!
+      carrot:
+        name: Mrkva
+        ask: Koje je boje mrkva?
+        fact: Mrkva je narančasta!
+      pumpkin:
+        name: Bundeva
+        ask: Koje je boje bundeva?
+        fact: Bundeva je narančasta!
+      banana:
+        name: Banana
+        ask: Koje je boje banana?
+        fact: Banana je žuta!
+      sun:
+        name: Sunce
+        ask: Koje je boje sunce?
+        fact: Sunce je žuto!
+      leaf:
+        name: List
+        ask: Koje je boje list?
+        fact: List je zelen!
+      frog:
+        name: Žaba
+        ask: Koje je boje žaba?
+        fact: Žaba je zelena!
+      raindrop:
+        name: Kišna kap
+        ask: Koje je boje kišna kap?
+        fact: Kišne kapi crtamo plavom bojom!
+      whale:
+        name: Kit
+        ask: Koje je boje kit?
+        fact: Kit je plav!
+      grapes:
+        name: Grožđe
+        ask: Koje je boje ovo grožđe?
+        fact: Ovo grožđe je ljubičasto!
+      eggplant:
+        name: Patlidžan
+        ask: Koje je boje patlidžan?
+        fact: Patlidžan je ljubičast!
+      pig:
+        name: Praščić
+        ask: Koje je boje praščić?
+        fact: Praščić je ružičast!
+      acorn:
+        name: Žir
+        ask: Koje je boje žir?
+        fact: Žir je smeđ!
+  rainbow-maker:
+    intro: Oboji dugu izvana prema unutra. Crvena je prva!
+    rainbow: Duga
+    crayons: Bojice
+    tip: Koja boja dolazi sljedeća? Dodirni njezinu bojicu.
+    tipFirst: Vanjski luk je crven. Počni od njega!
+    again: Igraj opet
+    done: Gotovo
+    level: Razina {level}
+    age: Dob
+    ageBand: Dob {band}
+    pickAge: Početna dob, za odrasle
+    rounds: "{done} od {total} duga"
+    solved: Kakva prekrasna duga!
+    oops: Ne ta. Izgovori boje duge redom i pokušaj opet.
+    levelUp: Nova razina!
+    finished: Duge na sve strane!
+  butterfly-wings:
+    intro: Oboji sivo krilo da izgleda baš kao ono drugo.
+    butterfly: Leptir
+    crayons: Bojice
+    tip: Dodirni bojicu, pa isto mjesto na sivom krilu.
+    pickCrayon: Prvo odaberi bojicu!
+    again: Igraj opet
+    done: Gotovo
+    level: Razina {level}
+    age: Dob
+    ageBand: Dob {band}
+    pickAge: Početna dob, za odrasle
+    rounds: "{done} od {total} leptira"
+    solved: Krila su jednaka. Leptir odlijeće!
+    oops: Pogledaj drugo krilo. Koje je boje tamo?
+    levelUp: Nova razina!
+    finished: Cijeli vrt leptira!
+    areas:
+      upper: Gornje krilo
+      lower: Donje krilo
+      spotTop: Velika točka na gornjem krilu
+      spotBottom: Velika točka na donjem krilu
+      dotTop: Mala točka na gornjem krilu
+      dotEdge: Točka uz rub
+      dotBottom: Mala točka na donjem krilu
+  listen-and-color:
+    intro: Slušaj i oboji sliku baš kako čuješ.
+    ask: Oboji {part} {color} bojom.
+    picture: Slika za bojanje
+    crayons: Bojice
+    pickCrayon: Prvo odaberi bojicu!
+    steps: "{done} od {total}"
+    again: Igraj opet
+    done: Gotovo
+    level: Razina {level}
+    age: Dob
+    ageBand: Dob {band}
+    pickAge: Početna dob, za odrasle
+    rounds: "{done} od {total} slika"
+    solved: Baš dobro slušaš!
+    oopsPart: Ne tamo. Poslušaj ponovno što treba obojiti.
+    oopsColor: Pravo mjesto, ali poslušaj opet koja je boja.
+    levelUp: Nova razina!
+    finished: Sve slike su obojene. Bravo!
+    parts:
+      roof: krov
+      wall: zid
+      door: vrata
+      window: prozor
+      sun: sunce
+      tree: drvo
+      flower: cvijet
+      cloud: oblak
+    colorWords:
+      red: crvenom
+      orange: narančastom
+      yellow: žutom
+      green: zelenom
+      blue: plavom
+      purple: ljubičastom
+      pink: ružičastom
+      brown: smeđom
+  cake-bakery:
+    intro: Ispeci tortu s narudžbe. Složi slojeve, pa prebroji svjećice.
+    order: Narudžba
+    orderLabel: "Narudžba: {layers}, {candles}"
+    yourCake: Tvoja torta
+    flavorsLabel: Slojevi torte
+    tipBottom: Koji je sloj na dnu narudžbe? Počni s njim.
+    tipLayer: Koji sloj dolazi sljedeći? Pogledaj narudžbu.
+    tipCandles: Prebroji svjećice na narudžbi i dodaj isto toliko.
+    tipNumber: Pogledaj broj na narudžbi i dodaj toliko svjećica.
+    addCandle: Dodaj svjećicu
+    removeCandle: Makni svjećicu
+    serve: Posluži
+    candleCount:
+      one: "{count} svjećica"
+      few: "{count} svjećice"
+      other: "{count} svjećica"
+    again: Igraj opet
+    done: Gotovo
+    level: Razina {level}
+    age: Dob
+    ageBand: Dob {band}
+    pickAge: Početna dob, za odrasle
+    rounds: "{done} od {total} torti"
+    solved: Njam! Baš kako je naručeno.
+    oopsLayer: Taj sloj ovdje nije na narudžbi. Pogledaj opet!
+    oopsCandles: Prebroji opet svjećice na narudžbi.
+    oopsNumber: Pogledaj opet broj i prebroji svoje svjećice.
+    levelUp: Nova razina!
+    finished: Slastičarnica je pravi uspjeh!
+    flavors:
+      strawberry: Jagoda
+      chocolate: Čokolada
+      lemon: Limun
+      mint: Metvica
+      blueberry: Borovnica
+      vanilla: Vanilija
+  robot-workshop:
+    intro: Sastavi robota baš kao na nacrtu, oblik po oblik.
+    plan: Nacrt
+    planLabel: "Nacrt robota, dijelovi za {parts}"
+    yourRobot: Tvoj robot
+    parts: Dijelovi robota
+    pickFor: "Dijelovi za {slot}"
+    tip: Koji oblik ide za {slot}? Pogledaj nacrt.
+    placed: Klik! Pristaje {part}.
+    colorShape: "{shape} {color} boje"
+    again: Igraj opet
+    done: Gotovo
+    level: Razina {level}
+    age: Dob
+    ageBand: Dob {band}
+    pickAge: Početna dob, za odrasle
+    rounds: "{done} od {total} robota"
+    solved: Bip bup! Robot radi!
+    oops: Ne taj oblik. Pogledaj opet nacrt.
+    oopsColor: Pogledaj opet oblik i boju na nacrtu.
+    levelUp: Nova razina!
+    finished: Cijela ekipa robota!
+    slots:
+      body: tijelo
+      head: glavu
+      feet: noge
+      topper: antenu
+    shapes:
+      circle: krug
+      square: kvadrat
+      triangle: trokut
+      star: zvijezda
+      heart: srce
+      diamond: romb
+    colorNames:
+      red: crvene
+      orange: narančaste
+      yellow: žute
+      green: zelene
+      blue: plave
+      purple: ljubičaste
+      pink: ružičaste
+      brown: smeđe
+  snowman-stack:
+    intro: Složi snježne kugle od najveće do najmanje.
+    snowman: Snjegović
+    balls: Snježne kugle
+    ball: "Snježna kugla, veličina {size}"
+    scarves: Boje šala
+    tipFirst: Koja je kugla najveća? Ona ide na dno.
+    tipNext: Sad pronađi najveću od preostalih.
+    tipLast: Ostala je samo najmanja. Stavi je na vrh!
+    tipScarf: Divno! Sad odaberi šal za snjegovića.
+    again: Igraj opet
+    done: Gotovo
+    level: Razina {level}
+    age: Dob
+    ageBand: Dob {band}
+    pickAge: Početna dob, za odrasle
+    rounds: "{done} od {total} snjegovića"
+    solved: Bok, snjegoviću!
+    oops: Ima i veća. Pogledaj opet!
+    levelUp: Nova razina!
+    finished: Cijela obitelj snjegovića!
+  fish-pond:
+    ask: Ulovi {fish}!
+    and: " i "
+    anyFish:
+      one: "{count} ribu"
+      few: "{count} ribe"
+      other: "{count} riba"
+    colorFish:
+      one: "{count} ribu {color} boje"
+      few: "{count} ribe {color} boje"
+      other: "{count} riba {color} boje"
+    wantLabel: "{want}, ulovljeno: {got}"
+    pond: Jezerce
+    fish: "Riba {color} boje"
+    again: Igraj opet
+    done: Gotovo
+    level: Razina {level}
+    age: Dob
+    ageBand: Dob {band}
+    pickAge: Početna dob, za odrasle
+    rounds: "{done} od {total} ulova"
+    solved: Kakav ulov!
+    oops: Ne ta riba. Pogledaj opet karticu.
+    levelUp: Nova razina!
+    finished: Kanta je puna riba!
+    colorNames:
+      red: crvene
+      orange: narančaste
+      yellow: žute
+      green: zelene
+      blue: plave
+      purple: ljubičaste
+      pink: ružičaste
+      brown: smeđe
+  odd-one-out:
+    intro: Jedan od ovih ne pripada ostalima. Možeš li ga pronaći?
+    tip: Koji je drukčiji? Dodirni ga.
+    row: Oblici
+    item: "{shape} {color} boje, {size}"
+    again: Igraj opet
+    done: Gotovo
+    level: Razina {level}
+    age: Dob
+    ageBand: Dob {band}
+    pickAge: Početna dob, za odrasle
+    rounds: "{done} od {total} zagonetki"
+    oops: Taj pripada ostalima. Traži drugu boju, oblik ili veličinu.
+    levelUp: Nova razina!
+    finished: Svi uljezi su pronađeni!
+    why:
+      color: Da! Drukčije je boje.
+      shape: Da! Drukčijeg je oblika.
+      size: Da! Drukčije je veličine.
+    sizes:
+      big: veliki oblik
+      small: mali oblik
+    shapes:
+      circle: Krug
+      square: Kvadrat
+      triangle: Trokut
+      star: Zvijezda
+      heart: Srce
+      diamond: Romb
+    colorNames:
+      red: crvene
+      orange: narančaste
+      yellow: žute
+      green: zelene
+      blue: plave
+      purple: ljubičaste
+      pink: ružičaste
+      brown: smeđe
+  line-pictures:
+    intro: Prati svaki točkasti put prstom i gledaj kako nastaje slika.
+    board: Ploča za crtanje
+    trace: "Nacrtaj crtu: {thing}"
+    lines: "{done} od {total} crta"
+    again: Igraj opet
+    done: Gotovo
+    level: Razina {level}
+    age: Dob
+    ageBand: Dob {band}
+    pickAge: Početna dob, za odrasle
+    rounds: "{done} od {total} slika"
+    solved: Kakva slika! Sve je nacrtano.
+    oops: Počni od zelene točke ili tamo gdje je crta stala.
+    levelUp: Nova razina!
+    finished: Prava umjetnost od crta!
+    tips:
+      ground: Nacrtaj ravnu crtu za tlo. Počni od zelene točke!
+      rainbow: Nacrtaj veliki luk za dugu.
+      sea: "Nacrtaj valove za more: gore-dolje, gore-dolje."
+      mountains: Nacrtaj šiljasti cik-cak za planine.
+      hills: Nacrtaj blage obline za brežuljke.
+      wind: Nacrtaj petlje za kovitlavi vjetar.
+      sun: Nacrtaj spiralu za sunce, ukrug i ukrug.
+    things:
+      ground: tlo
+      rainbow: duga
+      sea: more
+      mountains: planine
+      hills: brežuljci
+      wind: vjetar
+      sun: sunce

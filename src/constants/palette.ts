@@ -1,10 +1,17 @@
-import type { Finish, Ink } from "../domain/coloring.ts"
+import type { Finish, HexColor, Ink } from "../domain/coloring.ts"
+import type { UiStrings } from "../generated/locales.ts"
+
+export type CrayonId = keyof UiStrings["crayons"]
+
+type SizeId = keyof UiStrings["sizes"]
 
 export interface Crayon {
   readonly ink: Exclude<Ink, "eraser">
-  readonly id: string
+  readonly id: CrayonId
   readonly neon?: boolean
 }
+
+export const NeonYellow = "#f5ff00"
 
 export const Crayons: ReadonlyArray<Crayon> = [
   { ink: "#E53935", id: "red" },
@@ -33,7 +40,7 @@ export const Crayons: ReadonlyArray<Crayon> = [
   { ink: "#263238", id: "black" },
   { ink: "#ff2fb9", id: "neon-pink", neon: true },
   { ink: "#ff6b00", id: "neon-orange", neon: true },
-  { ink: "#f5ff00", id: "neon-yellow", neon: true },
+  { ink: NeonYellow, id: "neon-yellow", neon: true },
   { ink: "#39ff14", id: "neon-green", neon: true },
   { ink: "#00e5ff", id: "neon-blue", neon: true },
   { ink: "#bc13fe", id: "neon-purple", neon: true }
@@ -41,7 +48,7 @@ export const Crayons: ReadonlyArray<Crayon> = [
 
 export interface SizeOption {
   readonly px: number
-  readonly id: string
+  readonly id: SizeId
   readonly dot: number
 }
 
@@ -72,7 +79,7 @@ export const Finishes: ReadonlyArray<Finish> = [
 
 export const MaxCustomColors = 6
 
-export const CoverPalette: ReadonlyArray<string> = [
+export const CoverPalette: ReadonlyArray<HexColor> = [
   "#FFB3C7",
   "#9ED8FF",
   "#FFE08A",
@@ -114,3 +121,5 @@ export const PaintCorners = {
 } as const
 
 export const MaxPaintDrops = 12
+
+export const GalleryMat = "#ffffff"

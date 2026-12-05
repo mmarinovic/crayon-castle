@@ -1,5 +1,7 @@
+import { seededRandom } from "./random.ts"
 import { AppConfig } from "../config.ts"
 import type { MagicFinish, Rgba } from "../domain/coloring.ts"
+import { pointInPolygon, starPolygon } from "./geometry.ts"
 
 export interface Texture {
   readonly width: number
@@ -7,28 +9,18 @@ export interface Texture {
   readonly data: Uint8ClampedArray<ArrayBuffer>
 }
 
-export const lighten = (c: Rgba, t: number): Rgba => ({
+const lighten = (c: Rgba, t: number): Rgba => ({
   r: Math.round(c.r + (255 - c.r) * t),
   g: Math.round(c.g + (255 - c.g) * t),
   b: Math.round(c.b + (255 - c.b) * t),
   a: c.a
 })
 
-export function hslToRgba(h: number, s: number, l: number): Rgba {
+function hslToRgba(h: number, s: number, l: number): Rgba {
   const k = (n: number) => (n + h * 12) % 12
   const a = s * Math.min(l, 1 - l)
   const f = (n: number) => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)))
   return { r: Math.round(f(0) * 255), g: Math.round(f(8) * 255), b: Math.round(f(4) * 255), a: 255 }
-}
-
-function mulberry32(seed: number): () => number {
-  let t = seed >>> 0
-  return () => {
-    t = (t + 0x6d_2b_79_f5) >>> 0
-    let x = Math.imul(t ^ (t >>> 15), 1 | t)
-    x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x
-    return ((x ^ (x >>> 14)) >>> 0) / 4_294_967_296
-  }
 }
 
 function tile(width: number, height: number, pixel: (x: number, y: number) => Rgba): Texture {
@@ -65,31 +57,12 @@ const saturate = (color: Rgba): Rgba => {
 
 const insideHeart = (x: number, y: number): boolean => (x * x + y * y - 1) ** 3 - x * x * y ** 3 <= 0
 
-const starPolygon = (cx: number, cy: number, outer: number, inner: number): ReadonlyArray<readonly [number, number]> =>
-  Array.from({ length: 10 }, (_, i) => {
-    const radius = i % 2 ? inner : outer
-    const angle = -Math.PI / 2 + (i * Math.PI) / 5
-    return [cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)] as const
-  })
-
-const STAR_TILE = starPolygon(20, 21, 13, 5.5)
-
-const insidePolygon = (x: number, y: number, polygon: ReadonlyArray<readonly [number, number]>): boolean => {
-  let inside = false
-  for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
-    const [xi, yi] = polygon[i]!
-    const [xj, yj] = polygon[j]!
-    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) {
-      inside = !inside
-    }
-  }
-  return inside
-}
+const STAR_TILE = starPolygon({ x: 20, y: 21 }, 13, 5.5)
 
 export function makeTexture(finish: MagicFinish, base: Rgba): Texture {
   switch (finish) {
     case "rainbow":
-      return tile(RAINBOW_PERIOD, RAINBOW_PERIOD, (x, y) => RAINBOW[(x + y) % RAINBOW_PERIOD]!)
+      return tile(RAINBOW_PERIOD, RAINBOW_PERIOD, (x, y) => RAINBOW[(x + y) % RAINBOW_PERIOD] ?? base)
     case "stripes": {
       const light = lighten(base, 0.6)
       return tile(32, 32, (x, y) => ((x + y) % 32 < 16 ? base : light))
@@ -122,10 +95,10 @@ export function makeTexture(finish: MagicFinish, base: Rgba): Texture {
     }
     case "stars": {
       const light = lighten(base, 0.72)
-      return tile(40, 40, (x, y) => (insidePolygon(x + 0.5, y + 0.5, STAR_TILE) ? base : light))
+      return tile(40, 40, (x, y) => (pointInPolygon({ x: x + 0.5, y: y + 0.5 }, STAR_TILE) ? base : light))
     }
     case "glitter": {
-      const rand = mulberry32(7)
+      const rand = seededRandom(7)
       const sparkle = { r: 255, g: 255, b: 255, a: 255 }
       const px: Array<Rgba> = []
       for (let i = 0; i < 64 * 64; i++) {
@@ -144,12 +117,12 @@ export function makeTexture(finish: MagicFinish, base: Rgba): Texture {
           })
         }
       }
-      return tile(64, 64, (x, y) => px[y * 64 + x]!)
+      return tile(64, 64, (x, y) => px[y * 64 + x] ?? base)
     }
   }
 }
 
 export function sampleTexture(t: Texture, x: number, y: number): Rgba {
   const j = ((y % t.height) * t.width + (x % t.width)) * 4
-  return { r: t.data[j]!, g: t.data[j + 1]!, b: t.data[j + 2]!, a: t.data[j + 3]! }
+  return { r: t.data[j] ?? 0, g: t.data[j + 1] ?? 0, b: t.data[j + 2] ?? 0, a: t.data[j + 3] ?? 0 }
 }

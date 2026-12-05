@@ -8,7 +8,6 @@ import type { StartedArtwork } from "../../domain/artwork.ts"
 import { ImageLoadFailed, SaveFailed } from "../../domain/errors.ts"
 import { GalleryTag } from "../../domain/gallery.ts"
 import type { GalleryItem } from "../../domain/gallery.ts"
-import { InstallTag } from "../../domain/host.ts"
 import { Preferences, ThemeFilter } from "../../domain/preferences.ts"
 import { dataUrlToBlob, fileNameFor, fileToCanvas } from "../../platform/images.ts"
 import { traceRegions } from "../../engine/trace-regions.ts"
@@ -18,17 +17,15 @@ import { ListCustomPictures } from "../../queries/list-custom-pictures.ts"
 import { PictureCatalog } from "../../services/picture-catalog.ts"
 import { countPictures, filterPictures } from "../../catalog/filter.ts"
 import { Pictures } from "../../catalog/pictures.ts"
-import { GetInstallState } from "../../queries/get-install-state.ts"
 import { GetPictureOfTheDay } from "../../queries/get-picture-of-the-day.ts"
 import { GetHostFeatures, NoHostFeatures } from "../../queries/get-host-features.ts"
 import { PrintImage } from "../../commands/print-image.ts"
+import { ClearSavedData } from "../../commands/app-settings.ts"
 import { ListGallery } from "../../queries/list-gallery.ts"
 import { ListStartedArtwork } from "../../queries/list-started-artwork.ts"
-import { KeyValueStore } from "../../services/key-value-store.ts"
-import { ArtworkStore } from "../../services/artwork-store.ts"
 import { GalleryStore } from "../../services/gallery-store.ts"
 import { Host } from "../../services/host.ts"
-import { ClearAllDialog, HomeFooter, HomeIntro } from "./components/home-info.ts"
+import { ClearAllDialog, ContributeSection, HomeFooter, HomeIntro } from "./components/home-info.ts"
 import { PackShelf } from "./components/pack-shelf.ts"
 import { DailyCard } from "./components/daily-card.ts"
 import { CategoryBar } from "./components/category-bar.ts"
@@ -37,9 +34,11 @@ import { GalleryGrid, GalleryViewer } from "./components/gallery.ts"
 import { LibraryBar } from "./components/library-bar.ts"
 import { PictureGrid } from "./components/picture-grid.ts"
 import { ImportStatus, LibraryEvents, LibraryMessage, LibraryTab } from "./library-message.ts"
+import type { PictureId } from "../../domain/ids.ts"
+import { GalleryItemId } from "../../domain/ids.ts"
 
-export class SaveGalleryItem extends Command.Service<SaveGalleryItem>()("library/SaveGalleryItem", {
-  args: { id: Schema.String },
+class SaveGalleryItem extends Command.Service<SaveGalleryItem>()("library/SaveGalleryItem", {
+  args: { id: GalleryItemId },
   success: LibraryMessage
 }) {
   static readonly layer = this.toLayer(
@@ -53,7 +52,12 @@ export class SaveGalleryItem extends Command.Service<SaveGalleryItem>()("library
             Option.match({
               onNone: () => Effect.fail(new SaveFailed({ reason: "unavailable" })),
               onSome: (item) =>
-                host.saveFile(fileNameFor(item.name, AppConfig.download.galleryFileSuffix), dataUrlToBlob(item.image))
+                dataUrlToBlob(item.image).pipe(
+                  Effect.catchTag("ImageLoadFailed", () => Effect.fail(new SaveFailed({ reason: "unavailable" }))),
+                  Effect.flatMap((blob) =>
+                    host.saveFile(fileNameFor(item.name, AppConfig.download.galleryFileSuffix), blob)
+                  )
+                )
             })
           ),
           Effect.match({
@@ -73,7 +77,7 @@ const nameFromFile = (file: File, fallback: string): string => {
   return stem.length > 0 && stem.length <= 32 ? stem.charAt(0).toUpperCase() + stem.slice(1) : fallback
 }
 
-export class ImportPicture extends Command.Service<ImportPicture>()("library/ImportPicture", {
+class ImportPicture extends Command.Service<ImportPicture>()("library/ImportPicture", {
   args: { file: Schema.instanceOf(File), fallbackName: Schema.String },
   success: LibraryMessage,
   mode: "switch",
@@ -103,52 +107,30 @@ export class ImportPicture extends Command.Service<ImportPicture>()("library/Imp
   )
 }
 
-export class ClearSavedData extends Command.Service<ClearSavedData>()("library/ClearSavedData", {
-  args: {}
-}) {
-  static readonly layer = this.toLayer(
-    Effect.gen(function* () {
-      const store = yield* KeyValueStore
-      return () => store.clear.pipe(Effect.andThen(Effect.sync(() => location.reload())))
-    })
-  )
-}
-
-export class RemoveGalleryItem extends Command.Service<RemoveGalleryItem>()("library/RemoveGalleryItem", {
-  args: { id: Schema.String },
+class RemoveGalleryItem extends Command.Service<RemoveGalleryItem>()("library/RemoveGalleryItem", {
+  args: { id: GalleryItemId },
   invalidates: () => [GalleryTag]
 }) {
   static readonly layer = this.toLayer(
     Effect.gen(function* () {
       const gallery = yield* GalleryStore
-      return ({ id }) => gallery.remove(id).pipe(Effect.ignore)
-    })
-  )
-}
-
-export class RequestInstall extends Command.Service<RequestInstall>()("library/RequestInstall", {
-  success: LibraryMessage,
-  invalidates: () => [InstallTag]
-}) {
-  static readonly layer = this.toLayer(
-    Effect.gen(function* () {
-      const host = yield* Host
-      return () =>
-        host.requestInstall.pipe(Effect.map((outcome) => LibraryMessage.CompletedRequestInstall({ outcome })))
+      return ({ id }) =>
+        gallery
+          .remove(id)
+          .pipe(Effect.catchTags({ StorageFull: () => Effect.void, StorageUnavailable: () => Effect.void }))
     })
   )
 }
 
 const LibraryDef = Html.component({
   name: "LibraryPage",
-  props: Schema.Struct({ preferences: Preferences, theme: ThemeFilter }),
+  props: Schema.Struct({ preferences: Preferences, theme: ThemeFilter, startTab: LibraryTab }),
   model: Schema.Struct({
     tab: LibraryTab,
-    viewing: Schema.NullOr(Schema.String),
+    viewing: Schema.NullOr(GalleryItemId),
     confirmingDelete: Schema.Boolean,
     confirmingClearAll: Schema.Boolean,
     notice: Schema.NullOr(Schema.String),
-    languageMenuOpen: Schema.Boolean,
     importStatus: ImportStatus,
     query: Schema.String
   }),
@@ -158,7 +140,6 @@ const LibraryDef = Html.component({
     started: { query: ListStartedArtwork, args: () => ({}) },
     custom: { query: ListCustomPictures, args: () => ({}) },
     gallery: { query: ListGallery, args: () => ({}) },
-    installState: { query: GetInstallState, args: () => ({}) },
     daily: { query: GetPictureOfTheDay, args: () => ({}) },
     hostFeatures: { query: GetHostFeatures, args: () => ({}) }
   }
@@ -178,13 +159,12 @@ const NoGallery: ReadonlyArray<GalleryItem> = []
 const NoPictures: ReadonlyArray<Picture> = []
 
 export const LibraryPageNoDeps = LibraryDef.make({
-  init: () => ({
-    tab: "pictures",
+  init: ($) => ({
+    tab: $.props.startTab,
     viewing: null,
     confirmingDelete: false,
     confirmingClearAll: false,
     notice: null,
-    languageMenuOpen: false,
     importStatus: "idle",
     query: ""
   }),
@@ -195,7 +175,7 @@ export const LibraryPageNoDeps = LibraryDef.make({
     ClickedClearAll: ($) => $.evolve({ confirmingClearAll: true }),
     RequestedCloseClearAll: ($) => $.evolve({ confirmingClearAll: false }),
     ClickedConfirmClearAll: ($) => $.evolve({ confirmingClearAll: false }).run(ClearSavedData.make({})),
-    ClickedHome: ($) => $.evolve({ tab: "pictures", query: "" }).emit(LibraryEvents.PickedTheme({ theme: "all" })),
+    ClickedHome: ($) => $.emit(LibraryEvents.RequestedCastle()),
     PickedTheme: ($, { theme }) => $.emit(LibraryEvents.PickedTheme({ theme })),
     ClickedPicture: ($, { pictureId }) => $.emit(LibraryEvents.Picked({ pictureId })),
     ClickedGalleryItem: ($, { id }) => $.evolve({ viewing: id, confirmingDelete: false, notice: null }),
@@ -212,9 +192,6 @@ export const LibraryPageNoDeps = LibraryDef.make({
     SucceededSaveGalleryItem: ($) => $.evolve({ notice: textFor($.props.preferences.language).strings.ui.saved }),
     FailedSaveGalleryItem: ($, { reason }) =>
       $.evolve({ notice: saveNotice(textFor($.props.preferences.language), reason) }),
-    ToggledLanguageMenu: ($) => $.evolve({ languageMenuOpen: (open) => !open }),
-    PickedLanguage: ($, { language }) =>
-      $.evolve({ languageMenuOpen: false }).emit(LibraryEvents.RequestedLanguage({ language })),
     ClickedDeleteGalleryItem: ($) => $.evolve({ confirmingDelete: true }),
     ClickedConfirmDeleteGalleryItem: ($) =>
       $.model.viewing === null
@@ -228,9 +205,7 @@ export const LibraryPageNoDeps = LibraryDef.make({
           ),
     SucceededImportPicture: ($, { pictureId }) =>
       $.evolve({ importStatus: "idle" }).emit(LibraryEvents.Picked({ pictureId })),
-    FailedImportPicture: ($) => $.evolve({ importStatus: "failed" }),
-    ClickedInstall: ($) => $.run(RequestInstall.make()),
-    CompletedRequestInstall: ($) => $.model
+    FailedImportPicture: ($) => $.evolve({ importStatus: "failed" })
   },
   view: (h, model) => {
     const theme = h.props.theme
@@ -239,7 +214,7 @@ export const LibraryPageNoDeps = LibraryDef.make({
     const gallery = valueOr(h.queries.gallery, NoGallery)
     const features = valueOr(h.queries.hostFeatures, NoHostFeatures)
     const daily = valueOr(h.queries.daily, null)
-    const isStarted = (pictureId: string) => started[pictureId] !== undefined
+    const isStarted = (pictureId: PictureId) => started[pictureId] !== undefined
     const library: ReadonlyArray<Picture> = [...valueOr(h.queries.custom, NoPictures), ...Pictures]
     const countFor = (candidate: ThemeFilter) => countPictures(library, candidate, isStarted)
     const searching = model.query.trim().length > 0
@@ -258,9 +233,7 @@ export const LibraryPageNoDeps = LibraryDef.make({
           {
             query: model.query,
             tab,
-            galleryCount: gallery.length,
-            canInstall: valueOr(h.queries.installState, "unavailable") === "available",
-            languageMenuOpen: model.languageMenuOpen
+            galleryCount: gallery.length
           },
           text
         ),
@@ -308,6 +281,7 @@ export const LibraryPageNoDeps = LibraryDef.make({
                   text
                 )
             ),
+        home && tab === "pictures" && ContributeSection(h, text),
         home &&
           tab === "pictures" &&
           HomeFooter(h, Object.keys(started).length > 0 || gallery.length > 0 || countFor("custom") > 0, text),
@@ -334,14 +308,12 @@ export const LibraryPage = LibraryPageNoDeps.pipe(
       ListCustomPictures.layer,
       ImportPicture.layer,
       ListGallery.layer,
-      GetInstallState.layer,
       GetPictureOfTheDay.layer,
       GetHostFeatures.layer,
       PrintImage.layer,
       SaveGalleryItem.layer,
       RemoveGalleryItem.layer,
-      ClearSavedData.layer,
-      RequestInstall.layer
-    ).pipe(Layer.provide(Layer.mergeAll(ArtworkStore.layer, GalleryStore.layer, PictureCatalog.layer)))
+      ClearSavedData.layer
+    )
   )
 )

@@ -1,7 +1,8 @@
 import type { Html } from "@effect/ui/html"
 import { Button, Dialog } from "@effect/ui-kit"
-import { RepositoryUrl } from "../../../constants/brand.ts"
+import { LanguagesGuideUrl, PicturesGuideUrl, RepositoryUrl } from "../../../constants/brand.ts"
 import { Icon } from "../../../components/icon.ts"
+import type { IconName } from "../../../components/icon.ts"
 import { button, ui } from "../../../styles/ui.ts"
 import { LibraryMessage } from "../library-message.ts"
 import type { Text } from "../../../i18n/text.ts"
@@ -20,7 +21,7 @@ export const HomeIntro = (h: Html.H<LibraryMessage>, text: Text) =>
 
 export const HomeFooter = (h: Html.H<LibraryMessage>, hasSaved: boolean, text: Text) =>
   h.footer
-    .class("flex flex-col gap-2 mt-10 mb-6 p-[22px] border-3 border-ink rounded-3xl bg-card")
+    .class("flex flex-col gap-2 mt-10 mb-6 p-[22px] border-3 border-ink rounded-4xl bg-card")
     .children(
       h.h2.class("m-0 font-display text-[1.35rem]").children(text.strings.ui.aboutTitle),
       h.p.class(homeText).children(text.strings.ui.aboutBody),
@@ -76,3 +77,52 @@ export const ClearAllDialog = (h: Html.H<LibraryMessage>, open: boolean, text: T
             )
         )
   })
+
+const ContributeCard = (
+  h: Html.H<LibraryMessage>,
+  options: {
+    readonly href: string
+    readonly icon: IconName
+    readonly tone: string
+    readonly title: string
+    readonly body: string
+  }
+) =>
+  h.a
+    .class(
+      `flex items-start gap-3.5 p-4 ${ui.panel} no-underline text-ink transition-transform duration-150 hover:-rotate-[1deg] hover:-translate-y-0.5 active:rotate-0 active:translate-[3px] active:shadow-hard-2 motion-reduce:transition-none`
+    )
+    .attrs({ href: options.href, target: "_blank", rel: "noopener" })
+    .children(
+      h.span
+        .class("grid place-items-center flex-none size-14 border-3 border-ink rounded-2xl", options.tone)
+        .children(Icon(h, options.icon, "size-8")),
+      h.span
+        .class("flex flex-col gap-1")
+        .children(
+          h.span.class("font-display text-[1.25rem] leading-tight").children(options.title),
+          h.span.class("text-muted leading-snug").children(options.body)
+        )
+    )
+
+export const ContributeSection = (h: Html.H<LibraryMessage>, text: Text) =>
+  h.section.class("flex flex-col gap-3 mt-10").children(
+    h.h2.class("m-0 font-display text-[1.6rem]").children(text.strings.ui.contributeTitle),
+    h.p.class(homeText).children(text.strings.ui.contributeIntro),
+    h.div.class("grid grid-cols-2 narrow:grid-cols-1 gap-[18px]").children(
+      ContributeCard(h, {
+        href: PicturesGuideUrl,
+        icon: "plus",
+        tone: "bg-sun",
+        title: text.strings.ui.contributePack,
+        body: text.strings.ui.contributePackBody
+      }),
+      ContributeCard(h, {
+        href: LanguagesGuideUrl,
+        icon: "translate",
+        tone: "bg-sky text-white",
+        title: text.strings.ui.contributeLanguage,
+        body: text.strings.ui.contributeLanguageBody
+      })
+    )
+  )

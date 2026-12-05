@@ -1,4 +1,8 @@
+import { Effect } from "effect"
+import type { CanvasContextUnavailable } from "../domain/errors.ts"
+import { context2d } from "./canvas-context.ts"
 import type { PaintSurface } from "./paint-surface.ts"
+import { White } from "../constants/basic-colors.ts"
 
 export interface Layers {
   readonly paint: PaintSurface
@@ -18,20 +22,16 @@ export function restoreSnapshot(s: Snapshot): void {
   }
 }
 
-export function compose(layers: Layers, size: number): HTMLCanvasElement {
-  const out = document.createElement("canvas")
-  out.width = out.height = size
-  const ctx = out.getContext("2d")!
-  ctx.fillStyle = "#fff"
-  ctx.fillRect(0, 0, size, size)
-  ctx.drawImage(layers.paint.canvas, 0, 0, size, size)
-  ctx.drawImage(layers.lines, 0, 0, size, size)
-  ctx.drawImage(layers.ink.canvas, 0, 0, size, size)
-  ctx.drawImage(layers.stickers.canvas, 0, 0, size, size)
-  return out
-}
-
-export const canvasToBlob = (canvas: HTMLCanvasElement, type = "image/png", quality?: number): Promise<Blob> =>
-  new Promise((resolve, reject) => {
-    canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("Could not export the picture"))), type, quality)
+export const compose = (layers: Layers, size: number): Effect.Effect<HTMLCanvasElement, CanvasContextUnavailable> =>
+  Effect.gen(function* () {
+    const out = document.createElement("canvas")
+    out.width = out.height = size
+    const ctx = yield* context2d(out)
+    ctx.fillStyle = White
+    ctx.fillRect(0, 0, size, size)
+    ctx.drawImage(layers.paint.canvas, 0, 0, size, size)
+    ctx.drawImage(layers.lines, 0, 0, size, size)
+    ctx.drawImage(layers.ink.canvas, 0, 0, size, size)
+    ctx.drawImage(layers.stickers.canvas, 0, 0, size, size)
+    return out
   })

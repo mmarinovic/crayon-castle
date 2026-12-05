@@ -7,13 +7,16 @@ ui:
   searchResults:
     one: '{count} picture for "{query}"'
     other: '{count} pictures for "{query}"'
+  searchSimpleWords: simple easy
+  searchDetailedWords: detailed hard
+  searchMineWords: mine my photo own
   galleryTab: My gallery
   packsLabel: Picture packs
   homeTitle: What do you want to color today?
   homeIntro: Pick a pack, then a picture. Tap an area to fill it with color, or paint with your finger. Everything you color is saved on this device, and nothing is sent anywhere.
   sourceCode: Source code on GitHub
   aboutTitle: About Crayon Castle
-  aboutBody: A free coloring game for kids, with no ads and no accounts. It's open source, and anyone can add new pictures, whole packs or a new language.
+  aboutBody: Free games for kids to learn through colors, music, letters and puzzles, with no ads and no accounts. It's open source, and anyone can add new pictures, games or a new language.
   clearAll: Delete everything saved
   clearAllTitle: Delete everything?
   clearAllBody: This removes all coloring in progress, the gallery and your own pictures from this device. It can't be undone.
@@ -66,11 +69,13 @@ ui:
   soundOff: Sound off
   eraser: Eraser
   moreColors: Pick any color
+  changeColor: Change the color
+  changeTool: Change the brush
   startOverTitle: Start this picture over?
   startOverBody: All the colors, lines and stickers on this picture will be erased.
   startOverConfirm: Yes, start over
   cancel: Keep it
-  finishedTitle: Ta-da! It's beautiful!
+  finishedTitle: Ta-da! You finished it!
   finishedBody: Your picture is in My gallery.
   savePicture: Save picture
   printPicture: Print
@@ -78,7 +83,15 @@ ui:
   keepColoring: Keep coloring
   morePictures: More pictures
   close: Close
+  howToPlay: How to play
+  hideBar: Hide the bar
+  showBar: Show the bar
+  grownUpTitle: For grown-ups
+  grownUpHint: Settings are for grown-ups. Answer to open them.
+  grownUpQuestion: "What is {a} + {b}?"
+  letsPlay: Let's play!
   delete: Delete
+  deleteAsk: Delete?
   saved: Saved. You can print it from your photos or downloads.
   saveDeclined: Not saved.
   saveBusy: Another save is still open. Try again in a moment.
@@ -89,8 +102,71 @@ ui:
   importing: Making your coloring page…
   importFailed: That picture didn't work. Try a different photo or drawing.
   loadFailed: This picture didn't load. Go back and try again.
+  gameLoading: Getting the game ready…
+  gameLoadFailed: This game didn't load. Check the internet and try again.
   myColoring: My coloring
   myPictures: My pictures
+  castleLabel: Castle
+  castleTitle: Welcome to the castle!
+  castleIntro: Games for kids to learn through colors, music, letters and puzzles. Pick a room and play!
+  roomsLabel: Rooms
+  appCount:
+    one: "{count} thing to do"
+    other: "{count} things to do"
+  menu: Menu
+  mixChallenge: Color challenge
+  mixFree: Free mixing
+  mixTarget: Make this color
+  mixYours: Your pot
+  mixHint: Show me
+  mixNext: Next color
+  mixKeep: Keep this color
+  mixKept: Colors you made
+  mixTryAgain: Mix this color again
+  mixUseColor: Color with it
+  mixAdded: It's in your crayons now. Open a coloring page to use it.
+  mixSolved: You made it!
+  mixClose: So close! One more drop?
+  mixFull: The pot is full. Empty it and try again.
+  mixProgress: "{done} of {total} colors made"
+  browse: Browse
+  browseTitle: Everything in the castle
+  settings: Settings
+  localBadge: Made for kids
+  authorLinks:
+    x: X
+    github: Source code
+  languageNames:
+    en: English
+    hr: Croatian
+  localTitle: Made for kids, kept on this device
+  localIntro: Crayon Castle is a free gift for children to play and learn with color. It's best shared, so sit close, play along and talk about the colors you find together.
+  localTogether: Better together
+  localTogetherBody: Every game's menu has a Play together tip with things to ask and talk about.
+  localFree: Free, forever
+  localFreeBody: Every room and every game, with nothing to buy.
+  localNoAccounts: No sign-up, no accounts
+  localNoAccountsBody: Nobody asks for a name, an email or a password.
+  localNoTracking: No ads, no tracking
+  localNoTrackingBody: No ads, no analytics, nothing watching what your child does.
+  localOnDevice: Everything stays here
+  localOnDeviceBody: There is no server. Pictures, colors and drawings are saved only on this device.
+  localOpenSource: Open source
+  localOpenSourceBody: Anyone can read the code, add pictures or translate it.
+  contributeTitle: Help the castle grow
+  contributeIntro: Crayon Castle is made by people like you. Everything is added on GitHub, so it stays free for everyone.
+  contributePack: Add a picture pack
+  contributePackBody: Draw your own pictures and send them as a new pack.
+  contributeLanguage: Translate the castle
+  contributeLanguageBody: Add your language so more kids can play.
+  recent: Recent
+  speak: Hear it
+  voiceLabel: Read instructions aloud
+  soundsLabel: Tap sounds
+  soundsBody: A soft pop when you tap a button, plus the coloring sounds.
+  voiceBody: Shows a speaker button in every game. Tap it to hear the instructions in this device's own voice. Nothing leaves the device.
+  togetherTitle: Play together
+  togetherFor: Tips for grown-ups
 modes:
   fill:
     title: Tap to fill
@@ -176,3 +252,2801 @@ paints:
   blue: blue paint
   white: white paint
   black: black paint
+rooms:
+  color:
+    name: Color
+    hint: Coloring pages, color by number, real colors, rainbows, butterfly wings and listen and color.
+  paint:
+    name: Paint
+    hint: Magic brushes, a growing garden, marbling, spin art and stained glass.
+  draw:
+    name: Draw
+    hint: Draw with your finger. Mirror pictures, dot to dot, letters and line pictures.
+  make:
+    name: Make
+    hint: Make your own coloring pages, stickers and books. Bake cakes, build robots and stack snowmen.
+  learn:
+    name: Learn
+    hint: Get to know colors. The color wheel, light and dark, warm and cool.
+  think:
+    name: Think
+    hint: Thinking games with colors. Spot patterns, plan steps, remember, and build with light and blocks.
+  play:
+    name: Play
+    hint: Jigsaws, memory, spot the difference, bead patterns, echo bells, fishing and odd one out.
+  mine:
+    name: My stuff
+    hint: Your gallery and everything you've started coloring.
+howToPlay:
+  coloring-pages:
+    goal: "Color your picture any way you like."
+    step1: "Tap a crayon, then tap an area to fill it."
+    step2: "Paint with the Brush, or add Stickers."
+    step3: 'When it''s ready, tap "I''m done!" to keep it.'
+  color-by-number:
+    goal: "Color every area with the crayon that has its number."
+    step1: "Tap a picture to start."
+    step2: "Tap a crayon with a number on it."
+    step3: "Tap every area with that number to color it."
+  mystery-picture:
+    goal: "Uncover a hidden picture and guess what it is."
+    step1: "Tap the gray pieces to see what's hiding."
+    step2: "Look at the colors and shapes that peek out."
+    step3: "Tap the picture you think it is."
+  mirror-drawing:
+    goal: "Draw on one side and watch the other side copy you."
+    step1: "Pick a mirror: Left and right, Up and down or Four ways."
+    step2: "Tap a crayon you like."
+    step3: "Draw with your finger and watch your line copy."
+  kaleidoscope:
+    goal: "Draw lines that turn into a pretty pattern."
+    step1: "Pick a Pattern with 4, 6 or 8 pieces."
+    step2: "Tap a crayon or the Rainbow brush."
+    step3: "Draw anywhere and watch your pattern grow."
+  dot-to-dot:
+    goal: "Join the dots in order to find the hidden picture."
+    step1: "Find dot number 1."
+    step2: "Tap dot 1, then 2, then 3, or slide your finger from dot to dot."
+    step3: "Join the last dot and see what the picture is."
+  trace-letters:
+    goal: "Write letters and numbers by following the arrows."
+    step1: "Look for the arrow on the letter."
+    step2: "Put your finger on the arrow and follow the line."
+    step3: "Trace every line until the letter is done."
+  scratch-art:
+    goal: "Scratch away the black to find the colors underneath."
+    step1: "Rub the black with your finger to scratch it."
+    step2: "Find the colors hiding underneath."
+    step3: 'Tap "Show it all!" to see the whole card.'
+  sticker-maker:
+    goal: "Draw your own sticker and use it in your pictures."
+    step1: "Draw your sticker with the Crayons and Stickers."
+    step2: "Tap Make my sticker."
+    step3: "Find it in the sticker tray when you color a picture."
+  coloring-book:
+    goal: "Make your own coloring book and print it."
+    step1: "Tap New book, then tap pictures to put them in."
+    step2: "Tap Next and make a cover with a picture and color."
+    step3: "Tap Print the book."
+  cards-and-masks:
+    goal: "Color a card or a mask, then print it and cut it out."
+    step1: "Tap Masks or Cards, then tap Color it."
+    step2: "Color your card or mask with crayons."
+    step3: "Print it and cut along the dashed lines."
+  switch-track:
+    goal: "Send each train car into the right tunnel."
+    step1: 'Tap "Let''s go!" to start the train.'
+    step2: "Look at the sign to sort by color or shape."
+    step3: "Tap the tunnel where the train car belongs."
+  tint-scale:
+    goal: "Make your jar the same color as the one you copy, drop by drop."
+    step1: "Look at the color to copy in the first jar."
+    step2: "Tap the paint droppers to add drops to your jar."
+    step3: "Fill your jar to the top. Too much? Tap Pour out."
+  sunbeam-split:
+    goal: "Send the light to every gem so it glows in its own color."
+    step1: "Find the light coming from the lamp."
+    step2: "Tap a glowing mirror, glass or block to turn it."
+    step3: "Keep turning until every gem is glowing."
+  loom-weaver:
+    goal: "Find the color pattern on the loom and weave what comes next."
+    step1: "Look at the threads and find the pattern."
+    step2: "Tap the thread color that belongs in the empty spot."
+    step3: "Fill every empty spot, then tap Next."
+  lantern-ripple:
+    goal: "Remember which lanterns glow and light them up again."
+    step1: "Tap Let's go! and watch the lanterns glow."
+    step2: "When you see Your turn!, tap the lanterns in the same order."
+    step3: "If you forget, tap Show again to watch once more."
+  color-conveyor:
+    goal: "Build a paint machine that makes the white marble the right color."
+    step1: "Look at the box to see which marble it wants."
+    step2: "Tap the machines to put them on the track in order."
+    step3: "Pull the lever with Go! and watch the marble roll."
+  neighbor-quilt:
+    goal: "Color the quilt so patches that touch are never the same color."
+    step1: "Tap a thread spool to pick a color."
+    step2: "Tap a patch to sew that color on it."
+    step3: "Make sure touching patches have different colors."
+  ink-press:
+    goal: "Stack see-through stamps to print the picture you see."
+    step1: "Look at the Picture to print."
+    step2: "Drag the stamps onto the table. Tap a stamp to turn it."
+    step3: "Tap Print and see if your print matches."
+  painted-towers:
+    goal: "Make the tower look just like the picture on the card."
+    step1: "Tap Spin left or Spin right to turn the table."
+    step2: "When the camera sees the card, tap Snap!"
+    step3: "Later, pick a block color and tap the table to build."
+  sneaky-shades:
+    goal: "Spot the hiding colors and see how colors trick your eyes."
+    step1: "Look closely at the colors."
+    step2: "Tap the one that is a tiny bit different."
+    step3: "For other tricks, slide or drag until the color melts away."
+  color-market:
+    goal: "Fill your basket with the colors on your shopping list."
+    step1: "Look at the colors on your Shopping list."
+    step2: "Tap a thing on the shelf that has one of those colors."
+    step3: "Keep shopping until the list is done and the basket is full."
+  mood-stage:
+    goal: "Paint and light the stage so it feels like the face."
+    step1: "Look at the face. Is it happy or sleepy?"
+    step2: "Tap the sky or the ground, then tap a color."
+    step3: "Slide the sun and moon, then tap I'm done! when it feels right."
+  rainbow-road:
+    goal: "Roll the dice, count your hops and race to the castle."
+    step1: "Tap the dice to roll and see how many hops you get."
+    step2: "Tap the next square for each hop and count out loud."
+    step3: "Be first to reach the castle!"
+  paint-drops:
+    goal: "Count the paint drops and put the right number in the frame."
+    step1: "Listen to how many drops you need."
+    step2: 'Tap the dropper to add drops. Tap "Take one back" to remove one.'
+    step3: 'Tap "All done!" when the frame has the right number.'
+  shape-mosaic:
+    goal: "Fit glass shapes into the window to make a picture."
+    step1: "Pick a shape from the glass shapes."
+    step2: "Tap a shape to turn it, then drag it into the window."
+    step3: "Fill every empty spot to finish the picture."
+  copy-cat-mosaic:
+    goal: "Copy the colorful design onto your own grid."
+    step1: "Look closely at the design to copy."
+    step2: "Tap a paint color."
+    step3: "Tap the tiles in your grid to paint them the same."
+  squiggle-together:
+    goal: "Turn a squiggle into a picture."
+    step1: "Draw one quick squiggle."
+    step2: "Pass the tablet to a friend."
+    step3: "Turn the squiggle into a picture, then swap turns."
+  story-strips:
+    goal: "Put the story pictures in order, then draw what happens next."
+    step1: "Look at the pictures. What happens first?"
+    step2: "Drag each picture to its place in the story strip."
+    step3: "Draw the missing picture and tell your story."
+  treasure-map:
+    goal: "Read the map and find the hidden treasure in the garden."
+    step1: "Look at the map and find the X."
+    step2: "Find the same spot in the garden."
+    step3: "Tap it to dig up the treasure."
+  shadow-puppets:
+    goal: "Move the lamp and the puppet to change the shadow."
+    step1: "Listen to the challenge."
+    step2: "Drag the lamp or the puppet to move the shadow."
+    step3: "Make the shadow giant, tiny or fit the dotted shape."
+  beat-painter:
+    goal: "Tap to the beat of the music and paint flowers."
+    step1: 'Tap "Start the music" and listen for the boom.'
+    step2: "Tap the paper when the dots light up."
+    step3: "Each tap on the beat paints a flower."
+  freeze-paint:
+    goal: "Paint while the music plays and freeze when it stops."
+    step1: 'Tap "Start the music".'
+    step2: "Paint with your finger while the music plays."
+    step3: "When the music stops, freeze! Keep your hands still."
+  jigsaw:
+    goal: "Put the puzzle pieces back together to make the picture."
+    step1: "Look at the faint picture on the board."
+    step2: "Drag a piece onto the place where it fits."
+    step3: "Put every piece in place to make the picture whole."
+  memory:
+    goal: "Find all the matching pairs of cards."
+    step1: "Tap two cards to turn them over."
+    step2: "Same pictures make a pair and stay open."
+    step3: "Remember where the others are and find every pair!"
+  spot-the-difference:
+    goal: "Find what changed between the two pictures."
+    step1: "Look at both pictures. What is different?"
+    step2: "Tap each difference in the second picture."
+    step3: 'Stuck? Tap "Hint".'
+  magic-brushes:
+    goal: "Paint anything you like with magic brushes."
+    step1: "Tap Brushes and pick one, like Glitter or Rainbow."
+    step2: "Tap Paper to choose white, black, brown or dotty paper."
+    step3: "Move your finger on the paper to paint."
+  garden-brush:
+    goal: "Plant seeds and watch your garden grow."
+    step1: "Pick Seeds and draw a path with your finger."
+    step2: "Watch flowers pop up along your path."
+    step3: "Add Rain and Sunshine to help them grow big."
+  spin-art:
+    goal: "Drip paint on a spinning card and watch it fly."
+    step1: "Pick a paint color and a card shape."
+    step2: "Hold your finger on the card to drip paint."
+    step3: "Tap Stop and look to see your art."
+  marbling:
+    goal: "Swirl paint on water and print it on paper."
+    step1: "Tap the water to drip paint on it."
+    step2: "Pick the Rake or Stylus and drag to swirl the paint."
+    step3: "Tap Lay the paper to print your pattern."
+  music-painting:
+    goal: "Paint with colors that sing and make a song."
+    step1: "Pick a color. Each color plays its own sound."
+    step2: "Paint lines on the paper and hear them sing."
+    step3: "Tap Play my song to hear your whole painting."
+  stained-glass:
+    goal: "Fill a window with glowing glass colors."
+    step1: "Pick a glass color."
+    step2: "Tap a pane to fill it with glass."
+    step3: "When all panes are full, drag the sun to make them glow."
+  fold-and-snip:
+    goal: "Fold paper, snip it and open a surprise shape."
+    step1: "Pick how to fold the paper, like Snowflake or In half."
+    step2: "Slide your finger across the paper to snip pieces away."
+    step3: "Tap Unfold! to open the paper and see your shape."
+  color-wheel:
+    goal: "Put every color in its place on the color wheel."
+    step1: "Look at the empty places on the wheel."
+    step2: "Drag each paint to the place on the wheel that looks like it."
+    step3: "Drop two paints in the bowl to mix a new color."
+  light-and-dark:
+    goal: "Make colors lighter with white and darker with black."
+    step1: "Tap white to make the jar lighter, or black for darker."
+    step2: "Tap Pour it to put your jar on the shelf."
+    step3: "Line the jars up on the shelf, from light to dark."
+  warm-and-cool:
+    goal: "Sort warm colors to the sun and cool colors to the snow."
+    step1: "Look at the color. Is it warm or cool?"
+    step2: "Drag a warm color to the sunny side."
+    step3: "Drag a cool color to the icy side."
+  color-hunt:
+    goal: "Find everything that has the color in the bubble."
+    step1: "Look at the color in the bubble."
+    step2: "Tap every thing in the picture with that color."
+    step3: "Find them all to finish the hunt."
+  color-steps:
+    goal: "Put the color tiles in order, step by step."
+    step1: "Look at the goal picture."
+    step2: "Drag a tile onto another tile to swap them."
+    step3: "Keep swapping until the colors change smoothly."
+  mixing-lab:
+    goal: "Mix paints in a pot to make new colors."
+    step1: "Tap a paint bottle to add a drop to the pot."
+    step2: "Add more drops until your pot looks like the color to make."
+    step3: "Tap Keep this color to save it for coloring."
+  bead-patterns:
+    goal: "Finish the bead string so the pattern keeps going."
+    step1: "Look at the beads and say the pattern out loud."
+    step2: "Tap the bead pot that comes next to fill the gap."
+    step3: "Fill every gap to finish the string."
+  echo-bells:
+    goal: "Listen to the bells, then ring them back in the same order."
+    step1: "Watch and listen while the bells play a little tune."
+    step2: "When it says Your turn!, tap the bells in the same order."
+    step3: "Forgot it? Tap Listen again to hear it once more."
+  color-sort:
+    goal: "Put every toy in the right basket."
+    step1: "Look at the toy at the top."
+    step2: "Tap the basket where it belongs: same color, or light and dark."
+    step3: "Sort all the toys to fill the baskets."
+  real-colors:
+    goal: "Give every thing its real color."
+    step1: "Look at the gray picture and say what it is."
+    step2: "Tap the crayon with its real color."
+    step3: "Color six things to finish."
+  rainbow-maker:
+    goal: "Color the rainbow in the right order."
+    step1: "Find the arch with the dotted line. That one is next."
+    step2: "Tap the crayon that comes next: red, orange, yellow, green, blue, purple."
+    step3: "Fill every arch to make the sun come out."
+  butterfly-wings:
+    goal: "Make both wings of the butterfly match."
+    step1: "Look at the colored wing on the left."
+    step2: "Tap a crayon, then tap the same spot on the gray wing."
+    step3: "When both wings match, the butterfly can fly."
+  listen-and-color:
+    goal: "Listen carefully and color the picture just as you're told."
+    step1: "Listen to what to color, or tap the speaker to hear it again."
+    step2: "Tap the crayon with the right color."
+    step3: "Then tap the part of the picture to color it."
+  cake-bakery:
+    goal: "Bake the cake on the order card."
+    step1: "Look at the order. Which layer is at the bottom?"
+    step2: "Tap the flavors to stack the layers, bottom first."
+    step3: "Add candles with plus until you have the right number, then tap Serve."
+  robot-workshop:
+    goal: "Build the robot on the plan."
+    step1: "Look at the blue plan. Which shape comes next?"
+    step2: "Tap the part with the same shape to snap it on."
+    step3: "Build the whole robot and watch it light up."
+  snowman-stack:
+    goal: "Build a snowman from the biggest ball to the smallest."
+    step1: "Find the biggest snowball and tap it first."
+    step2: "Then tap the next biggest, all the way to the smallest."
+    step3: "Pick a scarf to finish your snowman."
+  fish-pond:
+    goal: "Catch just the fish on the card."
+    step1: "Look at the card: how many fish, and which color?"
+    step2: "Tap a fish in the pond to catch it."
+    step3: "Count as you catch. Stop when the card is full."
+  odd-one-out:
+    goal: "Find the one that doesn't belong."
+    step1: "Look at all the shapes. What is the same about them?"
+    step2: "Tap the one that is different."
+    step3: "It might be a different color, shape or size."
+  line-pictures:
+    goal: "Draw lines that turn into a whole picture."
+    step1: "Put your finger on the green dot."
+    step2: "Follow the dotted path with your finger, without lifting it."
+    step3: "Every line you finish comes to life: a rainbow, the sea, mountains and more."
+together:
+  color-by-number:
+    ask: "Ask: which number has the most areas? Count them together."
+    talk: 'Name each crayon''s color before you tap: "number 3 is green."'
+  mystery-picture:
+    ask: "Ask: what do you think it is? What makes you think so?"
+    talk: "Guess out loud together after every few areas. It's fine to change your minds."
+  mirror-drawing:
+    ask: "Ask: if you draw near the edge, where will the copy appear?"
+    talk: "Use words like left, right, top and bottom while you draw."
+  kaleidoscope:
+    ask: "Ask: how many times does your line repeat?"
+    talk: 'Talk about turns and patterns: "it goes round and round, like a flower."'
+  dot-to-dot:
+    ask: "Count the dots out loud together as you join them."
+    talk: "Ask: what do you think the picture will be, before it's done?"
+  trace-letters:
+    ask: "Ask: which words start with this letter?"
+    talk: 'Say the movements together: "down, around and up."'
+  scratch-art:
+    ask: "Ask: which color do you think is hiding under here?"
+    talk: "Name the colors as they appear and look for where they change."
+  sticker-maker:
+    ask: "Ask: who is your sticker for? Where will it go?"
+    talk: "Describe the shapes and colors in the sticker together."
+  coloring-book:
+    ask: "Ask: which order should the pages go in? Why?"
+    talk: "Make up a title together and talk about who the book is for."
+  cards-and-masks:
+    ask: "Ask: who will get this card, and what should it say?"
+    talk: "After printing, cut it out together and talk through each snip."
+  jigsaw:
+    ask: "Ask: which pieces have a straight edge? Where do they go?"
+    talk: "Use words like corner, edge, above and next to."
+  memory:
+    ask: "Try the two-player game and take turns. Next time, swap who goes first."
+    talk: "Ask: where did you see that one before? Say the picture names out loud."
+  spot-the-difference:
+    ask: "Ask: what is different? The color, the size or where it is?"
+    talk: "Take turns finding one difference each."
+  magic-brushes:
+    ask: "Ask: which brush fits a rainy day? Why?"
+    talk: "Describe how each brush looks: sparkly, soft, bright, bumpy."
+  garden-brush:
+    ask: "Ask: what do flowers need to grow outside?"
+    talk: "Count the flowers and name their colors together."
+  spin-art:
+    ask: "Ask: what will happen if it spins faster?"
+    talk: "Talk about the shapes the paint makes: spirals, splashes, lines."
+  marbling:
+    ask: "Ask: what happens when two colors swirl together?"
+    talk: "Use words like drip, swirl, float and print."
+  music-painting:
+    ask: "Ask: does this color sound high or low? Happy or sleepy?"
+    talk: "Hum the song together after you paint it."
+  stained-glass:
+    ask: "Ask: which colors glow the most next to each other?"
+    talk: "Look for real colored glass together, like a window or a bottle."
+  fold-and-snip:
+    ask: "Ask: what shape will this snip make when you open it?"
+    talk: "Fold and cut a real paper snowflake together afterwards."
+  color-wheel:
+    ask: "Ask: which color sits between red and yellow?"
+    talk: "Talk about colors that are neighbors and colors that are opposites."
+  light-and-dark:
+    ask: "Ask: what will happen if you add more white?"
+    talk: "Use words like lighter, darker, lightest and darkest."
+  warm-and-cool:
+    ask: "Ask: does this color feel warm like the sun or cool like ice?"
+    talk: "Find warm and cool things in the room together."
+  color-hunt:
+    ask: "Ask: what else in this room is the same color?"
+    talk: 'Name each thing with its color: "a red apple, a red car."'
+  color-steps:
+    ask: "Ask: which color comes next? How can you tell?"
+    talk: "Use words like a bit lighter, a bit darker and in between."
+  mixing-lab:
+    ask: "Ask: what do you think blue and yellow will make?"
+    talk: "Guess first, then mix, then talk about what really happened."
+  switch-track:
+    ask: "Ask: where will this car go? How do you know?"
+    talk: 'Say the rule out loud together: "red cars go left."'
+  tint-scale:
+    ask: "Ask: how many more drops do we need to make it even?"
+    talk: "Count the drops together and use words like more, fewer and the same."
+  sunbeam-split:
+    ask: "Ask: where will the light go if you turn this mirror?"
+    talk: "Use words like bounce, turn, behind and straight."
+  loom-weaver:
+    ask: "Ask: what comes next in the pattern? Can you say it like a song?"
+    talk: 'Clap or say the pattern together: "red, blue, red, blue."'
+  lantern-ripple:
+    ask: "Ask: how do you keep the order in your head? Do you say it quietly?"
+    talk: "Say the lantern colors out loud together as they glow."
+  color-conveyor:
+    ask: "Ask: what will the machine make if you add this step?"
+    talk: 'Plan it together first: "first yellow, then blue."'
+  neighbor-quilt:
+    ask: "Ask: which squares are neighbors? Which colors can still go here?"
+    talk: "When it gets tricky, talk about which square to try first."
+  ink-press:
+    ask: "Ask: which color will we get where these two stamps overlap?"
+    talk: "Guess before you press, then check together."
+  painted-towers:
+    ask: "Ask: what would it look like from the side? From the top?"
+    talk: "Build the tower with real blocks or cups and look at it from each side."
+  sneaky-shades:
+    ask: "Ask: do they really look different, or is it a trick?"
+    talk: "Cover the background with a hand and look again together."
+  color-market:
+    ask: "Ask: how many more do we need? Count on from what's in the basket."
+    talk: "Play shop at home with real things afterwards."
+  mood-stage:
+    ask: "Ask: how does this color make you feel? Why?"
+    talk: "Name feelings together: happy, calm, sleepy, spooky."
+  rainbow-road:
+    ask: 'Count each hop out loud together: "5, 6, 7!"'
+    talk: "Ask: how many more squares to the castle?"
+  paint-drops:
+    ask: "Ask: how many drops? How do you know without counting?"
+    talk: "Count real things together afterwards: spoons, buttons, stairs."
+  shape-mosaic:
+    ask: "Ask: which shape fits here? What if you turn it?"
+    talk: "Use shape words: triangle, square, corner, side, turn and flip."
+  copy-cat-mosaic:
+    ask: "Ask: where does this tile go? Above, below or next to?"
+    talk: "Take turns placing one tile each."
+  squiggle-together:
+    ask: "Ask: what could this squiggle become? What is it doing?"
+    talk: "Take turns and tell a little story about each picture."
+  story-strips:
+    ask: "Ask: what happened first? What happens next?"
+    talk: "Tell the story together with first, then and at the end."
+  treasure-map:
+    ask: "Ask: which way now? Left, right, up or down?"
+    talk: "Hide a real treasure at home and draw a simple map together."
+  shadow-puppets:
+    ask: "Ask: what happens to the shadow when the lamp moves closer?"
+    talk: "Make hand shadows on a real wall with a lamp together."
+  beat-painter:
+    ask: "Clap the beat together before you tap."
+    talk: "Ask: is the music fast or slow? Loud or quiet?"
+  freeze-paint:
+    ask: "Play along: everyone freezes when the music stops!"
+    talk: "Ask: which colors do you paint when the music is fast?"
+  bead-patterns:
+    ask: "Ask: what comes after red, blue, red, blue? How do you know?"
+    talk: "Clap or tap the pattern together, one clap for each bead."
+  echo-bells:
+    ask: "Ask: was that tune high or low? Can you hum it back?"
+    talk: "Take turns: one of you plays a tune on the bells, the other copies it."
+  color-sort:
+    ask: "Ask: is this toy light or dark? What is lighter than it?"
+    talk: "Name each color as it goes into its basket."
+  real-colors:
+    ask: "Ask: what else is red, like a strawberry?"
+    talk: "Talk about things that come in more than one color, like green and red apples."
+  rainbow-maker:
+    ask: "Ask: which color is on the outside of the rainbow? Which is inside?"
+    talk: "Sing the colors together: red, orange, yellow, green, blue, purple."
+  butterfly-wings:
+    ask: "Ask: where is the big spot on this side? Where should it go on the other side?"
+    talk: "Talk about how both sides of a butterfly look the same, like a mirror."
+  listen-and-color:
+    ask: "Ask: what did it say to color? Which color was it?"
+    talk: "Take turns giving each other coloring orders, like: color the door blue."
+  cake-bakery:
+    ask: "Ask: how many candles are on the order? Count them together."
+    talk: "Pretend to run a bakery: one of you orders a cake, the other bakes it."
+  robot-workshop:
+    ask: "Ask: how many corners does the triangle have? And the square?"
+    talk: "Name each shape together as it snaps onto the robot."
+  snowman-stack:
+    ask: "Ask: which ball is the biggest? Which is the smallest?"
+    talk: "Use the words big, bigger and biggest, small, smaller and smallest."
+  fish-pond:
+    ask: "Ask: how many more fish do you need?"
+    talk: "Count out loud together for every fish you catch."
+  odd-one-out:
+    ask: "Ask: why doesn't that one belong? What makes it different?"
+    talk: "Talk about color, shape and size: the same, or different?"
+  line-pictures:
+    ask: "Ask: is this line straight, wavy, zigzag or loopy?"
+    talk: 'Say the movement while drawing: "up and down, up and down."'
+apps:
+  coloring-pages:
+    name: Coloring pages
+    hint: Pick a picture and color it in.
+  color-by-number:
+    name: Color by number
+    hint: Every number has its own crayon.
+  mystery-picture:
+    name: Mystery picture
+    hint: Color it in and guess what it is.
+  mirror-drawing:
+    name: Mirror drawing
+    hint: Draw on one side and the other side copies you.
+  kaleidoscope:
+    name: Kaleidoscope
+    hint: Every line turns into a pattern.
+  dot-to-dot:
+    name: Dot to dot
+    hint: Join the dots to find the picture.
+  trace-letters:
+    name: Trace letters
+    hint: Follow the arrows to write letters and numbers.
+  scratch-art:
+    name: Scratch art
+    hint: Scratch away the black to find a rainbow.
+  make-your-own:
+    name: Make your own
+    hint: Turn a photo or drawing into a coloring page.
+  sticker-maker:
+    name: Sticker maker
+    hint: Draw your own stickers and use them in your pictures.
+  coloring-book:
+    name: Coloring book maker
+    hint: Pick pages, add a cover and print your own book.
+  cards-and-masks:
+    name: Cards and masks
+    hint: Color, print and cut out.
+  switch-track:
+    name: Switch track
+    hint: Send each train car to the right tunnel. Watch the sign!
+  tint-scale:
+    name: Paint scale
+    hint: Balance the paint recipes, drop by drop.
+  sunbeam-split:
+    name: Sunbeam
+    hint: Bend light with mirrors and prisms to light the gems.
+  loom-weaver:
+    name: Loom weaver
+    hint: Find the color pattern and weave what comes next.
+  lantern-ripple:
+    name: Lanterns
+    hint: Remember the glowing lanterns and light them again.
+  color-conveyor:
+    name: Paint factory
+    hint: Build a paint machine, step by step, to make the right color.
+  neighbor-quilt:
+    name: Neighbor quilt
+    hint: Color the quilt so no two neighbors match.
+  ink-press:
+    name: Ink press
+    hint: Stack see-through stamps and discover new colors.
+  painted-towers:
+    name: Painted towers
+    hint: Build the tower you see from the top and the side.
+  sneaky-shades:
+    name: Sneaky shades
+    hint: Spot the hiding color and see how colors play tricks.
+  color-market:
+    name: Color market
+    hint: Shop for exactly the colors on your list.
+  mood-stage:
+    name: Mood stage
+    hint: Light and paint the stage to show happy, sleepy or spooky.
+  rainbow-road:
+    name: Rainbow road
+    hint: Race along the numbered color road together.
+  paint-drops:
+    name: Paint drops
+    hint: Count paint drops, fill ten-frames and see numbers at a glance.
+  shape-mosaic:
+    name: Shape mosaic
+    hint: Fit glass shapes together to make pictures.
+  copy-cat-mosaic:
+    name: Copy cat
+    hint: Copy the colorful design tile by tile.
+  squiggle-together:
+    name: Squiggle together
+    hint: Take turns turning squiggles into pictures with a grown-up.
+  story-strips:
+    name: Story strips
+    hint: Put the picture story in order, then draw what happens next.
+  treasure-map:
+    name: Treasure map
+    hint: Follow the map and find the hidden treasure.
+  shadow-puppets:
+    name: Shadow puppets
+    hint: Move the lamp and watch shadows grow, shrink and stretch.
+  beat-painter:
+    name: Beat painter
+    hint: Tap the paint splats in time with the beat.
+  freeze-paint:
+    name: Freeze paint
+    hint: Paint while the music plays, freeze when it stops!
+  jigsaw:
+    name: Jigsaw
+    hint: Your picture turns into a puzzle.
+  memory:
+    name: Memory
+    hint: Find the matching pairs.
+  spot-the-difference:
+    name: Spot the difference
+    hint: What changed between the two pictures?
+  magic-brushes:
+    name: Magic brushes
+    hint: Paint with glitter, neon, rainbow, spray and stamp brushes.
+  garden-brush:
+    name: Garden brush
+    hint: Paint with seeds and watch flowers grow.
+  spin-art:
+    name: Spin art
+    hint: Drip paint on a spinning card.
+  marbling:
+    name: Water marbling
+    hint: Drip paint on water, swirl it and print it.
+  music-painting:
+    name: Music painting
+    hint: Every color plays a sound. Paint a song!
+  stained-glass:
+    name: Stained glass
+    hint: Fill a window with glowing glass colors.
+  fold-and-snip:
+    name: Fold and snip
+    hint: Fold paper, snip it and open a snowflake.
+  color-wheel:
+    name: Color wheel
+    hint: Build the rainbow wheel, color by color.
+  light-and-dark:
+    name: Light and dark
+    hint: Add white or black and line up the shades.
+  warm-and-cool:
+    name: Warm and cool
+    hint: Sort sunny warm colors from icy cool ones.
+  color-hunt:
+    name: Color hunt
+    hint: Find everything that is red, blue or green.
+  color-steps:
+    name: Color steps
+    hint: Put the colors in order from one to the other.
+  mixing-lab:
+    name: Mixing lab
+    hint: Mix paints to make new colors.
+  gallery:
+    name: My gallery
+    hint: Pictures you finished.
+  my-coloring:
+    name: My coloring
+    hint: Carry on where you left off.
+  bead-patterns:
+    name: Bead patterns
+    hint: Thread beads so the color pattern keeps going.
+  echo-bells:
+    name: Echo bells
+    hint: Listen to the colored bells and play the tune back.
+  color-sort:
+    name: Color sort
+    hint: Sort toys into baskets by color, then by light and dark.
+  real-colors:
+    name: Real colors
+    hint: Color fruit, animals and more in their real colors.
+  rainbow-maker:
+    name: Rainbow maker
+    hint: Color the rainbow arches in the right order.
+  butterfly-wings:
+    name: Butterfly wings
+    hint: Color the gray wing so both wings match.
+  listen-and-color:
+    name: Listen and color
+    hint: Listen and color the house, the sun and the tree just as you hear.
+  cake-bakery:
+    name: Cake bakery
+    hint: Stack the layers and count the candles for every order.
+  robot-workshop:
+    name: Robot workshop
+    hint: Build robots from circles, squares, triangles and more.
+  snowman-stack:
+    name: Snowman stack
+    hint: Stack snowballs from big to small and give your snowman a scarf.
+  fish-pond:
+    name: Fish pond
+    hint: Count and catch the right number of colored fish.
+  odd-one-out:
+    name: Odd one out
+    hint: Find the shape that's different in color, shape or size.
+  line-pictures:
+    name: Line pictures
+    hint: Draw straight, wavy, zigzag and loopy lines that become a picture.
+games:
+  color-by-number:
+    intro: Tap a number, then tap every area with that number.
+    pickTitle: Pick a picture
+    crayon: Crayon {number}
+    crayonDone: Crayon {number}, all colored
+    tryOther: Look for the number {number}!
+    loading: Getting the numbers ready…
+    solved: Every area has its color!
+    nextPicture: Next picture
+  mystery-picture:
+    tapHint: Tap the gray pieces to see what's hiding.
+    question: What is it?
+    keepLooking: Not this one. Keep looking!
+    solved: Yes! It's {name}!
+    nextMystery: Next mystery
+    loading: Hiding a secret picture…
+    choice: Is it {name}?
+  mirror-drawing:
+    intro: Draw on one side and watch the other side copy you.
+    board: Mirror drawing board
+    mirror: Mirror
+    sides: Left and right
+    updown: Up and down
+    four: Four ways
+    hint: Draw a line and watch it copy!
+    startOverBody: Your whole drawing will be wiped away.
+    drawAgain: Draw again
+    keepDrawing: Keep drawing
+  kaleidoscope:
+    intro: Draw anywhere and every line turns into a pattern.
+    board: Kaleidoscope board
+    slices: Pattern
+    fourSlices: 4 pieces
+    sixSlices: 6 pieces
+    eightSlices: 8 pieces
+    rainbow: Rainbow brush
+    hint: Draw anywhere and make a pattern!
+    startOverBody: Your whole pattern will be wiped away.
+    drawAgain: Draw again
+    keepDrawing: Keep drawing
+  dot-to-dot:
+    intro: Start at 1 and join the dots to find the picture.
+    choose: Pick a picture to find
+    easy: Few dots
+    hard: Many dots
+    numbers: 1 2 3
+    letters: A B C
+    next: Next puzzle
+    again: Again
+    all: All puzzles
+    board: Dot to dot board. Tap {label} next.
+    nextDot: Next dot
+    solved: "It's a {name}!"
+    done: Done
+    puzzles:
+      star: star
+      heart: heart
+      house: house
+      fish: fish
+      cat: cat
+      rocket: rocket
+      butterfly: butterfly
+      tree: tree
+      sailboat: sailboat
+      crown: crown
+      moon: moon
+      apple: apple
+  trace-letters:
+    intro: Follow the arrows with your finger to write.
+    letters: Letters
+    numbers: Numbers
+    next: Next
+    again: Again
+    all: All letters
+    board: Trace {glyph}. Follow the arrow with your finger.
+    traced: "You wrote {glyph}!"
+    strokes: Line {done} of {total}
+    pick: Write {glyph}
+    done: Done
+  scratch-art:
+    intro: Scratch away the black to find the colors underneath.
+    board: Scratch card
+    pickTitle: What is hiding under the black?
+    rainbow: Rainbow
+    stars: Starry sky
+    confetti: Confetti
+    tip: Scratcher
+    hint: Rub with your finger to scratch!
+    keepScratching: Keep scratching! More colors are peeking out.
+    ready: Almost all uncovered! Tap the button to see it all!
+    revealAll: Show it all!
+    progress: "{percent}% scratched"
+    newCard: New card
+    startOverBody: The card will be covered in black again.
+    scratchAgain: Scratch a new card
+    keepScratchingButton: Keep scratching
+  sticker-maker:
+    intro: Draw a sticker, then use it in your coloring pages.
+    make: Draw
+    mine: My stickers
+    draw: Crayons
+    parts: Stickers
+    pad: Sticker drawing board
+    makeSticker: Make my sticker
+    drawFirst: Draw something first, then tap Make my sticker.
+    made: Your sticker is ready!
+    madeHint: Find it in the sticker tray when you color a picture.
+    makeAnother: Make another
+    printSheet: Print a sticker sheet
+    deleteSticker: Delete this sticker
+    confirmDelete: Tap again to delete
+    empty: No stickers yet. Draw your first one!
+    droppedOldest: Your sticker box was full, so the oldest sticker made room.
+    noRoom: There is no room for another sticker. Delete one and try again.
+    mySticker: My sticker
+    count:
+      one: "{count} sticker"
+      other: "{count} stickers"
+  coloring-book:
+    intro: Pick pages, make a cover and print your own book.
+    myBooks: My books
+    newBook: New book
+    noBooks: No books yet. Tap "New book" to make your first one.
+    steps: Book steps
+    stepPages: Pages
+    stepCover: Cover
+    stepPrint: Print
+    pagesChosen:
+      one: "{count} of {max} pages"
+      other: "{count} of {max} pages"
+    pageCount:
+      one: "{count} page"
+      other: "{count} pages"
+    needMore: Pick at least {min} pages.
+    bookFull: The book is full. Take a page out to add another one.
+    chosenPages: Your book
+    emptyChosen: Tap pictures to put them in your book.
+    shelves: Picture shelves
+    finishedPictures: Finished pictures
+    emptyShelf: No pictures here yet.
+    addPage: Add {name} to the book
+    removeFromBook: Take {name} out of the book
+    moveLeft: Move page {number} left
+    moveRight: Move page {number} right
+    removePage: Take out page {number}
+    next: Next
+    titleLabel: Book title (for grown-ups)
+    titlePlain: My coloring book
+    titleNamed: "{name}'s coloring book"
+    nameLabel: Child's name
+    namePlaceholder: Name
+    byline: by {name}
+    coverPicture: Cover picture
+    coverColor: Cover color
+    coverColorLabel: Cover color {number}
+    paper: Paper
+    paperA4: A4
+    paperLetter: Letter
+    belongsToggle: Add a "This book belongs to" page
+    belongsLabel: This book belongs to
+    coverPreview: Cover preview
+    sheetCover: Cover
+    sheetBelongs: Name page
+    sheetOf: Page {current} of {total}
+    previousSheet: Previous page
+    nextSheet: Next page
+    printBook: Print the book
+    saveImages: Save as images
+    savingImages: Saving the pages…
+    imagesSaved:
+      one: "{count} page saved."
+      other: "{count} pages saved."
+    savedBook: Your book is in My books.
+    saveBookFailed: There's no room left to keep this book. Delete an old one and try again.
+    printHint: Printing works when the castle is open in a browser.
+    finish: All done!
+    openBook: Open {title}
+    editBook: Edit
+    deleteBook: Delete
+    deleteTitle: Delete this book?
+    deleteBody: Only the book goes away. The pictures stay.
+    deleteConfirm: Yes, delete it
+  cards-and-masks:
+    intro: Color a card or a mask, then print it and cut it out.
+    masks: Masks
+    cards: Cards
+    color: Color it
+    print: Print
+    howTitle: Print and cut
+    howColor: Color it in.
+    howPrint: Print it.
+    howCut: Cut along the dashed lines.
+    cutLine: Cut here
+    grownUp: Ask a grown-up to help with the scissors.
+  jigsaw:
+    morePieces: You placed every piece, so the next puzzle has more pieces.
+    fewerPieces: The next puzzle has fewer pieces, to make it easier to finish.
+    intro: Drag the pieces to put the picture back together.
+    piecesLabel: How many pieces?
+    pieces:
+      one: "{count} piece"
+      other: "{count} pieces"
+    pickPicture: Pick a picture
+    yourPictures: Your pictures
+    morePictures: Show other pictures
+    progress: "{placed} of {total} pieces in place"
+    solved: Every piece is in place. The picture is whole again.
+    again: Mix it up again
+    newPicture: New picture
+    tableLabel: Puzzle table. Drag the pieces onto the faint picture.
+  memory:
+    intro: Turn over two cards and find the matching pairs.
+    cardsLabel: How many cards?
+    cards:
+      one: "{count} card"
+      other: "{count} cards"
+    playersLabel: Who is playing?
+    onePlayer: One player
+    twoPlayers: Two players
+    teamBlue: Blue team
+    teamPink: Pink team
+    turnOf: "{team}, your turn!"
+    passTitle: "{team} is next!"
+    passBody: Pass the tablet over. Tap the button when you're ready to play.
+    passReady: My turn!
+    teamPairs:
+      one: "{team}: {count} pair"
+      other: "{team}: {count} pairs"
+    moves:
+      one: "{count} move"
+      other: "{count} moves"
+    hiddenCard: Hidden card {number}
+    won: All pairs found!
+    togetherWon: Together you found all the pairs!
+    togetherBody: Every pair counts. Next game, the other team goes first.
+    moreCards: You found the pairs quickly, so next game has more cards.
+    fewerCards: Next game has fewer cards, to remember them more easily.
+    again: Play again
+    newGame: Change the game
+    start: Let's play!
+  spot-the-difference:
+    moreDifferences: You found them without hints, so the next picture hides more.
+    fewerDifferences: The next picture hides fewer differences.
+    intro: Tap the things that are different in the second picture.
+    countLabel: How many differences?
+    differences:
+      one: "{count} difference"
+      other: "{count} differences"
+    pickPicture: Pick a picture
+    yourPictures: Your pictures
+    morePictures: Show other pictures
+    hint: Hint
+    found: "{found} of {total} found"
+    firstLabel: The first picture
+    secondLabel: The second picture
+    loading: Hiding the differences…
+    failed: That picture didn't work. Try another one.
+    won: You found them all!
+    newPicture: New picture
+    again: New differences
+  magic-brushes:
+    intro: Pick a magic brush and paint anything.
+    board: Magic painting paper
+    hint: Pick a brush and paint!
+    brushes: Brushes
+    paper: Paper
+    startOverBody: Your whole painting will be wiped away.
+    paintAgain: New painting
+    keepPainting: Keep painting
+    brushNames:
+      crayon: Crayon
+      marker: Marker
+      watercolor: Watercolor
+      glitter: Glitter
+      neon: Neon glow
+      rainbow: Rainbow
+      spray: Spray can
+      chalk: Chalk
+      ribbon: Star ribbon
+      fireworks: Fireworks
+      eraser: Eraser
+    paperNames:
+      white: White paper
+      black: Black paper
+      kraft: Brown paper
+      dotted: Dotty paper
+  garden-brush:
+    intro: Paint a path of seeds and watch your garden grow.
+    board: Your garden
+    brushes: Garden brushes
+    seeds: Seeds
+    vine: Vine
+    grass: Grass
+    flower: Flower stamp
+    rain: Rain
+    sunshine: Sunshine
+    flowers: Flowers
+    daisy: Daisy
+    tulip: Tulip
+    rose: Rose
+    star: Star flower
+    poppy: Poppy
+    seedsHint: Draw a path of seeds
+    vineHint: Draw a curly vine
+    grassHint: Swipe to grow grass
+    flowerHint: Tap to stamp a flower
+    rainHint: Rain helps the plants grow taller
+    sunshineHint: Sunshine opens the flowers wide
+    startOverBody: Clear the garden and plant a new one?
+    newGarden: New garden
+    keepGrowing: Keep growing
+  spin-art:
+    intro: Drip paint on the spinning card and watch it fly.
+    board: Spinning card
+    hint: Hold your finger on the card
+    speed: Speed
+    stop: Stop
+    slow: Slow
+    fast: Fast
+    shape: Card
+    circle: Circle
+    square: Square
+    star: Star
+    heart: Heart
+    paint: Paint
+    drip: Drip
+    splat: Splat
+    look: Stop and look
+    startOverBody: Wipe the card and start a new one?
+    newCard: New card
+    keepSpinning: Keep spinning
+  marbling:
+    intro: Drip paint on the water, swirl it, then lay down the paper.
+    board: Tray of water
+    hint: Tap the water to drip paint
+    combHint: Drag through the paint to swirl it
+    tools: Tools
+    drop: Drip paint
+    stylus: Stylus
+    rake: Rake
+    colors: Colors
+    ocean: Ocean
+    sunset: Sunset
+    candy: Candy
+    forest: Forest
+    crayons: My crayon
+    layPaper: Lay the paper
+    pressing: The paper is soaking up the paint…
+    startOverBody: Clear the water and start a new pattern?
+    newWater: New water
+    backToWater: Back to the water
+  music-painting:
+    intro: Paint with colors that sing, then press play.
+    board: Music painting paper
+    hint: Paint a line and hear it sing!
+    playHint: Now press play!
+    instruments: Instruments
+    tempo: Speed
+    slow: Slow like a turtle
+    fast: Fast like a rabbit
+    play: Play my song
+    stop: Stop
+    soundOffTitle: The sound is off
+    soundOffBody: Turn it on to hear your painting sing.
+    turnSoundOn: Turn sound on
+    startOverBody: Your whole song will be wiped away.
+    paintAgain: New song
+    keepPainting: Keep painting
+    songs: Songs
+    songsTitle: Pick a song
+    songsBody: Tap a song and watch it paint itself. Then paint on top!
+    songNow: Now playing
+    songNames:
+      twinkle: Twinkle Twinkle Little Star
+      mary: Mary Had a Little Lamb
+      odeToJoy: Ode to Joy
+      oldMacdonald: Old MacDonald Had a Farm
+      jingleBells: Jingle Bells
+      frereJacques: Frère Jacques
+      rowYourBoat: Row, Row, Row Your Boat
+      happyBirthday: Happy Birthday
+      hotCrossBuns: Hot Cross Buns
+      londonBridge: London Bridge Is Falling Down
+    instrumentNames:
+      piano: Piano
+      marimba: Marimba
+      bells: Bells
+      flute: Flute
+      harp: Harp
+      musicBox: Music box
+      kalimba: Kalimba
+      drum: Drum
+  stained-glass:
+    intro: Fill the window with glass, then let the sun shine through.
+    pickTitle: Pick a window to fill with glass
+    rose: Rose window
+    flower: Flower
+    sun: Sunshine
+    butterfly: Butterfly
+    castle: Castle
+    fish: Fish
+    rainbow: Rainbow
+    heart: Heart
+    star: Star
+    custom: Make my own
+    board: Stained glass window
+    hint: Tap a pane to fill it with glass!
+    leadHint: Draw lines across the window!
+    colorHint: Now pick a glass color and tap a pane!
+    dragSun: Drag the sun!
+    dragMoon: Drag the moon!
+    glass: Glass
+    clearGlass: Clear glass
+    leadTool: Draw lines
+    sunLight: Sunshine
+    moonLight: Moonlight
+    allFilled: Every pane is full of glass! Move the sun and watch it glow.
+    startOverBody: This takes all the glass out of your window.
+    newWindow: New window
+    keepColoring: Keep coloring
+    progress: "Glass panes: {filled} of {total}"
+  fold-and-snip:
+    intro: Fold the paper, snip away pieces, then open it up.
+    pickTitle: How shall we fold the paper?
+    paperColor: Paper color
+    half: In half
+    quarter: In four
+    snowflake: Snowflake
+    accordion: Doll chain
+    board: Folded paper
+    hint: Snip from edge to edge, or draw a loop!
+    punchHint: Tap the paper to punch a shape!
+    dollHint: Tap the doll to cut out a chain of friends!
+    tools: Scissors and punches
+    scissors: Scissors
+    circle: Circle
+    heart: Heart
+    star: Star
+    triangle: Triangle
+    doll: Doll
+    unfold: Unfold!
+    missed: Start outside the paper and snip across, or draw a loop.
+    keepSome: Leave a little paper!
+    folding: Folding the paper…
+    opened: Ta-da! Look what you made!
+    toGallery: Put in my gallery
+    refold: Fold again
+    newPaper: New paper
+    startOverBody: This puts all the snipped pieces back.
+    whitePaper: White
+  color-wheel:
+    intro: Put each color in its place on the wheel.
+    pick: Pick a game
+    levels:
+      primaries: Three big colors
+      secondaries: Mix new colors
+      tertiaries: In-between colors
+      friends: Best friends
+    tips:
+      primaries: Drag each paint to the place that looks like it.
+      secondaries: Drag two paints into the bowl, then put the new color between them.
+      tertiaries: Fill the gaps with the in-between colors.
+      friends: Tap the color right across the wheel.
+    colors:
+      red: Red
+      red-orange: Red-orange
+      orange: Orange
+      yellow-orange: Yellow-orange
+      yellow: Yellow
+      yellow-green: Yellow-green
+      green: Green
+      blue-green: Blue-green
+      blue: Blue
+      blue-violet: Blue-violet
+      purple: Purple
+      red-violet: Red-violet
+    wheel: Color wheel
+    slot: Place for {color}
+    paint: "{color} paint"
+    tray: Paints to place
+    bowl: Mixing bowl
+    bowlEmpty: Drop two paints in here
+    emptyBowl: Empty it
+    made: "You made {color}! Put it between its two paints."
+    sameColor: Try two different paints.
+    already: That color is already on the wheel.
+    findFriend: Who is the best friend of {color}?
+    friends: "{color} and {friend} are best friends!"
+    hint: Show me
+    levelDone: Every color is in its place on the wheel!
+    wheelDone: You built the whole color wheel!
+    tapWedge: Tap a color to make it sparkle.
+    next: Next game
+    again: Play again
+    spin: Spin it
+    allLevels: All games
+    progress: "{done} of {total}"
+  light-and-dark:
+    intro: Add white to make it lighter and black to make it darker.
+    pick: Pick a game
+    modes:
+      make: Light and dark
+      order: Line them up
+      match: Match the color
+    tips:
+      make: Tap white or black, then pour the jar onto the shelf.
+      order: Drag the jars onto the shelf, from light to dark.
+      match: Add white or black drops until the jars look the same.
+    pickColor: Pick a color
+    addWhite: Add a drop of white
+    addBlack: Add a drop of black
+    white: White
+    black: Black
+    jar: "Your jar: {white} white, {black} black"
+    pour: Pour it
+    poured: "{done} of {total} jars on the shelf"
+    shelf: Shelf, from light to dark
+    tint: A tint! White makes it lighter.
+    shade: A shade! Black makes it darker.
+    full: The jar is full. Pour it or start again.
+    shelfDone: A whole shelf, from light to dark!
+    light: Light
+    dark: Dark
+    rung: Spot {number} on the shelf
+    jars:
+      one: "{count} jar"
+      other: "{count} jars"
+    lineDone: From light to dark, one step at a time.
+    target: Make this color
+    yours: Your jar
+    close: So close! One more drop?
+    matched: You matched it!
+    empty: Empty it
+    hint: Show me
+    next: Next
+    again: Play again
+    allModes: All games
+  warm-and-cool:
+    intro: Warm colors go to the sun, cool colors go to the snow.
+    pick: Pick a game
+    levels:
+      basics: Sun or snow?
+      tricky: Tricky colors
+      warm-picture: Warm picture
+      cool-picture: Cool picture
+    tips:
+      basics: Drag each color to the sunny side or the icy side.
+      tricky: Some colors are tricky. They can go either way!
+      warm-picture: Paint the picture with warm colors only.
+      cool-picture: Paint the picture with cool colors only.
+    warmSide: Warm side, sunny and cozy
+    coolSide: Cool side, icy and fresh
+    warm: Warm
+    cool: Cool
+    basket: Colors to sort
+    items:
+      balloon: "{color} balloon"
+      leaf: "{color} leaf"
+      fish: "{color} fish"
+      blob: "{color} paint"
+      crayon: "{color} crayon"
+    warmColor: A warm color
+    coolColor: A cool color
+    trickyColor: A tricky color
+    either: That one can go either way!
+    progress: "{done} of {total} sorted"
+    sorted: All sorted! Warm with the sun, cool with the snow.
+    picture: Picture to paint. Tap a part to fill it.
+    part: Part {number}
+    warmDone: So warm and sunny!
+    coolDone: So cool and frosty!
+    next: Next game
+    again: Play again
+    allLevels: All games
+    hint: Show me
+  color-hunt:
+    intro: Find everything that has the color in the bubble.
+    choose: Where do you want to hunt?
+    who: Who is hunting?
+    little: Little hunter
+    big: Big hunter
+    levelLabel:
+      one: "{scene}, {count} color"
+      other: "{scene}, {count} colors"
+    scenes:
+      room: Toy room
+      park: Park
+      beach: Beach
+      kitchen: Kitchen
+    colors:
+      red: Red
+      blue: Blue
+      yellow: Yellow
+      green: Green
+      orange: Orange
+      purple: Purple
+      pink: Pink
+      brown: Brown
+      black: Black
+      white: White
+      gray: Gray
+    find: "Find: {color}"
+    left:
+      one: "{count} left"
+      other: "{count} left"
+    sceneLabel: "{scene}. Tap everything that is {color}."
+    object: Thing {number}
+    hint: Help me
+    newRound: New colors
+    all: All places
+    next: Next place
+    again: Play again
+    great: "Yes! {color}!"
+    won: You found every color!
+  color-steps:
+    intro: Move the tiles so the colors change step by step.
+    choose: Choose a puzzle
+    names:
+      sunrise: Sunrise
+      lagoon: Lagoon
+      berries: Berries
+      meadow: Meadow
+      candy: Candy
+      jungle: Jungle
+      sunset: Sunset
+      aurora: Northern lights
+      rainbow: Rainbow
+    board: Color tiles. Swap two tiles to put the colors in order.
+    tile: Tile {number}
+    lockedTile: Tile {number} stays put
+    progress: "{done} of {total} in place"
+    goal: Goal
+    hint: Hint
+    shuffle: Mix again
+    all: All puzzles
+    next: Next puzzle
+    again: Play again
+    won: Every color steps smoothly into the next!
+  switch-track:
+    intro: "Look at the sign: sort by color or by shape."
+    play: Let's go!
+    age: "Age {band}"
+    ageLabel: "Age {band}. Grown-ups can tap to change it."
+    level: "Level {level}"
+    tunnel: "Tunnel {number}"
+    stage: Train junction. Tap a tunnel to send the train car there.
+    car: "Train car: {color} {shape}"
+    signColor: Sort by color
+    signShape: Sort by shape
+    signPattern: Sort by pattern
+    signBan: "Sort by color, but never into the crossed tunnel"
+    carsLeft:
+      one: "{count} car left"
+      other: "{count} cars left"
+    won: All aboard! Every car found its tunnel.
+    levelUp: Level up!
+    next: Next train
+    newTrain: New train
+    hint: Hint
+    colors:
+      red: red
+      blue: blue
+      yellow: yellow
+    shapes:
+      star: star
+      circle: circle
+      triangle: triangle
+  tint-scale:
+    intro: "Make the same color with more drops: keep the recipe balanced."
+    target: Copy this color
+    secret: Secret recipe
+    addDrop: Add a drop of {paint}
+    paints:
+      red: red
+      yellow: yellow
+      blue: blue
+      milk: milk
+    pourOut: Pour out
+    hint: Hint
+    same: Same color! Now fill it to the top.
+    solved: Your jar matches the color, drop for drop!
+    spoiled: Oops, too much. Pour it out and try again.
+    full: The jar is full. Pour it out and try again.
+    jar:
+      one: "Your jar: {count} drop of {total}"
+      other: "Your jar: {count} drops of {total}"
+    round: Jar {done} of {total}
+    level: Level {level}
+    age: Age {band}. A grown-up can tap to change it.
+    won: Every jar matches!
+    again: Play again
+  sunbeam-split:
+    intro: Turn the mirrors and filters so each gem gets its color of light.
+    board: Light table
+    tapHere: Tap the glowing pieces
+    hint: Hint
+    restart: Start over
+    next: Next puzzle
+    again: Play again
+    won: Every gem is glowing!
+    level: Level {level}
+    agesBand: "Ages {band}, tap to change"
+    lightRule: Light mixes to white
+    inkRule: Ink mixes to dark
+    gemLit: "{color} gem, glowing"
+    gemGets: "{color} gem, gets {light}"
+    colors:
+      red: Red
+      green: Green
+      blue: Blue
+      yellow: Yellow
+      magenta: Pink
+      cyan: Sky blue
+      white: White
+      dark: no light
+    pieces:
+      lamp: "{color} lamp"
+      mirror: Mirror
+      splitter: Half mirror
+      prism: Prism
+      filter: "{color} glass"
+      shutter: Wooden block
+      shutterOpen: Wooden block, open
+      wall: Stone
+  loom-weaver:
+    intro: Find the pattern and weave the next threads.
+    board: Loom
+    slot: Empty spot {number}
+    slotFilled: Spot {number}, {color}
+    threads: Threads
+    reference: Copy this pattern with new colors
+    yours: Your loom
+    play: Listen
+    hint: Hint
+    fresh: New pattern
+    age: Age
+    ageBand: Ages {band}
+    round: Pattern {done} of {total}
+    level: Level {level}
+    woven: Woven!
+    next: Next
+    finished: Your tapestry is done!
+    again: Weave again
+    done: Done
+    nope: Not that one. Look at the pattern again!
+  lantern-ripple:
+    intro: Watch the lanterns glow, then light them the same way.
+    play: Let's go!
+    age: "Age {band}"
+    ageLabel: "Age {band}. Grown-ups can tap to change it."
+    level: "Level {level}"
+    lantern: "Lantern {number}"
+    litLantern: "Lantern {number}, {color}"
+    stage: Lanterns over the water. Watch them glow, then light them again.
+    watch: Watch!
+    yourTurn: Your turn!
+    backwards: Backwards!
+    turning: They move!
+    bright: Beautiful!
+    pickColor: "Pick {color}"
+    showAgain: Show again
+    newLanterns: New lanterns
+    trials:
+      one: "{count} sky left"
+      other: "{count} skies left"
+    won: The whole sky is glowing!
+    levelUp: Level up!
+    next: More lanterns
+    colors:
+      red: red
+      orange: orange
+      yellow: yellow
+      green: green
+      blue: blue
+      purple: purple
+  color-conveyor:
+    intro: Put the machines in order so the bucket comes out the right color.
+    tip: Put the machines on the track, then pull the lever.
+    tipGate: The eye gate sends marbles of its color where its arrow points.
+    lever: Go!
+    hint: Hint
+    clear: Clear
+    again: Play again
+    done: All done
+    level: Level {level}
+    age: Age
+    ageBand: Ages {band}
+    pickAge: Starting age, for grown-ups
+    rounds: "{done} of {total} marbles"
+    solved: The marble came out just the right color!
+    oops: Oops! Look where the marble changed.
+    levelUp: Level up!
+    finished: Every color has its own machine!
+    board: Paint factory track
+    hopper: White marbles
+    box: Box that wants this marble
+    reject: Try again chute
+    slot: Track spot {number}
+    gate: Eye gate spot
+    tray: Machines
+    remove: Take {machine} off the track
+    machines:
+      dip: "{color} paint bath"
+      dots: "{color} dots stamp"
+      stripes: "{color} stripes roller"
+      cap: Half cap
+      sensor: "{color} eye gate"
+    paints:
+      red: Red
+      yellow: Yellow
+      blue: Blue
+      green: Green
+      orange: Orange
+      purple: Purple
+      pink: Pink
+      white: White
+  neighbor-quilt:
+    intro: Patches that touch can't be the same color.
+    board: Quilt
+    patch: Patch {number}
+    patchColored: Patch {number}, {color}
+    pinned: Patch {number} is already sewn, {color}
+    spools: Thread spools
+    hint: Hint
+    fresh: New quilt
+    age: Age
+    ageBand: Ages {band}
+    round: Quilt {done} of {total}
+    level: Level {level}
+    sewn: Sewn!
+    next: Next
+    finished: Your quilts are finished!
+    again: Sew again
+    done: Done
+    clash: Touching patches can't match!
+    linked: Patches tied with gold thread must match.
+  ink-press:
+    intro: Stamp see-through colors on top of each other to match the picture.
+    bed: Printing table
+    rack: Stamps
+    target: Picture to print
+    dragHere: Drag a stamp onto the table
+    turnHint: Tap a stamp on the table to turn it
+    print: Print
+    hint: Hint
+    restart: Start over
+    next: Next print
+    again: Play again
+    won: Your stamps made a new print!
+    almost: Almost! Follow the dotted shapes.
+    newColor: New color!
+    level: Level {level}
+    agesBand: "Ages {band}, tap to change"
+    lightRule: Light mixes to white
+    inkRule: Ink mixes to dark
+    stamp: "{color} {shape}"
+    onTable: "{color} {shape}, on the table"
+    inks:
+      cyan: Sky blue
+      magenta: Pink
+      yellow: Yellow
+      paper: Paper
+    shapes:
+      circle: circle
+      square: square
+      triangle: triangle
+      bar: stripe
+      crescent: moon
+      leaf: leaf
+  painted-towers:
+    intro: Build the tower so it looks right from every side.
+    tipSpin: Spin the table until the camera sees the card.
+    tipBuild: Build blocks so every card looks right.
+    tipNet: Which square lands opposite the star when it folds?
+    hint: Hint
+    undo: Undo
+    snap: Snap!
+    spinLeft: Spin left
+    spinRight: Spin right
+    eraser: Take a block off
+    again: Play again
+    done: All done
+    level: Level {level}
+    age: Age
+    ageBand: Ages {band}
+    pickAge: Starting age, for grown-ups
+    rounds: "{done} of {total} towers"
+    solved: It matches!
+    oops: Not yet, keep spinning!
+    levelUp: Level up!
+    finished: Every tower matches its views!
+    table: Turntable with blocks
+    floor: Table spot {number}
+    block: "{color} block"
+    camera: Camera
+    views:
+      front: From the front
+      side: From the side
+      top: From the top
+    matched: This card matches
+    net: Flat paper cube
+    square: "{color} square"
+    blocks:
+      red: Red
+      orange: Orange
+      yellow: Yellow
+      green: Green
+      blue: Blue
+      purple: Purple
+  sneaky-shades:
+    intro: Spot hiding shades and see how colors trick your eyes.
+    pick: Pick a trick
+    mix: All the tricks
+    mixTip: A new color trick every round.
+    kinds:
+      spot: Odd one out
+      vanish: Make it vanish
+      twins: Twins or trick?
+      lamp: Lamp trick
+      craft: Magic frames
+    tips:
+      spot: Tap the one that is a tiny bit different.
+      vanish: Slide until the shape melts away.
+      twins: Are the two middle squares the same color?
+      lamp: Which tile has the same paint as the one in the sun?
+      craft: Paint the frames so the twins look different.
+    age: Age
+    ages: Ages {band}
+    ageHelp: Grown-ups, pick an age to set where the game starts.
+    level: Level {level}
+    rounds: Round {done} of {total}
+    same: Same
+    different: Different
+    dragHint: Drag one square onto the other!
+    join: Slide them together
+    twinsSame: Twins all along! Your eyes were tricked.
+    twinsDifferent: They really are different. You looked closely!
+    twinsRight: You saw through the trick!
+    found: You found it!
+    lookAgain: Look again, it's hiding!
+    vanished: It vanished!
+    keepSliding: Keep sliding, it's still peeking out.
+    lighter: Lighter
+    darker: Darker
+    duller: Softer
+    brighter: Brighter
+    otherWay: Other color
+    lampRight: Lights on! The very same paint.
+    lampTricked: The lamps played a trick! Here is the real paint.
+    craftDone: The same gray, two different looks!
+    craftMore: Make the frames more different.
+    leftFrame: Left frame
+    rightFrame: Right frame
+    magic: Trick power
+    hint: Hint
+    next: Next
+    skip: New one
+    tile: Tile {number}
+    shape: Hiding shape
+    sunLamp: Sunset lamp
+    moonLamp: Moon lamp
+    finished: You spotted every sneaky shade!
+    reached: You reached level {level}!
+    playAgain: Play again
+    allTricks: All tricks
+  color-market:
+    intro: Fill the basket with the colors on the list.
+    list: Shopping list
+    find: Find something that is {color}.
+    between: Between {one} and {two}
+    shelf: Market shelf
+    item: Thing {number}
+    basket: Basket
+    round: List {done} of {total}
+    level: Level {level}
+    age: Age {band}. A grown-up can tap to change it.
+    hint: Hint
+    won: Your basket is full of colors!
+    tapColor: Tap a color to see its name
+    again: Shop again
+    colors:
+      red: red
+      blue: blue
+      yellow: yellow
+      green: green
+      orange: orange
+      purple: purple
+      pink: pink
+      brown: brown
+      lightBlue: light blue
+      darkBlue: dark blue
+      lightGreen: light green
+      darkGreen: dark green
+      lightPurple: light purple
+      darkPurple: dark purple
+      lightPink: light pink
+      darkPink: dark pink
+      turquoise: turquoise
+      lime: lime
+      amber: amber
+      magenta: magenta
+      violet: violet
+      crimson: crimson
+      vermilion: vermilion
+      coral: coral
+      marigold: marigold
+      ochre: ochre
+      terracotta: terracotta
+      emerald: emerald
+      teal: teal
+      indigo: indigo
+      lavender: lavender
+      slate: slate
+      olive: olive
+      plum: plum
+      mint: mint
+  mood-stage:
+    intro: Paint and light the stage to match the face.
+    pickScene: Pick a stage
+    scenes:
+      harbor: Lighthouse
+      mountain: Star hill
+      rooftops: Rooftops
+      deepSea: Deep sea
+    moods:
+      happy: Happy
+      sleepy: Sleepy
+      spooky: Spooky
+      calm: Calm
+      party: Party
+      stormy: Stormy
+    layers:
+      sky: Sky
+      world: Land
+      far: Hills
+      ground: Ground
+      glow: Lights
+    colors: Colors
+    time: Sun and moon
+    day: Day
+    night: Night
+    newMood: New face
+    hearFace: Hear the face
+    harmony: Color friends
+    harmonies:
+      free: Any colors
+      mono: One family
+      analogous: Neighbors
+      complementary: Opposites
+      triadic: Three friends
+    depth: Far away looks pale
+    script: Color story
+    snap: Add to story
+    play: Play story
+    stop: Stop
+    panel: Scene {number}
+    match: Mood match
+    stage: The stage
+    allScenes: All stages
+    again: New show
+    keep: Keep painting
+    unlocked: New tools for your stage!
+    age: Age
+    ages: Ages {band}
+    ageHelp: Grown-ups, pick an age to set which tools show.
+    music: Stage music
+  rainbow-road:
+    intro: Roll, count your hops and race to the castle!
+    together: "Play together: say each number out loud as the crayon hops."
+    pickTitle: Who is racing?
+    modeDuo: Two players
+    modeDuoHint: A child and a grown-up or a friend. Pass the tablet each turn.
+    modeKnight: Me and the Knight
+    modeKnightHint: Race the friendly Castle Knight.
+    age: "Age {band}"
+    ageLabel: "Age {band}. Grown-ups can tap to change it."
+    level: "Level {level}"
+    player1: Player 1
+    player2: Player 2
+    you: You
+    knight: Knight
+    yourTurn: Your turn!
+    playerTurn: "{player}, your turn!"
+    knightTurn: The Knight's turn
+    passTablet: "Pass the tablet to {player}."
+    spin: Spin
+    roll: Roll
+    spinPrompt: Tap the spinner!
+    rollPrompt: Tap the dice!
+    rolled:
+      one: "{count}! Hop {count} square."
+      other: "{count}! Hop {count} squares."
+    rolledTwo: "{first} and {second} make {sum}. Hop {sum}!"
+    tapNext: Tap the next square
+    tapNextOrJump: Hop square by square, or tap where you land
+    hopsLeft:
+      one: "{count} hop left"
+      other: "{count} hops left"
+    square: "Square {number}"
+    castle: Castle
+    wonYou: You reached the castle!
+    wonPlayer: "{player} reached the castle!"
+    wonKnight: The Knight reached the castle first!
+    praise:
+      one: "You hopped {count} square and counted all the way to {top}."
+      other: "You hopped {count} squares and counted all the way to {top}."
+    levelUp: A longer road next time!
+    playAgain: Play again
+    newPlayers: Change players
+    awayTitle: Off the screen
+    away1: Take 10 big hops across the room and count each one out loud.
+    away2: Count the stairs out loud the next time you climb them.
+    away3: Line up 5 toys and count them, then race a crayon along them.
+    speakAgain: Say it again
+    spinner: Spinner. Tap to spin.
+    dice: Dice. Tap to roll.
+  paint-drops:
+    intro: How many drops? Count them and fill the frame!
+    together: "Play together: count each drop out loud and point as you go."
+    play: Let's paint!
+    age: "Age {band}"
+    ageLabel: "Age {band}. Grown-ups can tap to change it."
+    level: "Level {level}"
+    round: "Jar {done} of {total}"
+    colors:
+      red: red
+      yellow: yellow
+      blue: blue
+    fill:
+      one: "Drop {count} {color} drop in the frame!"
+      other: "Drop {count} {color} drops in the frame!"
+    partner: "Here are {have} {color} drops. Add {other} drops to make {whole}!"
+    snapshot: Look quickly! How many drops?
+    snapshotChoose: How many drops did you see?
+    compareMore: Which splat has more drops?
+    compareFewer: Which splat has fewer drops?
+    add: "{first} {color} drops and {second} {other} drops. How many in all?"
+    takeAway: "{start} drops. The sponge soaks up {remove}. How many are left?"
+    pipette: "Add a {color} drop"
+    takeBack: Take one back
+    check: All done!
+    few: "That's {have}. We need {need}. Add more!"
+    many: "That's {have}. We need {need}. Take some back!"
+    countTogether: Let's count them together.
+    peek: Peek again
+    goodFill:
+      one: "You dropped {count} drop!"
+      other: "You dropped {count} drops!"
+    goodPartner: "{have} and {added} make {whole}!"
+    goodSnapshot:
+      one: "Yes, {count} drop! You saw it at a glance."
+      other: "Yes, {count} drops! You saw them at a glance."
+    goodMore: "{big} is more than {small}!"
+    goodFewer: "{small} is fewer than {big}!"
+    goodAdd: "{first} and {second} make {sum}!"
+    goodTakeAway: "{start} take away {remove} leaves {left}!"
+    finished: Five jars of paint!
+    praise:
+      one: "You counted {count} drop today."
+      other: "You counted {count} drops today."
+    levelUp: Bigger numbers next time!
+    playAgain: Play again
+    awayTitle: Off the screen
+    away1: Count 5 red things in your room.
+    away2: Put 3 spoons on the table. Can you see 3 without counting?
+    away3: Clap 10 times, then hop 10 times.
+    speakAgain: Say it again
+    frame:
+      one: "Ten-frame with {count} drop"
+      other: "Ten-frame with {count} drops"
+    splat:
+      one: "Splat with {count} drop"
+      other: "Splat with {count} drops"
+    covered: The splat is hiding.
+    choose:
+      one: "{count} drop"
+      other: "{count} drops"
+  shape-mosaic:
+    intro: Fit the shapes into the window!
+    play: Let's build!
+    age: "Age {band}"
+    ageLabel: "Age {band}. Grown-ups can tap to change it."
+    level: "Level {level}"
+    board: Stained-glass window. Drag the glass shapes into the window.
+    tray: Glass shapes
+    piece: "{shape}, tap to turn, drag to move"
+    placedPiece: "{shape} in the window"
+    shapes:
+      hexagon: hexagon
+      trapezoid: trapezoid
+      rhombus: diamond
+      triangle: triangle
+      square: square
+      tanLarge: big triangle
+      tanMedium: middle triangle
+      tanSmall: small triangle
+      tanSquare: square
+      tanParallelogram: slanted piece
+    designs:
+      sun: sun
+      boat: boat
+      house: house
+      tree: tree
+      rocket: rocket
+      castle: castle
+      cat: cat
+      fish: fish
+      flower: flower
+      square: square
+      kite: kite
+      mountain: mountain
+      sailboat: sailboat
+    sayMatch: "Let's make a {design}! Drag each shape onto the spot with the same shape."
+    sayTurn: "Let's make a {design}! Tap a shape to turn it, then drag it into the window."
+    saySilhouette: "Fill the whole {design} with shapes. Can you do it with only {count}?"
+    sayTangram: "Fill the {design} with all seven pieces. Tap a piece to turn it."
+    sayFree: Make your own window! Drag shapes anywhere and fit them together.
+    turnMe: Tap it to turn it!
+    turn: Turn
+    flip: Flip
+    hint: Hint
+    speak: Say it again
+    makeOwn: Make your own
+    puzzles: Puzzles
+    clear: Clear
+    save: Save
+    progress: "{count} of {total} shapes"
+    used:
+      one: "{count} shape"
+      other: "{count} shapes"
+    goal: "Goal: {count}"
+    won:
+      one: "You filled the {design} with {count} shape!"
+      other: "You filled the {design} with {count} shapes!"
+    fewest: You used the fewest shapes!
+    recolor: Tap the glass to change its colors.
+    levelUp: Trickier windows next!
+    next: Next window
+    freeTitle: Your own stained-glass window
+    together: "Play together: ask “Which shape fits here? What happens if you turn it?”"
+  copy-cat-mosaic:
+    intro: Look closely and copy the design!
+    play: Let's copy!
+    age: "Age {band}"
+    ageLabel: "Age {band}. Grown-ups can tap to change it."
+    level: "Level {level}"
+    model: The design to copy
+    yours: Your grid
+    tile: "Row {row}, tile {column}: {color}"
+    blank: empty
+    colors:
+      red: red
+      blue: blue
+      yellow: yellow
+      green: green
+      purple: purple
+    paint: "Paint with {color}"
+    palette: Paint colors
+    sayCopy: Copy the design! Pick a color, then tap the tiles.
+    sayMirror: It's a mirror! Paint it the way it looks in the mirror.
+    sayTurn: Turn it! Paint the design turned a quarter turn, the way the arrow goes.
+    sayLook: Look closely and remember the design. It will hide soon!
+    sayMemory: Now paint it from memory. Tap the eye to peek.
+    sayWobbly: Look again at the wobbly tiles.
+    sayTogether: "Grown-up first: paint a design in the purple grid. Then pass it over!"
+    sayCopyTogether: Your turn! Copy the design.
+    twist:
+      copy: Copy it
+      mirror: Mirror it
+      turn: Turn it
+      memory: Remember it
+    peek: Peek
+    hint: Hint
+    speak: Say it again
+    together: Together
+    solo: Just me
+    passIt: Pass it over!
+    check: Check
+    won:
+      one: "You copied all {count} tile!"
+      other: "You copied all {count} tiles!"
+    wonMirror: "You mirrored all {count} tiles!"
+    wonTurn: "You turned all {count} tiles!"
+    wonMemory: "You remembered all {count} tiles!"
+    levelUp: Bigger designs next!
+    next: Next design
+    round: "Design {done} of {total}"
+    sessionDone: "You copied {count} designs!"
+    tip: "Play together: take turns. One paints a design, the other copies it."
+  squiggle-together:
+    intro: One draws a squiggle, the other makes it a picture!
+    age: "Age {band}"
+    ageLabel: "Age {band}. Grown-ups can tap to change it."
+    together: Play together
+    togetherHint: Take turns with a grown-up or a friend.
+    solo: Castle squiggle
+    soloHint: The castle draws a squiggle for you.
+    modesLabel: How do you want to play?
+    tip: "Play together: draw a quick squiggle, then ask what it could be. Swap turns every round."
+    tipLittle: "Play together: you draw the squiggle, your child turns it into something and names it."
+    tipBig: "Play together: try the add-three-things challenge, or let two children play on their own."
+    star: Star
+    heart: Heart
+    turnOf: "{player}'s turn"
+    squiggleHint: Draw one quick squiggle!
+    squiggleSay: "{player}, draw one quick squiggle. Then pass it over!"
+    pass: Pass it over
+    passTitle: Pass it over!
+    passBody: "Your turn, {player}!"
+    passSay: "Pass it over! Your turn, {player}. What could this squiggle be?"
+    ready: I'm ready
+    pictureHint: What could it be?
+    pictureSay: What could it be? Turn the squiggle into a picture!
+    soloSay: The castle drew a squiggle for you. What could it be? Turn it into a picture!
+    newSquiggle: New squiggle
+    challenge: "Add these: {things}"
+    things:
+      eyes: eyes
+      hat: a hat
+      sun: a sun
+      wheels: wheels
+      wings: wings
+      flowers: flowers
+      tail: a tail
+      house: a house
+      friend: a friend
+    talkTitle: Let's talk about it!
+    prompts:
+      what: What is it?
+      doing: What is it doing?
+      story: Tell a story about it!
+      name: What is its name?
+      where: Where does it live?
+      feel: How does it feel?
+    caption: Title for the picture
+    captionPlaceholder: A grown-up can write a title
+    keep: Put it in the gallery
+    speak: Say it again
+    finishedTitle: You turned a squiggle into a picture!
+    finishedBody: It is in My gallery, next to your other squiggles.
+    swap: Swap turns
+    another: Another squiggle
+    modes: Change game
+    board: Squiggle drawing paper
+    startOverBody: The squiggle and the drawing on it will be erased.
+  story-strips:
+    intro: What happened first? Put the story in order!
+    age: "Age {band}"
+    ageLabel: "Age {band}. Grown-ups can tap to change it."
+    level: "Level {level}"
+    play: Next story
+    pickTitle: Or pick a story
+    panels:
+      one: "{count} picture"
+      other: "{count} pictures"
+    tip: "Play together: ask what happens first, next and last. Then let your child tell the story."
+    orderHint: What happens first?
+    orderSay: Which picture comes first? Put the story in order!
+    slot: "Place {number}"
+    blankSlot: "Place {number}: you draw this one"
+    tray: Story pictures
+    strip: Story strip
+    hint: Show me
+    speak: Say it again
+    drawNext: What happens next?
+    drawMiddle: What happened here?
+    drawNextSay: What happens next? Draw it!
+    drawMiddleSay: A picture is missing. What happened here? Draw it!
+    readToMe: Read to me
+    iTellIt: I'll tell it
+    tellYourself: What happens in this picture? Tell it!
+    yourEnding: And then… what happens in your picture? Tell it!
+    next: Next picture
+    previous: Previous picture
+    finish: The end
+    picture: "Picture {number} of {total}"
+    finishedTitle:
+      one: "You put {count} picture in order and drew one more!"
+      other: "You put {count} pictures in order and drew one more!"
+    finishedBody: Your story strip is in My gallery.
+    levelUp: Longer stories next!
+    nextStory: Next story
+    board: Drawing paper for your story picture
+    startOverBody: Your drawing will be erased.
+    stories:
+      snowman:
+        name: The snowman
+        p1: Mia rolls a little snowball.
+        p2: The snowballs get big. Mia stacks them up.
+        p3: A hat, a carrot nose… a snowman!
+      paint-spill:
+        name: The paint pot
+        p1: Leo carries a pot of blue paint.
+        p2: Oops! Leo trips over a ball.
+        p3: Splash! Blue paint all over the floor.
+      ice-cream:
+        name: The ice cream
+        p1: Ana has a pink ice cream.
+        p2: The sun is hot. The ice cream starts to drip.
+        p3: Oh no! The ice cream fell down.
+      rain-puddle:
+        name: The puddle
+        p1: It rains. Sam holds an umbrella.
+        p2: The rain stops and leaves a big puddle.
+        p3: Splash! Sam jumps in the puddle.
+      seed:
+        name: The little seed
+        p1: Nina plants a seed.
+        p2: The rain waters it. A sprout pops up.
+        p3: The sprout grows tall and makes a bud.
+        p4: A flower opens, and a bee comes to visit.
+      cake:
+        name: The birthday cake
+        p1: First we mix eggs and flour in a bowl.
+        p2: The cake bakes in the hot oven.
+        p3: Candles on top. Happy birthday!
+        p4: Time to eat a slice. Yum!
+      balloon:
+        name: The red balloon
+        p1: Tom is happy with his red balloon.
+        p2: Whoosh! The wind pulls the balloon away.
+        p3: The balloon flies high. Tom feels sad.
+        p4: A friend shares a blue balloon. Now they are both happy.
+      block-tower:
+        name: The tall tower
+        p1: Zara builds a tower of blocks.
+        p2: Higher and higher. It wobbles!
+        p3: Crash! The tower falls. Zara feels sad.
+        p4: She tries again and builds a strong, wide tower. She feels proud!
+      kite:
+        name: The kite
+        p1: Max has a kite, but there is no wind.
+        p2: The wind starts to blow. Max runs!
+        p3: The kite flies up high.
+        p4: Oh no, the kite gets stuck in a tree.
+        p5: A friend helps, and the kite flies again.
+      sandcastle:
+        name: The sandcastle
+        p1: Lena goes to the beach with her bucket.
+        p2: She builds a sandcastle with a flag.
+        p3: Look out! A big wave is coming.
+        p4: The wave washes the castle away. Lena feels sad.
+        p5: She builds a new castle far from the water. She feels proud!
+  treasure-map:
+    play: Find the treasure
+    hide: Hide for a grown-up
+    together: "Play together: ask “What is next to the tree? What is behind the hedge?”"
+    age: "Age {band}"
+    ageLabel: "Age {band}. Grown-ups can tap to change it."
+    level: "Level {level}"
+    garden: Castle garden seen from above. Tap a spot.
+    map: Treasure map
+    key: Map key
+    cell: "Row {row}, spot {col}"
+    gate: Gate
+    turned: The map is turned
+    speak: Say it again
+    hint: Hint
+    newMap: New map
+    found:
+      one: "{count} treasure found"
+      other: "{count} treasures found"
+    askFind: Look at the map. Find the X, then tap that spot in the garden.
+    askPath: Follow the dotted path from the gate. Tap each step.
+    askTurned: The map is turned. Find the gate on the map first!
+    clue: "The treasure is {where}."
+    notHere: Not here. Look at the map again.
+    stepAgain: Find the next dot on the map path.
+    foundIt: "You found it! It was {where}."
+    walked: "You followed the path all the way to the treasure!"
+    askHide: Tap the garden to hide the treasure.
+    askMark: Now tap the map where you hid it.
+    markAgain: Look at the garden. Where is the treasure? Find that spot on the map.
+    marked: The map matches the garden!
+    pass: Give the tablet to a grown-up. No peeking!
+    passGrownUp: Give the tablet back to the child. No peeking!
+    readyGrownUp: I'm the grown-up
+    readyChild: I'm ready
+    askSeekGrownUp: "Grown-up: read the map and find the treasure!"
+    askSeekChild: Read the map and find where the grown-up hid it!
+    swap: Now the grown-up hides
+    again: Hide again
+    findGame: Map game
+    won:
+      one: "You found {count} treasure!"
+      other: "You found {count} treasures!"
+    wonPath: You read the map like a real explorer.
+    levelUp: The maps get trickier!
+    next: More maps
+    where:
+      on: "on {at}"
+      under: "under {of}"
+      next: "next to {of}"
+      behind: "behind {of}"
+      left: "to the left of {of}"
+      right: "to the right of {of}"
+    things:
+      tree:
+        name: tree
+        of: the tree
+        at: the tree
+      bench:
+        name: bench
+        of: the bench
+        at: the bench
+      rock:
+        name: rock
+        of: the rock
+        at: the rock
+      tower:
+        name: tower
+        of: the tower
+        at: the tower
+      flowers:
+        name: flowers
+        of: the flowers
+        at: the flowers
+      fountain:
+        name: fountain
+        of: the fountain
+        at: the fountain
+      pond:
+        name: pond
+        of: the pond
+        at: the pond
+      well:
+        name: well
+        of: the well
+        at: the well
+      hedge:
+        name: hedge
+        of: the hedge
+        at: the hedge
+  shadow-puppets:
+    play: Shadow challenges
+    show: Puppet show
+    together: "Play together: ask “Where will the shadow go if the lamp moves?”"
+    age: "Age {band}"
+    ageLabel: "Age {band}. Grown-ups can tap to change it."
+    level: "Level {level}"
+    stage: Puppet stage. Drag the lamp or the puppet.
+    lamp: Lamp
+    speak: Say it again
+    hint: Hint
+    skip: New challenge
+    puppet: Puppet
+    lamps: Lamps
+    addLamp: "{color} lamp"
+    challenges:
+      one: "{count} challenge done"
+      other: "{count} challenges done"
+    askGiant: Make the shadow giant! Make it reach the stars.
+    askTiny: Make the shadow tiny! Get it under the dotted line.
+    askSide: The lamp will move to the glowing spot. Where will the shadow go?
+    askSize: The puppet will move to the glowing spot. Will the shadow get bigger or smaller?
+    askMatch: Move the lamp so the shadow fits the dotted shape.
+    askMatchAll: Move the lamp and the puppet so the shadow fits the dotted shape.
+    askColor: "What color is the shadow with the question mark?"
+    hintGiant: Move the puppet close to the lamp. Close to the light, the shadow grows!
+    hintTiny: Move the puppet back to the wall. Far from the light, the shadow shrinks.
+    hintMatch: Try the glowing spot.
+    left: Left
+    right: Right
+    bigger: Bigger
+    smaller: Smaller
+    giantDone: A giant shadow! The puppet is close to the lamp, so the shadow grew.
+    tinyDone: A tiny shadow! The puppet is far from the lamp, so the shadow shrank.
+    sideLeft: The lamp moved right, so the shadow moved left.
+    sideRight: The lamp moved left, so the shadow moved right.
+    sizeBigger: Closer to the lamp, the shadow got bigger.
+    sizeSmaller: Farther from the lamp, the shadow got smaller.
+    matched: The shadow fits the shape!
+    colorWhy: "The {blocked} light is blocked there, so only {rest} light shines on it."
+    colorDark: "All the light is blocked there, so it is dark."
+    showAsk: Puppet show! Drag the lamp and the puppet. Try colored lamps.
+    won:
+      one: "You did {count} shadow challenge!"
+      other: "You did {count} shadow challenges!"
+    wonWhy: Light goes straight. When the puppet blocks it, a shadow appears.
+    levelUp: The challenges get trickier!
+    next: More challenges
+    colors:
+      red: red
+      green: green
+      blue: blue
+      yellow: yellow
+      sky: light blue
+      pink: pink
+      white: white
+      dark: dark
+    puppets:
+      bunny: Bunny
+      cat: Cat
+      bird: Bird
+      dino: Dino
+  beat-painter:
+    intro: Tap to the beat and paint with music!
+    board: Painting paper. Tap with the beat.
+    start: Start the music
+    ages: "Ages {band}"
+    agePick: Pick an age
+    together: "Play together: clap the beat with your child, then take turns tapping."
+    listen: Listen… then tap with the boom!
+    tapHint: Tap the paper when the dots light up!
+    steady: You tapped with the beat!
+    wobbly: Listen for the boom, then tap.
+    quiet: Tap anywhere on the paper!
+    faster: The beat got faster!
+    slower: The beat got slower!
+    speakAgain: Say it again
+    level: "Beat {level}"
+    song: "Part {done} of {total}"
+    praise:
+      one: "You painted {count} beat flower!"
+      other: "You painted {count} beat flowers!"
+    painted: You painted with the music!
+    newPainting: New painting
+    anotherSong: Another song
+    startOverBody: All the beat flowers on this painting will be erased.
+    spokenStart: Tap the paper with the boom, boom, boom!
+  freeze-paint:
+    board: Painting paper.
+    start: Start the music
+    ages: "Ages {band}"
+    agePick: Pick an age
+    together: "Play together: be the music! Hum a tune, stop, and see who freezes."
+    ready: Paint while the music plays. When it stops, freeze!
+    cuePaint: Paint!
+    cueSlow: Paint slowly, like a turtle.
+    cueBlue: Paint only on the blue!
+    cueFreeze: Freeze!
+    frozen: Frozen like a statue!
+    slipped: Freeze! Hands still.
+    rushed: Slowly, slowly…
+    strayed: Only on the blue!
+    speakAgain: Say it again
+    level: "Level {level}"
+    round: "Freeze {done} of {total}"
+    praise:
+      one: "You froze {count} time when the music stopped!"
+      other: "You froze {count} times when the music stopped!"
+    painted: You painted with the music!
+    newPainting: New painting
+    playAgain: Play again
+    startOverBody: Everything painted on this paper will be erased.
+  bead-patterns:
+    intro: What comes next? Look at the beads and finish the string.
+    tip: What comes next? Tap the bead that fits the gap.
+    tipMiddle: One gap is in the middle! Look at the beads on both sides.
+    pots: Bead pots
+    string: Bead string
+    bead: "Bead {number}, {color}"
+    gap: "Gap {number}"
+    pick: "{color} bead"
+    hint: Hint
+    again: Play again
+    done: All done
+    level: Level {level}
+    age: Age
+    ageBand: Ages {band}
+    pickAge: Starting age, for grown-ups
+    rounds: "{done} of {total} strings"
+    solved: The pattern keeps going. Beautiful!
+    oops: Not that one. Say the pattern out loud and try again.
+    levelUp: Level up!
+    finished: What a necklace of patterns!
+    colors:
+      red: Red
+      yellow: Yellow
+      blue: Blue
+      green: Green
+      orange: Orange
+      purple: Purple
+      pink: Pink
+  echo-bells:
+    intro: Listen to the bells, then ring them back in the same order.
+    listen: Listen to the bells…
+    yourTurn: Your turn! Ring the bells in the same order.
+    listenFirst: Play the tune
+    replay: Listen again
+    bells: Bells
+    bell: "{color} bell"
+    again: Play again
+    done: All done
+    level: Level {level}
+    age: Age
+    ageBand: Ages {band}
+    pickAge: Starting age, for grown-ups
+    rounds: "{done} of {total} tunes"
+    notes: "{done} of {total} notes"
+    solved: You played it back just right!
+    oops: Oops! Listen once more and try again.
+    levelUp: Level up! The tune gets longer.
+    finished: What a bell concert!
+    colors:
+      red: Red
+      orange: Orange
+      yellow: Yellow
+      green: Green
+      blue: Blue
+      purple: Purple
+  color-sort:
+    intro: Put each toy in the basket where it belongs.
+    tipHue: Which basket has the same color? Tap it.
+    tipShade: Is this toy light or dark? Tap its basket.
+    tipShades: Light, middle or dark? Tap its basket.
+    toy: Toy to sort
+    baskets: Baskets
+    basket: "{name} basket, {count} toys"
+    again: Play again
+    done: All done
+    level: Level {level}
+    age: Age
+    ageBand: Ages {band}
+    pickAge: Starting age, for grown-ups
+    rounds: "{done} of {total} piles"
+    left: "{count} toys left"
+    solved: Every toy is in its basket!
+    oops: Not that basket. Look at the color again.
+    levelUp: Level up!
+    finished: Everything is tidy and sorted!
+    names:
+      red: Red
+      blue: Blue
+      yellow: Yellow
+      green: Green
+      orange: Orange
+      purple: Purple
+      light: Light
+      middle: Middle
+      dark: Dark
+  real-colors:
+    crayons: Crayons
+    again: Play again
+    done: All done
+    level: Level {level}
+    age: Age
+    ageBand: Ages {band}
+    pickAge: Starting age, for grown-ups
+    rounds: "{done} of {total} things"
+    oops: Not that crayon. Look again and try another!
+    levelUp: Level up!
+    finished: Everything has its real color!
+    things:
+      strawberry:
+        name: Strawberry
+        ask: What color is a strawberry?
+        fact: A strawberry is red!
+      apple:
+        name: Apple
+        ask: What color is this apple?
+        fact: This apple is red!
+      carrot:
+        name: Carrot
+        ask: What color is a carrot?
+        fact: A carrot is orange!
+      pumpkin:
+        name: Pumpkin
+        ask: What color is a pumpkin?
+        fact: A pumpkin is orange!
+      banana:
+        name: Banana
+        ask: What color is a banana?
+        fact: A banana is yellow!
+      sun:
+        name: Sun
+        ask: What color is the sun?
+        fact: The sun is yellow!
+      leaf:
+        name: Leaf
+        ask: What color is a leaf?
+        fact: A leaf is green!
+      frog:
+        name: Frog
+        ask: What color is a frog?
+        fact: A frog is green!
+      raindrop:
+        name: Raindrop
+        ask: What color is a raindrop?
+        fact: We draw raindrops blue!
+      whale:
+        name: Whale
+        ask: What color is a whale?
+        fact: A whale is blue!
+      grapes:
+        name: Grapes
+        ask: What color are these grapes?
+        fact: These grapes are purple!
+      eggplant:
+        name: Eggplant
+        ask: What color is an eggplant?
+        fact: An eggplant is purple!
+      pig:
+        name: Piglet
+        ask: What color is a piglet?
+        fact: A piglet is pink!
+      acorn:
+        name: Acorn
+        ask: What color is an acorn?
+        fact: An acorn is brown!
+  rainbow-maker:
+    intro: Color the rainbow from the outside in. Red comes first!
+    rainbow: Rainbow
+    crayons: Crayons
+    tip: Which color comes next? Tap its crayon.
+    tipFirst: The outside arch is red. Start there!
+    again: Play again
+    done: All done
+    level: Level {level}
+    age: Age
+    ageBand: Ages {band}
+    pickAge: Starting age, for grown-ups
+    rounds: "{done} of {total} rainbows"
+    solved: What a beautiful rainbow!
+    oops: Not that one. Say the rainbow colors in order and try again.
+    levelUp: Level up!
+    finished: Rainbows everywhere!
+  butterfly-wings:
+    intro: Color the gray wing so it looks just like the other one.
+    butterfly: Butterfly
+    crayons: Crayons
+    tip: Tap a crayon, then the matching spot on the gray wing.
+    pickCrayon: Pick a crayon first!
+    again: Play again
+    done: All done
+    level: Level {level}
+    age: Age
+    ageBand: Ages {band}
+    pickAge: Starting age, for grown-ups
+    rounds: "{done} of {total} butterflies"
+    solved: Both wings match. Off it flies!
+    oops: Look at the other wing. Which color is it there?
+    levelUp: Level up!
+    finished: A whole garden of butterflies!
+    areas:
+      upper: Top wing
+      lower: Bottom wing
+      spotTop: Big spot on the top wing
+      spotBottom: Big spot on the bottom wing
+      dotTop: Small spot on the top wing
+      dotEdge: Spot near the edge
+      dotBottom: Small spot on the bottom wing
+  listen-and-color:
+    intro: Listen and color the picture just as you hear.
+    ask: Color the {part} {color}.
+    picture: Picture to color
+    crayons: Crayons
+    pickCrayon: Pick a crayon first!
+    steps: "{done} of {total}"
+    again: Play again
+    done: All done
+    level: Level {level}
+    age: Age
+    ageBand: Ages {band}
+    pickAge: Starting age, for grown-ups
+    rounds: "{done} of {total} pictures"
+    solved: You listened so well!
+    oopsPart: Not there. Listen again to what to color.
+    oopsColor: Right place, but listen again for the color.
+    levelUp: Level up!
+    finished: What great listening!
+    parts:
+      roof: roof
+      wall: wall
+      door: door
+      window: window
+      sun: sun
+      tree: tree
+      flower: flower
+      cloud: cloud
+    colorWords:
+      red: red
+      orange: orange
+      yellow: yellow
+      green: green
+      blue: blue
+      purple: purple
+      pink: pink
+      brown: brown
+  cake-bakery:
+    intro: Bake the cake on the order card. Stack the layers, then count the candles.
+    order: Order
+    orderLabel: "Order: {layers} with {candles}"
+    yourCake: Your cake
+    flavorsLabel: Cake layers
+    tipBottom: Which layer is at the bottom of the order? Start with that one.
+    tipLayer: Which layer comes next? Look at the order.
+    tipCandles: Count the candles on the order and add just as many.
+    tipNumber: Look at the number on the order and add that many candles.
+    addCandle: Add a candle
+    removeCandle: Take a candle away
+    serve: Serve
+    candleCount:
+      one: "{count} candle"
+      other: "{count} candles"
+    again: Play again
+    done: All done
+    level: Level {level}
+    age: Age
+    ageBand: Ages {band}
+    pickAge: Starting age, for grown-ups
+    rounds: "{done} of {total} cakes"
+    solved: Yum! Just what they ordered.
+    oopsLayer: That layer is not on the order here. Look again!
+    oopsCandles: Count the candles on the order again.
+    oopsNumber: Look at the number again and count your candles.
+    levelUp: Level up!
+    finished: The bakery is a big success!
+    flavors:
+      strawberry: Strawberry
+      chocolate: Chocolate
+      lemon: Lemon
+      mint: Mint
+      blueberry: Blueberry
+      vanilla: Vanilla
+  robot-workshop:
+    intro: Build the robot just like the plan, one shape at a time.
+    plan: Plan
+    planLabel: "Robot plan: {parts}"
+    yourRobot: Your robot
+    parts: Robot parts
+    pickFor: "Parts for the {slot}"
+    tip: Which shape goes on the {slot}? Look at the plan.
+    placed: Click! The {part} fits.
+    colorShape: "{color} {shape}"
+    again: Play again
+    done: All done
+    level: Level {level}
+    age: Age
+    ageBand: Ages {band}
+    pickAge: Starting age, for grown-ups
+    rounds: "{done} of {total} robots"
+    solved: Beep boop! The robot works!
+    oops: Not that shape. Look at the plan again.
+    oopsColor: Look again at the shape and the color on the plan.
+    levelUp: Level up!
+    finished: A whole team of robots!
+    slots:
+      body: body
+      head: head
+      feet: feet
+      topper: antenna
+    shapes:
+      circle: circle
+      square: square
+      triangle: triangle
+      star: star
+      heart: heart
+      diamond: diamond
+    colorNames:
+      red: red
+      orange: orange
+      yellow: yellow
+      green: green
+      blue: blue
+      purple: purple
+      pink: pink
+      brown: brown
+  snowman-stack:
+    intro: Stack the snowballs from the biggest to the smallest.
+    snowman: Snowman
+    balls: Snowballs
+    ball: "Snowball, size {size}"
+    scarves: Scarf colors
+    tipFirst: Which snowball is the biggest? It goes at the bottom.
+    tipNext: Now find the biggest one that's left.
+    tipLast: Only the smallest is left. Pop it on top!
+    tipScarf: Lovely! Now pick a scarf for your snowman.
+    again: Play again
+    done: All done
+    level: Level {level}
+    age: Age
+    ageBand: Ages {band}
+    pickAge: Starting age, for grown-ups
+    rounds: "{done} of {total} snowmen"
+    solved: Hello, snowman!
+    oops: There's a bigger one. Look again!
+    levelUp: Level up!
+    finished: A whole family of snowmen!
+  fish-pond:
+    ask: Catch {fish}!
+    and: " and "
+    anyFish:
+      one: "{count} fish"
+      other: "{count} fish"
+    colorFish:
+      one: "{count} {color} fish"
+      other: "{count} {color} fish"
+    wantLabel: "{want}, caught {got}"
+    pond: Pond
+    fish: "{color} fish"
+    again: Play again
+    done: All done
+    level: Level {level}
+    age: Age
+    ageBand: Ages {band}
+    pickAge: Starting age, for grown-ups
+    rounds: "{done} of {total} catches"
+    solved: What a catch!
+    oops: Not that fish. Look at the card again.
+    levelUp: Level up!
+    finished: The bucket is full of fish!
+    colorNames:
+      red: red
+      orange: orange
+      yellow: yellow
+      green: green
+      blue: blue
+      purple: purple
+      pink: pink
+      brown: brown
+  odd-one-out:
+    intro: One of these doesn't belong. Can you find it?
+    tip: Which one is different? Tap it.
+    row: Shapes
+    item: "{size} {color} {shape}"
+    again: Play again
+    done: All done
+    level: Level {level}
+    age: Age
+    ageBand: Ages {band}
+    pickAge: Starting age, for grown-ups
+    rounds: "{done} of {total} puzzles"
+    oops: That one belongs. Look for a different color, shape or size.
+    levelUp: Level up!
+    finished: You found every odd one!
+    why:
+      color: Yes! It's a different color.
+      shape: Yes! It's a different shape.
+      size: Yes! It's a different size.
+    sizes:
+      big: big
+      small: small
+    shapes:
+      circle: circle
+      square: square
+      triangle: triangle
+      star: star
+      heart: heart
+      diamond: diamond
+    colorNames:
+      red: red
+      orange: orange
+      yellow: yellow
+      green: green
+      blue: blue
+      purple: purple
+      pink: pink
+      brown: brown
+  line-pictures:
+    intro: Follow each dotted path with your finger and watch the picture appear.
+    board: Drawing board
+    trace: "Draw the line for {thing}"
+    lines: "{done} of {total} lines"
+    again: Play again
+    done: All done
+    level: Level {level}
+    age: Age
+    ageBand: Ages {band}
+    pickAge: Starting age, for grown-ups
+    rounds: "{done} of {total} pictures"
+    solved: What a picture! You drew it all.
+    oops: Start at the green dot, or where your line stopped.
+    levelUp: Level up!
+    finished: You're a real line artist!
+    tips:
+      ground: Draw a straight line for the ground. Start at the green dot!
+      rainbow: Draw a big round arch for the rainbow.
+      sea: "Draw waves for the sea: up and down, up and down."
+      mountains: Draw a sharp zigzag for the mountains.
+      hills: Draw soft bumps for the hills.
+      wind: Draw loops for the swirly wind.
+      sun: Draw a spiral for the sun, round and round.
+    things:
+      ground: the ground
+      rainbow: the rainbow
+      sea: the sea
+      mountains: the mountains
+      hills: the hills
+      wind: the wind
+      sun: the sun

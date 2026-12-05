@@ -8,8 +8,6 @@ export const Artwork = Schema.Struct({
 })
 export type Artwork = typeof Artwork.Type
 
-export const EmptyArtwork: Artwork = { paint: null, ink: null, stickers: null }
-
 export const isBlankArtwork = (artwork: Artwork): boolean =>
   artwork.paint === null && artwork.ink === null && artwork.stickers === null
 

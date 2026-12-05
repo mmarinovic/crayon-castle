@@ -10,23 +10,24 @@ import snowflake from "../../assets/stickers/snowflake.svg"
 import star from "../../assets/stickers/star.svg"
 import sun from "../../assets/stickers/sun.svg"
 import tree from "../../assets/stickers/tree.svg"
+import { StickerId } from "../domain/ids.ts"
 
 export interface Sticker {
-  readonly id: string
+  readonly id: StickerId
   readonly url: string
 }
 
 export const Stickers: ReadonlyArray<Sticker> = [
-  { id: "star", url: star },
-  { id: "heart", url: heart },
-  { id: "flower", url: flower },
-  { id: "rainbow", url: rainbow },
-  { id: "sun", url: sun },
-  { id: "crown", url: crown },
-  { id: "butterfly", url: butterfly },
-  { id: "snowflake", url: snowflake },
-  { id: "candy-cane", url: candyCane },
-  { id: "gift", url: gift },
-  { id: "tree", url: tree },
-  { id: "paw", url: paw }
+  { id: StickerId.make("star"), url: star },
+  { id: StickerId.make("heart"), url: heart },
+  { id: StickerId.make("flower"), url: flower },
+  { id: StickerId.make("rainbow"), url: rainbow },
+  { id: StickerId.make("sun"), url: sun },
+  { id: StickerId.make("crown"), url: crown },
+  { id: StickerId.make("butterfly"), url: butterfly },
+  { id: StickerId.make("snowflake"), url: snowflake },
+  { id: StickerId.make("candy-cane"), url: candyCane },
+  { id: StickerId.make("gift"), url: gift },
+  { id: StickerId.make("tree"), url: tree },
+  { id: StickerId.make("paw"), url: paw }
 ]

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>Fox Mask</title>
+  <metadata>
+    level: simple
+    tags: [fox, mask, craft, dress up, forest]
+    author: crayon-castle
+    hr:
+      name: Maska lisice
+      tags: [lisica, lija, maska, maškare, šuma]
+  </metadata>
+  <clipPath id="fox-head">
+    <path d="M 60 150 L 70 40 L 160 110 L 240 110 L 330 40 L 340 150 Q 345 200 300 250 L 214 336 Q 200 348 186 336 L 100 250 Q 55 200 60 150 Z"/>
+  </clipPath>
+  <g fill="#fff" stroke="#000" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M 60 150 L 70 40 L 160 110 L 240 110 L 330 40 L 340 150 Q 345 200 300 250 L 214 336 Q 200 348 186 336 L 100 250 Q 55 200 60 150 Z"/>
+    <g clip-path="url(#fox-head)">
+      <path d="M 40 196 Q 110 214 148 262 Q 172 292 200 292 Q 228 292 252 262 Q 290 214 360 196 L 360 380 L 40 380 Z"/>
+      <path d="M 170 110 L 200 160 L 230 110 Z"/>
+    </g>
+    <path d="M 60 150 L 70 40 L 160 110 L 240 110 L 330 40 L 340 150 Q 345 200 300 250 L 214 336 Q 200 348 186 336 L 100 250 Q 55 200 60 150 Z" fill="none"/>
+    <path d="M 86 128 L 90 76 L 138 112 Z"/>
+    <path d="M 314 128 L 310 76 L 262 112 Z"/>
+    <path d="M 114 182 Q 148 150 182 182 Q 148 206 114 182 Z" fill="none" stroke-dasharray="10 9"/>
+    <path d="M 218 182 Q 252 150 286 182 Q 252 206 218 182 Z" fill="none" stroke-dasharray="10 9"/>
+    <ellipse cx="200" cy="312" rx="15" ry="11" fill="#000"/>
+    <circle cx="80" cy="166" r="7" fill="none" stroke-dasharray="4 5"/>
+    <circle cx="320" cy="166" r="7" fill="none" stroke-dasharray="4 5"/>
+  </g>
+</svg>

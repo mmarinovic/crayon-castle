@@ -17,7 +17,7 @@ export const measureAreas = (inner: string, minimumArea: number, ignoreBelow: nu
   const pixels = new Resvg(documentFor(inner)).render().pixels
   const open = new Uint8Array(Size * Size)
   for (let i = 0; i < open.length; i++) {
-    const darkness = 255 - (pixels[i * 4]! + pixels[i * 4 + 1]! + pixels[i * 4 + 2]!) / 3
+    const darkness = 255 - ((pixels[i * 4] ?? 0) + (pixels[i * 4 + 1] ?? 0) + (pixels[i * 4 + 2] ?? 0)) / 3
     open[i] = darkness > WallDarkness ? 0 : 1
   }
   const seen = new Uint8Array(open.length)
@@ -33,7 +33,7 @@ export const measureAreas = (inner: string, minimumArea: number, ignoreBelow: nu
     stack[top++] = start
     seen[start] = 1
     while (top > 0) {
-      const i = stack[--top]!
+      const i = stack[--top] ?? 0
       count++
       const x = i % Size
       if (x > 0 && open[i - 1] && !seen[i - 1]) {

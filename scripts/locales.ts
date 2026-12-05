@@ -64,7 +64,7 @@ await writeFile(
     `  readonly other: string`,
     `}`,
     ``,
-    `export interface UiStrings ${typeOf(shape as Messages)}`,
+    `export interface UiStrings ${typeOf(shape)}`,
     ``,
     `export const Languages: ReadonlyArray<{ readonly code: LanguageCode; readonly name: string }> = ${JSON.stringify(languages)}`,
     ``,

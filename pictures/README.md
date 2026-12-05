@@ -72,7 +72,7 @@ season:
 | `cover`       | no       | Id of the picture used as the pack's icon on the home screen. Defaults to the first picture                       |
 | `season`      | no       | Month-day range. During it, the pack moves to the front with a red dot (`12-01` to `01-06` works across New Year) |
 
-A pack folder can also have an `examples/` folder with a colored PNG per picture, `examples/<id>.png`, which the app shows when a child taps Inspire me. Pictures without one simply have no example.
+A pack folder can also have an `examples/` folder with a colored PNG per picture, `examples/<id>.png`, which the app shows when a child taps Inspire me. Pictures without one simply have no example. The PNG is 400 × 400 and colored between the picture's own lines. Then run `bun run examples` (it needs `cwebp`, for example `brew install webp`): it repaints the example at 2048 × 2048 with the picture's sharp lines and the PNG's colors, as `examples/<id>.webp`, which games show full screen. Commit both files.
 
 A pack folder with no pictures yet is skipped, so you can start a pack before every picture is ready.
 

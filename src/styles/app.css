@@ -4,6 +4,7 @@
 @custom-variant narrow (@media (max-width: 720px));
 @custom-variant compact (@media (max-width: 640px));
 @custom-variant small (@media (max-width: 600px));
+@custom-variant playing (&:where(body:has([data-playing]) *));
 
 @theme {
   --color-*: initial;
@@ -23,6 +24,7 @@
   --color-line: #d8e8ff;
   --color-red: #e53935;
   --color-cream: #fff8e1;
+  --color-lilac: #ede4ff;
   --color-butter: #fff4cc;
   --color-leaf: #e6f7ec;
   --color-meadow: #dcf3e4;
@@ -31,6 +33,10 @@
 
   --font-display: "Baloo 2", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
   --font-body: "Nunito", "Trebuchet MS", system-ui, sans-serif;
+
+  --radius-3xl: 20px;
+  --radius-4xl: 24px;
+  --radius-5xl: 28px;
 
   --shadow-press: 1px 1px 0 var(--color-ink);
   --shadow-hard-2: 2px 2px 0 var(--color-ink);
@@ -50,7 +56,18 @@
   :root {
     --gutter-left: max(16px, env(safe-area-inset-left, 0px));
     --gutter-right: max(16px, env(safe-area-inset-right, 0px));
+    --bar-height: calc(76px + env(safe-area-inset-bottom, 0px));
+    --bar-handle: calc(36px + env(safe-area-inset-bottom, 0px));
+    --bar-space: 0px;
     color-scheme: light;
+  }
+
+  body:has([data-bar="shown"]) {
+    --bar-space: calc(var(--bar-height) + 14px);
+  }
+
+  body:has([data-bar="hidden"]) {
+    --bar-space: var(--bar-handle);
   }
 
   html,

@@ -1,7 +1,10 @@
 import { Effect, Schema } from "effect"
-import { ColoringMode, Finish, Ink } from "./coloring.ts"
+import { ColoringMode, Finish, HexColor, Ink } from "./coloring.ts"
 import { CategoryIds } from "../generated/catalog.ts"
 import { LanguageCode } from "./language.ts"
+import { StickerId } from "./ids.ts"
+import { MaxCustomColors } from "../constants/palette.ts"
+import { asHexColor } from "../engine/color.ts"
 
 export const ThemeFilter = Schema.Literals(["all", "mine", ...CategoryIds, "custom"])
 export type ThemeFilter = typeof ThemeFilter.Type
@@ -11,11 +14,13 @@ const PreferenceFields = {
   ink: Ink,
   finish: Finish,
   brushSize: Schema.Number,
-  sticker: Schema.String,
+  sticker: StickerId,
   stickerSize: Schema.Number,
   sound: Schema.Boolean,
   inspire: Schema.Boolean.pipe(Schema.withDecodingDefaultKey(Effect.succeed(false))),
-  customColors: Schema.Array(Schema.TemplateLiteral(["#", Schema.String]))
+  voice: Schema.Boolean.pipe(Schema.withDecodingDefaultKey(Effect.succeed(false))),
+  bar: Schema.Boolean.pipe(Schema.withDecodingDefaultKey(Effect.succeed(true))),
+  customColors: Schema.Array(HexColor)
 }
 
 export const Preferences = Schema.Struct({ ...PreferenceFields, language: LanguageCode })
@@ -28,10 +33,27 @@ export const DefaultPreferences: Preferences = {
   ink: "#E53935",
   finish: "plain",
   brushSize: 28,
-  sticker: "star",
+  sticker: StickerId.make("star"),
   stickerSize: 140,
   sound: true,
   inspire: false,
+  voice: false,
+  bar: true,
   customColors: [],
   language: "en"
+}
+
+export const withCustomColor = (
+  preferences: Preferences,
+  color: string
+): Pick<Preferences, "ink" | "customColors"> | null => {
+  const ink = asHexColor(color)
+  if (ink === null) {
+    return null
+  }
+  const customColors = [ink, ...preferences.customColors.filter((existing) => existing !== ink)].slice(
+    0,
+    MaxCustomColors
+  )
+  return { ink, customColors }
 }

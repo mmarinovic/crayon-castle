@@ -11,7 +11,7 @@ import type { Text } from "../../../i18n/text.ts"
 export const DailyCard = (h: Html.H<LibraryMessage>, picture: Picture, artwork: Artwork | undefined, text: Text) =>
   h.button
     .class(
-      "flex items-center gap-[18px] py-3 pr-[22px] pl-3 border-3 border-ink rounded-[28px] bg-butter shadow-hard-5 text-left",
+      "flex items-center gap-[18px] py-3 pr-[22px] pl-3 border-3 border-ink rounded-5xl bg-butter shadow-hard-5 text-left",
       ui.press
     )
     .attr("type", "button")

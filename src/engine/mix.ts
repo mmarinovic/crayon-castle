@@ -1,3 +1,4 @@
+import { hexToRgb, rgbToHex } from "./color.ts"
 export type PigmentId = "red" | "yellow" | "blue" | "white" | "black"
 
 export interface Drops {
@@ -20,32 +21,24 @@ export interface PaintCornerColors {
   readonly black: string
 }
 
-type Rgb = readonly [number, number, number]
+type UnitRgb = readonly [number, number, number]
 
 export const NoDrops: Drops = { red: 0, yellow: 0, blue: 0, white: 0, black: 0 }
 
-const toRgb = (hex: string): Rgb => [
-  Number.parseInt(hex.slice(1, 3), 16) / 255,
-  Number.parseInt(hex.slice(3, 5), 16) / 255,
-  Number.parseInt(hex.slice(5, 7), 16) / 255
-]
+const toRgb = (hex: string): UnitRgb => {
+  const { r, g, b } = hexToRgb(hex)
+  return [r / 255, g / 255, b / 255]
+}
 
-const toHex = (color: Rgb): string =>
-  `#${color
-    .map((channel) =>
-      Math.round(Math.min(1, Math.max(0, channel)) * 255)
-        .toString(16)
-        .padStart(2, "0")
-    )
-    .join("")}`
+const toHex = ([r, g, b]: UnitRgb): string => rgbToHex({ r: r * 255, g: g * 255, b: b * 255 })
 
-const lerp = (from: Rgb, to: Rgb, amount: number): Rgb => [
+const lerp = (from: UnitRgb, to: UnitRgb, amount: number): UnitRgb => [
   from[0] + (to[0] - from[0]) * amount,
   from[1] + (to[1] - from[1]) * amount,
   from[2] + (to[2] - from[2]) * amount
 ]
 
-const rybToRgb = (red: number, yellow: number, blue: number, corners: PaintCornerColors): Rgb => {
+const rybToRgb = (red: number, yellow: number, blue: number, corners: PaintCornerColors): UnitRgb => {
   const c = {
     white: toRgb(corners.white),
     red: toRgb(corners.red),
@@ -81,4 +74,67 @@ export const mixPaint = (drops: Drops, corners: PaintCornerColors): string | nul
   const hue = rybToRgb(drops.red / strongest, drops.yellow / strongest, drops.blue / strongest, corners)
   const lightened = lerp(hue, white, drops.white / total)
   return toHex(lerp(lightened, black, drops.black / total))
+}
+
+export const colorDistance = (from: string, to: string): number => {
+  const [r1, g1, b1] = toRgb(from)
+  const [r2, g2, b2] = toRgb(to)
+  return Math.hypot(r1 - r2, g1 - g2, b1 - b2) / Math.sqrt(3)
+}
+
+const Pigments: ReadonlyArray<PigmentId> = ["red", "yellow", "blue", "white", "black"]
+
+export type NextStep = PigmentId | "empty"
+
+export interface HintSearch {
+  readonly limit: number
+  readonly lookahead: number
+  readonly matchDistance: number
+}
+
+const additions = (budget: number): ReadonlyArray<Drops> => {
+  const found: Array<Drops> = []
+  const walk = (index: number, current: Drops, left: number): void => {
+    const pigment = Pigments[index]
+    if (pigment === undefined) {
+      found.push(current)
+      return
+    }
+    for (let count = 0; count <= left; count++) {
+      walk(index + 1, { ...current, [pigment]: count }, left - count)
+    }
+  }
+  walk(0, NoDrops, budget)
+  return found
+}
+
+const plus = (drops: Drops, extra: Drops): Drops => ({
+  red: drops.red + extra.red,
+  yellow: drops.yellow + extra.yellow,
+  blue: drops.blue + extra.blue,
+  white: drops.white + extra.white,
+  black: drops.black + extra.black
+})
+
+export const nextStep = (drops: Drops, target: string, corners: PaintCornerColors, search: HintSearch): NextStep => {
+  const budget = Math.min(search.lookahead, search.limit - dropCount(drops))
+  let best: { readonly extra: Drops; readonly size: number; readonly distance: number } | null = null
+  for (const extra of additions(budget)) {
+    const size = dropCount(extra)
+    if (size === 0) {
+      continue
+    }
+    const distance = colorDistance(mixPaint(plus(drops, extra), corners) ?? corners.white, target)
+    if (
+      distance < search.matchDistance &&
+      (best === null || size < best.size || (size === best.size && distance < best.distance))
+    ) {
+      best = { extra, size, distance }
+    }
+  }
+  if (best === null) {
+    return "empty"
+  }
+  const extra = best.extra
+  return Pigments.reduce((most, pigment) => (extra[pigment] > extra[most] ? pigment : most))
 }

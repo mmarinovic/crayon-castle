@@ -2,8 +2,10 @@ import { Context, Effect, Layer, Option, Schema } from "effect"
 import { StorageKeys } from "../constants/storage-keys.ts"
 import { isBlankArtwork } from "../domain/artwork.ts"
 import type { Artwork, StartedArtwork } from "../domain/artwork.ts"
-import type { StorageFull } from "../domain/errors.ts"
+import type { Picture } from "../domain/picture.ts"
+import type { StorageError, StorageUnavailable } from "../domain/errors.ts"
 import { KeyValueStore } from "./key-value-store.ts"
+import type { PictureId } from "../domain/ids.ts"
 
 const VersionsJson = Schema.fromJsonString(Schema.Record(Schema.String, Schema.String))
 const decodeVersions = Schema.decodeUnknownOption(VersionsJson)
@@ -12,11 +14,11 @@ const encodeVersions = Schema.encodeSync(VersionsJson)
 export class ArtworkStore extends Context.Service<
   ArtworkStore,
   {
-    load(pictureId: string): Effect.Effect<Artwork>
-    save(pictureId: string, artwork: Artwork): Effect.Effect<void, StorageFull>
-    remove(pictureId: string): Effect.Effect<void>
-    started(pictureIds: ReadonlyArray<string>): Effect.Effect<StartedArtwork>
-    forgetChanged(versions: Readonly<Record<string, string>>): Effect.Effect<void>
+    load(pictureId: PictureId): Effect.Effect<Artwork>
+    save(pictureId: PictureId, artwork: Artwork): Effect.Effect<void, StorageError>
+    remove(pictureId: PictureId): Effect.Effect<void, StorageUnavailable>
+    started(pictureIds: ReadonlyArray<PictureId>): Effect.Effect<StartedArtwork>
+    forgetChanged(pictures: ReadonlyArray<Pick<Picture, "id" | "version">>): Effect.Effect<void, StorageError>
   }
 >()("artwork/ArtworkStore") {
   static readonly layer = Layer.effect(
@@ -27,14 +29,14 @@ export class ArtworkStore extends Context.Service<
       const read = (key: string) => store.get(key).pipe(Effect.map(Option.getOrNull))
       const write = (key: string, value: string | null) => (value === null ? store.remove(key) : store.set(key, value))
 
-      const load = (pictureId: string) =>
+      const load = (pictureId: PictureId) =>
         Effect.all({
           paint: read(StorageKeys.paint(pictureId)),
           ink: read(StorageKeys.ink(pictureId)),
           stickers: read(StorageKeys.stickers(pictureId))
         })
 
-      const save = (pictureId: string, artwork: Artwork) =>
+      const save = (pictureId: PictureId, artwork: Artwork) =>
         Effect.all(
           [
             write(StorageKeys.paint(pictureId), artwork.paint),
@@ -46,7 +48,7 @@ export class ArtworkStore extends Context.Service<
           }
         )
 
-      const remove = (pictureId: string) =>
+      const remove = (pictureId: PictureId) =>
         Effect.all(
           [
             store.remove(StorageKeys.paint(pictureId)),
@@ -58,19 +60,24 @@ export class ArtworkStore extends Context.Service<
           }
         )
 
-      const started = (pictureIds: ReadonlyArray<string>) =>
+      const started = (pictureIds: ReadonlyArray<PictureId>) =>
         Effect.forEach(pictureIds, (id) => load(id).pipe(Effect.map((artwork) => [id, artwork] as const))).pipe(
           Effect.map((entries) => Object.fromEntries(entries.filter(([, artwork]) => !isBlankArtwork(artwork))))
         )
 
-      const forgetChanged = (versions: Readonly<Record<string, string>>) =>
+      const forgetChanged = (pictures: ReadonlyArray<Pick<Picture, "id" | "version">>) =>
         Effect.gen(function* () {
           const known = Option.flatMap(yield* store.get(StorageKeys.artVersions), decodeVersions).pipe(
-            Option.getOrElse(() => ({}) as Record<string, string>)
+            Option.getOrElse((): Readonly<Record<string, string>> => ({}))
           )
-          const changed = Object.keys(versions).filter((id) => known[id] !== undefined && known[id] !== versions[id])
+          const changed = pictures.flatMap((picture) =>
+            known[picture.id] !== undefined && known[picture.id] !== picture.version ? [picture.id] : []
+          )
           yield* Effect.forEach(changed, remove, { discard: true })
-          yield* store.set(StorageKeys.artVersions, encodeVersions({ ...versions })).pipe(Effect.ignore)
+          yield* store.set(
+            StorageKeys.artVersions,
+            encodeVersions(Object.fromEntries(pictures.map((picture) => [picture.id, picture.version])))
+          )
         })
 
       return ArtworkStore.of({ load, save, remove, started, forgetChanged })

@@ -3,6 +3,7 @@ import { test } from "bun:test"
 import { editDistance, searchPictures } from "../src/catalog/search.ts"
 import { Pictures } from "../src/catalog/pictures.ts"
 import { textFor } from "../src/i18n/text.ts"
+import { PictureId } from "../src/domain/ids.ts"
 
 const english = textFor("en")
 const croatian = textFor("hr")
@@ -26,7 +27,7 @@ test("the start of a word is enough", () => {
 
 test("theme words find every picture in the theme", () => {
   const ids = new Set(searchPictures(Pictures, "dinosaur", english).map((hit) => hit.picture.id))
-  assert.ok(ids.has("trex") && ids.has("longneck"))
+  assert.ok(ids.has(PictureId.make("trex")) && ids.has(PictureId.make("longneck")))
 })
 
 test("every word of the query has to match", () => {
@@ -40,9 +41,9 @@ test("edit distance counts a swapped pair of letters as one typo", () => {
 })
 
 test("in Croatian, Croatian names and words find pictures, with or without accents", () => {
-  assert.ok(croatianIds("mačka").includes("cat"))
-  assert.ok(croatianIds("macka").includes("cat"))
-  assert.ok(croatianIds("leptir").includes("half-butterfly"))
+  assert.ok(croatianIds("mačka").includes(PictureId.make("cat")))
+  assert.ok(croatianIds("macka").includes(PictureId.make("cat")))
+  assert.ok(croatianIds("leptir").includes(PictureId.make("half-butterfly")))
 })
 
 test("English words still work when the app is in Croatian", () => {

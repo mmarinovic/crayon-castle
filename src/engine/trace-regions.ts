@@ -1,3 +1,6 @@
+import { NeighbourCount, neighbourAt } from "./grid.ts"
+import { clamp } from "./geometry.ts"
+
 export interface TraceOptions {
   readonly colors: number
   readonly minRegion: number
@@ -18,12 +21,12 @@ const blurChannel = (source: Float32Array, side: number, radius: number): Float3
   const span = radius * 2 + 1
   const horizontal = new Float32Array(source.length)
   const result = new Float32Array(source.length)
-  const clamp = (value: number) => Math.min(side - 1, Math.max(0, value))
+  const toPixel = (value: number) => clamp(value, 0, side - 1)
   for (let y = 0; y < side; y++) {
     for (let x = 0; x < side; x++) {
       let total = 0
       for (let k = -radius; k <= radius; k++) {
-        total += source[y * side + clamp(x + k)]!
+        total += source[y * side + toPixel(x + k)] ?? 0
       }
       horizontal[y * side + x] = total / span
     }
@@ -32,7 +35,7 @@ const blurChannel = (source: Float32Array, side: number, radius: number): Float3
     for (let x = 0; x < side; x++) {
       let total = 0
       for (let k = -radius; k <= radius; k++) {
-        total += horizontal[clamp(y + k) * side + x]!
+        total += horizontal[toPixel(y + k) * side + x] ?? 0
       }
       result[y * side + x] = total / span
     }
@@ -56,37 +59,44 @@ const smoothColors = (pixels: Uint8ClampedArray, side: number, radius: number): 
 const quantize = (planes: Planes, count: number): Int32Array => {
   const [red, green, blue] = planes
   const total = red.length
-  const order = Array.from({ length: total }, (_, i) => i).sort(
-    (a, b) => red[a]! + green[a]! + blue[a]! - (red[b]! + green[b]! + blue[b]!)
-  )
-  const centers = Array.from({ length: count }, (_, k) => {
-    const i = order[Math.floor(((k + 0.5) * total) / count)]!
-    return [red[i]!, green[i]!, blue[i]!]
+  const brightness = (i: number): number => (red[i] ?? 0) + (green[i] ?? 0) + (blue[i] ?? 0)
+  const order = Array.from({ length: total }, (_, i) => i).sort((a, b) => brightness(a) - brightness(b))
+  const centers = Array.from({ length: count }, (_, k): [number, number, number] => {
+    const i = order[Math.floor(((k + 0.5) * total) / count)] ?? 0
+    return [red[i] ?? 0, green[i] ?? 0, blue[i] ?? 0]
   })
   const labels = new Int32Array(total)
   for (let round = 0; round < 8; round++) {
-    const sums = centers.map(() => [0, 0, 0, 0])
+    const sums = centers.map((): [number, number, number, number] => [0, 0, 0, 0])
     for (let i = 0; i < total; i++) {
+      const r = red[i] ?? 0
+      const g = green[i] ?? 0
+      const b = blue[i] ?? 0
       let best = 0
       let bestDistance = Number.POSITIVE_INFINITY
       for (let k = 0; k < count; k++) {
-        const center = centers[k]!
-        const distance = (red[i]! - center[0]!) ** 2 + (green[i]! - center[1]!) ** 2 + (blue[i]! - center[2]!) ** 2
+        const center = centers[k]
+        if (center === undefined) {
+          continue
+        }
+        const distance = (r - center[0]) ** 2 + (g - center[1]) ** 2 + (b - center[2]) ** 2
         if (distance < bestDistance) {
           bestDistance = distance
           best = k
         }
       }
       labels[i] = best
-      const sum = sums[best]!
-      sum[0]! += red[i]!
-      sum[1]! += green[i]!
-      sum[2]! += blue[i]!
-      sum[3]! += 1
+      const sum = sums[best]
+      if (sum !== undefined) {
+        sum[0] += r
+        sum[1] += g
+        sum[2] += b
+        sum[3] += 1
+      }
     }
     sums.forEach((sum, k) => {
-      if (sum[3]! > 0) {
-        centers[k] = [sum[0]! / sum[3]!, sum[1]! / sum[3]!, sum[2]! / sum[3]!]
+      if (sum[3] > 0) {
+        centers[k] = [sum[0] / sum[3], sum[1] / sum[3], sum[2] / sum[3]]
       }
     })
   }
@@ -103,14 +113,15 @@ const majority = (labels: Int32Array, side: number, count: number, passes: numbe
         votes.fill(0)
         for (let dy = -1; dy <= 1; dy++) {
           for (let dx = -1; dx <= 1; dx++) {
-            const yy = Math.min(side - 1, Math.max(0, y + dy))
-            const xx = Math.min(side - 1, Math.max(0, x + dx))
-            votes[current[yy * side + xx]!]!++
+            const yy = clamp(y + dy, 0, side - 1)
+            const xx = clamp(x + dx, 0, side - 1)
+            const label = current[yy * side + xx] ?? 0
+            votes[label] = (votes[label] ?? 0) + 1
           }
         }
-        let best = current[y * side + x]!
+        let best = current[y * side + x] ?? 0
         for (let k = 0; k < count; k++) {
-          if (votes[k]! > votes[best]!) {
+          if ((votes[k] ?? 0) > (votes[best] ?? 0)) {
             best = k
           }
         }
@@ -120,24 +131,6 @@ const majority = (labels: Int32Array, side: number, count: number, passes: numbe
     current = next
   }
   return current
-}
-
-const neighbours = (i: number, side: number): ReadonlyArray<number> => {
-  const x = i % side
-  const result: Array<number> = []
-  if (x > 0) {
-    result.push(i - 1)
-  }
-  if (x < side - 1) {
-    result.push(i + 1)
-  }
-  if (i >= side) {
-    result.push(i - side)
-  }
-  if (i < side * side - side) {
-    result.push(i + side)
-  }
-  return result
 }
 
 interface Components {
@@ -159,10 +152,11 @@ const components = (labels: Int32Array, side: number): Components => {
     stack[top++] = start
     ids[start] = id
     while (top > 0) {
-      const i = stack[--top]!
+      const i = stack[--top] ?? 0
       size++
-      for (const n of neighbours(i, side)) {
-        if (ids[n] === -1 && labels[n] === labels[start]) {
+      for (let at = 0; at < NeighbourCount; at++) {
+        const n = neighbourAt(i, side, at)
+        if (n >= 0 && ids[n] === -1 && labels[n] === labels[start]) {
           ids[n] = id
           stack[top++] = n
         }
@@ -176,8 +170,13 @@ const components = (labels: Int32Array, side: number): Components => {
 const perimeters = (ids: Int32Array, side: number, count: number): Array<number> => {
   const result = Array.from({ length: count }, () => 0)
   for (let i = 0; i < ids.length; i++) {
-    if (neighbours(i, side).some((n) => ids[n] !== ids[i])) {
-      result[ids[i]!]! += 1
+    for (let at = 0; at < NeighbourCount; at++) {
+      const n = neighbourAt(i, side, at)
+      const id = ids[i] ?? 0
+      if (n >= 0 && ids[n] !== id) {
+        result[id] = (result[id] ?? 0) + 1
+        break
+      }
     }
   }
   return result
@@ -188,18 +187,22 @@ const mergeSmallRegions = (labels: Int32Array, side: number, minRegion: number, 
   for (let pass = 0; pass < 8; pass++) {
     const { ids, sizes } = components(current, side)
     const edges = perimeters(ids, side, sizes.length)
-    const small = sizes.map((size, id) => size < minRegion || size < edges[id]! * minThickness)
+    const small = sizes.map((size, id) => size < minRegion || size < (edges[id] ?? 0) * minThickness)
     if (!small.some(Boolean)) {
       return ids
     }
     const borders = new Map<number, Map<number, number>>()
     for (let i = 0; i < ids.length; i++) {
-      const id = ids[i]!
+      const id = ids[i] ?? 0
       if (!small[id]) {
         continue
       }
-      for (const n of neighbours(i, side)) {
-        const other = ids[n]!
+      for (let at = 0; at < NeighbourCount; at++) {
+        const n = neighbourAt(i, side, at)
+        if (n < 0) {
+          continue
+        }
+        const other = ids[n] ?? 0
         if (other === id) {
           continue
         }
@@ -222,7 +225,8 @@ const mergeSmallRegions = (labels: Int32Array, side: number, minRegion: number, 
     }
     const next = new Int32Array(ids.length)
     for (let i = 0; i < ids.length; i++) {
-      next[i] = target.get(ids[i]!) ?? ids[i]!
+      const id = ids[i] ?? 0
+      next[i] = target.get(id) ?? id
     }
     current = next
   }
@@ -267,12 +271,12 @@ const boundaryChains = (
     used.add(key(start, next))
     while (true) {
       points.push(toVertex(current))
-      const options = adjacency.get(current)!
-      if (options.length !== 2 || current === start) {
+      const options = adjacency.get(current)
+      if (options === undefined || options.length !== 2 || current === start) {
         break
       }
-      const following = options[0] === previous ? options[1]! : options[0]!
-      if (used.has(key(current, following))) {
+      const following = options[0] === previous ? options[1] : options[0]
+      if (following === undefined || used.has(key(current, following))) {
         break
       }
       used.add(key(current, following))
@@ -309,25 +313,31 @@ const distanceToSegment = (p: Vertex, a: Vertex, b: Vertex): number => {
   if (length === 0) {
     return Math.hypot(p.x - a.x, p.y - a.y)
   }
-  const t = Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / length))
+  const t = clamp(((p.x - a.x) * dx + (p.y - a.y) * dy) / length, 0, 1)
   return Math.hypot(p.x - (a.x + t * dx), p.y - (a.y + t * dy))
 }
 
 const simplify = (points: ReadonlyArray<Vertex>, tolerance: number): Array<Vertex> => {
-  if (points.length < 3) {
+  const first = points[0]
+  const last = points.at(-1)
+  if (points.length < 3 || first === undefined || last === undefined) {
     return [...points]
   }
   let index = 0
   let farthest = 0
   for (let i = 1; i < points.length - 1; i++) {
-    const distance = distanceToSegment(points[i]!, points[0]!, points.at(-1)!)
+    const point = points[i]
+    if (point === undefined) {
+      continue
+    }
+    const distance = distanceToSegment(point, first, last)
     if (distance > farthest) {
       farthest = distance
       index = i
     }
   }
   if (farthest <= tolerance) {
-    return [points[0]!, points.at(-1)!]
+    return [first, last]
   }
   return [...simplify(points.slice(0, index + 1), tolerance).slice(0, -1), ...simplify(points.slice(index), tolerance)]
 }
@@ -335,18 +345,26 @@ const simplify = (points: ReadonlyArray<Vertex>, tolerance: number): Array<Verte
 const chaikin = (points: ReadonlyArray<Vertex>, closed: boolean, rounds: number): ReadonlyArray<Vertex> => {
   let current = [...points]
   for (let round = 0; round < rounds && current.length > 2; round++) {
-    const next: Array<Vertex> = closed ? [] : [current[0]!]
+    const first = current[0]
+    const final = current.at(-1)
+    if (first === undefined || final === undefined) {
+      break
+    }
+    const next: Array<Vertex> = closed ? [] : [first]
     const last = closed ? current.length : current.length - 1
     for (let i = 0; i < last; i++) {
-      const a = current[i]!
-      const b = current[(i + 1) % current.length]!
+      const a = current[i]
+      const b = current[(i + 1) % current.length]
+      if (a === undefined || b === undefined) {
+        continue
+      }
       next.push(
         { x: a.x * 0.75 + b.x * 0.25, y: a.y * 0.75 + b.y * 0.25 },
         { x: a.x * 0.25 + b.x * 0.75, y: a.y * 0.25 + b.y * 0.75 }
       )
     }
     if (!closed) {
-      next.push(current.at(-1)!)
+      next.push(final)
     }
     current = next
   }
@@ -364,11 +382,11 @@ export const traceRegions = (pixels: Uint8ClampedArray, side: number, options: T
     .map(({ points, closed }) => {
       const simple = simplify(points, options.simplify)
       const smooth = chaikin(closed ? simple.slice(0, -1) : simple, closed, options.smoothing)
-      if (smooth.length < 2) {
+      const [first, ...rest] = smooth
+      if (first === undefined || rest.length === 0) {
         return ""
       }
-      const [first, ...rest] = smooth
-      return `M${format(first!.x * scale)} ${format(first!.y * scale)}${rest
+      return `M${format(first.x * scale)} ${format(first.y * scale)}${rest
         .map((p) => `L${format(p.x * scale)} ${format(p.y * scale)}`)
         .join("")}${closed ? "Z" : ""}`
     })

@@ -1,8 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Schema } from "effect"
-import { InstallOutcome, SaveFailureReason } from "../../domain/host.ts"
+import { SaveFailureReason } from "../../domain/host.ts"
 import { ThemeFilter } from "../../domain/preferences.ts"
-import { LanguageCode } from "../../domain/language.ts"
+import { PictureId, GalleryItemId } from "../../domain/ids.ts"
 
 export const LibraryTab = Schema.Literals(["pictures", "gallery"])
 export type LibraryTab = typeof LibraryTab.Type
@@ -19,8 +19,8 @@ export const LibraryMessage = UiSchema.TaggedEnum({
   RequestedCloseClearAll: {},
   ClickedConfirmClearAll: {},
   PickedTheme: { theme: ThemeFilter },
-  ClickedPicture: { pictureId: Schema.String },
-  ClickedGalleryItem: { id: Schema.String },
+  ClickedPicture: { pictureId: PictureId },
+  ClickedGalleryItem: { id: GalleryItemId },
   RequestedCloseViewer: {},
   ClickedSaveGalleryItem: {},
   ClickedPrintGalleryItem: {},
@@ -29,18 +29,14 @@ export const LibraryMessage = UiSchema.TaggedEnum({
   ClickedDeleteGalleryItem: {},
   ClickedConfirmDeleteGalleryItem: {},
   ChoseImportFiles: { files: Schema.Array(Schema.instanceOf(File)) },
-  SucceededImportPicture: { pictureId: Schema.String },
-  FailedImportPicture: {},
-  ClickedInstall: {},
-  ToggledLanguageMenu: {},
-  PickedLanguage: { language: LanguageCode },
-  CompletedRequestInstall: { outcome: InstallOutcome }
+  SucceededImportPicture: { pictureId: PictureId },
+  FailedImportPicture: {}
 })
 export type LibraryMessage = typeof LibraryMessage.Type
 
 export const LibraryEvents = UiSchema.TaggedEnum({
-  Picked: { pictureId: Schema.String },
+  Picked: { pictureId: PictureId },
   PickedTheme: { theme: ThemeFilter },
-  RequestedLanguage: { language: LanguageCode }
+  RequestedCastle: {}
 })
 export type LibraryEvents = typeof LibraryEvents.Type

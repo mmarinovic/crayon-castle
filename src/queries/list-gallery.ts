@@ -5,7 +5,7 @@ import { GalleryItems, GalleryTag } from "../domain/gallery.ts"
 import { GalleryStore } from "../services/gallery-store.ts"
 
 export class ListGallery extends Query.Service<ListGallery>()("gallery/ListGallery", {
-  staleTime: AppConfig.queryStaleTime,
+  staleTime: AppConfig.queryStaleTimeMs,
   success: GalleryItems,
   tags: [GalleryTag]
 }) {

@@ -5,7 +5,7 @@ import { InstallState, InstallTag } from "../domain/host.ts"
 import { Host } from "../services/host.ts"
 
 export class GetInstallState extends Query.Service<GetInstallState>()("platform/GetInstallState", {
-  staleTime: AppConfig.queryStaleTime,
+  staleTime: AppConfig.queryStaleTimeMs,
   success: InstallState,
   tags: [InstallTag]
 }) {

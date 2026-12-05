@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "dev": "bun run pictures && bun --bun vite",
-    "build": "bun run pictures && bun --bun vite build && bun scripts/artifact.ts",
+    "build": "bun run pictures && bun --bun vite build && bun scripts/precache.ts && bun scripts/sitemap.ts && bun run build:artifact",
+    "build:artifact": "BUILD_TARGET=artifact bun --bun vite build && bun scripts/artifact.ts",
     "preview": "bun --bun vite preview",
     "typecheck": "bun run pictures && tsc --noEmit",
     "test": "bun run pictures && bun test",
@@ -15,6 +16,7 @@
     "check": "bun run typecheck && bun run lint && bun run format:check && bun run test && bun run check:fill && bun run build",
     "pictures": "bun scripts/locales.ts && bun scripts/pictures.ts",
     "check:fill": "bun scripts/check-fill.ts",
+    "examples": "bun scripts/examples.ts",
     "postinstall": "bun run pictures",
     "lint": "oxlint ."
   },

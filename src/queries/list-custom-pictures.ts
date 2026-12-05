@@ -6,7 +6,7 @@ import { Picture } from "../domain/picture.ts"
 import { PictureCatalog } from "../services/picture-catalog.ts"
 
 export class ListCustomPictures extends Query.Service<ListCustomPictures>()("pictures/ListCustomPictures", {
-  staleTime: AppConfig.queryStaleTime,
+  staleTime: AppConfig.queryStaleTimeMs,
   success: Schema.Array(Picture),
   tags: [CustomPicturesTag]
 }) {

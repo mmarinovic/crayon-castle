@@ -3,8 +3,8 @@ import { XMLValidator } from "fast-xml-parser"
 import { parse as parseYaml } from "yaml"
 import { PictureTranslation, readTranslations } from "./translations.ts"
 
-export const ViewBox = "0 0 400 400"
-export const Levels = ["simple", "detailed"] as const
+const ViewBox = "0 0 400 400"
+const Levels = ["simple", "detailed"] as const
 
 export interface Problem {
   readonly file: string
@@ -63,8 +63,12 @@ const attribute = (tag: string, name: string): string | undefined =>
   new RegExp(`\\s${name}\\s*=\\s*["']([^"']*)["']`, "i").exec(tag)?.[1]
 
 const paints = (markup: string): ReadonlyArray<string> => [
-  ...[...markup.matchAll(/\s(?:fill|stroke)\s*=\s*["']([^"']*)["']/gi)].map((match) => match[1]!),
-  ...[...markup.matchAll(/(?:fill|stroke)\s*:\s*([^;"']+)/gi)].map((match) => match[1]!)
+  ...[...markup.matchAll(/\s(?:fill|stroke)\s*=\s*["']([^"']*)["']/gi)].flatMap((match) =>
+    match[1] === undefined ? [] : [match[1]]
+  ),
+  ...[...markup.matchAll(/(?:fill|stroke)\s*:\s*([^;"']+)/gi)].flatMap((match) =>
+    match[1] === undefined ? [] : [match[1]]
+  )
 ]
 
 const isAllowedPaint = (value: string): boolean => {

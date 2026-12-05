@@ -36,7 +36,7 @@ export const checkFill = (inner: string, size = FillCheck.size): ReadonlyArray<F
       if (depth[i] !== level) {
         continue
       }
-      if (neighbours(i, size).every((n) => n >= 0 && depth[n]! >= level)) {
+      if (neighbours(i, size).every((n) => n >= 0 && (depth[n] ?? 0) >= level)) {
         depth[i] = level + 1
       }
     }
@@ -44,7 +44,7 @@ export const checkFill = (inner: string, size = FillCheck.size): ReadonlyArray<F
   const problems: Array<FillProblem> = []
   const stack = new Int32Array(count)
   for (let start = 0; start < count; start++) {
-    if (layer.wall[start] || label[start]! >= 0) {
+    if (layer.wall[start] || (label[start] ?? -1) >= 0) {
       continue
     }
     const id = start
@@ -54,13 +54,13 @@ export const checkFill = (inner: string, size = FillCheck.size): ReadonlyArray<F
     stack[top++] = start
     label[start] = id
     while (top > 0) {
-      const i = stack[--top]!
+      const i = stack[--top] ?? 0
       area++
-      if (depth[i]! > depth[deepest]!) {
+      if ((depth[i] ?? 0) > (depth[deepest] ?? 0)) {
         deepest = i
       }
       for (const n of neighbours(i, size)) {
-        if (n >= 0 && !layer.wall[n] && label[n]! < 0) {
+        if (n >= 0 && !layer.wall[n] && (label[n] ?? 0) < 0) {
           label[n] = id
           stack[top++] = n
         }
@@ -70,7 +70,7 @@ export const checkFill = (inner: string, size = FillCheck.size): ReadonlyArray<F
       continue
     }
     const at = { x: deepest % size, y: Math.floor(deepest / size), area }
-    if (depth[deepest]! < FillCheck.minDepth) {
+    if ((depth[deepest] ?? 0) < FillCheck.minDepth) {
       problems.push({ kind: "too-thin", ...at })
       continue
     }

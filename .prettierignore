@@ -3,3 +3,4 @@ node_modules
 bun.lock
 public/icons
 src/generated/
+.claude/worktrees/

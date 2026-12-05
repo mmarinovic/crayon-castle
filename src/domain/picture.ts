@@ -1,14 +1,15 @@
 import { Schema } from "effect"
 import { CategoryIds } from "../generated/catalog.ts"
+import { PictureId } from "./ids.ts"
 
 export const ThemeId = Schema.Literals([...CategoryIds, "custom"])
 export type ThemeId = typeof ThemeId.Type
 
-export const Level = Schema.Literals(["simple", "detailed"])
-export type Level = typeof Level.Type
+const Level = Schema.Literals(["simple", "detailed"])
+type Level = typeof Level.Type
 
 export const Picture = Schema.Struct({
-  id: Schema.String,
+  id: PictureId,
   name: Schema.String,
   theme: ThemeId,
   level: Level,
@@ -16,6 +17,7 @@ export const Picture = Schema.Struct({
   art: Schema.String,
   version: Schema.String,
   example: Schema.NullOr(Schema.String),
+  exampleThumb: Schema.NullOr(Schema.String),
   guide: Schema.NullOr(Schema.String),
   finish: Schema.NullOr(Schema.String),
   translations: Schema.Record(
