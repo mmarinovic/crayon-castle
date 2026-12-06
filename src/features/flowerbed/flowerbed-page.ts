@@ -84,7 +84,8 @@ export const FlowerbedPageNoDeps = Html.component({
         return $.model
       }
       const saved = savedMarks($.queries.progress)
-      const round = makeFlowerRound(sessionLevel($.model, saved, ladder), $.model.seed)
+      const level = sessionLevel($.model, saved, ladder)
+      const round = makeFlowerRound(level, $.model.seed)
       const flower = round.choices[choice]
       if (flower === undefined || isPlanted(round, $.model.planted)) {
         return $.model
@@ -112,6 +113,7 @@ export const FlowerbedPageNoDeps = Html.component({
         missed: null,
         missKind: null,
         solved: true,
+        dealt: level,
         ...played.session,
         round: next,
         finished,
@@ -133,7 +135,7 @@ export const FlowerbedPageNoDeps = Html.component({
     const saved = savedMarks(h.queries.progress)
     const loading = model.level === null && !AsyncResult.isSuccess(h.queries.progress)
     const level = sessionLevel(model, saved, ladder)
-    const round = makeFlowerRound(level, model.seed)
+    const round = makeFlowerRound(model.dealt ?? level, model.seed)
     const flowerName = (flower: Flower): string =>
       round.heights
         ? fill(flower.tall ? s.tallFlower : s.shortFlower, { color: s.colors[flower.color] })

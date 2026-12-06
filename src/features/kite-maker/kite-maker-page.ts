@@ -5,6 +5,7 @@ import { Duration, Effect, Layer, Schema } from "effect"
 import { Celebrate } from "../../commands/celebrate.ts"
 import { PlayCue, cueIf } from "../../commands/play-cue.ts"
 import { GameHeader } from "../../components/game-header.ts"
+import { Icon } from "../../components/icon.ts"
 import { Bubble, PanelButton } from "../../components/game-kit/brain-kit.ts"
 import { FinishCard } from "../../components/game-kit/finish-card.ts"
 import { PanelLayout } from "../../components/game-kit/panel-layout.ts"
@@ -253,13 +254,17 @@ export const KiteMakerPageNoDeps = Html.component({
                 )
             )
         ),
-        PanelButton(h, {
-          icon: "minus",
-          label: s.removeBow,
-          message: KiteMakerMessage.ClickedRemoveBow(),
-          disabled: model.bows.length === 0,
-          iconOnly: true
-        })
+        h.button
+          .key("remove")
+          .class(
+            button("plain"),
+            choiceButton,
+            "size-[clamp(44px,min(9cqw,10cqh),68px)] rounded-2xl disabled:opacity-40"
+          )
+          .attrs({ type: "button", "aria-label": s.removeBow, title: s.removeBow })
+          .disabled(model.bows.length === 0)
+          .on("click", KiteMakerMessage.ClickedRemoveBow())
+          .children(Icon(h, "minus", "size-6"))
       )
     const workbench = <C extends View.Children<KiteMakerMessageType>>(tail: boolean, controls: C) =>
       h.div

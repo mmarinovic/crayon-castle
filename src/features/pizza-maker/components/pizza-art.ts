@@ -50,9 +50,15 @@ export const ToppingShape = <M>(h: Html.H<M>, topping: Topping) => {
     case "tomato":
       return h.g.children(
         h.circle.attrs({ cx: "0", cy: "0", r: "9", fill: ink.fill, ...line }),
-        h.circle.attrs({ cx: "0", cy: "0", r: "5.5", fill: "none", stroke: ink.detail, "stroke-width": "1.4" }),
-        h.ellipse.attrs({ cx: "-2", cy: "-1", rx: "1.2", ry: "2", fill: ink.detail }),
-        h.ellipse.attrs({ cx: "2.4", cy: "1", rx: "1.2", ry: "2", fill: ink.detail })
+        h.circle.attrs({ cx: "0", cy: "0", r: "6", fill: ink.detail }),
+        [0, 90, 180, 270].map((turn) =>
+          h.path.key(`seed-${turn}`).attrs({
+            d: "M1.2 -1.2c2.6-.6 3.6.6 3.2 3.2-2.6.4-3.8-.6-3.2-3.2z",
+            fill: ink.fill,
+            transform: `rotate(${turn})`
+          })
+        ),
+        h.path.attrs({ d: "M-1.5 -8.5l1.5 2 1.5-2", fill: "none", stroke: PizzaTrims.stem, "stroke-width": "1.6" })
       )
   }
 }
@@ -105,7 +111,7 @@ const cheesePath = (() => {
 })()
 
 export const PizzaArt = <M>(h: Html.H<M>, options: PizzaArtOptions<M>) => {
-  const size = options.halves > 1 ? 0.95 : 1.15
+  const size = options.halves > 1 ? 1.12 : 1.45
   return h.svg
     .class("size-full overflow-visible")
     .attrs({ viewBox: "0 0 200 200", "aria-hidden": options.remove === null ? "true" : undefined })
@@ -125,8 +131,8 @@ export const PizzaArt = <M>(h: Html.H<M>, options: PizzaArtOptions<M>) => {
           const picked = options.half === half
           const area = h.path.key(`half-${half}`).attrs({
             d: half === 0 ? "M100 6a94 94 0 0 0 0 188z" : "M100 6a94 94 0 0 1 0 188z",
-            fill: PizzaTrims.slice,
-            "fill-opacity": picked ? "0.28" : "0",
+            fill: Ink,
+            "fill-opacity": picked || options.half === null ? "0" : "0.22",
             stroke: picked ? Ink : "none",
             "stroke-width": "4",
             "stroke-dasharray": "10 7"

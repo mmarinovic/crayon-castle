@@ -31,12 +31,21 @@ export const FlowerbedModel = Schema.Struct({
   missed: Schema.NullOr(Schema.Number),
   missKind: Schema.NullOr(Schema.Literals(["color", "height"])),
   solved: Schema.Boolean,
+  dealt: Schema.NullOr(Schema.Number),
   finished: Schema.Boolean,
   ageOpen: Schema.Boolean,
   bumped: Schema.Boolean
 })
 export type FlowerbedModel = typeof FlowerbedModel.Type
 
-export const freshRound = { planted: 0, mistakes: 0, oops: 0, missed: null, missKind: null, solved: false } as const
+export const freshRound = {
+  planted: 0,
+  mistakes: 0,
+  oops: 0,
+  missed: null,
+  missKind: null,
+  solved: false,
+  dealt: null
+} as const
 
 export const strings = (text: Text) => text.strings.games[Game]

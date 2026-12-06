@@ -47,6 +47,7 @@ export const PizzaMakerModel = Schema.Struct({
   missed: Schema.NullOr(Schema.Struct({ half: Schema.Number, topping: ToppingSchema })),
   full: Schema.Boolean,
   solved: Schema.Boolean,
+  dealt: Schema.NullOr(Schema.Number),
   baked: Schema.Boolean,
   finished: Schema.Boolean,
   ageOpen: Schema.Boolean,
@@ -62,10 +63,11 @@ export const freshRound = {
   missed: null,
   full: false,
   solved: false,
+  dealt: null,
   baked: false
 } as const
 
 export const strings = (text: Text) => text.strings.games[Game]
 
 export const orderOf = (model: PizzaMakerModel, level: number): PizzaOrder =>
-  model.free ? freeOrder : makePizzaOrder(level, model.seed)
+  model.free ? freeOrder : makePizzaOrder(model.dealt ?? level, model.seed)

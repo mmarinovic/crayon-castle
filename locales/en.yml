@@ -3545,7 +3545,7 @@ games:
     fly: Fly!
     steps: "Step {done} of {total}"
     finished: Look how high your kite flies!
-    again: Make another kite
+    again: New kite
     done: All done
   pizza-maker:
     intro: Look at the order card and make the pizza to match.
@@ -3651,7 +3651,7 @@ games:
       color: I love all the colors!
       show: Welcome to my puppet show!
     finished: Bravo! What a show!
-    again: Make another puppet
+    again: New puppet
     done: All done
   flowerbed:
     intro: Plant the flowers in the planter just like the plan.

@@ -3587,7 +3587,7 @@ games:
     fly: Leti!
     steps: "Korak {done} od {total}"
     finished: Gle kako visoko leti tvoj zmaj!
-    again: Napravi još jednog zmaja
+    again: Novi zmaj
     done: Gotovo
   pizza-maker:
     intro: Pogledaj narudžbu i napravi istu takvu pizzu.
@@ -3693,7 +3693,7 @@ games:
       color: Volim sve boje!
       show: Dobro došli na moju lutkarsku predstavu!
     finished: Bravo! Kakva predstava!
-    again: Napravi još jednu lutku
+    again: Nova lutka
     done: Gotovo
   flowerbed:
     intro: Posadi cvijeće u žardinjeru baš kao na planu.

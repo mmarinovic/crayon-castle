@@ -395,7 +395,6 @@ export const PuppetMakerPageNoDeps = Html.component({
               message: PuppetMakerMessage.ClickedShow(),
               tone: "done",
               big: true,
-              wide: true,
               glow: isReady(puppet),
               disabled: !isReady(puppet)
             })
@@ -419,7 +418,7 @@ export const PuppetMakerPageNoDeps = Html.component({
         icon: "puppet",
         children: [tip]
       }),
-      h.div.key("actions").class("flex flex-wrap gap-2").children(actions)
+      h.div.key("actions").class("grid gap-2 tall:grid-flow-col tall:auto-cols-fr").children(actions)
     ]
     return PanelLayout(h, { header, stage, side })
   }

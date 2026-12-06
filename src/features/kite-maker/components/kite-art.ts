@@ -54,17 +54,18 @@ export const Swatch = <M>(h: Html.H<M>, color: KiteColor, pattern: KitePattern, 
 const Bow = <M>(h: Html.H<M>, bow: BowColor, at: Point, index: number) =>
   h.g
     .key(`bow-${index}`)
-    .class("motion-safe:animate-swirl [transform-box:fill-box] origin-center")
     .attrs({ transform: `translate(${at.x} ${at.y})` })
     .children(
-      h.path.attrs({
-        d: "M0 0l-13-8v16z M0 0l13-8v16z",
-        fill: BowInks[bow],
-        stroke: Ink,
-        "stroke-width": "2.5",
-        "stroke-linejoin": "round"
-      }),
-      h.circle.attrs({ cx: "0", cy: "0", r: "3.5", fill: BowInks[bow], stroke: Ink, "stroke-width": "2.5" })
+      h.g.class("motion-safe:animate-swirl [transform-box:fill-box] origin-center").children(
+        h.path.attrs({
+          d: "M0 0l-13-8v16z M0 0l13-8v16z",
+          fill: BowInks[bow],
+          stroke: Ink,
+          "stroke-width": "2.5",
+          "stroke-linejoin": "round"
+        }),
+        h.circle.attrs({ cx: "0", cy: "0", r: "3.5", fill: BowInks[bow], stroke: Ink, "stroke-width": "2.5" })
+      )
     )
 
 export interface KiteArtOptions<M> {

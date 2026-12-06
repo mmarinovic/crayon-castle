@@ -110,7 +110,8 @@ export const PizzaMakerPageNoDeps = Html.component({
         return $.model
       }
       const saved = savedMarks($.queries.progress)
-      const order = orderOf($.model, sessionLevel($.model, saved, ladder))
+      const level = sessionLevel($.model, saved, ladder)
+      const order = orderOf($.model, level)
       const sound = $.props.preferences.sound
       const miss = firstMiss(order, $.model.placed)
       if (miss !== null) {
@@ -125,6 +126,7 @@ export const PizzaMakerPageNoDeps = Html.component({
         missed: null,
         full: false,
         solved: true,
+        dealt: level,
         ...played.session,
         round: next,
         finished,
@@ -387,7 +389,7 @@ export const PizzaMakerPageNoDeps = Html.component({
         ]
     const side = [
       bubble,
-      h.div.key("actions").class("flex flex-wrap gap-2").children(actions),
+      h.div.key("actions").class("grid gap-2 tall:grid-flow-col tall:auto-cols-fr").children(actions),
       !model.free &&
         RoundDots(h, {
           look: "checks",
