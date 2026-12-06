@@ -6,6 +6,7 @@ import type { Board, Piece, Trace } from "../../../engine/sunbeam-split.ts"
 import { fill } from "../../../i18n/text.ts"
 import type { Text } from "../../../i18n/text.ts"
 import { White } from "../../../constants/basic-colors.ts"
+import { AppConfig } from "../../../config.ts"
 
 const Cell = 100
 const Half = Cell / 2
@@ -240,7 +241,8 @@ const Gem = <M>(h: Html.H<M>, piece: Piece, got: number, key: string) => {
       }),
       h.polygon.class("transition-[fill] duration-300 motion-reduce:transition-none").attrs({
         points: gemShape,
-        fill: got === 0 ? SunbeamStage.gemIdle : lightColor(got),
+        fill: lightColor(got === 0 ? want : got),
+        "fill-opacity": got === 0 ? String(AppConfig.sunbeamSplit.idleGemOpacity) : "1",
         stroke: SunbeamStage.ink,
         "stroke-width": "5",
         "stroke-linejoin": "round"

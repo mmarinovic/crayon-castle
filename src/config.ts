@@ -647,7 +647,8 @@ export const AppConfig = {
       ages: startsAt({ "3-4": 1, "5-6": 5, "7-8": 9 })
     } satisfies Ladder,
     effort: { spareTaps: 2, struggleTaps: 8 },
-    hintAfterTaps: 6
+    hintAfterTaps: 6,
+    idleGemOpacity: 0.4
   },
   inkPress: {
     ladder: {
@@ -1090,6 +1091,7 @@ export const AppConfig = {
     nudgeReach: 1.2,
     turnSnap: 0.6,
     trayDropPad: 0.25,
+    offBoardPad: 0.5,
     dragLift: 0.35,
     dragSlop: 6,
     hintAfterMisses: 2,
