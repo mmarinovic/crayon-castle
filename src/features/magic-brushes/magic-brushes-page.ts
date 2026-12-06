@@ -22,7 +22,6 @@ import { MagicBrushPads } from "../../services/magic-brush-pads.ts"
 import { button } from "../../styles/ui.ts"
 import {
   DockButton,
-  DockSpacer,
   DockSwatch,
   DockTool,
   DrawerRow,
@@ -281,8 +280,21 @@ export const MagicBrushesPage = Html.component({
                 })
               ),
               !model.finishedOpen &&
+                h.div
+                  .class("tall:hidden")
+                  .children(
+                    PaperButtons(
+                      h,
+                      { current: model.paper, onPick: (paper) => MagicBrushesMessage.PickedPaper({ paper }) },
+                      text
+                    )
+                  ),
+              !model.finishedOpen &&
                 h.button
-                  .class(button("done", "gap-2"), "min-h-12 text-[1.05rem] font-display disabled:opacity-40")
+                  .class(
+                    button("done", "gap-2"),
+                    "min-h-12 text-[1.05rem] font-display disabled:opacity-40 tall:hidden"
+                  )
                   .attrs({ type: "button", "aria-label": text.strings.ui.done, title: text.strings.ui.done })
                   .disabled(model.strokes === 0)
                   .on("click", MagicBrushesMessage.ClickedDone())
@@ -355,15 +367,6 @@ export const MagicBrushesPage = Html.component({
                     disabled: model.strokes === 0
                   })
                 ),
-                h.div
-                  .class("px-1 tall:px-2")
-                  .children(
-                    PaperButtons(
-                      h,
-                      { current: model.paper, onPick: (paper) => MagicBrushesMessage.PickedPaper({ paper }) },
-                      text
-                    )
-                  ),
                 model.notice !== null && h.p.class("m-0 text-muted").attr("role", "status").children(model.notice)
               ],
           dock: model.finishedOpen
@@ -382,7 +385,6 @@ export const MagicBrushesPage = Html.component({
                     message: MagicBrushesMessage.OpenedDrawer({ drawer: "tools" }),
                     children: [BrushFace(h, { brush: model.brush, ink: model.ink, paper: model.paper })]
                   }),
-                  DockSpacer(h),
                   DockButton(h, {
                     icon: "undo",
                     label: text.strings.ui.undo,
@@ -393,6 +395,14 @@ export const MagicBrushesPage = Html.component({
                     icon: "trash",
                     label: text.strings.ui.startOver,
                     message: MagicBrushesMessage.ClickedStartOver(),
+                    disabled: model.strokes === 0
+                  }),
+                  DockButton(h, {
+                    icon: "check",
+                    label: text.strings.ui.done,
+                    message: MagicBrushesMessage.ClickedDone(),
+                    tone: "done",
+                    grow: true,
                     disabled: model.strokes === 0
                   })
                 ])
