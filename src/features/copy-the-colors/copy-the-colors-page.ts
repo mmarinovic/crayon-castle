@@ -199,8 +199,8 @@ export const CopyTheColorsPageNoDeps = Html.component({
         picture: round.picture,
         ink: (area) => inkOf(round, area),
         open: () => false,
-        missed: null,
-        oops: 0,
+        missed: model.missed,
+        oops: model.oops,
         tap: null,
         label: (area) => areaLabel(text, area)
       })

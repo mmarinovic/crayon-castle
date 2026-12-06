@@ -188,12 +188,12 @@ export const RealColorsPageNoDeps = Html.component({
       : [
           h.div
             .key(`table-${model.seed}`)
-            .class("flex flex-col items-center justify-between gap-[3cqh] size-full py-[2cqh]")
+            .class("flex flex-col items-center justify-center gap-[4cqh] size-full py-[2cqh]")
             .children(
               h.div
                 .key(`thing-${index}`)
                 .class(
-                  "grid place-items-center size-[min(52cqh,70cqw)] min-h-24 p-[3cqh] border-3 border-ink rounded-5xl bg-card shadow-hard-5",
+                  "grid place-items-center size-[min(50cqh,86cqw)] min-h-24 p-[3cqh] border-3 border-ink rounded-5xl bg-card shadow-hard-5",
                   model.solved ? "motion-safe:animate-bounce" : "motion-safe:animate-swirl"
                 )
                 .attrs({ role: "img", "aria-label": model.solved ? thing.fact : thing.name })

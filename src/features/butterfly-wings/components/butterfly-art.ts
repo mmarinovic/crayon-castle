@@ -4,6 +4,7 @@ import { BasicInks, Unpainted } from "../../../constants/basic-colors.ts"
 import { ButterflyBody, WingShapes } from "../../../constants/butterfly-wings.ts"
 import type { WingArea } from "../../../constants/butterfly-wings.ts"
 import type { Butterfly } from "../../../engine/butterfly-wings.ts"
+import { animate } from "../../../components/game-kit/motion.ts"
 
 export interface ButterflyArtOptions<M> {
   readonly butterfly: Butterfly
@@ -16,8 +17,19 @@ export interface ButterflyArtOptions<M> {
 
 const outline = { stroke: Ink, "stroke-width": "3.5", "stroke-linejoin": "round" } as const
 
-const Wing = <M>(h: Html.H<M>, butterfly: Butterfly, paint: (area: WingArea) => string) =>
-  butterfly.areas.map((area) => h.path.key(area).attrs({ d: WingShapes[area].d, fill: paint(area), ...outline }))
+const Wing = <M>(
+  h: Html.H<M>,
+  butterfly: Butterfly,
+  paint: (area: WingArea) => string,
+  hint: { readonly area: string | null; readonly count: number } = { area: null, count: 0 }
+) =>
+  butterfly.areas.map((area) => {
+    const path = h.path
+      .key(`${area}-${hint.area === area ? hint.count : 0}`)
+      .class("[transform-box:fill-box] origin-center")
+      .attrs({ d: WingShapes[area].d, fill: paint(area), ...outline })
+    return hint.area === area ? path.onMount(animate("wobble")) : path
+  })
 
 const TapWing = <M>(h: Html.H<M>, options: ButterflyArtOptions<M>, tap: (area: WingArea) => M) =>
   options.butterfly.areas.map((area) => {
@@ -52,10 +64,7 @@ export const ButterflyArt = <M>(h: Html.H<M>, options: ButterflyArtOptions<M>) =
     .attr("viewBox", "0 0 200 160")
     .attr("aria-hidden", done ? "true" : undefined)
     .children(
-      h.g
-        .key("left")
-        .class(done && "[transform-box:fill-box] origin-right motion-safe:animate-pulse")
-        .children(Wing(h, options.butterfly, colorOf)),
+      h.g.key("left").children(Wing(h, options.butterfly, colorOf, { area: options.missed, count: options.oops })),
       h.g
         .key("right")
         .attr("transform", "translate(200 0) scale(-1 1)")

@@ -334,17 +334,18 @@ export const ListenAndColorPageNoDeps = Html.component({
               ]
             })
         ]
-    const ask = h.span
-      .class("inline-flex items-center gap-2")
-      .children(
-        showColor &&
-          target !== undefined &&
-          h.span
-            .key(`swatch-${target.color}`)
-            .class("inline-block flex-none size-6 border-2 border-ink rounded-full")
-            .style({ background: BasicInks[target.color] }),
-        h.span.children(said)
-      )
+    const cue = (words: string) =>
+      h.span
+        .class("inline-flex items-center gap-2")
+        .children(
+          showColor &&
+            target !== undefined &&
+            h.span
+              .key(`swatch-${target.color}`)
+              .class("inline-block flex-none size-6 border-2 border-ink rounded-full")
+              .style({ background: BasicInks[target.color] }),
+          h.span.children(words)
+        )
     const bubble = model.solved
       ? Bubble(h, { key: "solved", tone: "bg-mint", icon: "sticker", children: [model.bumped ? s.levelUp : s.solved] })
       : model.missed !== null
@@ -352,11 +353,11 @@ export const ListenAndColorPageNoDeps = Html.component({
             key: `oops-${model.oops}`,
             tone: "bg-blush",
             icon: "ear",
-            children: [model.missed === "crayon" ? s.oopsColor : s.oopsPart]
+            children: [cue(model.missed === "crayon" ? s.oopsColor : s.oopsPart)]
           })
         : model.needCrayon
           ? Bubble(h, { key: "crayon", tone: "bg-baby", icon: "hand", children: [s.pickCrayon] })
-          : Bubble(h, { key: `ask-${model.step}`, tone: "bg-butter", icon: "ear", children: [ask] })
+          : Bubble(h, { key: `ask-${model.step}`, tone: "bg-butter", icon: "ear", children: [cue(said)] })
     const steps = round.steps.length
     const side = [
       bubble,
