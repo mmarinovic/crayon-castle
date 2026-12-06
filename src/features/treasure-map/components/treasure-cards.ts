@@ -94,7 +94,7 @@ export const StartCard = (h: H, text: Text) => {
   return ReadyCard(h, {
     backdrop: "z-10 bg-ink/25 rounded-5xl",
     width: "w-[min(420px,calc(100%-24px))]",
-    play: { icon: "map", label: strings.play, message: TreasureMapMessage.ClickedPlay() },
+    play: { icon: "play", label: strings.play, message: TreasureMapMessage.ClickedPlay() },
     other: { icon: "players", label: strings.hide, message: TreasureMapMessage.ClickedHideMode() },
     together: strings.together
   })

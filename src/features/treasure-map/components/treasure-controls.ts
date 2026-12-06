@@ -25,7 +25,7 @@ export const TreasureRail = (h: Html.H<TreasureMapMessage>, model: TreasureMapMo
     }),
     RailButton(h, {
       icon: hideMode ? "map" : "players",
-      label: hideMode ? strings.findGame : strings.hide,
+      label: hideMode ? strings.findGame : strings.hideShort,
       message: hideMode ? TreasureMapMessage.ClickedPlay() : TreasureMapMessage.ClickedHideMode(),
       pressed: hideMode
     }),
