@@ -180,23 +180,29 @@ export const PaintPipesPageNoDeps = Html.component({
       })
     ]
     const span = round.columns + 1.6
+    const place = (row: number, column: number) => ({ "--row": String(row), "--column": String(column) })
+    const placed =
+      "[grid-row:var(--row)] [grid-column:var(--column)] tall:[grid-row:var(--column)] tall:[grid-column:var(--row)]"
     const tiles = round.tiles.map((tile, cell) => {
       const row = Math.floor(cell / round.columns)
       const column = cell % round.columns
       return h.button
         .key(`pipe-${cell}`)
         .class(
-          "grid place-items-center min-w-0 min-h-0 p-0 overflow-hidden border-2 border-ink/25 rounded-lg bg-card transition-transform duration-150 active:scale-95 motion-reduce:transition-none"
+          "grid place-items-center min-w-0 min-h-0 p-0 overflow-hidden border-2 border-ink/25 rounded-lg bg-card transition-transform duration-150 active:scale-95 motion-reduce:transition-none",
+          placed
         )
-        .style({ gridRow: String(row + 1), gridColumn: String(column + 2) })
+        .style(place(row + 1, column + 2))
         .attrs({ type: "button", "aria-label": fill(s.pipe, { row: row + 1, column: column + 1 }) })
         .disabled(model.solved || model.finished)
         .on("click", PaintPipesMessage.TappedPipe({ cell }))
         .children(
-          h.span
-            .class("block size-full transition-transform duration-200 ease-out motion-reduce:transition-none")
-            .style({ transform: `rotate(${turnOf(round, model.taps, cell) * 90}deg)` })
-            .children(PipeArt(h, { kind: tile.kind, paint: paintAt(cell) }))
+          h.span.class("block size-full tall:[transform:matrix(0,1,1,0,0,0)]").children(
+            h.span
+              .class("block size-full transition-transform duration-200 ease-out motion-reduce:transition-none")
+              .style({ transform: `rotate(${turnOf(round, model.taps, cell) * 90}deg)` })
+              .children(PipeArt(h, { kind: tile.kind, paint: paintAt(cell) }))
+          )
         )
     })
     const ends = round.lines.flatMap((line, index) => {
@@ -206,16 +212,25 @@ export const PaintPipesPageNoDeps = Html.component({
       return [
         h.span
           .key(`tap-${index}`)
-          .class("block min-w-0 min-h-0")
-          .style({ gridRow: String(line.from + 1), gridColumn: "1" })
+          .class("block min-w-0 min-h-0 tall:rotate-90", placed)
+          .style(place(line.from + 1, 1))
           .attrs({ role: "img", "aria-label": fill(s.tap, { color: name }) })
           .children(PaintTapArt(h, ink)),
         h.span
           .key(`bucket-${index}`)
-          .class("block min-w-0 min-h-0", full && "motion-safe:animate-bounce")
-          .style({ gridRow: String(line.to + 1), gridColumn: String(round.columns + 2) })
+          .class("block min-w-0 min-h-0", placed, full && "motion-safe:animate-bounce")
+          .style(place(line.to + 1, round.columns + 2))
           .attrs({ role: "img", "aria-label": fill(s.bucket, { color: name }) })
-          .children(BucketArt(h, ink, full))
+          .children(
+            h.span
+              .key("side")
+              .class("block size-full tall:hidden")
+              .children(BucketArt(h, ink, full, "side")),
+            h.span
+              .key("top")
+              .class("hidden size-full tall:block")
+              .children(BucketArt(h, ink, full, "top"))
+          )
       ]
     })
     const stage = loading
@@ -223,12 +238,16 @@ export const PaintPipesPageNoDeps = Html.component({
       : [
           h.div
             .key(`pipes-${model.seed}`)
-            .class("grid gap-[3px] p-[clamp(6px,1.5cqh,14px)] border-3 border-ink rounded-4xl bg-leaf shadow-hard-5")
+            .class(
+              "grid gap-[3px] p-[clamp(6px,1.5cqh,14px)] border-3 border-ink rounded-4xl bg-leaf shadow-hard-5 [grid-template-columns:var(--across)] [grid-template-rows:var(--down)] [aspect-ratio:var(--wide)] w-(--wide-width) tall:[grid-template-columns:var(--down)] tall:[grid-template-rows:var(--across)] tall:[aspect-ratio:var(--tall)] tall:w-(--tall-width)"
+            )
             .style({
-              gridTemplateColumns: `0.8fr repeat(${round.columns}, minmax(0, 1fr)) 0.8fr`,
-              gridTemplateRows: `repeat(${round.rows}, minmax(0, 1fr))`,
-              aspectRatio: `${span} / ${round.rows}`,
-              width: `min(96cqw, ${(92 * span) / round.rows}cqh)`
+              "--across": `0.8fr repeat(${round.columns}, minmax(0, 1fr)) 0.8fr`,
+              "--down": `repeat(${round.rows}, minmax(0, 1fr))`,
+              "--wide": `${span} / ${round.rows}`,
+              "--tall": `${round.rows} / ${span}`,
+              "--wide-width": `min(96cqw, ${(92 * span) / round.rows}cqh)`,
+              "--tall-width": `min(96cqw, ${(92 * round.rows) / span}cqh)`
             })
             .attrs({ role: "group", "aria-label": s.board })
             .children([...ends, ...tiles]),
@@ -240,7 +259,7 @@ export const PaintPipesPageNoDeps = Html.component({
                 h.span
                   .key(String(index))
                   .class("block size-16 motion-safe:animate-bounce narrow:size-12")
-                  .children(BucketArt(h, BasicInks[line.color], true))
+                  .children(BucketArt(h, BasicInks[line.color], true, "top"))
               ),
               actions: [
                 PanelButton(h, {

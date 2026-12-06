@@ -8,10 +8,25 @@ export type HideBackdrop = (typeof HideBackdropIds)[number]
 
 export const CritterColors: ReadonlyArray<BasicColor> = ["orange", "pink", "purple", "blue", "yellow", "red", "green"]
 
+export interface HideSceneShape {
+  readonly width: number
+  readonly height: number
+  readonly horizon: number
+  readonly perRow: number
+}
+
+export const TallHideScene: HideSceneShape = {
+  width: 100,
+  height: 140,
+  horizon: 38,
+  perRow: 3
+}
+
 export const HideScene = {
   width: 160,
   height: 100,
   horizon: 40,
+  perRow: 5,
   spotSize: 34,
   coverHeight: 0.8,
   critterWidth: 0.6,

@@ -878,6 +878,7 @@ export const AppConfig = {
       { unit: "AABC", blanks: 4, middle: true, spare: 2 }
     ],
     repeats: 3,
+    beadsPerLine: 5,
     roundsPerSession: 5,
     nextRoundDelayMs: 1400,
     hintAfter: 2

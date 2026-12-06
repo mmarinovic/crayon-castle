@@ -1,8 +1,8 @@
 import type { Html } from "@effect/ui/html"
 import { AppConfig } from "../../../config.ts"
 import { Ink } from "../../../constants/brand.ts"
-import { Backdrops, HideScene, HideTrims } from "../../../constants/hide-and-seek.ts"
-import type { HideBackdrop, HideCover } from "../../../constants/hide-and-seek.ts"
+import { Backdrops, HideTrims } from "../../../constants/hide-and-seek.ts"
+import type { HideBackdrop, HideCover, HideSceneShape } from "../../../constants/hide-and-seek.ts"
 
 const GhostFill = String(AppConfig.hideAndSeek.ghostFill)
 
@@ -113,13 +113,14 @@ export const CoverArt = <M>(h: Html.H<M>, cover: HideCover) => {
   }
 }
 
-export const BackdropArt = <M>(h: Html.H<M>, backdrop: HideBackdrop) => {
+export const BackdropArt = <M>(h: Html.H<M>, backdrop: HideBackdrop, scene: HideSceneShape) => {
   const look = Backdrops[backdrop]
+  const { width, height, horizon } = scene
   return [
-    h.rect
-      .key("sky")
-      .attrs({ x: "0", y: "0", width: String(HideScene.width), height: String(HideScene.height), fill: look.sky }),
-    h.circle.key("sun").attrs({ cx: "138", cy: "16", r: "9", fill: HideTrims.sun, stroke: Ink, "stroke-width": "1.5" }),
+    h.rect.key("sky").attrs({ x: "0", y: "0", width: String(width), height: String(height), fill: look.sky }),
+    h.circle
+      .key("sun")
+      .attrs({ cx: String(width - 22), cy: "16", r: "9", fill: HideTrims.sun, stroke: Ink, "stroke-width": "1.5" }),
     h.path.key("cloud").attrs({
       d: "M22 22a6 6 0 0 1 10-4a7 7 0 0 1 13 2a5 5 0 0 1 0 10H24a4 4 0 0 1-2-8z",
       fill: HideTrims.cloud,
@@ -127,13 +128,13 @@ export const BackdropArt = <M>(h: Html.H<M>, backdrop: HideBackdrop) => {
       "stroke-width": "1.5"
     }),
     h.path.key("far").attrs({
-      d: `M0 ${HideScene.horizon}q40-10 80 0t80 0V${HideScene.height}H0z`,
+      d: `M0 ${horizon}q${width / 4}-10 ${width / 2} 0t${width / 2} 0V${height}H0z`,
       fill: look.far,
       stroke: Ink,
       "stroke-width": "1.5"
     }),
     h.path.key("ground").attrs({
-      d: `M0 ${HideScene.horizon + 8}q50-6 100 0t60 0V${HideScene.height}H0z`,
+      d: `M0 ${horizon + 8}q${width * 0.3125}-6 ${width * 0.625} 0t${width * 0.375} 0V${height}H0z`,
       fill: look.ground,
       stroke: Ink,
       "stroke-width": "1.5"

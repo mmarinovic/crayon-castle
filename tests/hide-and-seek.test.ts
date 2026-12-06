@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import { test } from "bun:test"
 import { AppConfig } from "../src/config.ts"
-import { CoverTops, HideScene } from "../src/constants/hide-and-seek.ts"
+import { CoverTops, HideScene, TallHideScene } from "../src/constants/hide-and-seek.ts"
 import { hideLevel, isSeekDone, makeHideRound, spotHides } from "../src/engine/hide-and-seek.ts"
 
 const levels = AppConfig.hideAndSeek.levels.length
@@ -53,4 +53,20 @@ test("only spots with a friend count, and the round ends when all are found", ()
   assert.equal(isSeekDone(round, found), true)
   assert.equal(spotHides(round, found, found[0] ?? 0), false)
   assert.deepEqual(makeHideRound(3, 21), round)
+})
+
+test("a tall scene for phones places the same spots inside a portrait frame, rows apart", () => {
+  for (let level = 1; level <= levels; level++) {
+    for (let seed = 1; seed <= 30; seed++) {
+      const round = makeHideRound(level, seed)
+      for (const spot of round.spots) {
+        const place = spot.tall
+        assert.ok(place.x - place.size / 2 >= 0 && place.x + place.size / 2 <= TallHideScene.width)
+        assert.ok(place.y <= TallHideScene.height && place.y > TallHideScene.horizon)
+        assert.ok(place.size >= spot.size * 0.75, `level ${level} spot ${spot.id} stays big enough to tap`)
+      }
+      const rows = new Set(round.spots.map((spot) => spot.tall.y))
+      assert.ok(rows.size > new Set(round.spots.map((spot) => spot.y)).size - 1)
+    }
+  }
 })

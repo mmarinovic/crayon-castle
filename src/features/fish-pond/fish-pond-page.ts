@@ -50,6 +50,7 @@ export const FishPondEvents = UiSchema.TaggedEnum({
 const FishPondModel = Schema.Struct({
   ...LevelSessionFields,
   seed: Schema.Number,
+  dealt: Schema.NullOr(Schema.Number),
   round: Schema.Number,
   caught: Schema.Array(Schema.Number),
   mistakes: Schema.Number,
@@ -71,7 +72,7 @@ export const WaitBeforeNextRound = Command.make(
     )
 )
 
-const freshRound = { caught: [], mistakes: 0, oops: 0, missed: null, solved: false } as const
+const freshRound = { caught: [], mistakes: 0, oops: 0, missed: null, solved: false, dealt: null } as const
 
 const strings = (text: Text) => text.strings.games[Game]
 
@@ -132,6 +133,7 @@ export const FishPondPageNoDeps = Html.component({
       const finished = next >= config.roundsPerSession
       const step = $.evolve({
         ...played.session,
+        dealt: sessionLevel($.model, saved, ladder),
         caught,
         missed: null,
         solved: true,
@@ -154,7 +156,7 @@ export const FishPondPageNoDeps = Html.component({
     const saved = savedMarks(h.queries.progress)
     const loading = model.level === null && !AsyncResult.isSuccess(h.queries.progress)
     const level = sessionLevel(model, saved, ladder)
-    const round = makeFishRound(level, model.seed)
+    const round = makeFishRound(model.dealt ?? level, model.seed)
     const wantText = (want: FishWant): string =>
       want.color === null
         ? plural(text, s.anyFish, want.count)

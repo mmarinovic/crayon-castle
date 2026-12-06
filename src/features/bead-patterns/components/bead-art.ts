@@ -40,10 +40,15 @@ const yAt = (index: number, count: number): number => {
 
 export const BeadRow = <M>(
   h: Html.H<M>,
-  options: { readonly slots: ReadonlyArray<BeadSlot>; readonly label: string; readonly cheer: boolean }
+  options: {
+    readonly slots: ReadonlyArray<BeadSlot>
+    readonly label: string
+    readonly cheer: boolean
+    readonly columns?: number
+  }
 ) => {
   const count = options.slots.length
-  const width = count * spacing + 40
+  const width = (options.columns ?? count) * spacing + 40
   const points = options.slots.map((_, index) => `${40 + index * spacing},${60 + yAt(index, count)}`)
   return h.svg
     .class("w-full max-h-full overflow-visible")

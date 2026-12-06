@@ -53,6 +53,7 @@ export const BeadPatternsEvents = UiSchema.TaggedEnum({
 const BeadPatternsModel = Schema.Struct({
   ...LevelSessionFields,
   seed: Schema.Number,
+  dealt: Schema.NullOr(Schema.Number),
   round: Schema.Number,
   filled: Schema.Number,
   mistakes: Schema.Number,
@@ -74,7 +75,7 @@ const WaitBeforeNextRound = Command.make(
     )
 )
 
-const freshRound = { filled: 0, mistakes: 0, oops: 0, hinted: false, solved: false } as const
+const freshRound = { filled: 0, mistakes: 0, oops: 0, hinted: false, solved: false, dealt: null } as const
 
 const strings = (text: Text) => text.strings.games["bead-patterns"]
 
@@ -151,6 +152,7 @@ export const BeadPatternsPageNoDeps = Html.component({
         hinted: false,
         solved: true,
         ...played.session,
+        dealt: level,
         round: next,
         finished,
         bumped: up
@@ -178,10 +180,10 @@ export const BeadPatternsPageNoDeps = Html.component({
     const saved = savedMarks(h.queries.progress)
     const loading = model.level === null && !AsyncResult.isSuccess(h.queries.progress)
     const level = sessionLevel(model, saved, ladder)
-    const round = makeBeadRound(level, model.seed)
+    const round = makeBeadRound(model.dealt ?? level, model.seed)
     const gap = nextBlank(round, model.filled)
     const wanted = gap === null ? null : (round.beads[gap] ?? null)
-    const middle = beadLevel(level).middle
+    const middle = beadLevel(model.dealt ?? level).middle
     const glowHint = model.oops >= config.hintAfter && !model.hinted && !model.solved
     const header = [
       h.div
@@ -207,21 +209,30 @@ export const BeadPatternsPageNoDeps = Html.component({
         pick: (band) => BeadPatternsMessage.PickedAge({ band })
       })
     ]
+    const label = `${s.string}: ${rowLabel(text, round, model.filled)}`
+    const slots = round.beads.map((_, index) => ({
+      color: shownBead(round, model.filled, index),
+      next: index === gap && !model.solved
+    }))
+    const lineCount = Math.ceil(slots.length / config.beadsPerLine)
+    const perLine = Math.ceil(slots.length / lineCount)
+    const lines = Array.from({ length: lineCount }, (_, index) => slots.slice(index * perLine, (index + 1) * perLine))
     const stage = loading
       ? []
       : [
           h.div
             .key(`row-${model.seed}`)
-            .class("w-full max-w-[1000px] px-2 motion-safe:animate-swirl")
+            .class("w-full max-w-[1000px] px-2 motion-safe:animate-swirl tall:hidden")
+            .children(BeadRow(h, { label, cheer: model.solved, slots })),
+          h.div
+            .key(`rows-${model.seed}`)
+            .class("hidden flex-col gap-[2cqh] w-full max-h-full motion-safe:animate-swirl tall:flex")
             .children(
-              BeadRow(h, {
-                label: `${s.string}: ${rowLabel(text, round, model.filled)}`,
-                cheer: model.solved,
-                slots: round.beads.map((_, index) => ({
-                  color: shownBead(round, model.filled, index),
-                  next: index === gap && !model.solved
-                }))
-              })
+              lines.map((line, index) =>
+                h.div
+                  .key(String(index))
+                  .children(BeadRow(h, { label, cheer: model.solved, slots: line, columns: perLine }))
+              )
             ),
           model.finished &&
             FinishCard(h, {

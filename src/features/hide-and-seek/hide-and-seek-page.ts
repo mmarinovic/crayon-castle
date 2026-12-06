@@ -16,10 +16,11 @@ import { FinishCard } from "../../components/game-kit/finish-card.ts"
 import { PanelLayout } from "../../components/game-kit/panel-layout.ts"
 import { AppConfig } from "../../config.ts"
 import { BasicInks } from "../../constants/basic-colors.ts"
-import { CoverTops, HideScene } from "../../constants/hide-and-seek.ts"
+import { CoverTops, HideScene, TallHideScene } from "../../constants/hide-and-seek.ts"
+import type { HideSceneShape } from "../../constants/hide-and-seek.ts"
 import { Preferences } from "../../domain/preferences.ts"
 import { isSeekDone, makeHideRound, spotHides } from "../../engine/hide-and-seek.ts"
-import type { HideSpot } from "../../engine/hide-and-seek.ts"
+import type { HideSpot, SpotPlace } from "../../engine/hide-and-seek.ts"
 import { finishRound, newLevelSession, pickAge, sessionBand, sessionLevel } from "../../engine/level-session.ts"
 import { judgeRound } from "../../engine/staircase.ts"
 import { fill, plural, textFor } from "../../i18n/text.ts"
@@ -76,11 +77,12 @@ const freshRound = { found: [], mistakes: 0, oops: 0, missed: null, solved: fals
 
 const strings = (text: Text) => text.strings.games[Game]
 
-const coverHeight = (spot: HideSpot): number => spot.size * HideScene.coverHeight
+const coverHeight = (place: SpotPlace): number => place.size * HideScene.coverHeight
 
-const coverTop = (spot: HideSpot): number => spot.y - coverHeight(spot) * (1 - CoverTops[spot.cover])
+const coverTop = (spot: HideSpot, place: SpotPlace): number =>
+  place.y - coverHeight(place) * (1 - CoverTops[spot.cover])
 
-const critterWidth = (spot: HideSpot): number => spot.size * HideScene.critterWidth
+const critterWidth = (place: SpotPlace): number => place.size * HideScene.critterWidth
 
 export const HideAndSeekPageNoDeps = Html.component({
   name: "HideAndSeekPage",
@@ -189,13 +191,13 @@ export const HideAndSeekPageNoDeps = Html.component({
         pick: (band) => HideAndSeekMessage.PickedAge({ band })
       })
     ]
-    const spotArt = (spot: HideSpot) => {
+    const spotArt = (spot: HideSpot, place: SpotPlace) => {
       const found = model.found.includes(spot.id)
-      const width = critterWidth(spot)
+      const width = critterWidth(place)
       const height = width * HideScene.critterHeight
       const scale = width / 100
-      const left = spot.x - width / 2 + (spot.critter?.shift ?? 0) * spot.size * 0.4
-      const top = coverTop(spot)
+      const left = place.x - width / 2 + (spot.critter?.shift ?? 0) * place.size * 0.4
+      const top = coverTop(spot, place)
       const peek = spot.critter === null ? 0 : found ? 0.9 : spot.critter.peek
       const critter =
         spot.critter === null
@@ -215,7 +217,7 @@ export const HideAndSeekPageNoDeps = Html.component({
         .key("cover")
         .attr(
           "transform",
-          `translate(${(spot.x - spot.size / 2).toFixed(2)} ${(spot.y - coverHeight(spot)).toFixed(2)}) scale(${(spot.size / 100).toFixed(3)})`
+          `translate(${(place.x - place.size / 2).toFixed(2)} ${(place.y - coverHeight(place)).toFixed(2)}) scale(${(place.size / 100).toFixed(3)})`
         )
         .children(CoverArt(h, spot.cover))
       const reach = height * 0.6
@@ -233,10 +235,10 @@ export const HideAndSeekPageNoDeps = Html.component({
         .on("click", HideAndSeekMessage.TappedSpot({ spot: spot.id }))
         .children(
           h.rect.key("reach").attrs({
-            x: (spot.x - spot.size / 2).toFixed(2),
+            x: (place.x - place.size / 2).toFixed(2),
             y: (top - reach).toFixed(2),
-            width: spot.size.toFixed(2),
-            height: (spot.y - top + reach).toFixed(2),
+            width: place.size.toFixed(2),
+            height: (place.y - top + reach).toFixed(2),
             fill: "transparent"
           }),
           found ? null : critter,
@@ -244,6 +246,24 @@ export const HideAndSeekPageNoDeps = Html.component({
           found ? critter : null
         )
     }
+    const sceneFrame = (scene: HideSceneShape, shape: string, shown: string, placeOf: (spot: HideSpot) => SpotPlace) =>
+      h.div
+        .key(`frame-${shape}`)
+        .class("w-full max-h-full overflow-hidden border-3 border-ink rounded-4xl shadow-hard-5", shown)
+        .style({
+          aspectRatio: `${scene.width} / ${scene.height}`,
+          width: `min(100%, ${(96 * scene.width) / scene.height}cqh)`
+        })
+        .children(
+          h.svg
+            .class("block size-full")
+            .attrs({
+              viewBox: `0 0 ${scene.width} ${scene.height}`,
+              role: "group",
+              "aria-label": s.scene
+            })
+            .children(BackdropArt(h, round.backdrop, scene), ...round.spots.map((spot) => spotArt(spot, placeOf(spot))))
+        )
     const stage = loading
       ? []
       : [
@@ -251,23 +271,8 @@ export const HideAndSeekPageNoDeps = Html.component({
             .key(`scene-${model.seed}`)
             .class("flex flex-col items-center justify-center gap-[2cqh] size-full py-[1cqh]")
             .children(
-              h.div
-                .key("frame")
-                .class("w-full max-h-full overflow-hidden border-3 border-ink rounded-4xl shadow-hard-5")
-                .style({
-                  aspectRatio: `${HideScene.width} / ${HideScene.height}`,
-                  width: `min(100%, ${(96 * HideScene.width) / HideScene.height}cqh)`
-                })
-                .children(
-                  h.svg
-                    .class("block size-full")
-                    .attrs({
-                      viewBox: `0 0 ${HideScene.width} ${HideScene.height}`,
-                      role: "group",
-                      "aria-label": s.scene
-                    })
-                    .children(BackdropArt(h, round.backdrop), ...round.spots.map(spotArt))
-                )
+              sceneFrame(HideScene, "wide", "tall:hidden", (spot) => spot),
+              sceneFrame(TallHideScene, "tall", "hidden tall:block", (spot) => spot.tall)
             ),
           model.finished &&
             FinishCard(h, {

@@ -55,6 +55,7 @@ export const EchoBellsEvents = UiSchema.TaggedEnum({
 const EchoBellsModel = Schema.Struct({
   ...LevelSessionFields,
   seed: Schema.Number,
+  dealt: Schema.NullOr(Schema.Number),
   round: Schema.Number,
   phase: Phase,
   token: Schema.Number,
@@ -116,7 +117,7 @@ export const WaitBeforeNextRound = Command.make(
     )
 )
 
-const freshRound = { phase: "ready", playing: 0, step: 0, lit: null, mistakes: 0, oops: 0 } as const
+const freshRound = { phase: "ready", playing: 0, step: 0, lit: null, mistakes: 0, oops: 0, dealt: null } as const
 
 const strings = (text: Text) => text.strings.games["echo-bells"]
 
@@ -229,6 +230,7 @@ export const EchoBellsPageNoDeps = Html.component({
         lit: bell,
         phase: "solved",
         ...played.session,
+        dealt: level,
         round,
         finished,
         bumped: up
@@ -272,7 +274,7 @@ export const EchoBellsPageNoDeps = Html.component({
     const saved = savedMarks(h.queries.progress)
     const loading = model.level === null && !AsyncResult.isSuccess(h.queries.progress)
     const level = sessionLevel(model, saved, ladder)
-    const tune = makeTune(level, model.seed)
+    const tune = makeTune(model.dealt ?? level, model.seed)
     const header = [
       h.div
         .key("title")
@@ -310,7 +312,7 @@ export const EchoBellsPageNoDeps = Html.component({
                 h.button
                   .key(String(bell))
                   .class(
-                    "relative w-[clamp(64px,min(15cqw,30cqh),150px)] aspect-[100/110] p-0 border-0 bg-transparent transition-transform duration-150 motion-reduce:transition-none",
+                    "relative w-[clamp(64px,min(28cqw,30cqh),170px)] aspect-[100/110] p-0 border-0 bg-transparent transition-transform duration-150 motion-reduce:transition-none",
                     model.lit === bell ? "-translate-y-2 scale-110 motion-safe:-rotate-6" : "active:scale-95",
                     model.phase !== "turn" && model.lit !== bell && "opacity-90"
                   )
