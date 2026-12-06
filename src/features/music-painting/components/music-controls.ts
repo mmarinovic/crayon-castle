@@ -50,7 +50,7 @@ export const PlayButton = <M>(
     .class(
       "relative flex flex-1 items-center justify-center gap-3 min-h-16 px-4 border-3 border-ink rounded-3xl shadow-hard-5 font-display text-[1.35rem] leading-none transition-transform duration-150 active:translate-[3px] active:shadow-hard-2 motion-reduce:transition-none disabled:opacity-45 tall:min-h-14 tall:text-[1.15rem]",
       options.playing ? "bg-pink text-white" : "bg-sun text-ink",
-      options.invite && "outline-4 outline-offset-4 outline-pink"
+      options.invite && "outline-4 outline-offset-4 outline-pink motion-safe:animate-nudge"
     )
     .attrs({
       type: "button",
@@ -63,8 +63,7 @@ export const PlayButton = <M>(
       h.span
         .class(
           "grid place-items-center size-11 rounded-full border-3 border-ink tall:size-10",
-          options.playing ? "bg-white text-pink" : "bg-white text-ink",
-          options.invite && "motion-safe:animate-bounce"
+          options.playing ? "bg-white text-pink" : "bg-white text-ink"
         )
         .children(
           h.svg
