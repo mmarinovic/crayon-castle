@@ -270,23 +270,25 @@ export const DayAndNightPageNoDeps = Html.component({
               ]
             })
         ]
-    const bubble = model.setting
-      ? Bubble(h, { key: "setting", tone: "bg-lilac", icon: "moonlit", children: [s.nightfall] })
-      : model.missed !== null
-        ? Bubble(h, {
-            key: `oops-${model.oops}`,
-            tone: "bg-blush",
-            icon: phase === "day" ? "sunny" : "moonlit",
-            children: [phase === "day" ? s.tooDark : s.tooBright]
-          })
-        : model.needCrayon
-          ? Bubble(h, { key: "crayon", tone: "bg-baby", icon: "hand", children: [s.pickCrayon] })
-          : Bubble(h, {
-              key: `tip-${phase}`,
-              tone: phase === "day" ? "bg-butter" : "bg-lilac",
+    const bubble = model.finished
+      ? Bubble(h, { key: "finished", tone: "bg-mint", icon: "sparkle", children: [s.finished] })
+      : model.setting
+        ? Bubble(h, { key: "setting", tone: "bg-lilac", icon: "moonlit", children: [s.nightfall] })
+        : model.missed !== null
+          ? Bubble(h, {
+              key: `oops-${model.oops}`,
+              tone: "bg-blush",
               icon: phase === "day" ? "sunny" : "moonlit",
-              children: [phase === "day" ? s.tipDay : s.tipNight]
+              children: [phase === "day" ? s.tooDark : s.tooBright]
             })
+          : model.needCrayon
+            ? Bubble(h, { key: "crayon", tone: "bg-baby", icon: "hand", children: [s.pickCrayon] })
+            : Bubble(h, {
+                key: `tip-${phase}`,
+                tone: phase === "day" ? "bg-butter" : "bg-lilac",
+                icon: phase === "day" ? "sunny" : "moonlit",
+                children: [phase === "day" ? s.tipDay : s.tipNight]
+              })
     const done = round.parts.filter((part) => fills.some((painted) => painted.part === part)).length
     const side = [
       bubble,

@@ -41,9 +41,9 @@ test("a tap colors one area with the picked crayon, and tapping again recolors i
   runStory(
     Effect.gen(function* () {
       const s = yield* startMandala(3)
-      s.send(MandalaMessage.PickedCrayon({ color: "teal" }))
+      s.send(MandalaMessage.PickedCrayon({ color: "mint" }))
       s.send(MandalaMessage.TappedArea({ area: 0 }))
-      assert.equal(s.model.fills[0], "teal")
+      assert.equal(s.model.fills[0], "mint")
       s.send(MandalaMessage.PickedCrayon({ color: "gold" })).send(MandalaMessage.TappedArea({ area: 0 }))
       assert.equal(s.model.fills[0], "gold")
       assert.equal(s.model.finished, false)

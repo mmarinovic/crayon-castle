@@ -63,6 +63,9 @@ export const NightScene = <M>(h: Html.H<M>, options: NightSceneOptions<M>) =>
               h.path.key(`star-${index}`).attrs({
                 d: star(spot.x, spot.y, spot.r),
                 fill: NightTrims.star,
+                stroke: Ink,
+                "stroke-width": "1",
+                "stroke-linejoin": "round",
                 "pointer-events": "none"
               })
             ),

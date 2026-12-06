@@ -3205,12 +3205,10 @@ games:
     parts: "Obojeno {done} od {total} dijelova"
     colors:
       rose: ružičasta
-      coral: koraljna
       tangerine: mandarina
       gold: zlatna
       lime: limeta
       mint: metvica
-      teal: tirkizna
       sky: nebeskoplava
       indigo: indigo
       grape: ljubičasta

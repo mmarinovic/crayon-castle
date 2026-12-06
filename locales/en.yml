@@ -3164,12 +3164,10 @@ games:
     parts: "{done} of {total} parts colored"
     colors:
       rose: rose
-      coral: coral
       tangerine: tangerine
       gold: gold
       lime: lime
       mint: mint
-      teal: teal
       sky: sky blue
       indigo: indigo
       grape: grape

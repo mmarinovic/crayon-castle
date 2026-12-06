@@ -30,7 +30,7 @@ export const PaintPots = <M>(
             "aria-pressed": String(options.picked === color),
             title: options.name(color)
           })
-          .attr("data-drag-id", options.disabled ? undefined : PaintDragIds.id(index))
+          .attr("data-drag-id", PaintDragIds.id(index))
           .disabled(options.disabled)
           .on("click", options.pick(color))
       )

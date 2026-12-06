@@ -21,9 +21,8 @@ export const MandalaArt = <M>(h: Html.H<M>, options: MandalaArtOptions<M>) =>
         const group = h.g
           .key(`area-${index}-${options.painted?.area === index ? options.painted.count : 0}`)
           .class(
-            "[transform-box:view-box] origin-center",
             options.tap !== null && "cursor-pointer",
-            options.painted?.area === index && "motion-safe:animate-swirl"
+            options.painted?.area === index && "motion-safe:animate-[pulse_0.7s_ease-out_1]"
           )
         const live =
           options.tap === null
