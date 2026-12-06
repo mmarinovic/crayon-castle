@@ -183,6 +183,18 @@ const FishPondPage = Component.lazy("FishPondPage", () =>
 const OddOneOutPage = Component.lazy("OddOneOutPage", () =>
   import("./features/odd-one-out/odd-one-out-page.ts").then((module) => module.OddOneOutPage)
 )
+const ColorBingoPage = Component.lazy("ColorBingoPage", () =>
+  import("./features/color-bingo/color-bingo-page.ts").then((module) => module.ColorBingoPage)
+)
+const PaintPipesPage = Component.lazy("PaintPipesPage", () =>
+  import("./features/paint-pipes/paint-pipes-page.ts").then((module) => module.PaintPipesPage)
+)
+const BubblePopPage = Component.lazy("BubblePopPage", () =>
+  import("./features/bubble-pop/bubble-pop-page.ts").then((module) => module.BubblePopPage)
+)
+const HideAndSeekPage = Component.lazy("HideAndSeekPage", () =>
+  import("./features/hide-and-seek/hide-and-seek-page.ts").then((module) => module.HideAndSeekPage)
+)
 const LinePicturesPage = Component.lazy("LinePicturesPage", () =>
   import("./features/line-pictures/line-pictures-page.ts").then((module) => module.LinePicturesPage)
 )
@@ -319,6 +331,14 @@ export const GamePage = <M>(h: Html.H<M>, game: GameId, preferences: Preferences
       return FishPondPage(h, { key: game, props, onEmit, fallback })
     case "odd-one-out":
       return OddOneOutPage(h, { key: game, props, onEmit, fallback })
+    case "color-bingo":
+      return ColorBingoPage(h, { key: game, props, onEmit, fallback })
+    case "paint-pipes":
+      return PaintPipesPage(h, { key: game, props, onEmit, fallback })
+    case "bubble-pop":
+      return BubblePopPage(h, { key: game, props, onEmit, fallback })
+    case "hide-and-seek":
+      return HideAndSeekPage(h, { key: game, props, onEmit, fallback })
     case "line-pictures":
       return LinePicturesPage(h, { key: game, props, onEmit, fallback })
   }

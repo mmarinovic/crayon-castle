@@ -1462,6 +1462,83 @@ export const AppConfig = {
     roundsPerSession: 6,
     nextRoundDelayMs: 1300
   },
+  colorBingo: {
+    ladder: {
+      ...defaultLadder,
+      maxLevel: 5,
+      struggleMistakes: 2,
+      ages: startsAt({ "3-4": 1, "5-6": 2, "7-8": 4 })
+    } satisfies LevelRules,
+    levels: [
+      { size: 3, twins: 0, swatch: true },
+      { size: 3, twins: 2, swatch: true },
+      { size: 4, twins: 3, swatch: true },
+      { size: 4, twins: 6, swatch: true },
+      { size: 4, twins: 6, swatch: false }
+    ],
+    lineBias: 0.6,
+    roundsPerSession: 3,
+    speakDelayMs: 350,
+    nextRoundDelayMs: 2200
+  },
+  paintPipes: {
+    ladder: {
+      ...defaultLadder,
+      maxLevel: 7,
+      struggleMistakes: 3,
+      ages: startsAt({ "3-4": 1, "5-6": 3, "7-8": 5 })
+    } satisfies LevelRules,
+    levels: [
+      { columns: 3, rows: 3, bends: 0.25, colors: 1 },
+      { columns: 4, rows: 3, bends: 0.35, colors: 1 },
+      { columns: 4, rows: 4, bends: 0.5, colors: 1 },
+      { columns: 5, rows: 4, bends: 0.6, colors: 1 },
+      { columns: 5, rows: 5, bends: 0.7, colors: 1 },
+      { columns: 5, rows: 6, bends: 0.5, colors: 2 },
+      { columns: 6, rows: 6, bends: 0.7, colors: 2 }
+    ],
+    spareTaps: 4,
+    roundsPerSession: 4,
+    nextRoundDelayMs: 1800
+  },
+  bubblePop: {
+    ladder: {
+      ...defaultLadder,
+      maxLevel: 6,
+      struggleMistakes: 3,
+      ages: startsAt({ "3-4": 1, "5-6": 3, "7-8": 4 })
+    } satisfies LevelRules,
+    levels: [
+      { bubbles: 7, count: [2, 3], riseSeconds: 14, colors: 3, similar: false },
+      { bubbles: 9, count: [3, 4], riseSeconds: 12, colors: 4, similar: false },
+      { bubbles: 10, count: [3, 5], riseSeconds: 10, colors: 5, similar: false },
+      { bubbles: 11, count: [3, 5], riseSeconds: 9, colors: 4, similar: true },
+      { bubbles: 12, count: [4, 6], riseSeconds: 7.5, colors: 5, similar: true },
+      { bubbles: 13, count: [4, 6], riseSeconds: 6.5, colors: 6, similar: true }
+    ],
+    spares: 2,
+    roundsPerSession: 5,
+    nextRoundDelayMs: 1500
+  },
+  hideAndSeek: {
+    ladder: {
+      ...defaultLadder,
+      maxLevel: 6,
+      struggleMistakes: 3,
+      ages: startsAt({ "3-4": 1, "5-6": 3, "7-8": 4 })
+    } satisfies LevelRules,
+    levels: [
+      { critters: 2, spots: 5, peek: 0.55, scale: 1.25 },
+      { critters: 3, spots: 6, peek: 0.5, scale: 1.15 },
+      { critters: 3, spots: 8, peek: 0.42, scale: 1 },
+      { critters: 4, spots: 9, peek: 0.36, scale: 0.92 },
+      { critters: 5, spots: 10, peek: 0.3, scale: 0.84 },
+      { critters: 6, spots: 12, peek: 0.24, scale: 0.76 }
+    ],
+    ghostFill: 0.25,
+    roundsPerSession: 4,
+    nextRoundDelayMs: 1700
+  },
   linePictures: {
     ladder: {
       ...defaultLadder,

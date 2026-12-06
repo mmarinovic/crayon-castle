@@ -587,6 +587,26 @@ howToPlay:
     step1: "Pogledaj sve oblike. Po čemu su isti?"
     step2: "Dodirni onaj koji je drukčiji."
     step3: "Može biti druge boje, drugog oblika ili druge veličine."
+  color-bingo:
+    goal: "Popuni cijeli red na svojoj bingo kartici."
+    step1: "Slušaj i gledaj: koja je boja izvučena?"
+    step2: "Pronađi tu boju na kartici i dodirni je."
+    step3: "Popuni cijeli red ili stupac i vikni bingo!"
+  paint-pipes:
+    goal: "Neka boja poteče od slavine do kante."
+    step1: "Pronađi slavinu s bojom lijevo i kantu desno."
+    step2: "Dodirni cijev da je okreneš."
+    step3: "Spoji cijevi u jedan dugi put i gledaj kako boja teče."
+  bubble-pop:
+    goal: "Rasprsni samo one mjehuriće koje traži kartica."
+    step1: "Pogledaj karticu: koja boja i koliko mjehurića?"
+    step2: "Dodirni mjehurić te boje da ga rasprsneš."
+    step3: "Broji dok ih rasprskavaš. Ostale boje neka lete."
+  hide-and-seek:
+    goal: "Pronađi sve male prijatelje koji se skrivaju."
+    step1: "Dobro pogledaj gdje vire male uši i oči."
+    step2: "Dodirni mjesto gdje se prijatelj skriva."
+    step3: "Pronađi sve i krug je gotov."
   line-pictures:
     goal: "Crtaj crte koje postaju cijela slika."
     step1: "Stavi prst na zelenu točku."
@@ -773,6 +793,18 @@ together:
   odd-one-out:
     ask: "Pitajte: zašto taj ne pripada? Po čemu je drukčiji?"
     talk: "Razgovarajte o boji, obliku i veličini: isto ili drukčije?"
+  color-bingo:
+    ask: "Pitajte: koje boje na kartici izgledaju gotovo jednako?"
+    talk: "Izmjenjujte se u izvlačenju boja naglas, kao pravi voditelj bingo igre."
+  paint-pipes:
+    ask: "Pitajte: na koju se stranu ova cijev treba okrenuti?"
+    talk: "Zajedno prstom pratite put od slavine do kante."
+  bubble-pop:
+    ask: "Pitajte: koliko ti još mjehurića treba?"
+    talk: "Zajedno naglas brojite svaki rasprsnuti mjehurić."
+  hide-and-seek:
+    ask: "Pitajte: gdje bi se ti sakrio da si jako malen?"
+    talk: "Dok tražite, koristite riječi iza, pokraj i na."
   line-pictures:
     ask: "Pitajte: je li ova crta ravna, valovita, cik-cak ili s petljama?"
     talk: "Dok crtate, izgovarajte pokret: „gore-dolje, gore-dolje.”"
@@ -969,6 +1001,18 @@ apps:
   odd-one-out:
     name: Pronađi uljeza
     hint: Pronađi oblik koji je drukčije boje, oblika ili veličine.
+  color-bingo:
+    name: Bingo boja
+    hint: Poslušaj boju, pronađi je na kartici i popuni cijeli red.
+  paint-pipes:
+    name: Cijevi za boju
+    hint: Okreći cijevi da boja poteče u kantu.
+  bubble-pop:
+    name: Mjehurići
+    hint: Rasprsni samo mjehuriće prave boje.
+  hide-and-seek:
+    name: Skrivača
+    hint: Mali prijatelji se skrivaju. Možeš li ih sve pronaći?
   line-pictures:
     name: Slike od crta
     hint: Crtaj ravne, valovite, cik-cak crte i petlje koje postaju slika.
@@ -3065,6 +3109,130 @@ games:
       purple: ljubičaste
       pink: ružičaste
       brown: smeđe
+  color-bingo:
+    call: Gdje je {color}?
+    card: Bingo kartica
+    cell: "{color}"
+    marked: "{color}, pronađeno"
+    called: Izvučena boja
+    again: Igraj opet
+    done: Gotovo
+    level: Razina {level}
+    age: Dob
+    ageBand: Dob {band}
+    pickAge: Početna dob, za odrasle
+    levelUp: Nova razina!
+    rounds: "{done} od {total} kartica"
+    solved: Bingo! Cijeli red!
+    oops: Nije ta. Pogledaj opet boju.
+    finished: Bingo, bingo, bingo!
+    colorNames:
+      red: crvena
+      orange: narančasta
+      yellow: žuta
+      green: zelena
+      blue: plava
+      purple: ljubičasta
+      pink: ružičasta
+      brown: smeđa
+      black: crna
+      white: bijela
+      gray: siva
+      lightBlue: svijetloplava
+      darkBlue: tamnoplava
+      lightGreen: svijetlozelena
+      darkGreen: tamnozelena
+      darkRed: tamnocrvena
+      lightPurple: svijetloljubičasta
+  paint-pipes:
+    intro: Okreći cijevi da boja poteče od slavine do kante.
+    tip: Dodirni cijev da je okreneš.
+    tipTwo: Svaka kanta treba dobiti svoju boju.
+    board: Cijevi
+    pipe: "Cijev, red {row}, stupac {column}"
+    tap: "Slavina, boja: {color}"
+    bucket: "Kanta, boja: {color}"
+    again: Igraj opet
+    done: Gotovo
+    level: Razina {level}
+    age: Dob
+    ageBand: Dob {band}
+    pickAge: Početna dob, za odrasle
+    levelUp: Nova razina!
+    rounds: "{done} od {total} zagonetki"
+    solved: Boja teče!
+    finished: Sve su kante pune boje!
+    colorNames:
+      red: crvena
+      orange: narančasta
+      yellow: žuta
+      green: zelena
+      blue: plava
+      purple: ljubičasta
+      pink: ružičasta
+      brown: smeđa
+  bubble-pop:
+    ask:
+      one: "Rasprsni {count} mjehurić {color} boje!"
+      few: "Rasprsni {count} mjehurića {color} boje!"
+      other: "Rasprsni {count} mjehurića {color} boje!"
+    wantLabel: "{want}, rasprsnuto: {got}"
+    water: Mjehurići
+    bubble: "Mjehurić {color} boje"
+    again: Igraj opet
+    done: Gotovo
+    level: Razina {level}
+    age: Dob
+    ageBand: Dob {band}
+    pickAge: Početna dob, za odrasle
+    levelUp: Nova razina!
+    rounds: "{done} od {total} krugova"
+    solved: Puc, puc, bravo!
+    oops: Ne taj. Pogledaj opet karticu.
+    finished: Svi su mjehurići rasprsnuti!
+    colorNames:
+      red: crvene
+      orange: narančaste
+      yellow: žute
+      green: zelene
+      blue: plave
+      purple: ljubičaste
+      pink: ružičaste
+      brown: smeđe
+      black: crne
+      white: bijele
+      gray: sive
+      lightBlue: svijetloplave
+      darkBlue: tamnoplave
+      lightGreen: svijetlozelene
+      darkGreen: tamnozelene
+      darkRed: tamnocrvene
+      lightPurple: svijetloljubičaste
+  hide-and-seek:
+    ask:
+      one: "Pronađi skrivenog prijatelja!"
+      few: "Pronađi sva {count} skrivena prijatelja!"
+      other: "Pronađi svih {count} skrivenih prijatelja!"
+    scene: Skrovišta
+    spot: "{cover} {number}"
+    found: "Pronađeno {found} od {total}"
+    again: Igraj opet
+    done: Gotovo
+    level: Razina {level}
+    age: Dob
+    ageBand: Dob {band}
+    pickAge: Početna dob, za odrasle
+    levelUp: Nova razina!
+    rounds: "{done} od {total} igara"
+    gotOne: Ku-ku! Vidim te!
+    oops: Ovdje nema nikoga. Traži male uši i oči.
+    solved: Svi su pronađeni!
+    finished: Nitko se ne može sakriti od tebe!
+    covers:
+      bush: Grm
+      rock: Kamen
+      crate: Kutija
+      stump: Panj
   line-pictures:
     intro: Prati svaki točkasti put prstom i gledaj kako nastaje slika.
     board: Ploča za crtanje

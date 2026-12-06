@@ -583,6 +583,26 @@ howToPlay:
     step1: "Look at all the shapes. What is the same about them?"
     step2: "Tap the one that is different."
     step3: "It might be a different color, shape or size."
+  color-bingo:
+    goal: "Fill a whole line on your bingo card."
+    step1: "Listen and look: which color is called?"
+    step2: "Find that color on your card and tap it."
+    step3: "Fill a whole row or column to shout bingo!"
+  paint-pipes:
+    goal: "Make the paint flow from the tap into the bucket."
+    step1: "Find the paint tap on the left and the bucket on the right."
+    step2: "Tap a pipe to turn it."
+    step3: "Join the pipes into one long path and watch the paint flow."
+  bubble-pop:
+    goal: "Pop just the bubbles you're asked for."
+    step1: "Look at the card: which color, and how many?"
+    step2: "Tap a bubble of that color to pop it."
+    step3: "Count as you pop. Leave the other colors floating."
+  hide-and-seek:
+    goal: "Find all the little friends who are hiding."
+    step1: "Look closely for little ears and eyes peeking out."
+    step2: "Tap the place where a friend is hiding."
+    step3: "Find everyone to win the round."
   line-pictures:
     goal: "Draw lines that turn into a whole picture."
     step1: "Put your finger on the green dot."
@@ -769,6 +789,18 @@ together:
   odd-one-out:
     ask: "Ask: why doesn't that one belong? What makes it different?"
     talk: "Talk about color, shape and size: the same, or different?"
+  color-bingo:
+    ask: "Ask: which colors on the card look almost the same?"
+    talk: "Take turns calling the colors out loud, like a bingo caller."
+  paint-pipes:
+    ask: "Ask: which way does this pipe need to turn?"
+    talk: "Follow the path with your finger together, from the tap to the bucket."
+  bubble-pop:
+    ask: "Ask: how many more bubbles do you need?"
+    talk: "Count out loud together for every bubble you pop."
+  hide-and-seek:
+    ask: "Ask: where would you hide if you were very small?"
+    talk: "Use words like behind, next to and on top while you look."
   line-pictures:
     ask: "Ask: is this line straight, wavy, zigzag or loopy?"
     talk: 'Say the movement while drawing: "up and down, up and down."'
@@ -965,6 +997,18 @@ apps:
   odd-one-out:
     name: Odd one out
     hint: Find the shape that's different in color, shape or size.
+  color-bingo:
+    name: Color bingo
+    hint: Listen for the color, find it on your card and fill a whole line.
+  paint-pipes:
+    name: Paint pipes
+    hint: Turn the pipes so the paint flows into the bucket.
+  bubble-pop:
+    name: Bubble pop
+    hint: Pop just the bubbles of the right color.
+  hide-and-seek:
+    name: Hide and seek
+    hint: Little friends are hiding. Can you find them all?
   line-pictures:
     name: Line pictures
     hint: Draw straight, wavy, zigzag and loopy lines that become a picture.
@@ -3021,6 +3065,128 @@ games:
       purple: purple
       pink: pink
       brown: brown
+  color-bingo:
+    call: Find {color}!
+    card: Bingo card
+    cell: "{color}"
+    marked: "{color}, found"
+    called: Called color
+    again: Play again
+    done: All done
+    level: Level {level}
+    age: Age
+    ageBand: Ages {band}
+    pickAge: Starting age, for grown-ups
+    levelUp: Level up!
+    rounds: "{done} of {total} cards"
+    solved: Bingo! A whole line!
+    oops: That's not it. Look at the color again.
+    finished: Bingo, bingo, bingo!
+    colorNames:
+      red: red
+      orange: orange
+      yellow: yellow
+      green: green
+      blue: blue
+      purple: purple
+      pink: pink
+      brown: brown
+      black: black
+      white: white
+      gray: gray
+      lightBlue: light blue
+      darkBlue: dark blue
+      lightGreen: light green
+      darkGreen: dark green
+      darkRed: dark red
+      lightPurple: light purple
+  paint-pipes:
+    intro: Turn the pipes so the paint flows from the tap to the bucket.
+    tip: Tap a pipe to turn it.
+    tipTwo: Fill each bucket with its own color.
+    board: Pipes
+    pipe: "Pipe, row {row}, column {column}"
+    tap: "{color} paint tap"
+    bucket: "{color} bucket"
+    again: Play again
+    done: All done
+    level: Level {level}
+    age: Age
+    ageBand: Ages {band}
+    pickAge: Starting age, for grown-ups
+    levelUp: Level up!
+    rounds: "{done} of {total} puzzles"
+    solved: The paint is flowing!
+    finished: Every bucket is full of paint!
+    colorNames:
+      red: red
+      orange: orange
+      yellow: yellow
+      green: green
+      blue: blue
+      purple: purple
+      pink: pink
+      brown: brown
+  bubble-pop:
+    ask:
+      one: "Pop {count} {color} bubble!"
+      other: "Pop {count} {color} bubbles!"
+    wantLabel: "{want}, popped {got}"
+    water: Bubbles
+    bubble: "{color} bubble"
+    again: Play again
+    done: All done
+    level: Level {level}
+    age: Age
+    ageBand: Ages {band}
+    pickAge: Starting age, for grown-ups
+    levelUp: Level up!
+    rounds: "{done} of {total} rounds"
+    solved: Pop, pop, hooray!
+    oops: Not that one. Look at the card again.
+    finished: You popped them all!
+    colorNames:
+      red: red
+      orange: orange
+      yellow: yellow
+      green: green
+      blue: blue
+      purple: purple
+      pink: pink
+      brown: brown
+      black: black
+      white: white
+      gray: gray
+      lightBlue: light blue
+      darkBlue: dark blue
+      lightGreen: light green
+      darkGreen: dark green
+      darkRed: dark red
+      lightPurple: light purple
+  hide-and-seek:
+    ask:
+      one: "Find the hiding friend!"
+      other: "Find all {count} hiding friends!"
+    scene: Hiding places
+    spot: "{cover} {number}"
+    found: "Found {found} of {total}"
+    again: Play again
+    done: All done
+    level: Level {level}
+    age: Age
+    ageBand: Ages {band}
+    pickAge: Starting age, for grown-ups
+    levelUp: Level up!
+    rounds: "{done} of {total} games"
+    gotOne: Peekaboo! I see you!
+    oops: Nobody there. Look for little ears and eyes.
+    solved: You found everyone!
+    finished: Nobody can hide from you!
+    covers:
+      bush: Bush
+      rock: Rock
+      crate: Box
+      stump: Tree stump
   line-pictures:
     intro: Follow each dotted path with your finger and watch the picture appear.
     board: Drawing board

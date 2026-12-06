@@ -64,6 +64,10 @@ export const GameIds = [
   "snowman-stack",
   "fish-pond",
   "odd-one-out",
+  "color-bingo",
+  "paint-pipes",
+  "bubble-pop",
+  "hide-and-seek",
   "line-pictures"
 ] as const
 export const GameId = Schema.Literals(GameIds)
