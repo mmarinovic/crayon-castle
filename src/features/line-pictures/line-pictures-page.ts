@@ -209,7 +209,7 @@ export const LinePicturesPageNoDeps = Html.component({
           missed: true,
           oops: $.model.oops + 1,
           mistakes: $.model.mistakes + 1
-        })
+        }).run(...cueIf($.props.preferences.sound, "blip"))
       }
       const traced = trace($.model, saved, point, null)
       const cued = $.evolve(traced.fields).run(
