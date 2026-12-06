@@ -30,7 +30,7 @@ const HandoverCard = (h: H, model: SquiggleTogetherModel, text: Text) => {
         .attr("role", "status")
         .children(
           h.p.class("m-0 font-display text-[1.9rem] leading-none compact:text-[1.5rem]").children(strings.passTitle),
-          h.div.class("motion-safe:animate-bounce").children(PlayerToken(h, next, "big")),
+          h.div.class("mt-5 motion-safe:animate-bounce compact:mt-4").children(PlayerToken(h, next, "big")),
           h.p
             .class("m-0 font-display text-[1.4rem] leading-tight compact:text-[1.2rem]")
             .children(fill(strings.passBody, { player: playerName(text, next) })),
