@@ -28,7 +28,6 @@ ui:
     few: "{count} slike"
     other: "{count} slika"
   keepGoing: Nastavi
-  newBadge: Novo
   noPictures: Ovdje još nema slika. Pokušaj s drugim paketom.
   noStarted: Još ništa nije obojeno. Odaberi sliku i tvoje bojanje spremit će se ovdje.
   emptyGallery: Gotove slike dolaze ovdje. Dodirni "Gotovo!" kad je slika spremna.

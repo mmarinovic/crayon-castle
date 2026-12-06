@@ -26,7 +26,6 @@ ui:
     one: "{count} picture"
     other: "{count} pictures"
   keepGoing: Keep going
-  newBadge: New
   noPictures: No pictures here yet. Try another pack.
   noStarted: Nothing colored yet. Pick a picture and your coloring is saved here.
   emptyGallery: Finished pictures land here. Tap "I'm done!" when a picture is ready.

@@ -36,13 +36,7 @@ export const PackShelf = (h: Html.H<LibraryMessage>, options: PackShelfOptions, 
               PackArt(h, theme.id, options.pictures, ShelfArt),
               h.span.class("font-display text-[1.3rem] small:text-[1.1rem] leading-[1.15]").children(theme.label),
               count > 0 &&
-                h.span.class("text-muted text-[0.9rem]").children(plural(text, text.strings.ui.pictureCount, count)),
-              SeasonalThemes.includes(theme.id) &&
-                h.span
-                  .class(
-                    "absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-red text-white text-[0.75rem] tracking-[0.06em] uppercase"
-                  )
-                  .children(text.strings.ui.newBadge)
+                h.span.class("text-muted text-[0.9rem]").children(plural(text, text.strings.ui.pictureCount, count))
             )
         })
     )
