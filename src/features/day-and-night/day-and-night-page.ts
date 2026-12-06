@@ -125,12 +125,18 @@ export const DayAndNightPageNoDeps = Html.component({
   message: DayAndNightMessage,
   events: DayAndNightEvents,
   queries: { progress: { query: ListGameProgress, args: () => ({ game: Game }) } },
-  restore: (model) => ({
-    ...model,
-    missed: null,
-    bumped: false,
-    ...(model.setting ? { phase: "night" as const, setting: false, picked: null, needCrayon: false } : {})
-  })
+  restore: (model) =>
+    model.setting
+      ? {
+          ...model,
+          missed: null,
+          bumped: false,
+          phase: "night" as const,
+          setting: false,
+          picked: null,
+          needCrayon: false
+        }
+      : { ...model, missed: null, bumped: false }
 }).make({
   init: ($) =>
     $.set({ ...newLevelSession, ...freshRound, seed: 0, ageOpen: false, bumped: false }).run(
