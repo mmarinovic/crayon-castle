@@ -22,7 +22,7 @@ The castle has more than 60 games in eight rooms. Games show what to do with pic
 | Paint    | Magic brushes, Garden brush, Spin art, Water marbling, Music painting, Stained glass, Beat painter, Freeze paint                                                                         |
 | Draw     | Mirror drawing, Kaleidoscope, Dot to dot, Trace letters, Scratch art, Line pictures, Copy cat, Squiggle together                                                                         |
 | Make     | Make your own, Sticker maker, Coloring book maker, Cards and masks, Fold and snip, Cake bakery, Robot workshop, Snowman stack                                                            |
-| Learn    | Mixing lab, Color wheel, Light and dark, Warm and cool, Color hunt, Color steps, Paint drops, Story strips, Shadow puppets                                                               |
+| Learn    | Mixing lab, Color wheel, Light and dark, Warm and cool, Color hunt, Color steps, Paint drops, Story strips, Shadow puppets, Color words, Letter painting, Opposites                      |
 | Think    | Switch track, Paint scale, Sunbeam, Loom weaver, Lanterns, Paint factory, Neighbor quilt, Ink press, Painted towers, Sneaky shades, Color market, Mood stage, Shape mosaic, Treasure map |
 | Play     | Rainbow road, Jigsaw, Memory, Spot the difference, Bead patterns, Echo bells, Fish pond, Odd one out, Color bingo, Paint pipes, Bubble pop, Hide and seek                                |
 | My stuff | Your gallery and your own coloring pages                                                                                                                                                 |

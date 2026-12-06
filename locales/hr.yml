@@ -522,6 +522,21 @@ howToPlay:
     step1: "Pogledaj sliku cilja."
     step2: "Povuci pločicu na drugu pločicu da ih zamijeniš."
     step3: "Mijenjaj ih dok boje lijepo ne prelaze jedna u drugu."
+  color-words:
+    goal: "Poslušaj ime boje i pronađi tu boju."
+    step1: "Poslušaj riječ ili dodirni Poslušaj opet."
+    step2: "Dodirni mrlju boje koju si čuo."
+    step3: "Promijeni jezik i nauči imena boja i na drugom jeziku."
+  letter-paint:
+    goal: "Oboji veliko slovo bojom čije ime počinje tim slovom."
+    step1: "Pogledaj slovo i poslušaj pitanje."
+    step2: "Dodirni bojicu čije ime počinje tim slovom."
+    step3: "Ako ne počinje, poslušaj kako se bojica zove i probaj drugu."
+  opposites:
+    goal: "Pronađi veliko i malo, puno i prazno i druge suprotnosti."
+    step1: "Poslušaj pitanje ili dodirni Poslušaj opet."
+    step2: "Dobro pogledaj obje slike."
+    step3: "Dodirni sliku koja odgovara riječi koju čuješ."
   mixing-lab:
     goal: "Miješaj boje u loncu i napravi nove boje."
     step1: "Dodirni bočicu boje i dodaj kap u lonac."
@@ -688,6 +703,15 @@ together:
   color-steps:
     ask: "Pitajte: koja boja dolazi sljedeća? Kako to znaš?"
     talk: "Koristite riječi malo svjetlije, malo tamnije i između."
+  color-words:
+    ask: "Pitajte: kako se ova boja kaže na drugom jeziku?"
+    talk: "Pokazujte stvari oko sebe i imenujte njihove boje na oba jezika."
+  letter-paint:
+    ask: "Pitajte: koje još riječi počinju ovim slovom?"
+    talk: "Zajedno polako izgovarajte prvi glas svake boje: „c-c-crvena”."
+  opposites:
+    ask: "Pitajte: što je suprotno od velikog? A od punog?"
+    talk: "Tražite suprotnosti kod kuće: punu i praznu šalicu, veliku i malu cipelu."
   mixing-lab:
     ask: "Pitajte: što misliš, što će nastati od plave i žute?"
     talk: "Prvo pogađajte, pa miješajte, pa razgovarajte o tome što se stvarno dogodilo."
@@ -956,6 +980,15 @@ apps:
   color-steps:
     name: Stepenice boja
     hint: Poredaj boje od jedne do druge.
+  color-words:
+    name: Riječi boja
+    hint: Poslušaj ime boje i dodirni tu boju, na svom ili na drugom jeziku.
+  letter-paint:
+    name: Slova u boji
+    hint: Oboji svako slovo bojom čije ime počinje tim slovom.
+  opposites:
+    name: Suprotnosti
+    hint: "Veliko ili malo, puno ili prazno: dodirni ono što čuješ."
   mixing-lab:
     name: Miješanje boja
     hint: Miješaj boje i dobij nove.
@@ -1667,6 +1700,82 @@ games:
     next: Sljedeća slagalica
     again: Igraj opet
     won: Svaka boja glatko prelazi u sljedeću!
+  color-words:
+    intro: Poslušaj ime boje i dodirni tu boju.
+    start: Kreni!
+    ask: Gdje je {color}?
+    askOther: Koja je boja „{color}”?
+    colors: Boje
+    listen: Poslušaj opet
+    wordsIn: Riječi na jeziku
+    yes: Da, to je {color}!
+    yesOther: Da! „{other}” znači {home}.
+    oops: Nije ta. Poslušaj opet!
+    again: Igraj opet
+    done: Gotovo
+    level: Razina {level}
+    age: Dob
+    ageBand: Dob {band}
+    pickAge: Početna dob, za odrasle
+    rounds: "{done} od {total} riječi"
+    levelUp: Nova razina!
+    finished: Znaš toliko imena boja!
+  letter-paint:
+    intro: Oboji slovo bojom čije ime počinje tim slovom.
+    start: Kreni!
+    ask: Koja boja počinje slovom {letter}?
+    letter: Slovo {letter}
+    crayons: Bojice
+    yes: "{word} počinje slovom {letter}!"
+    oops: "{word} počinje slovom {other}. Probaj drugu bojicu!"
+    listen: Poslušaj opet
+    again: Igraj opet
+    done: Gotovo
+    level: Razina {level}
+    age: Dob
+    ageBand: Dob {band}
+    pickAge: Početna dob, za odrasle
+    rounds: "{done} od {total} slova"
+    levelUp: Nova razina!
+    finished: Kakva šarena slova!
+    alphabet: A B C Č Ć D Dž Đ E F G H I J K L Lj M N Nj O P R S Š T U V Z Ž
+  opposites:
+    intro: Pogledaj dvije slike i dodirni onu koju čuješ.
+    start: Kreni!
+    pictures: Slike
+    picture: Slika {number}
+    listen: Poslušaj opet
+    solved: Da! {pair} su suprotnosti.
+    oops: Pogledaj ponovno i poslušaj pitanje.
+    again: Igraj opet
+    done: Gotovo
+    level: Razina {level}
+    age: Dob
+    ageBand: Dob {band}
+    pickAge: Početna dob, za odrasle
+    rounds: "{done} od {total} parova"
+    levelUp: Nova razina!
+    finished: Bravo, znaš suprotnosti!
+    asks:
+      big: Koja je lopta velika?
+      small: Koja je lopta mala?
+      full: Koja je čaša puna?
+      empty: Koja je čaša prazna?
+      many: U kojoj zdjeli ima puno bobica?
+      few: U kojoj zdjeli ima malo bobica?
+      dark: Koji je balon taman?
+      light: Koji je balon svijetao?
+      long: Koja je olovka duga?
+      short: Koja je olovka kratka?
+      thick: Koje je uže debelo?
+      thin: Koje je uže tanko?
+    pairs:
+      size: Veliko i malo
+      fill: Puno i prazno
+      count: Puno i malo
+      shade: Tamno i svijetlo
+      length: Dugo i kratko
+      width: Debelo i tanko
   switch-track:
     intro: "Pogledaj znak: razvrstaj po boji ili po obliku."
     play: Kreni!

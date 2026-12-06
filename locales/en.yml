@@ -518,6 +518,21 @@ howToPlay:
     step1: "Look at the goal picture."
     step2: "Drag a tile onto another tile to swap them."
     step3: "Keep swapping until the colors change smoothly."
+  color-words:
+    goal: "Hear a color word and find that color."
+    step1: "Listen to the color word, or tap Listen again."
+    step2: "Tap the paint blob with that color."
+    step3: "Switch the language to learn the color words in another language too."
+  letter-paint:
+    goal: "Paint the big letter with a color whose name starts with it."
+    step1: "Look at the letter and listen to the question."
+    step2: "Tap the crayon whose name starts with that letter."
+    step3: "If it doesn't, listen to its name and try another crayon."
+  opposites:
+    goal: "Find big and small, full and empty, and other opposites."
+    step1: "Listen to the question, or tap Listen again."
+    step2: "Look closely at both pictures."
+    step3: "Tap the picture that matches the word you hear."
   mixing-lab:
     goal: "Mix paints in a pot to make new colors."
     step1: "Tap a paint bottle to add a drop to the pot."
@@ -684,6 +699,15 @@ together:
   color-steps:
     ask: "Ask: which color comes next? How can you tell?"
     talk: "Use words like a bit lighter, a bit darker and in between."
+  color-words:
+    ask: "Ask: what is this color called in the other language?"
+    talk: "Point at things around you and name their colors in both languages."
+  letter-paint:
+    ask: "Ask: what other words start with this letter?"
+    talk: 'Say the first sound of each color slowly together: "rrr-red."'
+  opposites:
+    ask: "Ask: what is the opposite of big? And of full?"
+    talk: "Look for opposites at home: a full cup and an empty one, a big shoe and a small one."
   mixing-lab:
     ask: "Ask: what do you think blue and yellow will make?"
     talk: "Guess first, then mix, then talk about what really happened."
@@ -952,6 +976,15 @@ apps:
   color-steps:
     name: Color steps
     hint: Put the colors in order from one to the other.
+  color-words:
+    name: Color words
+    hint: Hear a color word and tap that color, in your language or another one.
+  letter-paint:
+    name: Letter painting
+    hint: Paint each letter with a color whose name starts with it.
+  opposites:
+    name: Opposites
+    hint: "Big or small, full or empty: tap the one you hear."
   mixing-lab:
     name: Mixing lab
     hint: Mix paints to make new colors.
@@ -1651,6 +1684,82 @@ games:
     next: Next puzzle
     again: Play again
     won: Every color steps smoothly into the next!
+  color-words:
+    intro: Hear a color word and tap that color.
+    start: Let's go!
+    ask: Find {color}!
+    askOther: Which color is “{color}”?
+    colors: Colors
+    listen: Listen again
+    wordsIn: Words in
+    yes: Yes, that's {color}!
+    yesOther: Yes! “{other}” means {home}.
+    oops: Not that one. Listen again!
+    again: Play again
+    done: All done
+    level: Level {level}
+    age: Age
+    ageBand: Ages {band}
+    pickAge: Starting age, for grown-ups
+    rounds: "{done} of {total} words"
+    levelUp: Level up!
+    finished: You know so many color words!
+  letter-paint:
+    intro: Paint the letter with a color whose name starts with it.
+    start: Let's go!
+    ask: Which color starts with {letter}?
+    letter: Letter {letter}
+    crayons: Crayons
+    yes: "{word} starts with {letter}!"
+    oops: "{word} starts with {other}. Try another crayon!"
+    listen: Listen again
+    again: Play again
+    done: All done
+    level: Level {level}
+    age: Age
+    ageBand: Ages {band}
+    pickAge: Starting age, for grown-ups
+    rounds: "{done} of {total} letters"
+    levelUp: Level up!
+    finished: What a colorful alphabet!
+    alphabet: A B C D E F G H I J K L M N O P Q R S T U V W X Y Z
+  opposites:
+    intro: Look at the two pictures and tap the one you hear.
+    start: Let's go!
+    pictures: Pictures
+    picture: Picture {number}
+    listen: Listen again
+    solved: Yes! {pair} are opposites.
+    oops: Look again, and listen to the question.
+    again: Play again
+    done: All done
+    level: Level {level}
+    age: Age
+    ageBand: Ages {band}
+    pickAge: Starting age, for grown-ups
+    rounds: "{done} of {total} pairs"
+    levelUp: Level up!
+    finished: You know your opposites!
+    asks:
+      big: Which ball is big?
+      small: Which ball is small?
+      full: Which glass is full?
+      empty: Which glass is empty?
+      many: Which bowl has many berries?
+      few: Which bowl has few berries?
+      dark: Which balloon is dark?
+      light: Which balloon is light?
+      long: Which pencil is long?
+      short: Which pencil is short?
+      thick: Which rope is thick?
+      thin: Which rope is thin?
+    pairs:
+      size: Big and small
+      fill: Full and empty
+      count: Many and few
+      shade: Dark and light
+      length: Long and short
+      width: Thick and thin
   switch-track:
     intro: "Look at the sign: sort by color or by shape."
     play: Let's go!

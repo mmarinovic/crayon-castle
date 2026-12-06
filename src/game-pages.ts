@@ -80,6 +80,15 @@ const ColorHuntPage = Component.lazy("ColorHuntPage", () =>
 const ColorStepsPage = Component.lazy("ColorStepsPage", () =>
   import("./features/color-steps/color-steps-page.ts").then((module) => module.ColorStepsPage)
 )
+const ColorWordsPage = Component.lazy("ColorWordsPage", () =>
+  import("./features/color-words/color-words-page.ts").then((module) => module.ColorWordsPage)
+)
+const LetterPaintPage = Component.lazy("LetterPaintPage", () =>
+  import("./features/letter-paint/letter-paint-page.ts").then((module) => module.LetterPaintPage)
+)
+const OppositesPage = Component.lazy("OppositesPage", () =>
+  import("./features/opposites/opposites-page.ts").then((module) => module.OppositesPage)
+)
 const SwitchTrackPage = Component.lazy("SwitchTrackPage", () =>
   import("./features/switch-track/switch-track-page.ts").then((module) => module.SwitchTrackPage)
 )
@@ -263,6 +272,12 @@ export const GamePage = <M>(h: Html.H<M>, game: GameId, preferences: Preferences
       return ColorHuntPage(h, { key: game, props, onEmit, fallback })
     case "color-steps":
       return ColorStepsPage(h, { key: game, props, onEmit, fallback })
+    case "color-words":
+      return ColorWordsPage(h, { key: game, props, onEmit, fallback })
+    case "letter-paint":
+      return LetterPaintPage(h, { key: game, props, onEmit, fallback })
+    case "opposites":
+      return OppositesPage(h, { key: game, props, onEmit, fallback })
     case "switch-track":
       return SwitchTrackPage(h, { key: game, props, onEmit, fallback })
     case "tint-scale":

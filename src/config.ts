@@ -286,6 +286,72 @@ export const AppConfig = {
     rippleStepMs: 45,
     stairs: { upAfter: 2, downAfter: 2, cleanMistakes: 0, struggleMistakes: 2 }
   },
+  colorWords: {
+    ladder: {
+      ...defaultLadder,
+      maxLevel: 6,
+      struggleMistakes: 2,
+      ages: startsAt({ "3-4": 1, "5-6": 3, "7-8": 4 })
+    } satisfies LevelRules,
+    levels: [
+      { choices: 2, pool: 8 },
+      { choices: 3, pool: 8 },
+      { choices: 4, pool: 8 },
+      { choices: 4, pool: 10 },
+      { choices: 6, pool: 10 },
+      { choices: 8, pool: 10 }
+    ],
+    avoidRecent: 3,
+    roundsPerSession: 6,
+    nextRoundDelayMs: 1700,
+    speakDelayMs: 250
+  },
+  letterPaint: {
+    ladder: {
+      ...defaultLadder,
+      maxLevel: 4,
+      struggleMistakes: 2,
+      ages: startsAt({ "3-4": 1, "5-6": 2, "7-8": 3 })
+    } satisfies LevelRules,
+    levels: [
+      { crayons: 3, lowercase: false },
+      { crayons: 4, lowercase: false },
+      { crayons: 3, lowercase: true },
+      { crayons: 4, lowercase: true }
+    ],
+    avoidRecent: 4,
+    roundsPerSession: 5,
+    nextRoundDelayMs: 1900,
+    speakDelayMs: 250
+  },
+  opposites: {
+    ladder: {
+      ...defaultLadder,
+      maxLevel: 6,
+      struggleMistakes: 2,
+      ages: startsAt({ "3-4": 1, "5-6": 3, "7-8": 4 })
+    } satisfies LevelRules,
+    levels: [
+      { kinds: ["size", "fill"], gap: 1 },
+      { kinds: ["size", "fill", "count", "shade"], gap: 0.9 },
+      { kinds: ["size", "fill", "count", "shade", "length", "width"], gap: 0.75 },
+      { kinds: ["size", "fill", "count", "shade", "length", "width"], gap: 0.6 },
+      { kinds: ["size", "fill", "count", "shade", "length", "width"], gap: 0.45 },
+      { kinds: ["size", "fill", "count", "shade", "length", "width"], gap: 0.32 }
+    ],
+    art: {
+      size: [0.38, 1],
+      fill: [0, 0.92],
+      count: [1, 12],
+      length: [0.28, 1],
+      width: [3, 26],
+      shade: { light: 0.82, dark: 0.62 }
+    },
+    avoidRecent: 2,
+    roundsPerSession: 6,
+    nextRoundDelayMs: 1500,
+    speakDelayMs: 250
+  },
   magicBrushes: {
     undoLimit: 20,
     maxSide: 2400,
