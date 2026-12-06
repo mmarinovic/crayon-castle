@@ -385,10 +385,16 @@ export const PuppetMakerPageNoDeps = Html.component({
                   icon: "play",
                   label: s.next,
                   message: PuppetMakerMessage.ClickedNext(),
+                  iconOnlyWhenTall: true,
                   disabled: model.step !== "body" && !stepDone(puppet, model.step)
                 })
               : null,
-            PanelButton(h, { icon: "dice", label: s.surprise, message: PuppetMakerMessage.ClickedSurprise() }),
+            PanelButton(h, {
+              icon: "dice",
+              label: s.surprise,
+              message: PuppetMakerMessage.ClickedSurprise(),
+              iconOnlyWhenTall: true
+            }),
             PanelButton(h, {
               icon: "sparkle",
               label: s.show,
@@ -418,7 +424,7 @@ export const PuppetMakerPageNoDeps = Html.component({
         icon: "puppet",
         children: [tip]
       }),
-      h.div.key("actions").class("grid gap-2 tall:grid-flow-col tall:auto-cols-fr").children(actions)
+      h.div.key("actions").class("flex flex-col gap-2 tall:flex-row").children(actions)
     ]
     return PanelLayout(h, { header, stage, side })
   }
