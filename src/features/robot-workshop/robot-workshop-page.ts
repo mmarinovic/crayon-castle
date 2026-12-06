@@ -235,7 +235,7 @@ export const RobotWorkshopPageNoDeps = Html.component({
                     .key("bench")
                     .class(
                       "w-[min(44cqw,56cqh)] aspect-[200/240] p-2 border-3 border-ink rounded-5xl bg-card shadow-hard-5 tall:w-[min(70cqw,40cqh)]",
-                      model.solved && "motion-safe:animate-bounce"
+                      model.solved && "motion-safe:animate-nudge"
                     )
                     .attrs({ role: "img", "aria-label": s.yourRobot })
                     .children(

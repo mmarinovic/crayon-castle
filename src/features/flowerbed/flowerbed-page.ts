@@ -191,7 +191,7 @@ export const FlowerbedPageNoDeps = Html.component({
       )
     const planter = h.div
       .key("planter")
-      .class("relative w-full max-w-[min(92cqw,120cqh)] min-h-0 flex-1", model.solved && "motion-safe:animate-bounce")
+      .class("relative w-full max-w-[min(92cqw,120cqh)] min-h-0 flex-1", model.solved && "motion-safe:animate-nudge")
       .attrs({ role: "img", "aria-label": model.solved ? s.solved : s.planter })
       .children(
         h.div

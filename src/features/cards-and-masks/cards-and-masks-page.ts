@@ -75,14 +75,12 @@ const HowTo = (h: Html.H<CardsAndMasksMessage>, text: Text) => {
     .attr("aria-label", strings.howTitle)
     .children(
       h.div
-        .class("flex flex-col items-center gap-2 narrow:flex-row narrow:justify-center")
+        .class("flex flex-col items-center gap-2 narrow:hidden")
         .children(
           h.div
-            .class(
-              "relative grid place-items-center w-28 h-20 border-3 border-dashed border-ink rounded-2xl bg-butter narrow:w-24 narrow:h-14"
-            )
+            .class("relative grid place-items-center w-28 h-20 border-3 border-dashed border-ink rounded-2xl bg-butter")
             .children(
-              Icon(h, "mask", "size-10 narrow:size-8"),
+              Icon(h, "mask", "size-10"),
               h.span
                 .class(
                   "absolute -top-4 -right-4 grid place-items-center size-10 border-3 border-ink rounded-full bg-pink text-white motion-safe:animate-bounce"

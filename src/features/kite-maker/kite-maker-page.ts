@@ -301,8 +301,15 @@ export const KiteMakerPageNoDeps = Html.component({
                 }),
                 model.finished &&
                   FinishCard(h, {
-                    look: "top",
+                    look: "spotlight",
                     title: s.finished,
+                    art: [
+                      h.span
+                        .key("kite")
+                        .class("block w-24 motion-safe:animate-bounce narrow:w-20")
+                        .style({ aspectRatio: `200 / ${kiteHeight(true, model.bows.length)}` })
+                        .children(kite("finish", false, true))
+                    ],
                     actions: [
                       PanelButton(h, {
                         icon: "play",

@@ -247,7 +247,7 @@ export const PizzaMakerPageNoDeps = Html.component({
       .key("pizza")
       .class(
         "w-[min(50cqw,62cqh)] aspect-square p-[2%] rounded-full border-3 border-ink shadow-hard-5 tall:w-[min(54cqw,46cqh)]",
-        (model.solved || model.baked) && "motion-safe:animate-bounce"
+        (model.solved || model.baked) && "motion-safe:animate-nudge"
       )
       .style({ background: PizzaTrims.board })
       .attrs({ role: "group", "aria-label": s.yourPizza })

@@ -21,7 +21,7 @@ import {
   strings
 } from "./snowman-stack-message.ts"
 import { Preferences } from "../../domain/preferences.ts"
-import { ballFits, isStacked, makeSnowRound, stackedBalls } from "../../engine/snowman-stack.ts"
+import { ballFits, biggestLeft, isStacked, makeSnowRound, stackedBalls } from "../../engine/snowman-stack.ts"
 import { finishRound, newLevelSession, pickAge, sessionBand, sessionLevel } from "../../engine/level-session.ts"
 import { judgeRound } from "../../engine/staircase.ts"
 import { fill, textFor } from "../../i18n/text.ts"
@@ -142,6 +142,7 @@ export const SnowmanStackPageNoDeps = Html.component({
     const round = makeSnowRound(model.dealt ?? level, model.seed)
     const stacking = !isStacked(round, model.stacked)
     const sizes = stackedBalls(round, model.stacked).map((ball) => ball.size)
+    const nextSize = model.stacked.length === 0 ? (biggestLeft(round, model.stacked)?.size ?? null) : null
     const scarfInk =
       model.scarf === null ? null : BasicInks[ScarfColors.find((color) => color === model.scarf) ?? "red"]
     const header = [
@@ -212,11 +213,19 @@ export const SnowmanStackPageNoDeps = Html.component({
                 .key("snowman")
                 .class(
                   "h-full max-h-[min(100cqh,80cqw)] aspect-[200/300] p-2 border-3 border-ink rounded-5xl shadow-hard-5 tall:h-auto tall:w-[min(64cqw,40cqh)]",
-                  model.solved && "motion-safe:animate-bounce"
+                  model.solved && "motion-safe:animate-nudge"
                 )
                 .style({ background: SnowTrims.sky })
                 .attrs({ role: "img", "aria-label": model.solved ? s.solved : s.snowman })
-                .children(SnowmanArt(h, { sizes, total: round.balls.length, scarf: scarfInk, dressed: model.solved })),
+                .children(
+                  SnowmanArt(h, {
+                    sizes,
+                    total: round.balls.length,
+                    scarf: scarfInk,
+                    dressed: model.solved,
+                    next: nextSize
+                  })
+                ),
               h.div.class("flex-1 grid place-items-center min-w-0 w-full").children(controls)
             ),
           model.finished &&
@@ -227,7 +236,9 @@ export const SnowmanStackPageNoDeps = Html.component({
                 h.span
                   .key("snowman")
                   .class("block w-20 aspect-[200/300] motion-safe:animate-bounce narrow:w-16")
-                  .children(SnowmanArt(h, { sizes, total: round.balls.length, scarf: scarfInk, dressed: true }))
+                  .children(
+                    SnowmanArt(h, { sizes, total: round.balls.length, scarf: scarfInk, dressed: true, next: null })
+                  )
               ],
               actions: [
                 PanelButton(h, {

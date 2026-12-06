@@ -21,6 +21,7 @@ export interface SnowmanArtOptions {
   readonly total: number
   readonly scarf: string | null
   readonly dressed: boolean
+  readonly next: number | null
 }
 
 export const SnowmanArt = <M>(h: Html.H<M>, options: SnowmanArtOptions) => {
@@ -32,6 +33,15 @@ export const SnowmanArt = <M>(h: Html.H<M>, options: SnowmanArtOptions) => {
     const belowRadius = radii[index - 1] ?? 0
     centers.push(below === undefined ? base - radius : below - belowRadius * overlap - radius * overlap)
   })
+  const nextRadius = options.next === null ? null : options.next * scale
+  const lastCenter = centers.at(-1)
+  const lastRadius = radii.at(-1) ?? 0
+  const nextY =
+    nextRadius === null
+      ? base
+      : lastCenter === undefined
+        ? base - nextRadius
+        : lastCenter - lastRadius * overlap - nextRadius * overlap
   const topIndex = radii.length - 1
   const topRadius = radii[topIndex] ?? 0
   const topY = centers[topIndex] ?? base
@@ -42,6 +52,25 @@ export const SnowmanArt = <M>(h: Html.H<M>, options: SnowmanArtOptions) => {
     .class("size-full overflow-visible")
     .attrs({ viewBox: "0 0 200 300", "aria-hidden": "true" })
     .children(
+      h.ellipse.key("ground").attrs({
+        cx: "100",
+        cy: String(base + 2),
+        rx: "92",
+        ry: "9",
+        fill: SnowTrims.ground,
+        ...outline
+      }),
+      nextRadius !== null &&
+        h.circle.key(`next-${radii.length}`).attrs({
+          cx: "100",
+          cy: String(nextY),
+          r: String(nextRadius),
+          fill: "none",
+          stroke: Ink,
+          "stroke-width": "3",
+          "stroke-dasharray": "8 8",
+          opacity: "0.45"
+        }),
       options.dressed &&
         radii.length > 1 &&
         h.path.key("arms").attrs({

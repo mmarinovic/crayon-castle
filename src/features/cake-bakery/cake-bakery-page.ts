@@ -276,7 +276,7 @@ export const CakeBakeryPageNoDeps = Html.component({
                     .key("plate")
                     .class(
                       "w-[min(52cqw,58cqh)] aspect-square p-2 border-3 border-ink rounded-5xl bg-card shadow-hard-5 tall:w-[min(80cqw,46cqh)]",
-                      model.solved && "motion-safe:animate-bounce"
+                      model.solved && "motion-safe:animate-nudge"
                     )
                     .attrs({ role: "img", "aria-label": s.yourCake })
                     .children(
