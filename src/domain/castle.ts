@@ -81,7 +81,8 @@ export const GameIds = [
   "hide-and-seek",
   "line-pictures"
   "line-pictures",
-  "maze"
+  "maze",
+  "finish-the-picture"
 ] as const
 export const GameId = Schema.Literals(GameIds)
 export type GameId = typeof GameId.Type

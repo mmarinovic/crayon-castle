@@ -672,6 +672,11 @@ howToPlay:
     step1: "Stavi prst na zelenu točku."
     step2: "Crtaj po stazama do žute zvijezde. Zidovi zaustavljaju crtu."
     step3: "Zid na putu? Vrati se po svojoj crti i pokušaj drugim putem."
+  finish-the-picture:
+    goal: "Nacrtaj polovicu slike koja nedostaje."
+    step1: "Pogledaj polovicu koja je već nacrtana."
+    step2: "Nacrtaj istu crtu na praznoj strani, kao u ogledalu. Prati točkice ako ti treba pomoć."
+    step3: "Kad su obje polovice gotove, slika se sama oboji."
 together:
   color-by-number:
     ask: "Pitajte: koji broj ima najviše polja? Prebrojite ih zajedno."
@@ -904,6 +909,9 @@ together:
   maze:
     ask: "Pitajte: koji put vodi do zvijezde?"
     talk: "Prije crtanja zajedno očima pratite staze."
+  finish-the-picture:
+    ask: "Pitajte: što je isto na obje strane? Gdje crta skreće?"
+    talk: "Pokažite točku na jednoj strani i pronađite njezin par na drugoj."
 apps:
   coloring-pages:
     name: Slike za bojanje
@@ -1148,6 +1156,9 @@ apps:
   maze:
     name: Labirint
     hint: Nacrtaj put van. Labirinti rastu dok igraš.
+  finish-the-picture:
+    name: Dovrši sliku
+    hint: Nacrtaj polovicu koja nedostaje i gledaj kako se slika oboji.
 games:
   color-by-number:
     intro: Dodirni broj, pa dodirni svaki dio s tim brojem.
@@ -3711,3 +3722,27 @@ games:
     ageBand: Dob {band}
     pickAge: Početna dob, za odrasle
     rounds: "{done} od {total} labirinata"
+  finish-the-picture:
+    intro: Pola slike je nacrtano. Nacrtaj drugu polovicu, kao u ogledalu!
+    ask: "Nacrtaj drugu polovicu: {name}!"
+    board: "Ploča za crtanje, nedostaje pola slike: {name}"
+    solved: "Cijela slika: {name}! Pogledaj boje!"
+    drawn: "Nacrtano {percent} %"
+    levelUp: Nova razina! Manje točkica za pomoć.
+    finished: Sve slike su dovršene!
+    again: Igraj opet
+    done: Gotovo
+    level: Razina {level}
+    age: Dob
+    ageBand: Dob {band}
+    pickAge: Početna dob, za odrasle
+    rounds: "{done} od {total} slika"
+    pictures:
+      heart: srce
+      apple: jabuka
+      tree: stablo
+      house: kuća
+      butterfly: leptir
+      rocket: raketa
+      cat: mačka
+      crown: kruna

@@ -234,6 +234,9 @@ const LinePicturesPage = Component.lazy("LinePicturesPage", () =>
 const MazePage = Component.lazy("MazePage", () =>
   import("./features/maze/maze-page.ts").then((module) => module.MazePage)
 )
+const FinishThePicturePage = Component.lazy("FinishThePicturePage", () =>
+  import("./features/finish-the-picture/finish-the-picture-page.ts").then((module) => module.FinishThePicturePage)
+)
 
 export interface GameHandlers<M> {
   readonly back: () => M
@@ -401,5 +404,7 @@ export const GamePage = <M>(h: Html.H<M>, game: GameId, preferences: Preferences
       return LinePicturesPage(h, { key: game, props, onEmit, fallback })
     case "maze":
       return MazePage(h, { key: game, props, onEmit, fallback })
+    case "finish-the-picture":
+      return FinishThePicturePage(h, { key: game, props, onEmit, fallback })
   }
 }

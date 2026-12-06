@@ -668,6 +668,11 @@ howToPlay:
     step1: "Put your finger on the green dot."
     step2: "Draw along the paths to the yellow star. Walls stop your line."
     step3: "Bumped into a wall? Go back along your line and try another way."
+  finish-the-picture:
+    goal: "Draw the missing half of the picture."
+    step1: "Look at the half that is already drawn."
+    step2: "Draw the same line on the empty side, like a mirror. Follow the dots if you need help."
+    step3: "When both halves are done, the picture colors itself in."
 together:
   color-by-number:
     ask: "Ask: which number has the most areas? Count them together."
@@ -900,6 +905,9 @@ together:
   maze:
     ask: "Ask: which way do you think leads to the star?"
     talk: "Follow the paths with your eyes together before drawing."
+  finish-the-picture:
+    ask: "Ask: what is the same on both sides? Where does the line turn?"
+    talk: "Point to a spot on one side and find its twin on the other."
 apps:
   coloring-pages:
     name: Coloring pages
@@ -1144,6 +1152,9 @@ apps:
   maze:
     name: Maze
     hint: Draw the way out. The mazes grow as you play.
+  finish-the-picture:
+    name: Finish the picture
+    hint: Draw the missing half and watch it color in.
 games:
   color-by-number:
     intro: Tap a number, then tap every area with that number.
@@ -3665,3 +3676,27 @@ games:
     ageBand: Ages {band}
     pickAge: Starting age, for grown-ups
     rounds: "{done} of {total} mazes"
+  finish-the-picture:
+    intro: Half of the picture is drawn. Draw the other half, like a mirror!
+    ask: "Draw the other half of the {name}!"
+    board: "Drawing board: the missing half of the {name}"
+    solved: "A whole {name}! Look at the colors!"
+    drawn: "{percent}% drawn"
+    levelUp: Level up! Fewer dots to help you.
+    finished: Every picture is finished!
+    again: Play again
+    done: All done
+    level: Level {level}
+    age: Age
+    ageBand: Ages {band}
+    pickAge: Starting age, for grown-ups
+    rounds: "{done} of {total} pictures"
+    pictures:
+      heart: heart
+      apple: apple
+      tree: tree
+      house: house
+      butterfly: butterfly
+      rocket: rocket
+      cat: cat
+      crown: crown
