@@ -21,6 +21,7 @@ export const DotToDotMessage = UiSchema.TaggedEnum({
   ReleasedBoard: {},
   ClickedNext: {},
   ClickedAgain: {},
+  CompletedWaitBeforeHint: { connected: Schema.Number },
   ToggledSound: { sound: Schema.Boolean }
 })
 export type DotToDotMessage = typeof DotToDotMessage.Type

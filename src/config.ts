@@ -183,7 +183,28 @@ export const AppConfig = {
       ages: sameStartForEveryAge(1)
     } satisfies LevelRules
   },
-  dotToDot: { hitRadius: 0.07, easyDots: 10, boardSize: 1000, padding: 60, labelGap: 0.062, sceneSize: 200 },
+  dotToDot: {
+    hitRadius: 0.07,
+    easyDots: 10,
+    boardSize: 1000,
+    padding: 60,
+    sceneSize: 200,
+    bigLabelsUpTo: 12,
+    labelFont: { big: 52, small: 40 },
+    labels: {
+      reaches: [0.05, 0.062, 0.078, 0.095],
+      directions: 16,
+      charWidth: 0.58,
+      capHeight: 0.74,
+      halo: 0.004,
+      dotRadius: 0.022,
+      lineWidth: 0.012,
+      comfort: 0.016,
+      edge: 0.05
+    },
+    hintDelayMs: 5000,
+    hintAfterWrongMs: 1200
+  },
   traceLetters: {
     tolerance: 0.085,
     lookahead: 0.18,

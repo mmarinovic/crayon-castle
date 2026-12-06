@@ -4,16 +4,30 @@ import { AppConfig } from "../../../config.ts"
 import { CelebrationColors, Ink } from "../../../constants/brand.ts"
 import { DotColors } from "../../../constants/dot-to-dot.ts"
 import type { DotPuzzle } from "../../../constants/dot-to-dot.ts"
-import { dotLabel, isComplete, labelSpot, toDotPoints } from "../../../engine/dot-to-dot.ts"
+import { dotLabel, isComplete, placeLabels, toDotPoints } from "../../../engine/dot-to-dot.ts"
 import type { DotLabels, DotPoint } from "../../../engine/dot-to-dot.ts"
 import { DotToDotMessage } from "../dot-to-dot-message.ts"
 import type { BoardPoint } from "../dot-to-dot-message.ts"
 
-const { boardSize, padding, labelGap, sceneSize } = AppConfig.dotToDot
+const { boardSize, padding, sceneSize, bigLabelsUpTo, labelFont, labels: labelRules } = AppConfig.dotToDot
 const span = boardSize - padding * 2
 const at = (value: number): number => padding + value * span
 const pointsOf = (dots: ReadonlyArray<DotPoint>): string => dots.map((dot) => `${at(dot.x)},${at(dot.y)}`).join(" ")
 const toUnit = (value: number): number => ((value / sceneSize) * boardSize - padding) / span
+const fontOf = (count: number): number => (count <= bigLabelsUpTo ? labelFont.big : labelFont.small)
+
+const placed = new Map<string, ReadonlyArray<DotPoint>>()
+
+const labelSpots = (dots: ReadonlyArray<DotPoint>, texts: ReadonlyArray<string>): ReadonlyArray<DotPoint> => {
+  const key = [...dots.flatMap((dot) => [dot.x, dot.y]), ...texts].join("|")
+  const known = placed.get(key)
+  if (known !== undefined) {
+    return known
+  }
+  const spots = placeLabels(dots, texts, { ...labelRules, fontSize: fontOf(dots.length) / span })
+  placed.set(key, spots)
+  return spots
+}
 
 const StarPath = "M0-10l2.4 5.6 6.1.5-4.6 4 1.4 6-5.3-3.2-5.3 3.2 1.4-6-4.6-4 6.1-.5z"
 const CheerStars = [
@@ -36,6 +50,7 @@ export interface DotBoardOptions {
   readonly pointer: BoardPoint | null
   readonly wrong: number | null
   readonly wiggles: number
+  readonly hint: boolean
   readonly label: string
 }
 
@@ -85,13 +100,18 @@ const Cheer = (h: Html.H<DotToDotMessage>) =>
       )
   )
 
-const Dot = (h: Html.H<DotToDotMessage>, options: DotBoardOptions, dot: DotPoint, index: number) => {
+const Dot = (
+  h: Html.H<DotToDotMessage>,
+  options: DotBoardOptions,
+  dot: DotPoint,
+  index: number,
+  spot: DotPoint,
+  text: string
+) => {
   const done = index < options.connected
-  const next = index === options.connected
+  const next = options.hint && index === options.connected
   const wrong = index === options.wrong
-  const spot = labelSpot(options.dots, index, labelGap)
-  const big = options.dots.length <= 12
-  const size = next ? (big ? 64 : 54) : big ? 52 : 40
+  const size = fontOf(options.dots.length)
   return h.g
     .key(wrong ? `dot-${index}-${options.wiggles}` : `dot-${index}`)
     .class(wrong && "[transform-box:fill-box] origin-center motion-safe:animate-swirl")
@@ -124,7 +144,7 @@ const Dot = (h: Html.H<DotToDotMessage>, options: DotBoardOptions, dot: DotPoint
           "paint-order": "stroke",
           opacity: done ? "0.4" : "1"
         })
-        .children(dotLabel(index, options.labels, options.alphabet))
+        .children(text)
     )
 }
 
@@ -132,6 +152,8 @@ export const DotBoard = (h: Html.H<DotToDotMessage>, options: DotBoardOptions) =
   const complete = isComplete(options.dots, options.connected)
   const joined = options.dots.slice(0, options.connected)
   const last = joined.at(-1)
+  const texts = options.dots.map((_, index) => dotLabel(index, options.labels, options.alphabet))
+  const spots = labelSpots(options.dots, texts)
   return h.div
     .class(
       "size-full grid place-items-center border-3 border-ink rounded-4xl bg-white shadow-hard-6 overflow-hidden touch-none select-none @container-size"
@@ -179,7 +201,9 @@ export const DotBoard = (h: Html.H<DotToDotMessage>, options: DotBoardOptions) =
                       "stroke-linecap": "round",
                       "stroke-dasharray": "4 22"
                     }),
-                  ...options.dots.map((dot, index) => Dot(h, options, dot, index))
+                  ...options.dots.map((dot, index) =>
+                    Dot(h, options, dot, index, spots[index] ?? dot, texts[index] ?? "")
+                  )
                 ),
             complete && h.g.key(`cheer-${options.puzzle.id}`).children(...Cheer(h))
           ),

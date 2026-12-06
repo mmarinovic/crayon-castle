@@ -1,6 +1,6 @@
-import { Component } from "@effect/ui"
+import { Command, Component } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Layer, Schema } from "effect"
+import { Duration, Effect, Layer, Schema } from "effect"
 import { GameProgressLayer, MarkGameProgress } from "../../commands/mark-game-progress.ts"
 import { PlayCue, cueIf } from "../../commands/play-cue.ts"
 import type { Cue } from "../../commands/play-cue.ts"
@@ -40,9 +40,22 @@ const DotToDotModel = Schema.Struct({
   pointer: Schema.NullOr(BoardPoint),
   wrong: Schema.NullOr(Schema.Number),
   wiggles: Schema.Number,
+  hinted: Schema.Boolean,
   solved: Schema.Array(DotPuzzleIdSchema)
 })
 type DotToDotModel = typeof DotToDotModel.Type
+
+const settings = AppConfig.dotToDot
+
+export const WaitBeforeHint = Command.make(
+  "WaitBeforeHint",
+  { mode: "switch", args: { connected: Schema.Number, delayMs: Schema.Number } },
+  ({ connected, delayMs }) =>
+    Effect.sleep(Duration.millis(delayMs)).pipe(Effect.as(DotToDotMessage.CompletedWaitBeforeHint({ connected })))
+)
+
+const hintTimer = (model: { readonly easy: boolean; readonly puzzle: DotPuzzleId | null }, connected: number) =>
+  model.easy || model.puzzle === null ? [] : [WaitBeforeHint.make({ connected, delayMs: settings.hintDelayMs })]
 
 const puzzleOf = (id: DotPuzzleId | null): DotPuzzle | null =>
   id === null ? null : (DotPuzzles.find((puzzle) => puzzle.id === id) ?? null)
@@ -68,7 +81,7 @@ const reach = (model: DotToDotModel, point: BoardPoint, pressed: boolean): Reach
     const finished = isComplete(dots, connected)
     const solved = finished && !model.solved.includes(model.puzzle) ? [...model.solved, model.puzzle] : model.solved
     return {
-      fields: { connected, pressing: !finished, pointer: finished ? null : point, wrong: null, solved },
+      fields: { connected, pressing: !finished, pointer: finished ? null : point, wrong: null, hinted: false, solved },
       cue: finished ? "fanfare" : "blip"
     }
   }
@@ -81,7 +94,17 @@ const reach = (model: DotToDotModel, point: BoardPoint, pressed: boolean): Reach
   return { fields: { pressing: true, pointer: point }, cue: null }
 }
 
-const fresh = { connected: 0, pressing: false, pointer: null, wrong: null } as const
+const hintAfter = (model: DotToDotModel, reached: Reach) => {
+  const connected = reached.fields.connected
+  if (connected !== undefined) {
+    return isComplete(dotsOf(model), connected) ? [] : hintTimer(model, connected)
+  }
+  return reached.fields.wrong !== undefined && reached.fields.wrong !== null && !model.easy && !model.hinted
+    ? [WaitBeforeHint.make({ connected: model.connected, delayMs: settings.hintAfterWrongMs })]
+    : []
+}
+
+const fresh = { connected: 0, pressing: false, pointer: null, wrong: null, hinted: false } as const
 
 const rail = `[grid-area:rail] self-center flex flex-col items-stretch gap-3 w-[200px] p-3 ${ui.tray} tall:w-auto tall:self-stretch tall:flex-row tall:flex-wrap tall:items-center tall:justify-center tall:gap-2 tall:p-2.5`
 const segment = "flex gap-1.5 tall:flex-none"
@@ -230,6 +253,7 @@ const Playing = (
           pointer: model.pointer,
           wrong: model.wrong,
           wiggles: model.wiggles,
+          hint: model.easy || model.hinted,
           label: complete
             ? fill(strings.solved, { name: strings.puzzles[puzzle.id] })
             : fill(strings.board, { label: nextLabel })
@@ -288,7 +312,7 @@ export const DotToDotPageNoDeps = Html.component({
   message: DotToDotMessage,
   events: DotToDotEvents,
   queries: { progress: { query: ListGameProgress, args: () => ({ game: "dot-to-dot" as const }) } },
-  restore: (model) => ({ ...model, pressing: false, pointer: null, wrong: null })
+  restore: (model) => ({ ...model, pressing: false, pointer: null, wrong: null, hinted: true })
 }).make({
   init: () => ({
     puzzle: null,
@@ -299,20 +323,21 @@ export const DotToDotPageNoDeps = Html.component({
     pointer: null,
     wrong: null,
     wiggles: 0,
+    hinted: false,
     solved: []
   }),
   update: {
     PickedPuzzle: ($, { id }) => {
       const step = $.evolve({ puzzle: id, ...fresh })
-      return step.run(...cueIf($.props.preferences.sound, "pop"))
+      return step.run(...cueIf($.props.preferences.sound, "pop"), ...hintTimer({ ...$.model, puzzle: id }, 0))
     },
     ClickedAllPuzzles: ($) => $.evolve({ puzzle: null, ...fresh }),
-    ToggledEasy: ($, { easy }) => $.evolve({ easy, ...fresh }),
+    ToggledEasy: ($, { easy }) => $.evolve({ easy, ...fresh }).run(...hintTimer({ ...$.model, easy }, 0)),
     PickedLabels: ($, { labels }) => $.evolve({ labels }),
     PressedBoard: ($, point) => {
       const reached = reach($.model, point, true)
       const step = $.evolve(reached.fields)
-      const sounded = step.run(...cueIf($.props.preferences.sound, reached.cue))
+      const sounded = step.run(...cueIf($.props.preferences.sound, reached.cue), ...hintAfter($.model, reached))
       return reached.cue === "fanfare"
         ? sounded
             .run(Celebrate.make({}))
@@ -325,7 +350,7 @@ export const DotToDotPageNoDeps = Html.component({
       }
       const reached = reach($.model, point, false)
       const step = $.evolve(reached.fields)
-      const sounded = step.run(...cueIf($.props.preferences.sound, reached.cue))
+      const sounded = step.run(...cueIf($.props.preferences.sound, reached.cue), ...hintAfter($.model, reached))
       return reached.cue === "fanfare"
         ? sounded
             .run(Celebrate.make({}))
@@ -337,9 +362,13 @@ export const DotToDotPageNoDeps = Html.component({
       const index = $.model.puzzle === null ? -1 : DotPuzzleIds.indexOf($.model.puzzle)
       const puzzle = DotPuzzleIds[(index + 1) % DotPuzzleIds.length] ?? DotPuzzleIds[0]
       const step = $.evolve({ puzzle, ...fresh })
-      return step.run(...cueIf($.props.preferences.sound, "pop"))
+      return step.run(...cueIf($.props.preferences.sound, "pop"), ...hintTimer({ ...$.model, puzzle }, 0))
     },
-    ClickedAgain: ($) => $.evolve(fresh),
+    ClickedAgain: ($) => $.evolve(fresh).run(...hintTimer($.model, 0)),
+    CompletedWaitBeforeHint: ($, { connected }) =>
+      $.model.puzzle === null || $.model.connected !== connected || isComplete(dotsOf($.model), connected)
+        ? $.model
+        : $.evolve({ hinted: true }),
     ToggledSound: requestSound(DotToDotEvents.RequestedPreferences)
   },
   view: (h, model) => {

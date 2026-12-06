@@ -6,14 +6,17 @@ import {
   dotAlphabetFor,
   dotLabel,
   isComplete,
+  labelClearance,
   labelSpot,
   nearestDot,
+  placeLabels,
   puzzleDots,
   simplifyOutline,
   tapDot,
   toDotPoints
 } from "../src/engine/dot-to-dot.ts"
 import { LanguageCodes } from "../src/generated/locales.ts"
+import { AppConfig } from "../src/config.ts"
 
 const square = toDotPoints([0.2, 0.2, 0.8, 0.2, 0.8, 0.8, 0.2, 0.8])
 const radius = 0.07
@@ -91,4 +94,51 @@ test("labels are numbers or the language's letters", () => {
   assert.equal(dotLabel(2, "letters", dotAlphabetFor("en")), "C")
   assert.equal(dotLabel(3, "letters", dotAlphabetFor("hr")), "Č")
   assert.equal(dotLabel(40, "letters", dotAlphabetFor("en")), "41")
+})
+
+const dotConfig = AppConfig.dotToDot
+const labelRulesFor = (count: number) => ({
+  ...dotConfig.labels,
+  fontSize:
+    (count <= dotConfig.bigLabelsUpTo ? dotConfig.labelFont.big : dotConfig.labelFont.small) /
+    (dotConfig.boardSize - dotConfig.padding * 2)
+})
+
+test("placed labels keep clear of every dot, line and other label in every puzzle", () => {
+  for (const puzzle of DotPuzzles) {
+    for (const easy of [true, false]) {
+      for (const style of ["numbers", "en", "hr"] as const) {
+        const dots = puzzleDots(puzzle.dots, easy, dotConfig.easyDots)
+        const alphabet = dotAlphabetFor(style === "hr" ? "hr" : "en")
+        const texts = dots.map((_, index) => dotLabel(index, style === "numbers" ? "numbers" : "letters", alphabet))
+        const rules = labelRulesFor(dots.length)
+        const spots = placeLabels(dots, texts, rules)
+        assert.equal(spots.length, dots.length)
+        assert.ok(labelClearance(dots, texts, spots, rules) > 0, `${puzzle.id} ${easy ? "easy" : "hard"} ${style}`)
+      }
+    }
+  }
+})
+
+test("a label moves off the line it would sit on", () => {
+  const line = toDotPoints([0.1, 0.5, 0.3, 0.5, 0.5, 0.5, 0.7, 0.5, 0.9, 0.5, 0.5, 0.9])
+  const texts = line.map((_, index) => String(index + 1))
+  const rules = labelRulesFor(line.length)
+  const spots = placeLabels(line, texts, rules)
+  assert.ok(labelClearance(line, texts, spots, rules) > 0)
+  spots.slice(1, 4).forEach((spot) => assert.ok(Math.abs(spot.y - 0.5) > 0.03))
+})
+
+test("labels never land on a crowded neighbour dot", () => {
+  const crowded = toDotPoints([0.4, 0.4, 0.46, 0.4, 0.52, 0.4, 0.46, 0.46, 0.4, 0.6, 0.6, 0.6])
+  const texts = crowded.map((_, index) => String(index + 1))
+  const rules = labelRulesFor(crowded.length)
+  const spots = placeLabels(crowded, texts, rules)
+  spots.forEach((spot, index) =>
+    crowded.forEach((dot, other) => {
+      if (other !== index) {
+        assert.ok(Math.hypot(spot.x - dot.x, spot.y - dot.y) > rules.dotRadius, `label ${index} on dot ${other}`)
+      }
+    })
+  )
 })
