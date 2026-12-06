@@ -207,7 +207,7 @@ export const OddOneOutPageNoDeps = Html.component({
                 h.button
                   .key(`${index}-${model.missed === index ? model.oops : 0}`)
                   .class(
-                    "grid place-items-center w-[clamp(72px,min(44cqw,30cqh),220px)] aspect-square p-2 border-3 border-ink rounded-4xl bg-card shadow-hard-3 transition-transform duration-150 active:scale-95 motion-reduce:transition-none",
+                    "grid place-items-center w-[clamp(72px,min(44cqw,34cqh),240px)] aspect-square p-2 border-3 border-ink rounded-4xl bg-card shadow-hard-3 transition-transform duration-150 active:scale-95 motion-reduce:transition-none",
                     model.missed === index && "motion-safe:animate-swirl bg-blush",
                     model.solved && index === round.odd && "bg-butter motion-safe:animate-bounce",
                     model.solved && index !== round.odd && "opacity-60"

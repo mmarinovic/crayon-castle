@@ -301,13 +301,13 @@ export const BeadPatternsPageNoDeps = Html.component({
       pots,
       h.div
         .key("actions")
-        .class("grid grid-cols-1 gap-2 tall:flex")
+        .class("grid grid-cols-1 gap-2 tall:flex", glowHint && "motion-safe:animate-nudge")
         .children(
           PanelButton(h, {
             icon: "bulb",
             label: s.hint,
             message: BeadPatternsMessage.ClickedHint(),
-            glow: glowHint,
+            tone: glowHint ? "primary" : "plain",
             disabled: model.solved || model.finished || model.hinted
           })
         ),

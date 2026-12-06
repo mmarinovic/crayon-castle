@@ -312,7 +312,7 @@ export const EchoBellsPageNoDeps = Html.component({
                 h.button
                   .key(String(bell))
                   .class(
-                    "relative w-[clamp(64px,min(28cqw,30cqh),170px)] aspect-[100/110] p-0 border-0 bg-transparent transition-transform duration-150 motion-reduce:transition-none",
+                    "relative w-[clamp(64px,min(28cqw,36cqh),200px)] aspect-[100/110] p-0 border-0 bg-transparent transition-transform duration-150 motion-reduce:transition-none",
                     model.lit === bell ? "-translate-y-2 scale-110 motion-safe:-rotate-6" : "active:scale-95",
                     model.phase !== "turn" && model.lit !== bell && "opacity-90"
                   )
@@ -384,7 +384,7 @@ export const EchoBellsPageNoDeps = Html.component({
         ),
       h.div
         .key("actions")
-        .class("grid grid-cols-1 gap-2 tall:flex")
+        .class("grid grid-cols-1 gap-2 tall:flex", model.phase === "ready" && !loading && "motion-safe:animate-nudge")
         .children(
           PanelButton(h, {
             icon: model.phase === "ready" ? "play" : "rewind",
@@ -392,7 +392,6 @@ export const EchoBellsPageNoDeps = Html.component({
             message: EchoBellsMessage.ClickedListen(),
             tone: model.phase === "ready" ? "done" : "plain",
             big: model.phase === "ready",
-            glow: model.phase === "ready",
             disabled: loading || model.phase === "listen" || model.phase === "solved" || model.finished
           })
         ),
