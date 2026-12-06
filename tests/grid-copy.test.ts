@@ -1,6 +1,7 @@
 import assert from "node:assert/strict"
 import { test } from "bun:test"
 import { AppConfig } from "../src/config.ts"
+import { nextSeed } from "../src/engine/random.ts"
 import { GridPictureNames, GridPictures } from "../src/constants/grid-copy.ts"
 import {
   cellOf,
@@ -101,9 +102,27 @@ test("the guided cell moves along the rows as the picture fills in", () => {
 test("pictures fit the level's grid and don't repeat back to back", () => {
   for (let level = 1; level <= config.ladder.maxLevel; level++) {
     for (const seed of [1, 2, 3]) {
-      const picture = gridPictureFor(level, seed, "house")
+      const picture = gridPictureFor(level, seed, ["house"])
       assert.equal(picture.size, config.levels[level - 1]?.size)
       assert.notEqual(picture.name, "house")
+    }
+  }
+})
+
+test("a picture does not come back until the others of its size have been played", () => {
+  for (let level = 1; level <= config.ladder.maxLevel; level++) {
+    const size = config.levels[level - 1]?.size
+    const pool = GridPictures.filter((picture) => picture.size === size).length
+    for (const seed of [1, 7, 42, 99]) {
+      const recent: Array<string> = []
+      let current = seed
+      for (let round = 0; round < 8; round++) {
+        const picture = gridPictureFor(level, current, recent)
+        const window = Math.min(config.avoidRecent, pool - 1)
+        assert.equal(recent.slice(-window).includes(picture.name), false)
+        recent.push(picture.name)
+        current = nextSeed(current)
+      }
     }
   }
 })

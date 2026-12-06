@@ -55,8 +55,8 @@ export const WaitBeforeNextRound = Command.make(
 const freshRound = { anchor: null, drawn: [], wrong: null, mistakes: 0, solved: false } as const
 
 export const currentGridPicture = (model: GridCopyModel, saved: ReadonlyArray<ProgressMark>): GridPicture =>
-  (model.solved ? GridPictures.find((picture) => picture.name === model.previous) : undefined) ??
-  gridPictureFor(sessionLevel(model, saved, ladder), model.seed, model.previous)
+  (model.solved ? GridPictures.find((picture) => picture.name === model.recent.at(-1)) : undefined) ??
+  gridPictureFor(sessionLevel(model, saved, ladder), model.seed, model.recent)
 
 export const GridCopyPageNoDeps = Html.component({
   name: "GridCopyPage",
@@ -71,7 +71,7 @@ export const GridCopyPageNoDeps = Html.component({
     $.set({
       ...newLevelSession,
       seed: 0,
-      previous: null,
+      recent: [],
       round: 0,
       finished: false,
       ageOpen: false,
@@ -137,7 +137,7 @@ export const GridCopyPageNoDeps = Html.component({
         drawn,
         wrong: null,
         solved: true,
-        previous: picture.name,
+        recent: [...$.model.recent, picture.name].slice(-config.rememberRecent),
         round: next,
         finished,
         bumped: up

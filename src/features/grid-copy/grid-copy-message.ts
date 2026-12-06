@@ -24,7 +24,7 @@ export type GridCopyEvents = typeof GridCopyEvents.Type
 export const GridCopyModel = Schema.Struct({
   ...LevelSessionFields,
   seed: Schema.Number,
-  previous: Schema.NullOr(Schema.String),
+  recent: Schema.Array(Schema.String),
   round: Schema.Number,
   anchor: Schema.NullOr(Lattice),
   drawn: Schema.Array(Schema.String),

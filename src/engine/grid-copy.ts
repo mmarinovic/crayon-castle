@@ -1,6 +1,7 @@
 import { AppConfig } from "../config.ts"
 import { GridPictures } from "../constants/grid-copy.ts"
 import type { GridPicture } from "../constants/grid-copy.ts"
+import { notRecent } from "./fresh-pick.ts"
 import { seededRandom, shuffle } from "./random.ts"
 import { levelAt } from "./staircase.ts"
 
@@ -101,9 +102,14 @@ export const stepBetween = (
 export const isGridDone = (targets: ReadonlyArray<string>, drawn: ReadonlyArray<string>): boolean =>
   targets.every((key) => drawn.includes(key))
 
-export const gridPictureFor = (level: number, seed: number, previous: string | null = null): GridPicture => {
+export const gridPictureFor = (level: number, seed: number, recent: ReadonlyArray<string> = []): GridPicture => {
   const { size } = gridLevel(level)
   const pool = GridPictures.filter((picture) => picture.size === size)
-  const options = pool.length > 1 && previous !== null ? pool.filter((picture) => picture.name !== previous) : pool
+  const fresh = notRecent(
+    pool.map((picture) => picture.name),
+    recent.filter((name) => pool.some((picture) => picture.name === name)),
+    Config.avoidRecent
+  )
+  const options = pool.filter((picture) => fresh.includes(picture.name))
   return shuffle(options, seededRandom(seed))[0] ?? GridPictures[0] ?? { name: "house", size: 4, paths: [] }
 }

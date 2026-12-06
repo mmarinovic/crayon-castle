@@ -50,7 +50,7 @@ test("copying every line square by square finishes a session", () =>
         const name = currentGridPicture(s.model, []).name
         copyPicture(s)
         assert.equal(s.model.solved, true)
-        assert.equal(s.model.previous, name)
+        assert.equal(s.model.recent.at(-1), name)
         assert.equal(s.model.mistakes, 0)
         if (s.model.bumped) {
           s.resolve(MarkGameProgress, Component.noop)

@@ -1915,7 +1915,9 @@ export const AppConfig = {
     boardSize: 1000,
     sceneSize: 200,
     roundsPerSession: 3,
-    nextRoundDelayMs: 2200
+    nextRoundDelayMs: 2200,
+    avoidRecent: 3,
+    rememberRecent: 6
   },
   drawIt: {
     ladder: {
