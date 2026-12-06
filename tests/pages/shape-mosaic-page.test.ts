@@ -93,7 +93,7 @@ test("two clean puzzles climb a level, and Next deals a new design each time", (
     })
   ))
 
-test("a piece dropped away from every slot stays loose and counts a miss", () =>
+test("a piece dropped off the board goes back to the tray without counting a miss", () =>
   runStory(
     Effect.gen(function* () {
       const s = yield* startMosaic(11)
@@ -102,8 +102,8 @@ test("a piece dropped away from every slot stays loose and counts a miss", () =>
       const piece = s.model.pieces[0]
       assert.ok(piece !== undefined)
       dropAt(s, piece.id, box.x - box.w, box.y - box.h)
-      assert.equal(s.model.misses, 1)
-      assert.equal(s.model.pieces[0]?.spot, "loose")
+      assert.equal(s.model.misses, 0)
+      assert.equal(s.model.pieces[0]?.spot, "tray")
       assert.equal(s.model.selected, piece.id)
       s.send(ShapeMosaicMessage.ClickedHint())
       assert.equal(s.model.hints, 1)
