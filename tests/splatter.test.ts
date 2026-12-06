@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import { test } from "bun:test"
-import { dabDrops, flickDrops, flickPower, splatShape, throwAngle } from "../src/engine/splatter.ts"
+import { dabDrops, flickDrops, flickPower, roomAhead, splatShape, throwAngle } from "../src/engine/splatter.ts"
 import { seededRandom } from "../src/engine/random.ts"
 import { near } from "./helpers.ts"
 
@@ -48,4 +48,14 @@ test("a splat outline stays round and lumpy, with beads trailing a stretched dro
   }
   assert.ok(splat.beads.length >= 2)
   assert.deepEqual(splat, splatShape(seededRandom(8), 2.5))
+})
+
+test("a hard flick toward the edge still lands on the paper", () => {
+  const sheet = { width: 1000, height: 800 }
+  const origin = { x: 150, y: 400 }
+  const drops = flickDrops(seededRandom(6), origin, { x: 400, y: 0 }, brush, rules, sheet)
+  assert.ok(drops.length > 0)
+  assert.ok(drops.every((drop) => drop.x > 0))
+  near(roomAhead(origin, Math.PI, sheet), 150)
+  near(roomAhead({ x: 500, y: 100 }, -Math.PI / 2, sheet), 100)
 })

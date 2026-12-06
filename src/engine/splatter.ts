@@ -28,6 +28,11 @@ export interface Drop {
   readonly delay: number
 }
 
+export interface Sheet {
+  readonly width: number
+  readonly height: number
+}
+
 export interface Splat {
   readonly radii: ReadonlyArray<number>
   readonly beads: ReadonlyArray<{ readonly x: number; readonly y: number; readonly r: number }>
@@ -40,19 +45,30 @@ export const flickPower = (pull: Point, rules: FlickRules): number => {
 
 export const throwAngle = (pull: Point): number => Math.atan2(-pull.y, -pull.x)
 
+export const roomAhead = (origin: Point, angle: number, sheet: Sheet): number => {
+  const dx = Math.cos(angle)
+  const dy = Math.sin(angle)
+  const across = dx > 1e-9 ? (sheet.width - origin.x) / dx : dx < -1e-9 ? -origin.x / dx : Infinity
+  const down = dy > 1e-9 ? (sheet.height - origin.y) / dy : dy < -1e-9 ? -origin.y / dy : Infinity
+  return Math.max(0, Math.min(across, down))
+}
+
 export const flickDrops = (
   random: Random,
   origin: Point,
   pull: Point,
   brush: BrushRules,
-  rules: FlickRules
+  rules: FlickRules,
+  sheet?: Sheet
 ): Array<Drop> => {
   const power = flickPower(pull, rules)
   if (power === 0) {
     return dabDrops(random, origin, brush, rules)
   }
   const angle = throwAngle(pull)
-  const reach = rules.reach * (0.25 + 0.75 * power)
+  const wanted = rules.reach * (0.25 + 0.75 * power)
+  const reach =
+    sheet === undefined ? wanted : Math.max(rules.dabRadius, Math.min(wanted, roomAhead(origin, angle, sheet) * 0.92))
   const count = Math.round(brush.count * (0.6 + 0.4 * power))
   return Array.from({ length: count }, () => {
     const travel = 0.15 + 0.85 * Math.sqrt(random())

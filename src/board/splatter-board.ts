@@ -91,7 +91,10 @@ export class SplatterBoard extends PaperToy<SplatterSettings, ImageData> {
       return
     }
     const pull = { x: point.x - aim.origin.x, y: point.y - aim.origin.y }
-    const drops = flickDrops(this.random, aim.origin, pull, this.#brush(), this.#rules())
+    const drops = flickDrops(this.random, aim.origin, pull, this.#brush(), this.#rules(), {
+      width: this.width,
+      height: this.height
+    })
     this.remember()
     this.strokes++
     this.report()
