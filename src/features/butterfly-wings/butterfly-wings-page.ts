@@ -213,25 +213,27 @@ export const ButterflyWingsPageNoDeps = Html.component({
       : [
           h.div
             .key(`meadow-${model.seed}`)
-            .class("flex flex-col items-center justify-center gap-[5cqh] size-full py-[2cqh]")
+            .class("flex flex-col items-center justify-center gap-[3cqh] size-full py-[2cqh]")
             .children(
-              h.div
-                .key("butterfly")
-                .class(
-                  "w-[min(100cqw,84cqh)] max-w-[720px] p-[2cqh] border-3 border-ink rounded-5xl bg-leaf shadow-hard-5",
-                  model.solved && "motion-safe:animate-bounce"
-                )
-                .attrs({ role: "group", "aria-label": model.solved ? s.solved : s.butterfly })
-                .children(
-                  ButterflyArt(h, {
-                    butterfly,
-                    painted: model.painted,
-                    missed: model.missed,
-                    oops: model.oops,
-                    tap: model.solved || model.finished ? null : (area) => ButterflyWingsMessage.TappedArea({ area }),
-                    label: (area) => s.areas[area]
-                  })
-                ),
+              h.div.class("flex-1 min-h-0 w-full grid place-items-center @container-size").children(
+                h.div
+                  .key("butterfly")
+                  .class(
+                    "w-[min(100cqw,120cqh)] p-[2cqh] border-3 border-ink rounded-5xl bg-leaf shadow-hard-5",
+                    model.solved && "motion-safe:animate-bounce"
+                  )
+                  .attrs({ role: "group", "aria-label": model.solved ? s.solved : s.butterfly })
+                  .children(
+                    ButterflyArt(h, {
+                      butterfly,
+                      painted: model.painted,
+                      missed: model.missed,
+                      oops: model.oops,
+                      tap: model.solved || model.finished ? null : (area) => ButterflyWingsMessage.TappedArea({ area }),
+                      label: (area) => s.areas[area]
+                    })
+                  )
+              ),
               CrayonRow(h, {
                 label: s.crayons,
                 choices: butterfly.crayons.map((color) => ({

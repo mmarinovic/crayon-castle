@@ -16,9 +16,9 @@ import { Turntable } from "./turntable.ts"
 
 const CardsClass = {
   single:
-    "flex flex-col justify-center gap-4 flex-none [--card-cell:clamp(30px,7vh,56px)] tall:flex-row tall:gap-3 tall:[--card-cell:clamp(26px,8vw,44px)]",
+    "flex flex-col justify-center gap-4 flex-none [--card-cell:clamp(30px,7vh,84px)] tall:flex-row tall:gap-3 tall:[--card-cell:clamp(26px,8vw,44px)]",
   several:
-    "flex flex-col justify-center gap-4 flex-none [--card-cell:clamp(22px,6vh,48px)] tall:flex-row tall:gap-3 tall:[--card-cell:clamp(16px,6.2vw,28px)]"
+    "flex flex-col justify-center gap-4 flex-none [--card-cell:clamp(22px,6vh,64px)] tall:flex-row tall:gap-3 tall:[--card-cell:clamp(16px,6.2vw,28px)]"
 }
 
 const ViewIcons: Readonly<Record<ViewName, IconName>> = { front: "eye", side: "eye", top: "sunny" }

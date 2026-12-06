@@ -272,26 +272,28 @@ export const DayAndNightPageNoDeps = Html.component({
       : [
           h.div
             .key(`scene-${model.seed}`)
-            .class("flex flex-col items-center justify-center gap-[5cqh] size-full py-[2cqh]")
+            .class("flex flex-col items-center justify-center gap-[3cqh] size-full py-[2cqh]")
             .children(
-              h.div
-                .key(`frame-${phase}`)
-                .class(
-                  "w-[min(100cqw,110cqh)] max-w-[780px] p-[1.2cqh] border-3 border-ink rounded-5xl shadow-hard-5 transition-colors duration-700 motion-reduce:transition-none",
-                  phase === "day" ? "bg-butter" : "bg-ink",
-                  "motion-safe:animate-swirl"
-                )
-                .attrs({ role: "group", "aria-label": phase === "day" ? s.dayPicture : s.nightPicture })
-                .children(
-                  Scene(h, {
-                    round,
-                    phase,
-                    fills,
-                    setting: model.setting,
-                    tap: model.finished || model.setting ? null : (part) => DayAndNightMessage.TappedPart({ part }),
-                    text
-                  })
-                ),
+              h.div.class("flex-1 min-h-0 w-full grid place-items-center @container-size").children(
+                h.div
+                  .key(`frame-${phase}`)
+                  .class(
+                    "w-[min(100cqw,145cqh)] p-[1.2cqh] border-3 border-ink rounded-5xl shadow-hard-5 transition-colors duration-700 motion-reduce:transition-none",
+                    phase === "day" ? "bg-butter" : "bg-ink",
+                    "motion-safe:animate-swirl"
+                  )
+                  .attrs({ role: "group", "aria-label": phase === "day" ? s.dayPicture : s.nightPicture })
+                  .children(
+                    Scene(h, {
+                      round,
+                      phase,
+                      fills,
+                      setting: model.setting,
+                      tap: model.finished || model.setting ? null : (part) => DayAndNightMessage.TappedPart({ part }),
+                      text
+                    })
+                  )
+              ),
               CrayonRow(h, {
                 label: phase === "day" ? s.dayCrayons : s.nightCrayons,
                 choices: round.crayons[phase].map((color) => ({

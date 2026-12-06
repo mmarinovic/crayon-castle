@@ -210,7 +210,7 @@ export const PizzaMakerPageNoDeps = Html.component({
               .key(`half-${index}`)
               .class(
                 button("plain"),
-                "justify-center size-[clamp(48px,min(10cqw,12cqh),72px)] min-h-0 px-[4px] py-[4px]",
+                "justify-center size-[clamp(48px,min(10cqw,12cqh),96px)] min-h-0 px-[4px] py-[4px]",
                 half === index && "bg-sun"
               )
               .attrs({ type: "button", "aria-label": halfLabel(index), "aria-pressed": String(half === index) })
@@ -234,7 +234,7 @@ export const PizzaMakerPageNoDeps = Html.component({
                 .key(topping)
                 .class(
                   button("plain"),
-                  "justify-center size-[clamp(52px,min(11cqw,14cqh),88px)] min-h-0 px-[8px] py-[8px]"
+                  "justify-center size-[clamp(52px,min(11cqw,14cqh),116px)] min-h-0 px-[8px] py-[8px]"
                 )
                 .attrs({ type: "button", "aria-label": fill(s.add, { topping: toppingName(topping) }) })
                 .disabled(busy)
@@ -246,7 +246,7 @@ export const PizzaMakerPageNoDeps = Html.component({
     const pizza = h.div
       .key("pizza")
       .class(
-        "w-[min(50cqw,62cqh)] aspect-square p-[2%] rounded-full border-3 border-ink shadow-hard-5 tall:w-[min(54cqw,46cqh)]",
+        "w-[min(50cqw,74cqh)] aspect-square p-[2%] rounded-full border-3 border-ink shadow-hard-5 tall:w-[min(54cqw,46cqh)]",
         (model.solved || model.baked) && "motion-safe:animate-nudge"
       )
       .style({ background: PizzaTrims.board })

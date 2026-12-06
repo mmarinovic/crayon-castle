@@ -99,7 +99,7 @@ export const CubeNet = <M>(h: Html.H<M>, options: CubeNetOptions<M>) => {
   return h.div
     .key("net")
     .class("absolute inset-0 grid place-items-center [perspective:1400px]")
-    .style({ "--face": `min(${(100 / (width + 1.4)).toFixed(2)}cqw, ${(100 / (height + 1.4)).toFixed(2)}cqh, 120px)` })
+    .style({ "--face": `min(${(100 / (width + 1.4)).toFixed(2)}cqw, ${(100 / (height + 1.4)).toFixed(2)}cqh, 220px)` })
     .attrs({ role: "group", "aria-label": options.label })
     .children(
       h.div

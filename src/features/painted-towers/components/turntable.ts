@@ -138,7 +138,7 @@ export const Turntable = <M>(h: Html.H<M>, options: TurntableOptions<M>) => {
   const n = options.structure.size
   const half = (n - 1) / 2
   const disk = n * 1.42 + 0.5
-  const cube = `min(${(100 / (n + 2.6)).toFixed(2)}cqw, ${(100 / (n * 0.7 + options.maxHeight * 0.8 + 1.7)).toFixed(2)}cqh, 150px)`
+  const cube = `min(${(100 / (n + 2.6)).toFixed(2)}cqw, ${(100 / (n * 0.7 + options.maxHeight * 0.8 + 1.7)).toFixed(2)}cqh, 280px)`
   const yaw = config.yaw + options.turns * -90
   const columns = Array.from({ length: n * n }, (_, index) => ({ x: index % n, z: Math.floor(index / n) }))
   return h.div

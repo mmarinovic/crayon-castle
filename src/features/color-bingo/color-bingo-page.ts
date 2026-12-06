@@ -231,18 +231,22 @@ export const ColorBingoPageNoDeps = Html.component({
     const caller = h.div
       .key(`caller-${model.seed}-${model.marked.length}`)
       .class(
-        "flex items-center gap-3 px-3 py-2 border-3 border-ink rounded-full bg-card shadow-hard-3 motion-safe:animate-swirl"
+        "flex flex-col items-center gap-3 px-4 py-4 border-3 border-ink rounded-4xl bg-card shadow-hard-3 motion-safe:animate-swirl tall:flex-row tall:px-3 tall:py-2 tall:rounded-full"
       )
       .attrs({ role: "img", "aria-label": `${s.called}: ${s.colorNames[called]}` })
       .children(
         card.swatch &&
           h.span
             .key("swatch")
-            .class("block size-[clamp(40px,9cqh,64px)] border-3 border-ink rounded-full shadow-hard-2")
+            .class(
+              "block size-[clamp(40px,12cqh,104px)] border-3 border-ink rounded-full shadow-hard-2 tall:size-[clamp(40px,9cqh,64px)]"
+            )
             .style({ background: ShadeInks[called] }),
         h.span
           .key("word")
-          .class("pr-2 font-display text-[clamp(1.3rem,4.5cqh,2rem)] leading-none")
+          .class(
+            "font-display text-[clamp(1.3rem,4.5cqh,2.6rem)] leading-none tall:pr-2 tall:text-[clamp(1.3rem,4.5cqh,2rem)]"
+          )
           .children(s.colorNames[called])
       )
     const cellButton = (color: (typeof card.cells)[number], cell: number) => {
@@ -283,18 +287,16 @@ export const ColorBingoPageNoDeps = Html.component({
       : [
           h.div
             .key(`bingo-${model.seed}`)
-            .class("flex flex-col items-center justify-center gap-[2.5cqh] size-full py-[1cqh]")
+            .class("flex items-center justify-center gap-[4cqw] size-full py-[1cqh] tall:flex-col tall:gap-[2.5cqh]")
             .children(
               model.solved ? null : caller,
               h.div
                 .key("card")
                 .class(
-                  "grid gap-[clamp(6px,1.6cqh,12px)] p-[clamp(8px,2cqh,16px)] border-3 border-ink rounded-4xl bg-butter shadow-hard-5"
+                  "grid gap-[clamp(6px,1.6cqh,16px)] p-[clamp(8px,2cqh,20px)] w-[min(72cqw,90cqh)] border-3 border-ink rounded-4xl bg-butter shadow-hard-5",
+                  model.solved ? "tall:w-[min(92cqw,84cqh)]" : "tall:w-[min(92cqw,70cqh)]"
                 )
-                .style({
-                  gridTemplateColumns: `repeat(${card.size}, minmax(0, 1fr))`,
-                  width: `min(92cqw, ${model.solved ? 84 : 70}cqh)`
-                })
+                .style({ gridTemplateColumns: `repeat(${card.size}, minmax(0, 1fr))` })
                 .attrs({ role: "group", "aria-label": s.card })
                 .children(card.cells.map(cellButton))
             ),

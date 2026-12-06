@@ -214,7 +214,7 @@ export const PuppetMakerPageNoDeps = Html.component({
         .key(key)
         .class(
           button("plain"),
-          "justify-center w-[clamp(58px,min(13cqw,17cqh),104px)] aspect-[200/270] min-h-0 px-[4px] py-[4px]",
+          "justify-center w-[clamp(58px,min(11cqw,21cqh),132px)] aspect-[200/270] min-h-0 px-[4px] py-[4px] tall:w-[clamp(58px,min(13cqw,17cqh),104px)]",
           pressed && "bg-sun"
         )
         .attrs({ type: "button", "aria-label": label, "aria-pressed": String(pressed) })
@@ -225,7 +225,7 @@ export const PuppetMakerPageNoDeps = Html.component({
         ? [
             h.div
               .key("kinds")
-              .class("flex flex-wrap justify-center gap-2")
+              .class("col-span-2 flex flex-wrap justify-center gap-2")
               .children(
                 PuppetKindIds.map((kind) =>
                   option(
@@ -239,14 +239,16 @@ export const PuppetMakerPageNoDeps = Html.component({
               ),
             h.div
               .key("colors")
-              .class("flex flex-wrap justify-center gap-2")
+              .class(
+                "col-span-2 grid grid-cols-3 justify-items-center gap-2 tall:flex tall:flex-wrap tall:justify-center"
+              )
               .attrs({ role: "group", "aria-label": s.colorsLabel })
               .children(
                 PuppetColorIds.map((color) =>
                   h.button
                     .key(color)
                     .class(
-                      "size-[clamp(44px,min(8cqw,9cqh),56px)] border-3 border-ink rounded-full shadow-hard-2 transition-transform duration-120 active:scale-95 motion-reduce:transition-none",
+                      "size-[clamp(44px,min(6cqw,11cqh),72px)] tall:size-[clamp(44px,min(8cqw,9cqh),56px)] border-3 border-ink rounded-full shadow-hard-2 transition-transform duration-120 active:scale-95 motion-reduce:transition-none",
                       puppet.color === color && "-translate-y-1 outline-4 outline-offset-2 outline-sun"
                     )
                     .style({ background: PuppetInks[color] })
@@ -326,21 +328,27 @@ export const PuppetMakerPageNoDeps = Html.component({
       .children(
         tabs,
         h.div
-          .key(`preview-${puppet.kind}`)
-          .class("relative flex-1 min-h-0 w-full")
+          .class("flex-1 min-h-0 w-full flex items-center justify-center gap-[3cqw] tall:flex-col tall:gap-[1.5cqh]")
           .children(
             h.div
+              .key(`preview-${puppet.kind}`)
+              .class("relative self-stretch min-h-0 min-w-0 aspect-[200/270] tall:aspect-auto tall:flex-1 tall:w-full")
+              .children(
+                h.div
+                  .class(
+                    "absolute inset-y-0 left-1/2 -translate-x-1/2 h-full max-w-full aspect-[200/270] p-2 border-3 border-ink rounded-5xl bg-card shadow-hard-5"
+                  )
+                  .attrs({ role: "img", "aria-label": s.yourPuppet })
+                  .children(PuppetArt(h, { puppet, talking: false }))
+              ),
+            h.div
+              .key(`options-${model.step}`)
               .class(
-                "absolute inset-y-0 left-1/2 -translate-x-1/2 h-full max-w-full aspect-[200/270] p-2 border-3 border-ink rounded-5xl bg-card shadow-hard-5"
+                "grid grid-cols-2 place-items-center content-center gap-[clamp(6px,1.4cqw,12px)] tall:flex tall:flex-wrap tall:items-center tall:justify-center tall:w-full"
               )
-              .attrs({ role: "img", "aria-label": s.yourPuppet })
-              .children(PuppetArt(h, { puppet, talking: false }))
-          ),
-        h.div
-          .key(`options-${model.step}`)
-          .class("flex flex-wrap items-center justify-center gap-[clamp(6px,1.4cqw,12px)] w-full")
-          .attrs({ role: "group", "aria-label": s.steps[model.step] })
-          .children(options)
+              .attrs({ role: "group", "aria-label": s.steps[model.step] })
+              .children(options)
+          )
       )
     const greeting = model.talks > 0 ? greetingText(text, model.seed, model.talks - 1) : null
     const show = h.div

@@ -170,19 +170,19 @@ export const FlowerbedPageNoDeps = Html.component({
     const plan = h.div
       .key("plan")
       .class(
-        "flex flex-col items-center gap-1 max-w-full px-3 py-2 border-3 border-ink rounded-3xl bg-cream shadow-hard-3 -rotate-1"
+        "flex-none flex flex-col items-center gap-1 max-w-[40cqw] px-3 py-2 border-3 border-ink rounded-3xl bg-cream shadow-hard-3 -rotate-1 tall:max-w-full"
       )
       .attrs({ role: "img", "aria-label": planLabel })
       .children(
         h.span
-          .class("font-display text-[clamp(0.9rem,2.4cqh,1.2rem)] leading-none")
+          .class("font-display text-[clamp(0.9rem,2.4cqh,1.6rem)] leading-none")
           .children(round.pattern ? s.rule : s.plan),
         h.div.class("flex items-end gap-[clamp(2px,0.8cqw,8px)]").children(
           round.plan.map((flower, index) =>
             h.span
               .key(`plan-${index}`)
               .class(
-                "block w-[clamp(26px,min(9cqw,8cqh),52px)] aspect-[40/100] rounded-xl",
+                "block w-[clamp(26px,min(5.4cqw,13cqh),84px)] aspect-[40/100] rounded-xl tall:w-[clamp(26px,min(9cqw,8cqh),52px)]",
                 index === model.planted && !model.solved && "bg-butter outline-3 outline-ink outline-dashed"
               )
               .children(index < round.shown || index < model.planted ? FlowerIcon(h, flower) : AskIcon(h))
@@ -191,7 +191,11 @@ export const FlowerbedPageNoDeps = Html.component({
       )
     const planter = h.div
       .key("planter")
-      .class("relative w-full max-w-[min(92cqw,120cqh)] min-h-0 flex-1", model.solved && "motion-safe:animate-nudge")
+      .class(
+        "relative self-stretch min-w-0 min-h-0 aspect-(--planter) tall:aspect-auto tall:flex-1",
+        model.solved && "motion-safe:animate-nudge"
+      )
+      .style({ "--planter": `${round.plan.length * 50 + 24} / 160` })
       .attrs({ role: "img", "aria-label": model.solved ? s.solved : s.planter })
       .children(
         h.div
@@ -208,7 +212,7 @@ export const FlowerbedPageNoDeps = Html.component({
             .key(`${choice}-${model.missed === choice ? model.oops : 0}`)
             .class(
               button("plain"),
-              "justify-center w-[clamp(46px,min(10cqw,13cqh),78px)] h-[clamp(74px,min(17cqw,21cqh),124px)] min-h-0 px-[4px] py-[4px]",
+              "justify-center w-[clamp(46px,min(10cqw,12cqh),100px)] h-[clamp(74px,min(17cqw,19cqh),160px)] min-h-0 px-[4px] py-[4px]",
               model.missed === choice && "motion-safe:animate-swirl bg-blush"
             )
             .attrs({ type: "button", "aria-label": flowerName(flower) })
@@ -223,7 +227,14 @@ export const FlowerbedPageNoDeps = Html.component({
           h.div
             .key(`garden-${model.seed}`)
             .class("flex flex-col items-center justify-between gap-[1.5cqh] size-full py-[1cqh]")
-            .children(plan, planter, tray),
+            .children(
+              h.div
+                .class(
+                  "flex items-center justify-center gap-[3cqw] w-full max-w-[min(100cqw,160cqh)] min-h-0 flex-1 tall:flex-col tall:max-w-[min(92cqw,120cqh)] tall:gap-[1.5cqh]"
+                )
+                .children(plan, planter),
+              tray
+            ),
           model.finished &&
             FinishCard(h, {
               look: "spotlight",

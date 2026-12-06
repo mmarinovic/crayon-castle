@@ -256,31 +256,33 @@ export const ListenAndColorPageNoDeps = Html.component({
       : [
           h.div
             .key(`scene-${model.seed}`)
-            .class("flex flex-col items-center justify-center gap-[5cqh] size-full py-[2cqh]")
+            .class("flex flex-col items-center justify-center gap-[3cqh] size-full py-[2cqh]")
             .children(
-              h.div
-                .key("scene")
-                .class(
-                  "w-[min(100cqw,96cqh)] max-w-[760px] p-[1.5cqh] border-3 border-ink rounded-5xl bg-card shadow-hard-5",
-                  model.solved && "motion-safe:animate-swirl"
-                )
-                .attrs({ role: "group", "aria-label": model.solved ? s.solved : s.picture })
-                .children(
-                  SceneArt(h, {
-                    paint: (part) => {
-                      const color = paintedColor(round, model.step, part)
-                      return color === null ? null : BasicInks[color]
-                    },
-                    glow: showPart && target !== undefined ? target.part : null,
-                    missed:
-                      model.missed === null || model.missed === "crayon"
-                        ? null
-                        : (ScenePartIds.find((part) => part === model.missed) ?? null),
-                    oops: model.oops,
-                    tap: model.solved || model.finished ? null : (part) => ListenAndColorMessage.TappedPart({ part }),
-                    label: (part) => s.parts[part]
-                  })
-                ),
+              h.div.class("flex-1 min-h-0 w-full grid place-items-center @container-size").children(
+                h.div
+                  .key("scene")
+                  .class(
+                    "w-[min(100cqw,132cqh)] p-[1.5cqh] border-3 border-ink rounded-5xl bg-card shadow-hard-5",
+                    model.solved && "motion-safe:animate-swirl"
+                  )
+                  .attrs({ role: "group", "aria-label": model.solved ? s.solved : s.picture })
+                  .children(
+                    SceneArt(h, {
+                      paint: (part) => {
+                        const color = paintedColor(round, model.step, part)
+                        return color === null ? null : BasicInks[color]
+                      },
+                      glow: showPart && target !== undefined ? target.part : null,
+                      missed:
+                        model.missed === null || model.missed === "crayon"
+                          ? null
+                          : (ScenePartIds.find((part) => part === model.missed) ?? null),
+                      oops: model.oops,
+                      tap: model.solved || model.finished ? null : (part) => ListenAndColorMessage.TappedPart({ part }),
+                      label: (part) => s.parts[part]
+                    })
+                  )
+              ),
               CrayonRow(h, {
                 label: s.crayons,
                 choices: round.crayons.map((color) => ({
