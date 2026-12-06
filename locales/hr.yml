@@ -597,6 +597,26 @@ howToPlay:
     step1: "Poslušaj što treba obojiti ili dodirni zvučnik da čuješ ponovno."
     step2: "Dodirni bojicu prave boje."
     step3: "Zatim dodirni dio slike da ga obojiš."
+  mandala:
+    goal: "Oboji okrugli uzorak koji je isti sa svih strana."
+    step1: "Dodirni bojicu koja ti se sviđa."
+    step2: "Dodirni dio uzorka. Svi jednaki dijelovi oboje se istom bojom."
+    step3: "Oboji sve dijelove i gledaj kako se tvoja mandala vrti i sjaji."
+  day-and-night:
+    goal: "Oboji istu kućicu dvaput: jednom danju, a jednom noću."
+    step1: "Odaberi svijetlu bojicu i oboji sunčanu sliku."
+    step2: "Kad sunce zađe, oboji sliku ponovno noćnim bojama."
+    step3: "Pogledaj dnevnu i noćnu sliku jednu pokraj druge."
+  copy-the-colors:
+    goal: "Neka velika slika izgleda baš kao mala."
+    step1: "Pogledaj malu obojenu sliku."
+    step2: "Odaberi istu bojicu i dodirni isti dio velike slike."
+    step3: "Pažljivo gledaj: neke su boje vrlo slične."
+  sunset-sky:
+    goal: "Oboji nebo u zalasku sunca, prugu po prugu."
+    step1: "Povuci boju na prugu neba ili dodirni boju, pa prugu."
+    step2: "Susjedne boje nježno se stapaju jedna u drugu."
+    step3: "Popuni sve pruge i gledaj kako sunce zalazi iza brežuljaka."
   cake-bakery:
     goal: "Ispeci tortu s narudžbe."
     step1: "Pogledaj narudžbu. Koji je sloj na dnu?"
@@ -834,6 +854,18 @@ together:
   listen-and-color:
     ask: "Pitajte: što je trebalo obojiti? Kojom bojom?"
     talk: "Izmjenjujte se i zadajte jedno drugome što obojiti, na primjer: oboji vrata plavom bojom."
+  mandala:
+    ask: "Pitajte: koliko latica ima ovaj krug? Prebrojite ih zajedno."
+    talk: "Razgovarajte o uzorcima koji se ponavljaju u krugu, poput cvijeća, kotača i pahuljica."
+  day-and-night:
+    ask: "Pitajte: što se promijeni kad dođe noć? Što ostaje isto?"
+    talk: "Navečer zajedno pogledajte kroz prozor i imenujte noćne boje koje vidite."
+  copy-the-colors:
+    ask: "Pitajte: je li to tamnoplava ili svijetloplava? Kako znaš?"
+    talk: "Naglas imenujte svaku boju prije dodira, na primjer: svijetlozelena za peraju."
+  sunset-sky:
+    ask: "Pitajte: koje je boje bilo nebo na zadnjem zalasku sunca koji ste vidjeli?"
+    talk: "Zajedno gledajte pravi zalazak sunca i pratite kako se boje mijenjaju odozgo prema dolje."
   cake-bakery:
     ask: "Pitajte: koliko je svjećica na narudžbi? Prebrojite ih zajedno."
     talk: "Igrajte se slastičarnice: jedan naručuje tortu, drugi je peče."
@@ -1063,6 +1095,18 @@ apps:
   listen-and-color:
     name: Slušaj i oboji
     hint: Slušaj i oboji kuću, sunce i drvo baš kako čuješ.
+  mandala:
+    name: Mandala
+    hint: Oboji okrugli uzorak. Jedan dodir oboji sve jednake dijelove.
+  day-and-night:
+    name: Dan i noć
+    hint: Oboji istu sliku danju, a zatim noću noćnim bojama.
+  copy-the-colors:
+    name: Prepiši boje
+    hint: Oboji veliku sivu sliku da bude jednaka maloj obojenoj.
+  sunset-sky:
+    name: Zalazak sunca
+    hint: Oboji nebo mekanim prugama i gledaj kako sunce zalazi.
   cake-bakery:
     name: Slastičarnica
     hint: Složi slojeve i prebroji svjećice za svaku narudžbu.
@@ -3140,6 +3184,178 @@ games:
       purple: ljubičastom
       pink: ružičastom
       brown: smeđom
+  mandala:
+    intro: Odaberi bojicu i dodirni dio uzorka. Svi jednaki dijelovi također promijene boju!
+    board: Mandala za bojanje
+    crayons: Bojice
+    tip: Dodirni bojicu, pa dio kruga.
+    keepGoing: Gle, svi jednaki dijelovi promijenili su boju zajedno!
+    reveal: Tvoja se mandala vrti!
+    finished: Kakva prekrasna mandala!
+    saved: Nalazi se u tvojoj galeriji.
+    again: Nova mandala
+    done: Gotovo
+    newPattern: Novi uzorak
+    level: Razina {level}
+    age: Dob
+    ageBand: Dob {band}
+    pickAge: Početna dob, za odrasle
+    levelUp: Sljedeći put još više krugova!
+    area: Dio {number}
+    parts: "Obojeno {done} od {total} dijelova"
+    colors:
+      rose: ružičasta
+      coral: koraljna
+      tangerine: mandarina
+      gold: zlatna
+      lime: limeta
+      mint: metvica
+      teal: tirkizna
+      sky: nebeskoplava
+      indigo: indigo
+      grape: ljubičasta
+  day-and-night:
+    introDay: Dan je! Oboji sliku svijetlim dnevnim bojama.
+    introNight: Sad je noć! Oboji istu sliku noćnim bojama.
+    dayPicture: Dnevna slika
+    nightPicture: Noćna slika
+    dayCrayons: Dnevne bojice
+    nightCrayons: Noćne bojice
+    pickCrayon: Prvo odaberi bojicu!
+    tipDay: Odaberi sunčanu bojicu i dodirni dijelove s točkicama.
+    tipNight: Odaberi noćnu bojicu i dodirni dijelove s točkicama.
+    tooBright: Ta je presvijetla za noć. Odaberi tamniju bojicu.
+    tooDark: Ta je pretamna za sunčan dan. Odaberi svjetliju bojicu.
+    nightfall: Sunce zalazi...
+    day: Dan
+    night: Noć
+    count: "{done} od {total}"
+    progress: "Obojeno {done} od {total} dijelova"
+    finished: Dan i noć!
+    again: Igraj opet
+    done: Gotovo
+    level: Razina {level}
+    age: Dob
+    ageBand: Dob {band}
+    pickAge: Početna dob, za odrasle
+    levelUp: Nova razina!
+    parts:
+      sky: nebo
+      light: sunce i mjesec
+      hill: brežuljak
+      roof: krov
+      wall: zid
+      door: vrata
+      window: prozori
+      tree: drvo
+      cloud: oblak
+      path: staza
+    colors:
+      sky: nebeskoplava
+      sun: sunčano žuta
+      grass: travnato zelena
+      poppy: makova crvena
+      tangerine: narančasta
+      bubblegum: ružičasta
+      cocoa: smeđa
+      snow: bijela
+      midnight: ponoćno plava
+      dusk: sumračno ljubičasta
+      pine: tamnozelena
+      ocean: duboko plava
+      slate: siva
+      moon: mjesečina
+      lamp: svjetlo svjetiljke
+      plum: šljiva
+  copy-the-colors:
+    intro: Neka velika slika izgleda baš kao mala.
+    example: Mala obojena slika
+    look: Gledaj!
+    copy: Slika za bojanje
+    crayons: Bojice
+    pickCrayon: Prvo odaberi bojicu!
+    tip: Pronađi isti dio na maloj slici. Koja je to bojica?
+    oops: Nije ta boja. Pogledaj ponovno malu sliku.
+    solved: Baš isto!
+    levelUp: Nova razina!
+    finished: Savršene kopije!
+    again: Igraj opet
+    done: Gotovo
+    level: Razina {level}
+    age: Dob
+    ageBand: Dob {band}
+    pickAge: Početna dob, za odrasle
+    rounds: "{done} od {total} slika"
+    areas:
+      body: tijelo
+      tail: rep
+      topFin: gornja peraja
+      bottomFin: donja peraja
+      stripe: pruga
+      band: traka
+      cheek: obraz
+      bubble: mjehurić
+      nose: vrh rakete
+      window: prozor
+      finLeft: lijevo krilce
+      finRight: desno krilce
+      flame: plamen
+      planet: planet
+      pot: tegla
+      rim: rub tegle
+      leafLeft: lijevi list
+      leafRight: desni list
+      petalsBack: stražnje latice
+      petalsFront: prednje latice
+      center: sredina cvijeta
+      sun: sunce
+    colors:
+      red: crvena
+      lightRed: svijetlocrvena
+      orange: narančasta
+      lightOrange: svijetlonarančasta
+      yellow: žuta
+      lightYellow: svijetložuta
+      green: zelena
+      lightGreen: svijetlozelena
+      blue: plava
+      lightBlue: svijetloplava
+      purple: ljubičasta
+      lightPurple: svijetloljubičasta
+      brown: smeđa
+      lightBrown: svijetlosmeđa
+  sunset-sky:
+    intro: Povuci boje na nebo, prugu po prugu. Boje se stapaju u zalazak sunca!
+    sky: Nebo za bojanje
+    paints: Boje
+    tip: Povuci boju na prugu neba.
+    keepGoing: Vidiš kako se boje stapaju? Popuni i ostale pruge.
+    pickPaint: Prvo odaberi boju ili je povuci na nebo!
+    reveal: Sunce zalazi...
+    finished: Kakav zalazak sunca!
+    saved: Nalazi se u tvojoj galeriji.
+    again: Novo nebo
+    done: Gotovo
+    newSky: Novo nebo
+    level: Razina {level}
+    age: Dob
+    ageBand: Dob {band}
+    pickAge: Početna dob, za odrasle
+    levelUp: Sljedeći put još više pruga!
+    band: Pruga {number}
+    empty: prazna
+    bands: "{done} od {total} pruga"
+    colors:
+      indigo: noćno plava
+      violet: ljubičasta
+      magenta: purpurna
+      pink: ružičasta
+      coral: koraljna
+      orange: narančasta
+      gold: zlatna
+      cream: blijedožuta
+      paleSky: blijedoplava
+      blue: plava
   cake-bakery:
     intro: Ispeci tortu s narudžbe. Složi slojeve, pa prebroji svjećice.
     order: Narudžba

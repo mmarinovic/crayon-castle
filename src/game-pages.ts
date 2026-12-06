@@ -189,6 +189,18 @@ const ButterflyWingsPage = Component.lazy("ButterflyWingsPage", () =>
 const ListenAndColorPage = Component.lazy("ListenAndColorPage", () =>
   import("./features/listen-and-color/listen-and-color-page.ts").then((module) => module.ListenAndColorPage)
 )
+const MandalaPage = Component.lazy("MandalaPage", () =>
+  import("./features/mandala/mandala-page.ts").then((module) => module.MandalaPage)
+)
+const DayAndNightPage = Component.lazy("DayAndNightPage", () =>
+  import("./features/day-and-night/day-and-night-page.ts").then((module) => module.DayAndNightPage)
+)
+const CopyTheColorsPage = Component.lazy("CopyTheColorsPage", () =>
+  import("./features/copy-the-colors/copy-the-colors-page.ts").then((module) => module.CopyTheColorsPage)
+)
+const SunsetSkyPage = Component.lazy("SunsetSkyPage", () =>
+  import("./features/sunset-sky/sunset-sky-page.ts").then((module) => module.SunsetSkyPage)
+)
 const CakeBakeryPage = Component.lazy("CakeBakeryPage", () =>
   import("./features/cake-bakery/cake-bakery-page.ts").then((module) => module.CakeBakeryPage)
 )
@@ -356,6 +368,14 @@ export const GamePage = <M>(h: Html.H<M>, game: GameId, preferences: Preferences
       return ButterflyWingsPage(h, { key: game, props, onEmit, fallback })
     case "listen-and-color":
       return ListenAndColorPage(h, { key: game, props, onEmit, fallback })
+    case "mandala":
+      return MandalaPage(h, { key: game, props, onEmit, fallback })
+    case "day-and-night":
+      return DayAndNightPage(h, { key: game, props, onEmit, fallback })
+    case "copy-the-colors":
+      return CopyTheColorsPage(h, { key: game, props, onEmit, fallback })
+    case "sunset-sky":
+      return SunsetSkyPage(h, { key: game, props, onEmit, fallback })
     case "cake-bakery":
       return CakeBakeryPage(h, { key: game, props, onEmit, fallback })
     case "robot-workshop":

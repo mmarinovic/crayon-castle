@@ -107,3 +107,13 @@ export const fileToCanvas = (
     (bitmap) => drawFitted(bitmap, size),
     (bitmap) => Effect.sync(() => bitmap.close())
   )
+
+export const svgCanvas = (svg: string, size: number): Effect.Effect<HTMLCanvasElement, ImageLoadFailed> =>
+  loadImage(`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`).pipe(
+    Effect.map((image) => {
+      const canvas = document.createElement("canvas")
+      canvas.width = canvas.height = size
+      canvas.getContext("2d")?.drawImage(image, 0, 0, size, size)
+      return canvas
+    })
+  )

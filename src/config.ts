@@ -1492,6 +1492,72 @@ export const AppConfig = {
     nextRoundDelayMs: 1800,
     speakDelayMs: 250
   },
+  mandala: {
+    ladder: {
+      ...defaultLadder,
+      maxLevel: 7,
+      ages: startsAt({ "3-4": 1, "5-6": 3, "7-8": 5 })
+    } satisfies LevelRules,
+    levels: [
+      { folds: 4, rings: 1 },
+      { folds: 6, rings: 2 },
+      { folds: 6, rings: 3 },
+      { folds: 8, rings: 3 },
+      { folds: 8, rings: 4 },
+      { folds: 10, rings: 4 },
+      { folds: 12, rings: 5 }
+    ],
+    radius: 96,
+    centerRadius: 15,
+    revealMs: 1800,
+    imageSize: 800
+  },
+  dayAndNight: {
+    ladder: {
+      ...defaultLadder,
+      maxLevel: 7,
+      struggleMistakes: 2,
+      ages: startsAt({ "3-4": 1, "5-6": 3, "7-8": 5 })
+    } satisfies LevelRules,
+    levels: [
+      { parts: 4, crayons: 4, decoys: 0 },
+      { parts: 5, crayons: 4, decoys: 0 },
+      { parts: 6, crayons: 5, decoys: 0 },
+      { parts: 6, crayons: 5, decoys: 1 },
+      { parts: 7, crayons: 6, decoys: 1 },
+      { parts: 8, crayons: 6, decoys: 2 },
+      { parts: 9, crayons: 6, decoys: 2 }
+    ],
+    nightfallMs: 1400
+  },
+  copyTheColors: {
+    ladder: {
+      ...defaultLadder,
+      maxLevel: 7,
+      ages: startsAt({ "3-4": 1, "5-6": 3, "7-8": 5 })
+    } satisfies LevelRules,
+    levels: [
+      { areas: 3, crayons: 3, near: 0 },
+      { areas: 4, crayons: 3, near: 0 },
+      { areas: 5, crayons: 4, near: 0 },
+      { areas: 6, crayons: 4, near: 1 },
+      { areas: 7, crayons: 5, near: 2 },
+      { areas: 8, crayons: 6, near: 2 },
+      { areas: 8, crayons: 6, near: 3 }
+    ],
+    roundsPerSession: 3,
+    nextRoundDelayMs: 1800
+  },
+  sunsetSky: {
+    ladder: {
+      ...defaultLadder,
+      maxLevel: 5,
+      ages: startsAt({ "3-4": 1, "5-6": 2, "7-8": 4 })
+    } satisfies LevelRules,
+    levels: [{ bands: 3 }, { bands: 4 }, { bands: 4 }, { bands: 5 }, { bands: 6 }],
+    revealMs: 2200,
+    imageSize: 800
+  },
   cakeBakery: {
     ladder: {
       ...defaultLadder,

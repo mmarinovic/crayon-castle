@@ -593,6 +593,26 @@ howToPlay:
     step1: "Listen to what to color, or tap the speaker to hear it again."
     step2: "Tap the crayon with the right color."
     step3: "Then tap the part of the picture to color it."
+  mandala:
+    goal: "Color a round pattern that matches all the way around."
+    step1: "Tap a crayon you like."
+    step2: "Tap a part of the pattern. Every part just like it turns that color too."
+    step3: "Color every part to see your mandala spin and shine."
+  day-and-night:
+    goal: "Color the same little house twice: once by day and once at night."
+    step1: "Pick a bright crayon and color the sunny picture."
+    step2: "When the sun goes down, color the picture again with night colors."
+    step3: "See your day and night pictures side by side."
+  copy-the-colors:
+    goal: "Make the big picture look just like the small one."
+    step1: "Look at the small colored picture."
+    step2: "Pick the same crayon and tap the same part of the big picture."
+    step3: "Look closely: some colors are very alike."
+  sunset-sky:
+    goal: "Paint a sunset sky, stripe by stripe."
+    step1: "Drag a paint onto a stripe of the sky, or tap a paint and then a stripe."
+    step2: "Neighbouring colors blend softly into each other."
+    step3: "Fill every stripe and watch the sun go down behind the hills."
   cake-bakery:
     goal: "Bake the cake on the order card."
     step1: "Look at the order. Which layer is at the bottom?"
@@ -830,6 +850,18 @@ together:
   listen-and-color:
     ask: "Ask: what did it say to color? Which color was it?"
     talk: "Take turns giving each other coloring orders, like: color the door blue."
+  mandala:
+    ask: "Ask: how many petals does this ring have? Count them together."
+    talk: "Talk about patterns that repeat in a circle, like flowers, wheels and snowflakes."
+  day-and-night:
+    ask: "Ask: what changes when night comes? What stays the same?"
+    talk: "Look out the window together in the evening and name the night colors you see."
+  copy-the-colors:
+    ask: "Ask: is that the dark blue or the light blue? How can you tell?"
+    talk: "Name each color out loud before you tap, like: light green for the fin."
+  sunset-sky:
+    ask: "Ask: which colors did the sky have at the last sunset you saw?"
+    talk: "Watch a real sunset together and see how the colors change, from the top down."
   cake-bakery:
     ask: "Ask: how many candles are on the order? Count them together."
     talk: "Pretend to run a bakery: one of you orders a cake, the other bakes it."
@@ -1059,6 +1091,18 @@ apps:
   listen-and-color:
     name: Listen and color
     hint: Listen and color the house, the sun and the tree just as you hear.
+  mandala:
+    name: Mandala
+    hint: Color a round pattern. One tap colors every matching part.
+  day-and-night:
+    name: Day and night
+    hint: Color the same picture by day, then again at night with night colors.
+  copy-the-colors:
+    name: Copy the colors
+    hint: Color the big gray picture to match the small colored one.
+  sunset-sky:
+    name: Sunset sky
+    hint: Paint the sky in soft stripes and watch the sun go down.
   cake-bakery:
     name: Cake bakery
     hint: Stack the layers and count the candles for every order.
@@ -3099,6 +3143,178 @@ games:
       purple: purple
       pink: pink
       brown: brown
+  mandala:
+    intro: Pick a crayon and tap a part of the pattern. Every part just like it changes color too!
+    board: Mandala to color
+    crayons: Crayons
+    tip: Tap a crayon, then tap a part of the circle.
+    keepGoing: Look, all the matching parts changed together!
+    reveal: Your mandala is spinning!
+    finished: What a beautiful mandala!
+    saved: It's in your gallery.
+    again: New mandala
+    done: All done
+    newPattern: New pattern
+    level: Level {level}
+    age: Age
+    ageBand: Ages {band}
+    pickAge: Starting age, for grown-ups
+    levelUp: Next time, more rings!
+    area: Part {number}
+    parts: "{done} of {total} parts colored"
+    colors:
+      rose: rose
+      coral: coral
+      tangerine: tangerine
+      gold: gold
+      lime: lime
+      mint: mint
+      teal: teal
+      sky: sky blue
+      indigo: indigo
+      grape: grape
+  day-and-night:
+    introDay: It's daytime! Color the picture with bright day colors.
+    introNight: Now it's night! Color the same picture with night colors.
+    dayPicture: Daytime picture
+    nightPicture: Night-time picture
+    dayCrayons: Day crayons
+    nightCrayons: Night crayons
+    pickCrayon: Pick a crayon first!
+    tipDay: Pick a sunny crayon and tap the dotted parts.
+    tipNight: Pick a night crayon and tap the dotted parts.
+    tooBright: That one is too bright for the night. Pick a darker crayon.
+    tooDark: That one is too dark for a sunny day. Pick a brighter crayon.
+    nightfall: The sun is going down...
+    day: Day
+    night: Night
+    count: "{done} of {total}"
+    progress: "{done} of {total} parts colored"
+    finished: Day and night!
+    again: Play again
+    done: All done
+    level: Level {level}
+    age: Age
+    ageBand: Ages {band}
+    pickAge: Starting age, for grown-ups
+    levelUp: Level up!
+    parts:
+      sky: sky
+      light: sun and moon
+      hill: hill
+      roof: roof
+      wall: wall
+      door: door
+      window: windows
+      tree: tree
+      cloud: cloud
+      path: path
+    colors:
+      sky: sky blue
+      sun: sunny yellow
+      grass: grass green
+      poppy: poppy red
+      tangerine: orange
+      bubblegum: pink
+      cocoa: brown
+      snow: white
+      midnight: midnight blue
+      dusk: dusky purple
+      pine: dark green
+      ocean: deep blue
+      slate: gray
+      moon: moonlight
+      lamp: lamplight
+      plum: plum
+  copy-the-colors:
+    intro: Make the big picture look just like the small one.
+    example: Small colored picture
+    look: Look!
+    copy: Picture to color
+    crayons: Crayons
+    pickCrayon: Pick a crayon first!
+    tip: Find the same part on the small picture. Which crayon is it?
+    oops: Not that color. Look at the small picture again.
+    solved: Just the same!
+    levelUp: Level up!
+    finished: Perfect copies!
+    again: Play again
+    done: All done
+    level: Level {level}
+    age: Age
+    ageBand: Ages {band}
+    pickAge: Starting age, for grown-ups
+    rounds: "{done} of {total} pictures"
+    areas:
+      body: body
+      tail: tail
+      topFin: top fin
+      bottomFin: bottom fin
+      stripe: stripe
+      band: band
+      cheek: cheek
+      bubble: bubble
+      nose: nose
+      window: window
+      finLeft: left fin
+      finRight: right fin
+      flame: flame
+      planet: planet
+      pot: pot
+      rim: rim of the pot
+      leafLeft: left leaf
+      leafRight: right leaf
+      petalsBack: back petals
+      petalsFront: front petals
+      center: middle of the flower
+      sun: sun
+    colors:
+      red: red
+      lightRed: light red
+      orange: orange
+      lightOrange: light orange
+      yellow: yellow
+      lightYellow: light yellow
+      green: green
+      lightGreen: light green
+      blue: blue
+      lightBlue: light blue
+      purple: purple
+      lightPurple: light purple
+      brown: brown
+      lightBrown: light brown
+  sunset-sky:
+    intro: Drag paints onto the sky, stripe by stripe. The colors blend together into a sunset!
+    sky: Sky to paint
+    paints: Paints
+    tip: Drag a paint onto a stripe of the sky.
+    keepGoing: See how the colors blend? Fill the other stripes too.
+    pickPaint: Pick a paint first, or drag one onto the sky!
+    reveal: The sun is going down...
+    finished: What a sunset!
+    saved: It's in your gallery.
+    again: New sky
+    done: All done
+    newSky: New sky
+    level: Level {level}
+    age: Age
+    ageBand: Ages {band}
+    pickAge: Starting age, for grown-ups
+    levelUp: Next time, more stripes!
+    band: Stripe {number}
+    empty: empty
+    bands: "{done} of {total} stripes"
+    colors:
+      indigo: night blue
+      violet: violet
+      magenta: magenta
+      pink: pink
+      coral: coral
+      orange: orange
+      gold: gold
+      cream: pale yellow
+      paleSky: pale blue
+      blue: blue
   cake-bakery:
     intro: Bake the cake on the order card. Stack the layers, then count the candles.
     order: Order

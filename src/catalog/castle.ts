@@ -132,6 +132,15 @@ export const CastleApps: ReadonlyArray<CastleApp> = [
     icon: "ear",
     route: AppRoute.Game({ params: { game: "listen-and-color" } })
   },
+  { id: "mandala", room: "color", icon: "mandala", route: AppRoute.Game({ params: { game: "mandala" } }) },
+  { id: "day-and-night", room: "color", icon: "dayNight", route: AppRoute.Game({ params: { game: "day-and-night" } }) },
+  {
+    id: "copy-the-colors",
+    room: "color",
+    icon: "copyColors",
+    route: AppRoute.Game({ params: { game: "copy-the-colors" } })
+  },
+  { id: "sunset-sky", room: "color", icon: "sunset", route: AppRoute.Game({ params: { game: "sunset-sky" } }) },
   { id: "jigsaw", room: "play", icon: "puzzle", route: AppRoute.Game({ params: { game: "jigsaw" } }) },
   { id: "memory", room: "play", icon: "cards", route: AppRoute.Game({ params: { game: "memory" } }) },
   {
