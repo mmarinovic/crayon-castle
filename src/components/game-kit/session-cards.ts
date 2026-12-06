@@ -57,7 +57,7 @@ export const ReadyCard = <M>(h: Html.H<M>, options: ReadyCardOptions<M>) =>
         h.button
           .class(
             ui.press,
-            "grid place-items-center size-28 border-4 border-ink rounded-full bg-sun shadow-hard-5 motion-safe:animate-[bounce_1.4s_ease-in-out_infinite] compact:size-24"
+            "grid place-items-center size-28 border-4 border-ink rounded-full bg-sun shadow-hard-5 motion-safe:animate-nudge compact:size-24"
           )
           .attrs({ type: "button", "aria-label": options.play.label })
           .on("click", options.play.message)

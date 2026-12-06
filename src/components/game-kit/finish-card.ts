@@ -29,7 +29,7 @@ const floating = (edge: string): FinishStyle => ({
   title: "m-0 font-display text-[1.6rem] leading-tight text-center text-balance narrow:text-[1.3rem]",
   art: "flex items-end justify-center gap-2",
   artFirst: false,
-  actions: "flex flex-wrap justify-center gap-2.5 narrow:gap-2"
+  actions: "flex flex-wrap justify-center gap-2.5 w-full narrow:gap-2"
 })
 
 const FinishStyles: Record<FinishLook, FinishStyle> = {

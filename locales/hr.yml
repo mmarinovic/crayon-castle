@@ -3535,7 +3535,7 @@ games:
     age: Dob
     ageBand: Dob {band}
     pickAge: Početna dob, za odrasle
-    rounds: "{done} od {total} torti"
+    rounds: "Torta {done} od {total}"
     solved: Njam! Baš kako je naručeno.
     oopsLayer: Taj sloj ovdje nije na narudžbi. Pogledaj opet!
     oopsCandles: Prebroji opet svjećice na narudžbi.

@@ -466,7 +466,7 @@ export const PadAction = <M>(
     .class(
       button(options.tone ?? "plain", "gap-2"),
       "min-h-13 justify-center text-[1.05rem] disabled:opacity-40 tall:min-h-12 tall:px-3",
-      options.glow === true && "my-2 outline-4 outline-offset-4 outline-sun motion-safe:animate-bounce",
+      options.glow === true && "my-2 outline-4 outline-offset-4 outline-sun motion-safe:animate-nudge",
       options.wide === true && "flex-1",
       options.iconOnly === true && "flex-none w-14 px-0 tall:w-14"
     )
