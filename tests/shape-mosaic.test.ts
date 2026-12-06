@@ -199,6 +199,7 @@ const dropRules = (bins: boolean): DropRules => ({
   bins,
   limit: 2,
   trayZone: NoTray,
+  boardPad: 100,
   radius: 1,
   nudgeReach: 1.2,
   countMiss: true
@@ -319,7 +320,7 @@ test("turning a loose piece into its slot places it, and placed pieces never tur
   assert.equal(tray?.play.selected, base.id)
 })
 
-test("dropping in the tray returns a piece, misses count, and bins refill and cap the board", () => {
+test("dropping in the tray or off the board returns a piece, misses count, and bins refill and cap the board", () => {
   const board = slotBoard("house")
   const piece = dealt("house")[0]
   assert.ok(piece)
@@ -335,6 +336,8 @@ test("dropping in the tray returns a piece, misses count, and bins refill and ca
   assert.equal(back._tag === "Tray" && back.play.pieces[0]?.spot, "tray")
   const missed = dropOnBoard(board, playOf([loose]), loose, { x: 50, y: 50 }, dropRules(false))
   assert.equal(missed._tag === "Board" && missed.play.misses, 1)
+  const outside = dropOnBoard(board, playOf([loose]), loose, { x: 50, y: 50 }, { ...dropRules(false), boardPad: 0 })
+  assert.equal(outside._tag === "Tray" && outside.play.pieces[0]?.spot, "tray")
   const free: MosaicBoard = { mode: "free", slots: [], window: { x: 0, y: 0, w: 9, h: 6.5 } }
   const square: MosaicPiece = { ...piece, shape: "square", turn: 0, flip: false, spot: "tray" }
   const placed = dropOnBoard(free, playOf([square]), square, { x: 3, y: 3 }, dropRules(true))

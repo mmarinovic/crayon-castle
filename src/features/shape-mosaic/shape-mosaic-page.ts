@@ -420,6 +420,7 @@ export const ShapeMosaicPageNoDeps = Html.component({
         bins: binsMode(model),
         limit: config.freeLimit,
         trayZone: padBox(stage.tray, stage.cell * config.trayDropPad),
+        boardPad: stage.cell * config.offBoardPad,
         radius: snapRadius(model),
         nudgeReach: config.nudgeReach,
         countMiss: model.phase === "playing"

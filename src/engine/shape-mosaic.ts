@@ -739,6 +739,7 @@ export interface DropRules {
   readonly bins: boolean
   readonly limit: number
   readonly trayZone: Box
+  readonly boardPad: number
   readonly radius: number
   readonly nudgeReach: number
   readonly countMiss: boolean
@@ -756,7 +757,7 @@ export const dropOnBoard = <P extends MosaicPlay>(
   center: Point,
   rules: DropRules
 ): Drop<P> => {
-  if (inBox(center, rules.trayZone)) {
+  if (inBox(center, rules.trayZone) || !inBox(center, padBox(board.window, rules.boardPad))) {
     return {
       _tag: "Tray",
       play: { ...play, pieces: returnToTray(play.pieces, piece, rules.bins), selected: piece.id, nudge: null }
