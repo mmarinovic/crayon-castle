@@ -17,6 +17,7 @@ export const Postcard = <M>(
     readonly matchedLabel: string
     readonly wrong: ReadonlyArray<{ readonly row: number; readonly col: number }>
     readonly shake: boolean
+    readonly caption?: string
   }
 ) => {
   const columns = options.grid[0]?.length ?? 1
@@ -53,6 +54,14 @@ export const Postcard = <M>(
             )
           )
         ),
+      options.caption === undefined
+        ? null
+        : h.figcaption
+            .class(
+              "max-w-[calc(var(--card-cell)*3)] font-display text-[0.9rem] leading-tight text-center text-balance tall:text-[0.78rem]"
+            )
+            .attr("aria-hidden", "true")
+            .children(options.caption),
       options.matched
         ? h.span
             .class(

@@ -16,7 +16,7 @@ import { Turntable } from "./turntable.ts"
 
 const CardsClass = {
   single:
-    "flex flex-col justify-center gap-4 flex-none [--card-cell:clamp(34px,8vh,64px)] tall:[--card-cell:clamp(28px,8vw,48px)]",
+    "flex flex-col justify-center gap-4 flex-none [--card-cell:clamp(30px,7vh,56px)] tall:flex-row tall:gap-3 tall:[--card-cell:clamp(26px,8vw,44px)]",
   several:
     "flex flex-col justify-center gap-4 flex-none [--card-cell:clamp(22px,6vh,48px)] tall:flex-row tall:gap-3 tall:[--card-cell:clamp(16px,6.2vw,28px)]"
 }
@@ -89,11 +89,24 @@ export const TowerStage = (h: Html.H<PaintedTowersMessage>, { model, puzzle, tex
                   grid: puzzle.card,
                   icon: "camera",
                   tone: "bg-sun",
-                  label: s.views.front,
+                  label: s.goalCard,
+                  caption: s.goalCard,
                   matched: model.result === "solved",
                   matchedLabel: s.matched,
                   wrong: model.hint ? viewMismatches(seen, puzzle.card) : [],
                   shake: model.result === "oops"
+                }),
+                Postcard(h, {
+                  key: "seen",
+                  grid: seen,
+                  icon: "eye",
+                  tone: "bg-card",
+                  label: s.seenCard,
+                  caption: s.seenCard,
+                  matched: false,
+                  matchedLabel: s.matched,
+                  wrong: [],
+                  shake: false
                 })
               ),
             table(puzzle.structure, puzzle.height, false)
