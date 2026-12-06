@@ -12,7 +12,7 @@ import { pictureName } from "../../i18n/content.ts"
 import { fill, textFor } from "../../i18n/text.ts"
 import type { Text } from "../../i18n/text.ts"
 import { PictureAreas } from "../../services/picture-areas.ts"
-import { button, ui } from "../../styles/ui.ts"
+import { ui } from "../../styles/ui.ts"
 import { PlayHeader } from "../../components/game-kit/play-header.ts"
 import { MysteryCanvas } from "./components/mystery-canvas.ts"
 import { MysteryPictureMessage } from "./mystery-picture-message.ts"
@@ -20,6 +20,8 @@ import { CelebrateBoard } from "../../commands/celebrate.ts"
 import { nextSeed, seededRandom } from "../../engine/random.ts"
 import { rollSeed } from "../../commands/roll-seed.ts"
 import { PictureId } from "../../domain/ids.ts"
+import { FinishCard } from "../../components/game-kit/finish-card.ts"
+import { ToolButton } from "../../components/game-kit/learn-kit.ts"
 
 const Config = AppConfig.mysteryPicture
 
@@ -133,19 +135,20 @@ const SidePanel = (h: Html.H<MysteryPictureMessage>, model: Model, text: Text) =
     return h.div.class(panel).attr("role", "alert").children(text.strings.ui.loadFailed)
   }
   if (model.solved && model.pictureId !== null) {
-    return h.div
-      .class(panel, "bg-sun")
-      .attr("role", "status")
-      .children(
-        h.p
-          .class("m-0 font-display text-[1.7rem] leading-tight tall:text-[1.4rem]")
-          .children(fill(strings.solved, { name: nameOf(model.pictureId, text) })),
-        h.button
-          .class(button("primary", "gap-2"), "min-h-14 text-[1.1rem] justify-center")
-          .attr("type", "button")
-          .on("click", MysteryPictureMessage.ClickedNextMystery())
-          .children(Icon(h, "sparkle"), strings.nextMystery)
-      )
+    return h.div.class(panel).children(
+      FinishCard(h, {
+        look: "panel",
+        title: fill(strings.solved, { name: nameOf(model.pictureId, text) }),
+        actions: [
+          ToolButton(h, {
+            icon: "sparkle",
+            label: strings.nextMystery,
+            message: MysteryPictureMessage.ClickedNextMystery(),
+            tone: "primary"
+          })
+        ]
+      })
+    )
   }
   if (model.choices.length > 0) {
     return h.div.class(panel).children(

@@ -481,9 +481,6 @@ export const DoneStage = (h: H, level: number, stars: number, text: Text) =>
     .attr("role", "status")
     .children(
       Stars(h, stars),
-      h.p
-        .class("m-0 font-display text-[clamp(1.6rem,7cqmin,3rem)] leading-tight text-center")
-        .children(strings(text).finished),
       h.div
         .class("flex items-center gap-3 px-5 py-2 border-3 border-ink rounded-full bg-sun font-display text-[1.3rem]")
         .children(Icon(h, "eye", "size-7"), fill(strings(text).level, { level })),

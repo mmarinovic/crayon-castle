@@ -143,7 +143,7 @@ const Playing = (
       })
     ),
     h.div.class(stageArea, "flex flex-col gap-3 compact:gap-2").children(
-      target === null ? WonBar(h, round, text) : TargetBar(h, model, round, target, text, preferences),
+      target === null ? WonBar(h, round) : TargetBar(h, model, round, target, text, preferences),
       SceneStage(h, model, round, target, text),
       finished &&
         FinishCard(h, {

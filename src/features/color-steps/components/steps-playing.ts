@@ -1,7 +1,7 @@
 import type { Html } from "@effect/ui/html"
 import { GameHeader } from "../../../components/game-header.ts"
-import { Icon } from "../../../components/icon.ts"
 import { BigButton } from "../../../components/game-kit/play-controls.ts"
+import { FinishCard } from "../../../components/game-kit/finish-card.ts"
 import { PlayRail, RailButton, RailDivider, RailLayout, stageArea } from "../../../components/game-kit/rail-layout.ts"
 import { SoundRailButton } from "../../../components/game-kit/sound-toggle.ts"
 import type { Preferences } from "../../../domain/preferences.ts"
@@ -72,31 +72,24 @@ export const Playing = (
     ),
     h.div.class(stageArea, "flex flex-col gap-3 compact:gap-2").children(
       solved
-        ? h.div
-            .key("won")
-            .class(
-              `flex flex-wrap items-center justify-center gap-x-4 gap-y-2 px-3 py-2.5 ${ui.panel} motion-safe:animate-swirl compact:px-2 compact:py-2`
-            )
-            .attr("role", "status")
-            .children(
-              h.p
-                .class("m-0 flex items-center gap-2 font-display text-[1.6rem] leading-tight compact:text-[1.3rem]")
-                .children(Icon(h, "sparkle", "size-8 text-sun"), strings.won),
-              h.div.class("flex flex-wrap justify-center gap-2.5 compact:gap-2").children(
-                BigButton(h, {
-                  icon: "sparkle",
-                  label: strings.next,
-                  message: ColorStepsMessage.ClickedNext(),
-                  tone: "primary"
-                }),
-                BigButton(h, {
-                  icon: "shuffle",
-                  label: strings.again,
-                  message: ColorStepsMessage.ClickedShuffle(),
-                  tone: "done"
-                })
-              )
-            )
+        ? FinishCard(h, {
+            look: "strip",
+            title: strings.won,
+            actions: [
+              BigButton(h, {
+                icon: "sparkle",
+                label: strings.next,
+                message: ColorStepsMessage.ClickedNext(),
+                tone: "primary"
+              }),
+              BigButton(h, {
+                icon: "shuffle",
+                label: strings.again,
+                message: ColorStepsMessage.ClickedShuffle(),
+                tone: "done"
+              })
+            ]
+          }).key("won")
         : TopBar(h, model, puzzle, text),
       Board(h, model, puzzle, solved, text)
     ),

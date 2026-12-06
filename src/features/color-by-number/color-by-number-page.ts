@@ -15,7 +15,7 @@ import { fill, textFor } from "../../i18n/text.ts"
 import type { Text } from "../../i18n/text.ts"
 import { GalleryStore } from "../../services/gallery-store.ts"
 import { PictureAreas } from "../../services/picture-areas.ts"
-import { button, ui } from "../../styles/ui.ts"
+import { ui } from "../../styles/ui.ts"
 import { ColorByNumberMessage, WrongTap } from "./color-by-number-message.ts"
 import { NumberCanvas } from "./components/number-canvas.ts"
 import { PlayHeader } from "../../components/game-kit/play-header.ts"
@@ -23,6 +23,8 @@ import { CelebrateBoard } from "../../commands/celebrate.ts"
 import { PictureId } from "../../domain/ids.ts"
 import { freshGalleryItemId } from "../../platform/random.ts"
 import { White } from "../../constants/basic-colors.ts"
+import { FinishCard } from "../../components/game-kit/finish-card.ts"
+import { ToolButton } from "../../components/game-kit/learn-kit.ts"
 
 class SaveToGallery extends Command.Service<SaveToGallery>()("color-by-number/SaveToGallery", {
   args: { pictureId: PictureId, name: Schema.String, image: Schema.String },
@@ -154,27 +156,26 @@ const Tray = (h: Html.H<ColorByNumberMessage>, model: Model, text: Text) =>
     .children(model.palette.map((_, number) => Crayon(h, model, number, text)))
 
 const Finished = (h: Html.H<ColorByNumberMessage>, model: Model, text: Text) =>
-  h.div
-    .class(
-      "flex-none flex flex-col items-center justify-center gap-3 p-4 border-3 border-ink rounded-4xl bg-sun shadow-hard-5 text-center w-full tall:flex-row tall:flex-wrap tall:gap-2.5 tall:p-3"
-    )
-    .attr("role", "status")
-    .children(
-      h.p
-        .class("m-0 font-display text-[1.9rem] leading-tight tall:basis-full tall:text-[1.5rem]")
-        .children(text.strings.games["color-by-number"].solved),
-      model.notice !== null && h.p.class("m-0 text-ink/80 tall:basis-full tall:text-[0.95rem]").children(model.notice),
-      h.button
-        .class(button("primary", "gap-2"), "min-h-14 text-[1.1rem] justify-center compact:px-3 compact:text-base")
-        .attr("type", "button")
-        .on("click", ColorByNumberMessage.ClickedNextPicture())
-        .children(Icon(h, "sparkle"), text.strings.games["color-by-number"].nextPicture),
-      h.button
-        .class(button("plain", "gap-2"), "min-h-14 text-[1.1rem] justify-center compact:px-3 compact:text-base")
-        .attr("type", "button")
-        .on("click", ColorByNumberMessage.ClickedMorePictures())
-        .children(Icon(h, "grid"), text.strings.ui.morePictures)
-    )
+  h.div.class(`flex-none w-full p-3.5 ${ui.panel} tall:p-2.5`).children(
+    FinishCard(h, {
+      look: "panel",
+      title: text.strings.games["color-by-number"].solved,
+      detail: model.notice,
+      actions: [
+        ToolButton(h, {
+          icon: "sparkle",
+          label: text.strings.games["color-by-number"].nextPicture,
+          message: ColorByNumberMessage.ClickedNextPicture(),
+          tone: "primary"
+        }),
+        ToolButton(h, {
+          icon: "grid",
+          label: text.strings.ui.morePictures,
+          message: ColorByNumberMessage.ClickedMorePictures()
+        })
+      ]
+    })
+  )
 
 const statusLine = (model: Model, text: Text): string => {
   const strings = text.strings.games["color-by-number"]

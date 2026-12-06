@@ -9,7 +9,6 @@ import { Icon } from "../../components/icon.ts"
 import { AppConfig } from "../../config.ts"
 import { QuiltLevels, QuiltSpools } from "../../constants/neighbor-quilt.ts"
 import { Preferences } from "../../domain/preferences.ts"
-import { ui } from "../../styles/ui.ts"
 import {
   finishRound,
   newLevelSession,
@@ -35,6 +34,7 @@ import type { NeighborQuiltMessage as Message, SewnQuilt } from "./neighbor-quil
 import { Celebrate } from "../../commands/celebrate.ts"
 import { nextSeed, seededRandom } from "../../engine/random.ts"
 import { SoundRailButton, requestSound } from "../../components/game-kit/sound-toggle.ts"
+import { FinishCard } from "../../components/game-kit/finish-card.ts"
 import { BigButton } from "../../components/game-kit/play-controls.ts"
 import { memoRecent } from "../../engine/memo.ts"
 
@@ -198,32 +198,19 @@ const Finished = (h: Html.H<Message>, model: NeighborQuiltModel, text: Text) => 
           .class("flex flex-wrap justify-center gap-3")
           .children(model.album.map((item, index) => Thumb(h, item, index, text)))
       ),
-    h.div
-      .key("finished-card")
-      .class(`flex flex-col items-center gap-3 px-4 py-3 ${ui.panel} compact:gap-2 compact:py-2.5`)
-      .onMount(animate("rise", 200))
-      .attr("role", "status")
-      .children(
-        h.p
-          .class(
-            "m-0 flex items-center gap-2 font-display text-[1.7rem] leading-tight text-center compact:text-[1.3rem]"
-          )
-          .children(Icon(h, "sparkle", "size-8 text-sun"), strings.finished, Icon(h, "sparkle", "size-8 text-sun")),
-        h.div.class("flex flex-wrap justify-center gap-3 compact:gap-2").children(
-          BigButton(h, {
-            icon: "quilt",
-            label: strings.again,
-            message: NeighborQuiltMessage.ClickedAgain(),
-            tone: "primary"
-          }),
-          BigButton(h, {
-            icon: "check",
-            label: strings.done,
-            message: NeighborQuiltMessage.ClickedDone(),
-            tone: "done"
-          })
-        )
-      )
+    FinishCard(h, {
+      look: "strip",
+      title: strings.finished,
+      actions: [
+        BigButton(h, {
+          icon: "quilt",
+          label: strings.again,
+          message: NeighborQuiltMessage.ClickedAgain(),
+          tone: "primary"
+        }),
+        BigButton(h, { icon: "check", label: strings.done, message: NeighborQuiltMessage.ClickedDone(), tone: "done" })
+      ]
+    }).key("finished-card")
   )
 }
 

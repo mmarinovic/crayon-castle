@@ -2,12 +2,12 @@ import type { Html } from "@effect/ui/html"
 import { Icon } from "../../../components/icon.ts"
 import { OrientedLayout } from "../../../components/oriented.ts"
 import { BigButton } from "../../../components/game-kit/play-controls.ts"
+import { FinishCard, FinishNote } from "../../../components/game-kit/finish-card.ts"
 import { AppConfig } from "../../../config.ts"
 import { guideSquare, isHuman } from "../../../engine/rainbow-road.ts"
 import type { RoadLevel } from "../../../engine/rainbow-road.ts"
 import { fill, plural } from "../../../i18n/text.ts"
 import type { Text } from "../../../i18n/text.ts"
-import { ui } from "../../../styles/ui.ts"
 import { RainbowRoadMessage } from "../rainbow-road-message.ts"
 import type { RainbowRoadModel } from "../rainbow-road-message.ts"
 import { Dock, roadDock } from "./road-dock.ts"
@@ -32,71 +32,42 @@ const DoneCard = (
 ) => {
   const strings = text.strings.games["rainbow-road"]
   const away = [strings.away1, strings.away2, strings.away3][model.away] ?? strings.away1
-  const title = wonLine(text, model.mode, model.winner)
-  return h.div.class("absolute inset-0 z-10 grid place-items-center p-3 bg-ink/30 rounded-5xl").children(
-    h.div
-      .class(
-        `flex flex-col items-center gap-3 w-[min(520px,100%)] max-h-full overflow-auto p-5 ${ui.popup} motion-safe:animate-swirl narrow:gap-2.5 narrow:p-4`
-      )
-      .attr("role", "status")
-      .children(
-        h.span
-          .class(
-            "grid place-items-center size-20 border-3 border-ink rounded-full shadow-hard-3 text-white narrow:size-16"
-          )
-          .style({ background: tokenColor(model, model.winner) })
-          .children(Icon(h, "castle", "size-11 narrow:size-9")),
-        h.div
-          .class("flex items-center gap-2.5")
-          .children(
-            speaker && SpeakButton(h, strings.speakAgain),
-            h.p
-              .class("m-0 font-display text-[1.8rem] leading-tight text-center text-balance narrow:text-[1.4rem]")
-              .children(title)
-          ),
-        h.p
-          .class("m-0 text-[1.08rem] text-center text-balance narrow:text-[0.98rem]")
-          .children(plural(text, strings.praise, model.hops, { top: level.squares })),
-        model.change === "up" &&
-          h.span
-            .class(
-              "inline-flex items-center gap-1.5 px-3 py-1 border-3 border-ink rounded-full bg-mint font-display text-[1.1rem] motion-safe:animate-bounce"
-            )
-            .children(Icon(h, "steps", "size-5"), strings.levelUp),
-        h.div
-          .class("flex items-center gap-3 w-full p-3 border-3 border-ink rounded-3xl bg-leaf narrow:p-2.5")
-          .children(
-            h.span
-              .class("grid place-items-center flex-none size-12 border-3 border-ink rounded-full bg-card")
-              .children(Icon(h, "home", "size-7")),
-            h.span
-              .class("flex flex-col gap-0.5 min-w-0")
-              .children(
-                h.span.class("font-display text-[1rem] leading-none text-muted").children(strings.awayTitle),
-                h.span.class("text-[1rem] leading-snug narrow:text-[0.92rem]").children(away)
-              )
-          ),
-        h.div.class("flex flex-wrap justify-center gap-2.5 narrow:gap-2").children(
-          BigButton(h, {
-            icon: "play",
-            label: strings.playAgain,
-            message: RainbowRoadMessage.ClickedPlayAgain(),
-            tone: "primary"
-          }),
-          BigButton(h, {
-            icon: "players",
-            label: strings.newPlayers,
-            message: RainbowRoadMessage.ClickedNewPlayers()
-          }),
-          BigButton(h, {
-            icon: "check",
-            label: text.strings.ui.done,
-            message: RainbowRoadMessage.ClickedBack(),
-            tone: "done"
-          })
+  return FinishCard(h, {
+    look: "board",
+    backdrop: "z-10 bg-ink/30 rounded-5xl",
+    title: wonLine(text, model.mode, model.winner),
+    aside: [speaker && SpeakButton(h, strings.speakAgain)],
+    detail: plural(text, strings.praise, model.hops, { top: level.squares }),
+    levelUp: model.change === "up" ? strings.levelUp : null,
+    art: [
+      h.span
+        .class(
+          "grid place-items-center size-20 border-3 border-ink rounded-full shadow-hard-3 text-white narrow:size-16"
         )
-      )
-  )
+        .style({ background: tokenColor(model, model.winner) })
+        .children(Icon(h, "castle", "size-11 narrow:size-9"))
+    ],
+    extra: [FinishNote(h, { icon: "home", title: strings.awayTitle, text: away })],
+    actions: [
+      BigButton(h, {
+        icon: "play",
+        label: strings.playAgain,
+        message: RainbowRoadMessage.ClickedPlayAgain(),
+        tone: "primary"
+      }),
+      BigButton(h, {
+        icon: "players",
+        label: strings.newPlayers,
+        message: RainbowRoadMessage.ClickedNewPlayers()
+      }),
+      BigButton(h, {
+        icon: "check",
+        label: text.strings.ui.done,
+        message: RainbowRoadMessage.ClickedBack(),
+        tone: "done"
+      })
+    ]
+  })
 }
 
 export const PlayArea = (

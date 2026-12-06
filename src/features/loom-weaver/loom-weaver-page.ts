@@ -9,7 +9,6 @@ import { Icon } from "../../components/icon.ts"
 import { AppConfig } from "../../config.ts"
 import { LoomLevels, LoomPoolColors, LoomThreads, LoomWood } from "../../constants/loom-weaver.ts"
 import { Preferences } from "../../domain/preferences.ts"
-import { ui } from "../../styles/ui.ts"
 import {
   finishRound,
   newLevelSession,
@@ -35,6 +34,7 @@ import type { LoomWeaverMessage as Message } from "./loom-weaver-message.ts"
 import { Celebrate } from "../../commands/celebrate.ts"
 import { nextSeed, seededRandom } from "../../engine/random.ts"
 import { SoundRailButton, requestSound } from "../../components/game-kit/sound-toggle.ts"
+import { FinishCard } from "../../components/game-kit/finish-card.ts"
 import { BigButton } from "../../components/game-kit/play-controls.ts"
 import { memoLast } from "../../engine/memo.ts"
 
@@ -144,27 +144,19 @@ const Finished = (h: Html.H<Message>, model: Model, text: Text) => {
   const strings = text.strings.games[Game]
   return h.div.class("flex flex-col min-h-0 flex-1 gap-3").children(
     TapestryView(h, model.tapestry, model.plays, text),
-    h.div
-      .key("finished-card")
-      .class(`flex flex-col items-center gap-3 px-4 py-3 ${ui.panel} compact:gap-2 compact:py-2.5`)
-      .onMount(animate("rise", 200))
-      .attr("role", "status")
-      .children(
-        h.p
-          .class(
-            "m-0 flex items-center gap-2 font-display text-[1.7rem] leading-tight text-center compact:text-[1.3rem]"
-          )
-          .children(Icon(h, "sparkle", "size-8 text-sun"), strings.finished, Icon(h, "sparkle", "size-8 text-sun")),
-        h.div.class("flex flex-wrap justify-center gap-3 compact:gap-2").children(
-          BigButton(h, {
-            icon: "loom",
-            label: strings.again,
-            message: LoomWeaverMessage.ClickedAgain(),
-            tone: "primary"
-          }),
-          BigButton(h, { icon: "check", label: strings.done, message: LoomWeaverMessage.ClickedDone(), tone: "done" })
-        )
-      )
+    FinishCard(h, {
+      look: "strip",
+      title: strings.finished,
+      actions: [
+        BigButton(h, {
+          icon: "loom",
+          label: strings.again,
+          message: LoomWeaverMessage.ClickedAgain(),
+          tone: "primary"
+        }),
+        BigButton(h, { icon: "check", label: strings.done, message: LoomWeaverMessage.ClickedDone(), tone: "done" })
+      ]
+    }).key("finished-card")
   )
 }
 

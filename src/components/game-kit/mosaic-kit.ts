@@ -42,9 +42,6 @@ export const CardTitle = <M>(h: Html.H<M>, text: string) =>
     .class("m-0 font-display text-[1.6rem] leading-tight text-center text-balance compact:text-[1.3rem]")
     .children(text)
 
-export const ActionRow = <M, C extends View.Children<M>>(h: Html.H<M>, options: { readonly children: C }) =>
-  h.div.class("flex flex-wrap justify-center gap-2.5 w-full compact:gap-2").children(options.children)
-
 export const Badge = <M>(
   h: Html.H<M>,
   options: { readonly icon: IconName; readonly text: string; readonly tone: string }

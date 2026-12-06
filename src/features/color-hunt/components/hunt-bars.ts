@@ -82,24 +82,18 @@ const RoundPips = (h: Html.H<ColorHuntMessage>, targets: ReadonlyArray<HuntColor
 
 const barFrame = `flex flex-wrap items-center justify-between gap-x-4 gap-y-2 min-h-[88px] px-3 py-2 ${ui.tray} compact:justify-center compact:min-h-0 compact:px-2 compact:py-1.5 compact:gap-x-2`
 
-export const WonBar = (h: Html.H<ColorHuntMessage>, round: HuntRound, text: Text) =>
-  h.div
-    .class(barFrame)
-    .children(
-      h.div
-        .class("flex items-center gap-3 min-w-0 compact:gap-2")
-        .children(
-          h.span
-            .class(
-              "grid place-items-center flex-none size-[68px] border-4 border-ink rounded-full bg-sun shadow-hard-3 motion-safe:animate-swirl compact:size-14"
-            )
-            .children(Icon(h, "sparkle", "size-9")),
-          h.p
-            .class("m-0 font-display text-[1.6rem] leading-tight text-balance compact:text-[1.2rem]")
-            .children(text.strings.games[Game].won)
-        ),
-      RoundPips(h, round.deal.targets, round.deal.targets.length, false)
-    )
+const wonFrame = `flex items-center justify-center gap-4 min-h-[88px] px-3 py-2 ${ui.tray} compact:min-h-0 compact:px-2 compact:py-1.5 compact:gap-2`
+
+export const WonBar = (h: Html.H<ColorHuntMessage>, round: HuntRound) =>
+  h.div.class(wonFrame).children(
+    h.span
+      .class(
+        "grid place-items-center flex-none size-[68px] border-4 border-ink rounded-full bg-sun shadow-hard-3 motion-safe:animate-swirl compact:size-14"
+      )
+      .attr("aria-hidden", "true")
+      .children(Icon(h, "sparkle", "size-9")),
+    RoundPips(h, round.deal.targets, round.deal.targets.length, false)
+  )
 
 export const TargetBar = (
   h: Html.H<ColorHuntMessage>,

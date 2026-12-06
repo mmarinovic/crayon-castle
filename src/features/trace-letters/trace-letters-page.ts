@@ -1,5 +1,7 @@
 import { Component } from "@effect/ui"
 import { Html } from "@effect/ui/html"
+import { FinishCard } from "../../components/game-kit/finish-card.ts"
+import { ToolButton } from "../../components/game-kit/learn-kit.ts"
 import { Layer, Schema } from "effect"
 import { GameProgressLayer, MarkGameProgress } from "../../commands/mark-game-progress.ts"
 import { PlayCue, cueIf } from "../../commands/play-cue.ts"
@@ -20,7 +22,7 @@ import {
 } from "../../engine/trace-letters.ts"
 import { fill, textFor } from "../../i18n/text.ts"
 import type { Text } from "../../i18n/text.ts"
-import { button, ui } from "../../styles/ui.ts"
+import { ui } from "../../styles/ui.ts"
 import { TraceBoard } from "./components/trace-board.ts"
 import { TraceLettersEvents, TraceLettersMessage, TracePoint } from "./trace-letters-message.ts"
 import { Celebrate } from "../../commands/celebrate.ts"
@@ -92,29 +94,21 @@ const StrokeDots = (h: Html.H<TraceLettersMessage>, total: number, done: number,
 const Finished = (h: Html.H<TraceLettersMessage>, glyph: string, text: Text) => {
   const strings = text.strings.games["trace-letters"]
   return [
-    h.p
-      .key("traced")
-      .class("m-0 text-center font-display text-[1.6rem] leading-tight text-balance tall:basis-full tall:text-[1.4rem]")
-      .attr("role", "status")
-      .children(fill(strings.traced, { glyph })),
-    h.button
-      .key("next")
-      .class(button("primary", "gap-2"), "justify-center min-h-14 text-[1.2rem]")
-      .attr("type", "button")
-      .on("click", TraceLettersMessage.ClickedNext())
-      .children(h.span.class("inline-flex motion-safe:animate-bounce").children(Icon(h, "sparkle")), strings.next),
-    h.button
-      .key("again")
-      .class(button("plain", "gap-2"), "justify-center min-h-14 text-[1.1rem]")
-      .attr("type", "button")
-      .on("click", TraceLettersMessage.ClickedAgain())
-      .children(Icon(h, "undo"), strings.again),
-    h.button
-      .key("all")
-      .class(button("plain", "gap-2"), "justify-center min-h-14 text-[1.1rem]")
-      .attr("type", "button")
-      .on("click", TraceLettersMessage.ClickedAllLetters())
-      .children(Icon(h, "grid"), strings.all)
+    FinishCard(h, {
+      look: "panel",
+      title: fill(strings.traced, { glyph }),
+      actions: [
+        ToolButton(h, {
+          icon: "sparkle",
+          label: strings.next,
+          message: TraceLettersMessage.ClickedNext(),
+          tone: "primary",
+          glow: true
+        }),
+        ToolButton(h, { icon: "undo", label: strings.again, message: TraceLettersMessage.ClickedAgain() }),
+        ToolButton(h, { icon: "grid", label: strings.all, message: TraceLettersMessage.ClickedAllLetters() })
+      ]
+    }).key("finished")
   ]
 }
 
