@@ -93,7 +93,7 @@ export const MandalaPageNoDeps = Html.component({
   message: MandalaMessage,
   events: MandalaEvents,
   queries: { progress: { query: ListGameProgress, args: () => ({ game: Game }) } },
-  restore: (model) => ({ ...model, painted: null, bumped: false })
+  restore: (model) => ({ ...model, painted: null, bumped: false, cardOpen: model.cardOpen || model.finished })
 }).make({
   init: ($) =>
     $.set({
@@ -285,12 +285,17 @@ export const MandalaPageNoDeps = Html.component({
         total: mandala.areas.length,
         label: fill(s.parts, { done: filled, total: mandala.areas.length })
       }),
-      PanelButton(h, {
-        icon: "shuffle",
-        label: s.newPattern,
-        message: MandalaMessage.ClickedNewMandala(),
-        disabled: model.finished
-      })
+      h.div
+        .key("actions")
+        .class("flex")
+        .children(
+          PanelButton(h, {
+            icon: "shuffle",
+            label: s.newPattern,
+            message: MandalaMessage.ClickedNewMandala(),
+            disabled: model.finished
+          })
+        )
     ]
     return PanelLayout(h, { header, stage, side })
   }

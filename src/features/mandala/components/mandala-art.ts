@@ -1,6 +1,7 @@
 import type { Html } from "@effect/ui/html"
 import { Ink } from "../../../constants/brand.ts"
 import type { Mandala } from "../../../engine/mandala.ts"
+import { animate } from "../../../components/game-kit/motion.ts"
 
 export interface MandalaArtOptions<M> {
   readonly mandala: Mandala
@@ -18,12 +19,10 @@ export const MandalaArt = <M>(h: Html.H<M>, options: MandalaArtOptions<M>) =>
     .attrs({ viewBox: "-100 -100 200 200", "aria-hidden": options.tap === null ? "true" : undefined })
     .children(
       options.mandala.areas.map((area, index) => {
-        const group = h.g
+        const plain = h.g
           .key(`area-${index}-${options.painted?.area === index ? options.painted.count : 0}`)
-          .class(
-            options.tap !== null && "cursor-pointer",
-            options.painted?.area === index && "motion-safe:animate-[pulse_0.7s_ease-out_1]"
-          )
+          .class(options.tap !== null && "cursor-pointer")
+        const group = options.painted?.area === index ? plain.onMount(animate("glow")) : plain
         const live =
           options.tap === null
             ? group
