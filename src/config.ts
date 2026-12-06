@@ -433,11 +433,11 @@ export const AppConfig = {
     } satisfies LevelRules,
     levels: [
       { kinds: ["size", "fill"], gap: 1 },
-      { kinds: ["size", "fill", "count", "shade"], gap: 0.9 },
-      { kinds: ["size", "fill", "count", "shade", "length", "width"], gap: 0.75 },
-      { kinds: ["size", "fill", "count", "shade", "length", "width"], gap: 0.6 },
-      { kinds: ["size", "fill", "count", "shade", "length", "width"], gap: 0.45 },
-      { kinds: ["size", "fill", "count", "shade", "length", "width"], gap: 0.32 }
+      { kinds: ["size", "fill", "count", "shade"], gap: 0.92 },
+      { kinds: ["size", "fill", "count", "shade", "length", "width"], gap: 0.84 },
+      { kinds: ["size", "fill", "count", "shade", "length", "width"], gap: 0.76 },
+      { kinds: ["size", "fill", "count", "shade", "length", "width"], gap: 0.68 },
+      { kinds: ["size", "fill", "count", "shade", "length", "width"], gap: 0.6 }
     ],
     art: {
       size: [0.38, 1],
@@ -565,8 +565,9 @@ export const AppConfig = {
     hintAfter: 2
   },
   warmAndCool: {
-    bounds: { warmBelow: 70, coolFrom: 100, coolBelow: 300, warmFrom: 335, minSaturation: 0.18 },
+    bounds: { warmBelow: 70, coolFrom: 100, coolBelow: 300, warmFrom: 335, minSaturation: 0.25 },
     roundSize: 8,
+    pictureCrayons: 6,
     basketShows: 3,
     hintAfter: 2
   },
@@ -1222,7 +1223,7 @@ export const AppConfig = {
     },
     puppetScale: { wide: 1, tall: 1 },
     outlineStep: 6,
-    giantReach: 0.7,
+    giantDepth: 0.75,
     tinyHeight: 1.3,
     grabRadius: 90,
     grabPad: 24,

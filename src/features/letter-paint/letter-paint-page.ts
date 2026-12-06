@@ -10,7 +10,6 @@ import { SpeakWords } from "../../commands/speak-words.ts"
 import { GameHeader } from "../../components/game-header.ts"
 import { AgeChip } from "../../components/game-kit/age-chip.ts"
 import { Bubble, PanelButton } from "../../components/game-kit/brain-kit.ts"
-import { CrayonRow } from "../../components/game-kit/crayon-row.ts"
 import { FinishCard } from "../../components/game-kit/finish-card.ts"
 import { LevelMeter } from "../../components/game-kit/level-meter.ts"
 import { PanelLayout } from "../../components/game-kit/panel-layout.ts"
@@ -37,6 +36,7 @@ import { fill, textFor } from "../../i18n/text.ts"
 import type { Text } from "../../i18n/text.ts"
 import { ListGameProgress, savedMarks } from "../../queries/list-game-progress.ts"
 import { titleFit } from "../../styles/ui.ts"
+import { CrayonCards } from "./components/crayon-card.ts"
 import { LetterArt } from "./components/letter-art.ts"
 import { Game, LetterPaintEvents, LetterPaintMessage, LetterPaintModel } from "./letter-paint-message.ts"
 import type { PaintedLetter } from "./letter-paint-message.ts"
@@ -50,6 +50,15 @@ export const WaitBeforeNextRound = Command.make(
   ({ round }) =>
     Effect.sleep(Duration.millis(config.nextRoundDelayMs)).pipe(
       Effect.as(LetterPaintMessage.CompletedWaitBeforeNextRound({ round }))
+    )
+)
+
+export const WaitBeforeAsk = Command.make(
+  "WaitBeforeAsk",
+  { mode: "switch", args: { seed: Schema.Number } },
+  ({ seed }) =>
+    Effect.sleep(Duration.millis(config.speakDelayMs)).pipe(
+      Effect.as(LetterPaintMessage.CompletedWaitBeforeAsk({ seed }))
     )
 )
 
@@ -98,16 +107,15 @@ const display = (language: LanguageCode, level: number, letter: string): string 
 const askText = (language: LanguageCode, level: number, letter: string): string =>
   fill(strings(textFor(language)).ask, { letter: display(language, level, letter) })
 
-const say = (preferences: Preferences, words: string, delay?: number) =>
-  preferences.voice
-    ? [
-        SpeakWords.make(
-          delay === undefined
-            ? { words, language: preferences.language }
-            : { words, language: preferences.language, delay: Duration.millis(delay) }
-        )
-      ]
-    : []
+const spokenAsk = (language: LanguageCode, letter: string): string => fill(strings(textFor(language)).ask, { letter })
+
+const say = (preferences: Preferences, words: string) =>
+  preferences.voice ? [SpeakWords.make({ words, language: preferences.language })] : []
+
+const askSoon = (preferences: Preferences, seed: number) => (preferences.voice ? [WaitBeforeAsk.make({ seed })] : [])
+
+const shownName = (language: LanguageCode, level: number, name: string): string =>
+  letterPaintLevel(level).lowercase ? name.toLocaleLowerCase(language) : name
 
 const paintedBefore = (model: LetterPaintModel): ReadonlyArray<PaintedLetter> =>
   model.solved ? model.painted.slice(0, -1) : model.painted
@@ -144,7 +152,6 @@ export const LetterPaintPageNoDeps = Html.component({
       const session = pickAge(band, savedMarks($.queries.progress), ladder)
       const seed = nextSeed($.model.seed)
       const preferences = $.props.preferences
-      const round = roundFor(preferences.language, session.level, seed, [])
       return $.evolve({
         ...freshRound,
         ...session,
@@ -155,11 +162,16 @@ export const LetterPaintPageNoDeps = Html.component({
         finished: false,
         ageOpen: false,
         bumped: true
-      }).run(
-        markLevel(Game, session.level),
-        ...cueIf(preferences.sound, "pop"),
-        ...say(preferences, askText(preferences.language, session.level, round.letter), config.speakDelayMs)
-      )
+      }).run(markLevel(Game, session.level), ...cueIf(preferences.sound, "pop"), ...askSoon(preferences, seed))
+    },
+    CompletedWaitBeforeAsk: ($, { seed }) => {
+      const model = $.model
+      if (seed !== model.seed || model.shown === null || model.solved || model.finished || model.oops > 0) {
+        return model
+      }
+      const preferences = $.props.preferences
+      const round = roundOf(model, preferences.language, savedMarks($.queries.progress))
+      return $.evolve({}).run(...say(preferences, spokenAsk(preferences.language, round.letter)))
     },
     ClickedListen: ($) => {
       if ($.model.solved || $.model.finished) {
@@ -169,7 +181,7 @@ export const LetterPaintPageNoDeps = Html.component({
       const shown = $.model.shown ?? sessionLevel($.model, savedMarks($.queries.progress), ladder)
       const round = roundFor(language, shown, $.model.seed, $.model.painted)
       const step = $.model.shown === null ? $.evolve({ shown }) : $.evolve({})
-      return step.run(...say($.props.preferences, askText(language, shown, round.letter)))
+      return step.run(...say($.props.preferences, spokenAsk(language, round.letter)))
     },
     TappedCrayon: ($, { color }) => {
       if ($.model.shown === null || $.model.solved || $.model.finished) {
@@ -180,14 +192,13 @@ export const LetterPaintPageNoDeps = Html.component({
       const text = textFor(language)
       const s = strings(text)
       const saved = savedMarks($.queries.progress)
-      const level = $.model.shown
       const round = roundOf($.model, language, saved)
       const word = colorName(text, color)
       if (!startsWithLetter(lettersFor(language).words, round.letter, color)) {
         const step = $.evolve({ mistakes: $.model.mistakes + 1, oops: $.model.oops + 1, missed: color })
         return step.run(
           ...cueIf(preferences.sound, "blip"),
-          ...say(preferences, fill(s.oops, { word, other: display(language, level, letterOf(language, color)) }))
+          ...say(preferences, fill(s.oops, { word, other: letterOf(language, color) }))
         )
       }
       const played = finishRound($.model, saved, judgeRound($.model.mistakes, ladder), ladder)
@@ -206,7 +217,7 @@ export const LetterPaintPageNoDeps = Html.component({
       const cued = step.run(
         ...markLevelUp(Game, played),
         ...cueIf(preferences.sound, finished || up ? "fanfare" : "pop"),
-        ...say(preferences, fill(s.yes, { word, letter: display(language, level, round.letter) }))
+        ...say(preferences, fill(s.yes, { word, letter: round.letter }))
       )
       return finished ? cued.run(Celebrate.make({})) : cued.run(WaitBeforeNextRound.make({ round: next }))
     },
@@ -217,18 +228,14 @@ export const LetterPaintPageNoDeps = Html.component({
       const preferences = $.props.preferences
       const seed = nextSeed($.model.seed)
       const shown = sessionLevel($.model, savedMarks($.queries.progress), ladder)
-      const upcoming = roundFor(preferences.language, shown, seed, $.model.painted)
-      return $.evolve({ ...freshRound, seed, shown, bumped: false }).run(
-        ...say(preferences, askText(preferences.language, shown, upcoming.letter), config.speakDelayMs)
-      )
+      return $.evolve({ ...freshRound, seed, shown, bumped: false }).run(...askSoon(preferences, seed))
     },
     ClickedAgain: ($) => {
       const preferences = $.props.preferences
       const seed = nextSeed($.model.seed)
       const shown = sessionLevel($.model, savedMarks($.queries.progress), ladder)
-      const upcoming = roundFor(preferences.language, shown, seed, [])
       return $.evolve({ ...freshRound, seed, shown, painted: [], round: 0, finished: false, bumped: false }).run(
-        ...say(preferences, askText(preferences.language, shown, upcoming.letter), config.speakDelayMs)
+        ...askSoon(preferences, seed)
       )
     }
   },
@@ -274,12 +281,12 @@ export const LetterPaintPageNoDeps = Html.component({
       : [
           h.div
             .key(`letter-${model.seed}`)
-            .class("flex flex-col items-center justify-between gap-[3cqh] size-full py-[2cqh]")
+            .class("flex flex-col items-center justify-center gap-[4cqh] size-full py-[2cqh]")
             .children(
               h.div
                 .key("letter")
                 .class(
-                  "grid place-items-center w-[min(70cqw,62cqh)] aspect-square p-[2cqh] border-3 border-ink rounded-5xl bg-card shadow-hard-5",
+                  "grid place-items-center w-[min(62cqw,46cqh)] aspect-square p-[2cqh] border-3 border-ink rounded-5xl bg-card shadow-hard-5",
                   model.missed !== null && "motion-safe:animate-swirl",
                   model.solved && "scale-105 bg-butter"
                 )
@@ -296,15 +303,20 @@ export const LetterPaintPageNoDeps = Html.component({
                       })
                     )
                 ),
-              CrayonRow(h, {
+              CrayonCards(h, {
                 label: s.crayons,
-                choices: round.crayons.map((color) => ({
-                  id: color,
-                  ink: namedInk(color),
-                  label: colorName(text, color)
-                })),
+                choices: round.crayons.map((color) => {
+                  const name = shownName(language, level, colorName(text, color))
+                  return {
+                    id: color,
+                    ink: namedInk(color),
+                    name,
+                    first: name.slice(0, letterOf(language, color).length)
+                  }
+                }),
                 picked: done?.color ?? null,
                 missed: model.missed,
+                oops: model.oops,
                 disabled: !started || model.solved || model.finished,
                 pick: (color) =>
                   LetterPaintMessage.TappedCrayon({ color: LetterColorIds.find((id) => id === color) ?? "red" })

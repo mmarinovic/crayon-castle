@@ -117,13 +117,13 @@ ui:
     few: "{count} igre"
     other: "{count} igara"
   menu: Izbornik
-  mixChallenge: Izazov s bojama
-  mixFree: Slobodno miješanje
+  mixChallenge: Izazovi
+  mixFree: Slobodno
   mixTarget: Napravi ovu boju
   mixYours: Tvoj lonac
   mixHint: Pokaži mi
   mixNext: Sljedeća boja
-  mixKeep: Spremi ovu boju
+  mixKeep: Spremi
   mixKept: Tvoje boje
   mixTryAgain: Ponovno pomiješaj ovu boju
   mixUseColor: Boji s njom
@@ -132,6 +132,23 @@ ui:
   mixClose: Skoro! Još jednu kap?
   mixFull: Lonac je pun. Isprazni ga i pokušaj ponovno.
   mixProgress: "{done} od {total} boja napravljeno"
+  mixMade: Uspjelo je! Ovo je {color}.
+  mixAllMade: Sve boje su gotove!
+  mixPlayAgain: Igraj opet
+  mixFreeTip: Dodiruj boje i pomiješaj boju koju želiš.
+  mixNames:
+    orange: narančasta
+    green: zelena
+    purple: ljubičasta
+    pink: ružičasta
+    sky: nebeskoplava
+    gray: siva
+    brown: smeđa
+    lime: žutozelena
+    peach: boja breskve
+    lilac: lila
+    navy: tamnoplava
+    forest: tamnozelena
   browse: Pregledaj
   browseTitle: Sve u dvorcu
   settings: Postavke
@@ -560,7 +577,7 @@ howToPlay:
     goal: "Miješaj boje u loncu i napravi nove boje."
     step1: "Dodirni bočicu boje i dodaj kap u lonac."
     step2: "Dodaj još kapi dok lonac ne bude kao zadana boja."
-    step3: "Dodirni Spremi ovu boju i boji s njom poslije."
+    step3: "Dodirni Spremi i sačuvaj svoju boju za poslije."
   bead-patterns:
     goal: "Dovrši niz perlica tako da se uzorak nastavi."
     step1: "Pogledaj perlice i naglas izgovori uzorak."
@@ -1771,7 +1788,7 @@ games:
     made: "Nova boja: {color}! Stavi je između njezine dvije boje."
     sameColor: Probaj s dvije različite boje.
     already: Ta boja je već u krugu.
-    findFriend: Tko je najbolji prijatelj boje {color}?
+    findFriend: "{color} traži najboljeg prijatelja. Koja je to boja?"
     friends: "{color} i {friend} su najbolji prijatelji!"
     hint: Pokaži mi
     levelDone: Svaka je boja na svom mjestu u krugu!
@@ -1817,6 +1834,10 @@ games:
     target: Napravi ovu boju
     yours: Tvoja staklenka
     close: Skoro! Još jedna kap?
+    tooDark: Pretamno! Bijela posvjetljuje.
+    tooLight: Presvijetlo! Crna potamnjuje.
+    tryAgain: Malo previše. Isprazni staklenku i probaj opet.
+    progress: "{done} od {total}"
     matched: Pogođeno!
     empty: Isprazni
     hint: Pokaži mi
@@ -1851,6 +1872,10 @@ games:
     coolColor: Hladna boja
     trickyColor: Lukava boja
     either: Ta može ići na obje strane!
+    wrongWarm: Ta je boja topla, kao sunce! Probaj sunčanu stranu.
+    wrongCool: Ta je boja hladna, kao snijeg! Probaj ledenu stranu.
+    notWarm: Brr, ta je bojica hladna. Odaberi toplu, kao sunce!
+    notCool: Uf, ta je bojica topla. Odaberi hladnu, kao snijeg!
     progress: "{done} od {total} razvrstano"
     sorted: Sve je razvrstano! Toplo uz sunce, hladno uz snijeg.
     picture: Slika za bojanje. Dodirni dio da ga obojiš.
@@ -1936,7 +1961,7 @@ games:
     wordsIn: Riječi na jeziku
     yes: Da, to je {color}!
     yesOther: Da! „{other}” znači {home}.
-    oops: Nije ta. Poslušaj opet!
+    oops: To je {color}.
     again: Igraj opet
     done: Gotovo
     level: Razina {level}
@@ -1972,7 +1997,6 @@ games:
     picture: Slika {number}
     listen: Poslušaj opet
     solved: Da! {pair} su suprotnosti.
-    oops: Pogledaj ponovno i poslušaj pitanje.
     again: Igraj opet
     done: Gotovo
     level: Razina {level}
@@ -1995,6 +2019,19 @@ games:
       short: Koja je olovka kratka?
       thick: Koje je uže debelo?
       thin: Koje je uže tanko?
+    these:
+      big: Ta lopta je velika.
+      small: Ta lopta je mala.
+      full: Ta čaša je puna.
+      empty: Ta čaša je prazna.
+      many: U toj zdjeli ima puno bobica.
+      few: U toj zdjeli ima malo bobica.
+      dark: Taj balon je taman.
+      light: Taj balon je svijetao.
+      long: Ta olovka je duga.
+      short: Ta olovka je kratka.
+      thick: To uže je debelo.
+      thin: To uže je tanko.
     pairs:
       size: Veliko i malo
       fill: Puno i prazno
@@ -2499,16 +2536,49 @@ games:
       red: crvena
       yellow: žuta
       blue: plava
+    colorsPlural:
+      red: crvene
+      yellow: žute
+      blue: plave
+    paints:
+      red:
+        one: crvena
+        few: crvene
+        other: crvenih
+      yellow:
+        one: žuta
+        few: žute
+        other: žutih
+      blue:
+        one: plava
+        few: plave
+        other: plavih
+    paintsTo:
+      red:
+        one: crvenu
+        few: crvene
+        other: crvenih
+      yellow:
+        one: žutu
+        few: žute
+        other: žutih
+      blue:
+        one: plavu
+        few: plave
+        other: plavih
     fill:
-      one: "Kapni {count} kap u okvir. Boja: {color}."
-      few: "Kapni {count} kapi u okvir. Boja: {color}."
-      other: "Kapni {count} kapi u okvir. Boja: {color}."
-    partner: "{have} kapi ({color}). Dodaj kapi ({other}) da bude {whole}!"
+      one: "Kapni {count} {color} kap u okvir!"
+      few: "Kapni {count} {color} kapi u okvir!"
+      other: "Kapni {count} {color} kapi u okvir!"
+    partner:
+      one: "Imaš {count} {color} kap. Dodaj {other} kapi do {whole}!"
+      few: "Imaš {count} {color} kapi. Dodaj {other} kapi do {whole}!"
+      other: "Imaš {count} {color} kapi. Dodaj {other} kapi do {whole}!"
     snapshot: Pogledaj brzo! Koliko kapi?
     snapshotChoose: Koliko je kapi bilo?
     compareMore: Koja mrlja ima više kapi?
     compareFewer: Koja mrlja ima manje kapi?
-    add: "{first} kapi ({color}) i {second} kapi ({other}). Koliko ih je ukupno?"
+    add: "{first} {color} i {second} {other}. Koliko je kapi ukupno?"
     takeAway: "{start} kapi. Spužva upije {remove}. Koliko je ostalo?"
     pipette: "Dodaj kap. Boja: {color}"
     takeBack: Vrati jednu

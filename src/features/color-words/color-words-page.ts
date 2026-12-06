@@ -46,6 +46,15 @@ export const WaitBeforeNextRound = Command.make(
     )
 )
 
+export const WaitBeforeAsk = Command.make(
+  "WaitBeforeAsk",
+  { mode: "switch", args: { seed: Schema.Number } },
+  ({ seed }) =>
+    Effect.sleep(Duration.millis(config.speakDelayMs)).pipe(
+      Effect.as(ColorWordsMessage.CompletedWaitBeforeAsk({ seed }))
+    )
+)
+
 const freshRound = { mistakes: 0, oops: 0, missed: null, solved: false } as const
 
 const strings = (text: Text) => text.strings.games[Game]
@@ -72,16 +81,17 @@ const shownAsk = (language: LanguageCode, second: boolean, color: ColorWord): st
     : fill(s.ask, { color: wordIn(language, color) })
 }
 
-const say = (preferences: Preferences, said: Said, delay?: number) =>
-  preferences.voice
-    ? [
-        SpeakWords.make(
-          delay === undefined
-            ? { words: said.words, language: said.language }
-            : { words: said.words, language: said.language, delay: Duration.millis(delay) }
-        )
-      ]
-    : []
+const say = (preferences: Preferences, said: Said) =>
+  preferences.voice ? [SpeakWords.make({ words: said.words, language: said.language })] : []
+
+const askSoon = (preferences: Preferences, seed: number) => (preferences.voice ? [WaitBeforeAsk.make({ seed })] : [])
+
+const potSize = (count: number): string =>
+  count <= 4
+    ? "w-[clamp(72px,min(40cqw,38cqh),200px)]"
+    : count <= 6
+      ? "w-[clamp(64px,min(28cqw,26cqh),180px)]"
+      : "w-[clamp(56px,min(22cqw,22cqh),160px)]"
 
 const roundOf = (model: ColorWordsModel, saved: ReadonlyArray<ProgressMark>): ColorWordsRound =>
   makeColorWordsRound(model.shown ?? sessionLevel(model, saved, ladder), model.seed, model.recent)
@@ -115,7 +125,6 @@ export const ColorWordsPageNoDeps = Html.component({
     PickedAge: ($, { band }) => {
       const session = pickAge(band, savedMarks($.queries.progress), ladder)
       const seed = nextSeed($.model.seed)
-      const round = makeColorWordsRound(session.level, seed, [])
       const preferences = $.props.preferences
       return $.evolve({
         ...freshRound,
@@ -127,11 +136,16 @@ export const ColorWordsPageNoDeps = Html.component({
         finished: false,
         ageOpen: false,
         bumped: true
-      }).run(
-        markLevel(Game, session.level),
-        ...cueIf(preferences.sound, "pop"),
-        ...say(preferences, askFor(preferences.language, $.model.second, round.target), config.speakDelayMs)
-      )
+      }).run(markLevel(Game, session.level), ...cueIf(preferences.sound, "pop"), ...askSoon(preferences, seed))
+    },
+    CompletedWaitBeforeAsk: ($, { seed }) => {
+      const model = $.model
+      if (seed !== model.seed || model.shown === null || model.solved || model.finished || model.oops > 0) {
+        return model
+      }
+      const preferences = $.props.preferences
+      const round = roundOf(model, savedMarks($.queries.progress))
+      return $.evolve({}).run(...say(preferences, askFor(preferences.language, model.second, round.target)))
     },
     PickedSecondLanguage: ($, { second }) => {
       const step = $.evolve({ second })
@@ -161,10 +175,10 @@ export const ColorWordsPageNoDeps = Html.component({
       const spoken = $.model.second ? otherLanguage(language, LanguageCodes) : language
       if (!isTarget(round, color)) {
         const step = $.evolve({ mistakes: $.model.mistakes + 1, oops: $.model.oops + 1, missed: color })
-        return step.run(
-          ...cueIf(preferences.sound, "blip"),
-          ...say(preferences, { words: wordIn(spoken, color), language: spoken })
-        )
+        const named = $.model.second
+          ? wordIn(spoken, color)
+          : `${fill(strings(textFor(language)).oops, { color: wordIn(language, color) })} ${askFor(language, false, round.target).words}`
+        return step.run(...cueIf(preferences.sound, "blip"), ...say(preferences, { words: named, language: spoken }))
       }
       const played = finishRound($.model, saved, judgeRound($.model.mistakes, ladder), ladder)
       const up = played.move === "up"
@@ -194,19 +208,13 @@ export const ColorWordsPageNoDeps = Html.component({
       const recent = [...$.model.recent, target]
       const seed = nextSeed($.model.seed)
       const shown = sessionLevel($.model, saved, ladder)
-      const upcoming = makeColorWordsRound(shown, seed, recent)
-      const preferences = $.props.preferences
-      return $.evolve({ ...freshRound, seed, shown, recent, bumped: false }).run(
-        ...say(preferences, askFor(preferences.language, $.model.second, upcoming.target), config.speakDelayMs)
-      )
+      return $.evolve({ ...freshRound, seed, shown, recent, bumped: false }).run(...askSoon($.props.preferences, seed))
     },
     ClickedAgain: ($) => {
       const seed = nextSeed($.model.seed)
       const shown = sessionLevel($.model, savedMarks($.queries.progress), ladder)
-      const upcoming = makeColorWordsRound(shown, seed, [])
-      const preferences = $.props.preferences
       return $.evolve({ ...freshRound, seed, shown, recent: [], round: 0, finished: false, bumped: false }).run(
-        ...say(preferences, askFor(preferences.language, $.model.second, upcoming.target), config.speakDelayMs)
+        ...askSoon($.props.preferences, seed)
       )
     }
   },
@@ -250,9 +258,13 @@ export const ColorWordsPageNoDeps = Html.component({
       h.button
         .key(`${color}-${model.missed === color ? model.oops : 0}`)
         .class(
-          "grid place-items-center w-[clamp(72px,min(22cqw,30cqh),180px)] aspect-square p-2 border-3 border-ink rounded-4xl bg-card shadow-hard-3 transition-transform duration-150 active:scale-95 motion-reduce:transition-none",
-          model.missed === color && "motion-safe:animate-swirl bg-blush",
-          model.solved && color === round.target && "bg-butter motion-safe:animate-bounce",
+          "grid place-items-center aspect-square p-2 border-3 border-ink rounded-4xl shadow-hard-3 transition-transform duration-150 active:scale-95 motion-reduce:transition-none",
+          potSize(round.choices.length),
+          model.solved && color === round.target
+            ? "bg-butter motion-safe:animate-bounce"
+            : model.missed === color
+              ? "motion-safe:animate-swirl bg-blush"
+              : "bg-card",
           model.solved && color !== round.target && "opacity-60"
         )
         .attrs({ type: "button", "aria-label": wordIn(spoken, color) })
@@ -325,7 +337,14 @@ export const ColorWordsPageNoDeps = Html.component({
           children: [model.bumped ? `${solvedText} ${s.levelUp}` : solvedText]
         })
       : model.missed !== null
-        ? Bubble(h, { key: `oops-${model.oops}`, tone: "bg-blush", icon: "ear", children: [s.oops] })
+        ? Bubble(h, {
+            key: `oops-${model.oops}`,
+            tone: "bg-blush",
+            icon: "ear",
+            children: [
+              `${fill(s.oops, { color: wordIn(spoken, model.missed) })} ${shownAsk(language, model.second, round.target)}`
+            ]
+          })
         : Bubble(h, {
             key: `ask-${model.seed}-${model.second ? "other" : "home"}`,
             tone: "bg-butter",

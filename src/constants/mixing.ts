@@ -1,7 +1,10 @@
 import type { Drops } from "../engine/mix.ts"
 
+export type MixChallengeId =
+  "orange" | "green" | "purple" | "pink" | "sky" | "gray" | "brown" | "lime" | "peach" | "lilac" | "navy" | "forest"
+
 export interface MixChallenge {
-  readonly id: string
+  readonly id: MixChallengeId
   readonly recipe: Partial<Drops>
 }
 

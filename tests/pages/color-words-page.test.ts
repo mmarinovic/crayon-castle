@@ -11,7 +11,11 @@ import type { ColorWord } from "../../src/constants/color-names.ts"
 import { levelMark } from "../../src/domain/progress.ts"
 import { makeColorWordsRound } from "../../src/engine/color-words.ts"
 import { ColorWordsEvents, ColorWordsMessage } from "../../src/features/color-words/color-words-message.ts"
-import { ColorWordsPageNoDeps, WaitBeforeNextRound } from "../../src/features/color-words/color-words-page.ts"
+import {
+  ColorWordsPageNoDeps,
+  WaitBeforeAsk,
+  WaitBeforeNextRound
+} from "../../src/features/color-words/color-words-page.ts"
 import { quietPreferences, rolled, runStory } from "../helpers.ts"
 
 const config = AppConfig.colorWords
@@ -36,6 +40,11 @@ const heard = (s: Words): { readonly words: string; readonly language: string } 
     s.resolve(SpeakWords, Component.noop)
   }
   return said === undefined ? undefined : { words: said.words, language: said.language }
+}
+
+const asked = (s: Words) => {
+  s.resolve(WaitBeforeAsk, ColorWordsMessage.CompletedWaitBeforeAsk({ seed: s.model.seed }))
+  return heard(s)
 }
 
 test("the game waits for Let's go, then asks for a color in the app's language", () =>
@@ -77,7 +86,7 @@ test("the second language asks with the Croatian word in a Croatian voice, then 
       assert.equal(s.model.solved, true)
       assert.deepEqual(heard(s), { words: target, language: "en" })
       s.resolve(WaitBeforeNextRound, ColorWordsMessage.CompletedWaitBeforeNextRound({ round: 1 }))
-      assert.equal(heard(s)?.language, "hr")
+      assert.equal(asked(s)?.language, "hr")
     })
   ))
 
@@ -102,7 +111,7 @@ test("a wrong color is a mistake that names the tapped color, and a full session
       s.send(ColorWordsMessage.TappedColor({ color: wrong }))
       assert.equal(s.model.mistakes, 1)
       assert.equal(s.model.missed, wrong)
-      assert.deepEqual(heard(s), { words: wrong, language: "en" })
+      assert.deepEqual(heard(s), { words: `That's ${wrong}. Find ${roundOf(s).target}!`, language: "en" })
       const targets = new Set<string>()
       for (let round = 1; round <= config.roundsPerSession; round++) {
         const target = roundOf(s).target
@@ -116,14 +125,14 @@ test("a wrong color is a mistake that names the tapped color, and a full session
         if (round < config.roundsPerSession) {
           s.resolve(WaitBeforeNextRound, ColorWordsMessage.CompletedWaitBeforeNextRound({ round }))
           assert.equal(s.model.solved, false)
-          assert.equal(heard(s)?.words, `Find ${roundOf(s).target}!`)
+          assert.equal(asked(s)?.words, `Find ${roundOf(s).target}!`)
         }
       }
       assert.ok(targets.size > 1)
       assert.equal(s.model.finished, true)
       s.resolve(Celebrate, Component.noop)
       s.send(ColorWordsMessage.ClickedAgain())
-      heard(s)
+      asked(s)
       assert.equal(s.model.round, 0)
       assert.deepEqual(s.model.recent, [])
       s.send(ColorWordsMessage.ClickedBack()).emitted(ColorWordsEvents.RequestedBack())
@@ -140,6 +149,35 @@ test("picking an age starts that band's level and asks right away", () =>
       assert.equal(s.model.level, 4)
       assert.equal(s.model.shown, 4)
       assert.equal(roundOf(s).choices.length, 4)
-      assert.equal(heard(s)?.language, "en")
+      assert.equal(asked(s)?.language, "en")
+    })
+  ))
+
+test("a color tapped before the delayed question plays keeps the question quiet", () =>
+  runStory(
+    Effect.gen(function* () {
+      const s = yield* start(5)
+      s.send(ColorWordsMessage.ClickedListen())
+      heard(s)
+      const solve = () => {
+        s.send(ColorWordsMessage.TappedColor({ color: roundOf(s).target }))
+        if (s.model.bumped) {
+          s.resolve(MarkGameProgress, Component.noop)
+        }
+      }
+      solve()
+      s.resolve(WaitBeforeNextRound, ColorWordsMessage.CompletedWaitBeforeNextRound({ round: 1 }))
+      const seed = s.model.seed
+      solve()
+      assert.equal(s.model.solved, true)
+      s.resolve(WaitBeforeAsk, ColorWordsMessage.CompletedWaitBeforeAsk({ seed }))
+      assert.equal(heard(s), undefined)
+      s.resolve(WaitBeforeNextRound, ColorWordsMessage.CompletedWaitBeforeNextRound({ round: 2 }))
+      const wrong = roundOf(s).choices.find((color) => color !== roundOf(s).target)
+      assert.ok(wrong !== undefined)
+      s.send(ColorWordsMessage.TappedColor({ color: wrong }))
+      assert.equal(heard(s)?.words, `That's ${wrong}. Find ${roundOf(s).target}!`)
+      s.resolve(WaitBeforeAsk, ColorWordsMessage.CompletedWaitBeforeAsk({ seed: s.model.seed }))
+      assert.equal(heard(s), undefined)
     })
   ))

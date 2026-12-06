@@ -14,6 +14,7 @@ export const ColorWordsMessage = UiSchema.TaggedEnum({
   PickedSecondLanguage: { second: Schema.Boolean },
   TappedColor: { color: ColorWordSchema },
   ClickedListen: {},
+  CompletedWaitBeforeAsk: { seed: Schema.Number },
   CompletedWaitBeforeNextRound: { round: Schema.Number },
   ClickedAgain: {}
 })

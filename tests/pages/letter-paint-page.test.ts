@@ -11,6 +11,7 @@ import { levelMark } from "../../src/domain/progress.ts"
 import { LetterPaintEvents, LetterPaintMessage } from "../../src/features/letter-paint/letter-paint-message.ts"
 import {
   LetterPaintPageNoDeps,
+  WaitBeforeAsk,
   WaitBeforeNextRound,
   answerOf,
   roundFor
@@ -34,6 +35,11 @@ const heard = (s: Letters): string | undefined => {
     s.resolve(SpeakWords, Component.noop)
   }
   return said?.words
+}
+
+const asked = (s: Letters) => {
+  s.resolve(WaitBeforeAsk, LetterPaintMessage.CompletedWaitBeforeAsk({ seed: s.model.seed }))
+  return heard(s)
 }
 
 const roundOf = (s: Letters, language: "en" | "hr") =>
@@ -86,7 +92,7 @@ test("painting every letter with its color fills the session, and the finished l
         }
         if (round < config.roundsPerSession) {
           s.resolve(WaitBeforeNextRound, LetterPaintMessage.CompletedWaitBeforeNextRound({ round }))
-          heard(s)
+          assert.match(asked(s) ?? "", /^Which color starts with /)
         }
       }
       assert.equal(s.model.finished, true)
@@ -94,7 +100,7 @@ test("painting every letter with its color fills the session, and the finished l
       assert.equal(new Set(s.model.painted.map((painted) => painted.letter)).size, config.roundsPerSession)
       s.resolve(Celebrate, Component.noop)
       s.send(LetterPaintMessage.ClickedAgain())
-      heard(s)
+      asked(s)
       assert.deepEqual(s.model.painted, [])
       s.send(LetterPaintMessage.ClickedBack()).emitted(LetterPaintEvents.RequestedBack())
     })
@@ -107,8 +113,29 @@ test("an older age starts with more crayons", () =>
       s.send(LetterPaintMessage.PickedAge({ band: "5-6" }))
       assert.deepEqual(s.pending[0]?.command.args, { game: "letter-paint", mark: levelMark(2) })
       s.resolve(MarkGameProgress, Component.noop)
-      heard(s)
+      asked(s)
       assert.equal(s.model.shown, 2)
       assert.equal(roundOf(s, "en").crayons.length, 4)
+    })
+  ))
+
+test("a crayon tapped before the delayed question plays keeps the question quiet", () =>
+  runStory(
+    Effect.gen(function* () {
+      const s = yield* start(5, "en")
+      s.send(LetterPaintMessage.PickedAge({ band: "3-4" }))
+      s.resolve(MarkGameProgress, Component.noop)
+      const seed = s.model.seed
+      const answer = answerOf("en", roundOf(s, "en"))
+      assert.ok(answer !== undefined)
+      s.send(LetterPaintMessage.TappedCrayon({ color: answer }))
+      heard(s)
+      if (s.model.bumped) {
+        s.resolve(MarkGameProgress, Component.noop)
+      }
+      s.resolve(WaitBeforeAsk, LetterPaintMessage.CompletedWaitBeforeAsk({ seed }))
+      assert.equal(heard(s), undefined)
+      s.resolve(WaitBeforeNextRound, LetterPaintMessage.CompletedWaitBeforeNextRound({ round: 1 }))
+      asked(s)
     })
   ))

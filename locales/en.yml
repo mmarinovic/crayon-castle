@@ -113,13 +113,13 @@ ui:
     one: "{count} thing to do"
     other: "{count} things to do"
   menu: Menu
-  mixChallenge: Color challenge
-  mixFree: Free mixing
+  mixChallenge: Challenges
+  mixFree: Free mix
   mixTarget: Make this color
   mixYours: Your pot
   mixHint: Show me
   mixNext: Next color
-  mixKeep: Keep this color
+  mixKeep: Keep it
   mixKept: Colors you made
   mixTryAgain: Mix this color again
   mixUseColor: Color with it
@@ -128,6 +128,23 @@ ui:
   mixClose: So close! One more drop?
   mixFull: The pot is full. Empty it and try again.
   mixProgress: "{done} of {total} colors made"
+  mixMade: You made it! This is {color}.
+  mixAllMade: You made every color!
+  mixPlayAgain: Play again
+  mixFreeTip: Tap the paints to mix any color you like.
+  mixNames:
+    orange: orange
+    green: green
+    purple: purple
+    pink: pink
+    sky: sky blue
+    gray: gray
+    brown: brown
+    lime: lime green
+    peach: peach
+    lilac: lilac
+    navy: navy blue
+    forest: dark green
   browse: Browse
   browseTitle: Everything in the castle
   settings: Settings
@@ -556,7 +573,7 @@ howToPlay:
     goal: "Mix paints in a pot to make new colors."
     step1: "Tap a paint bottle to add a drop to the pot."
     step2: "Add more drops until your pot looks like the color to make."
-    step3: "Tap Keep this color to save it for coloring."
+    step3: "Tap Keep it to save your color for later."
   bead-patterns:
     goal: "Finish the bead string so the pattern keeps going."
     step1: "Look at the beads and say the pattern out loud."
@@ -1758,7 +1775,7 @@ games:
     made: "You made {color}! Put it between its two paints."
     sameColor: Try two different paints.
     already: That color is already on the wheel.
-    findFriend: Who is the best friend of {color}?
+    findFriend: "{color} is looking for its best friend. Which color is it?"
     friends: "{color} and {friend} are best friends!"
     hint: Show me
     levelDone: Every color is in its place on the wheel!
@@ -1803,6 +1820,10 @@ games:
     target: Make this color
     yours: Your jar
     close: So close! One more drop?
+    tooDark: Too dark! White makes it lighter.
+    tooLight: Too light! Black makes it darker.
+    tryAgain: That went too far. Empty the jar and try again.
+    progress: "{done} of {total}"
     matched: You matched it!
     empty: Empty it
     hint: Show me
@@ -1837,6 +1858,10 @@ games:
     coolColor: A cool color
     trickyColor: A tricky color
     either: That one can go either way!
+    wrongWarm: That color is warm, like the sun! Try the sunny side.
+    wrongCool: That color is cool, like snow! Try the icy side.
+    notWarm: Brr, that crayon is cool. Pick a warm one, like the sun!
+    notCool: Phew, that crayon is warm. Pick a cool one, like snow!
     progress: "{done} of {total} sorted"
     sorted: All sorted! Warm with the sun, cool with the snow.
     picture: Picture to paint. Tap a part to fill it.
@@ -1920,7 +1945,7 @@ games:
     wordsIn: Words in
     yes: Yes, that's {color}!
     yesOther: Yes! “{other}” means {home}.
-    oops: Not that one. Listen again!
+    oops: That's {color}.
     again: Play again
     done: All done
     level: Level {level}
@@ -1956,7 +1981,6 @@ games:
     picture: Picture {number}
     listen: Listen again
     solved: Yes! {pair} are opposites.
-    oops: Look again, and listen to the question.
     again: Play again
     done: All done
     level: Level {level}
@@ -1979,6 +2003,19 @@ games:
       short: Which pencil is short?
       thick: Which rope is thick?
       thin: Which rope is thin?
+    these:
+      big: That ball is big.
+      small: That ball is small.
+      full: That glass is full.
+      empty: That glass is empty.
+      many: That bowl has many berries.
+      few: That bowl has few berries.
+      dark: That balloon is dark.
+      light: That balloon is light.
+      long: That pencil is long.
+      short: That pencil is short.
+      thick: That rope is thick.
+      thin: That rope is thin.
     pairs:
       size: Big and small
       fill: Full and empty
@@ -2477,15 +2514,41 @@ games:
       red: red
       yellow: yellow
       blue: blue
+    colorsPlural:
+      red: red
+      yellow: yellow
+      blue: blue
+    paints:
+      red:
+        one: red
+        other: red
+      yellow:
+        one: yellow
+        other: yellow
+      blue:
+        one: blue
+        other: blue
+    paintsTo:
+      red:
+        one: red
+        other: red
+      yellow:
+        one: yellow
+        other: yellow
+      blue:
+        one: blue
+        other: blue
     fill:
       one: "Drop {count} {color} drop in the frame!"
       other: "Drop {count} {color} drops in the frame!"
-    partner: "Here are {have} {color} drops. Add {other} drops to make {whole}!"
+    partner:
+      one: "Here is {count} {color} drop. Add {other} drops to make {whole}!"
+      other: "Here are {count} {color} drops. Add {other} drops to make {whole}!"
     snapshot: Look quickly! How many drops?
     snapshotChoose: How many drops did you see?
     compareMore: Which splat has more drops?
     compareFewer: Which splat has fewer drops?
-    add: "{first} {color} drops and {second} {other} drops. How many in all?"
+    add: "{first} {color} and {second} {other}. How many drops in all?"
     takeAway: "{start} drops. The sponge soaks up {remove}. How many are left?"
     pipette: "Add a {color} drop"
     takeBack: Take one back

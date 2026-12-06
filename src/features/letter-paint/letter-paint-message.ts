@@ -13,6 +13,7 @@ export const LetterPaintMessage = UiSchema.TaggedEnum({
   ...AgeMenuMessages,
   TappedCrayon: { color: LetterColorSchema },
   ClickedListen: {},
+  CompletedWaitBeforeAsk: { seed: Schema.Number },
   CompletedWaitBeforeNextRound: { round: Schema.Number },
   ClickedAgain: {}
 })

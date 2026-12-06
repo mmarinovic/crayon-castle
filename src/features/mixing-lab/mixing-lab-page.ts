@@ -1,10 +1,14 @@
 import { Component } from "@effect/ui"
 import { Html } from "@effect/ui/html"
 import { Schema } from "effect"
+import { Celebrate } from "../../commands/celebrate.ts"
 import { PlayCue, cueIf } from "../../commands/play-cue.ts"
-import { Icon } from "../../components/icon.ts"
+import { SpeakWords } from "../../commands/speak-words.ts"
 import { GameHeader } from "../../components/game-header.ts"
-import type { IconName } from "../../components/icon.ts"
+import { Icon } from "../../components/icon.ts"
+import { Bubble, PanelButton } from "../../components/game-kit/brain-kit.ts"
+import { FinishCard } from "../../components/game-kit/finish-card.ts"
+import { PanelLayout } from "../../components/game-kit/panel-layout.ts"
 import { AppConfig } from "../../config.ts"
 import { MixChallenges } from "../../constants/mixing.ts"
 import { MaxPaintDrops, PaintCorners } from "../../constants/palette.ts"
@@ -13,75 +17,58 @@ import { addDrop, colorDistance, dropCount, mixPaint, nextStep, NoDrops } from "
 import type { Drops } from "../../engine/mix.ts"
 import { fill, textFor } from "../../i18n/text.ts"
 import type { Text } from "../../i18n/text.ts"
-import { button } from "../../styles/ui.ts"
+import { button, titleFit } from "../../styles/ui.ts"
 import { KeptColors } from "./components/kept-colors.ts"
+import { ModeSwitch } from "./components/mode-switch.ts"
 import { PaintBottles } from "./components/paint-bottles.ts"
 import { PotStage } from "./components/pot-stage.ts"
 import { DropsSchema, KeptColor, LabMode, MixingLabEvents, MixingLabMessage } from "./mixing-lab-message.ts"
-import { Celebrate } from "../../commands/celebrate.ts"
+
+const config = AppConfig.mixingLab
 
 const NextStepSchema = Schema.NullOr(Schema.Literals(["red", "yellow", "blue", "white", "black", "empty"]))
 
+const challengeAt = (level: number) => MixChallenges[level % MixChallenges.length] ?? MixChallenges[0]
+
 const targetOf = (level: number): string =>
-  mixPaint({ ...NoDrops, ...MixChallenges[level % MixChallenges.length]?.recipe }, PaintCorners) ?? PaintCorners.white
+  mixPaint({ ...NoDrops, ...challengeAt(level)?.recipe }, PaintCorners) ?? PaintCorners.white
 
 const distanceTo = (drops: Drops, target: string): number =>
   colorDistance(mixPaint(drops, PaintCorners) ?? PaintCorners.white, target)
+
+const madeText = (text: Text, level: number): string => {
+  const challenge = challengeAt(level)
+  return challenge === undefined
+    ? text.strings.ui.mixSolved
+    : fill(text.strings.ui.mixMade, { color: text.strings.ui.mixNames[challenge.id] })
+}
 
 const keep = (kept: ReadonlyArray<KeptColor>, drops: Drops): ReadonlyArray<KeptColor> => {
   const color = mixPaint(drops, PaintCorners)
   return color === null
     ? kept
-    : [{ color, drops }, ...kept.filter((item) => item.color !== color)].slice(0, AppConfig.mixingLab.keptColors)
+    : [{ color, drops }, ...kept.filter((item) => item.color !== color)].slice(0, config.keptColors)
 }
 
 const search = {
   limit: MaxPaintDrops,
-  lookahead: AppConfig.mixingLab.hintLookahead,
-  matchDistance: AppConfig.mixingLab.matchDistance
+  lookahead: config.hintLookahead,
+  matchDistance: config.matchDistance
 }
-
-const ModeButton = (h: Html.H<MixingLabMessage>, mode: LabMode, current: LabMode, icon: IconName, label: string) =>
-  h.button
-    .class(button("plain", "gap-2"), "min-h-14 text-[1.1rem]", mode === current && "bg-sun")
-    .attrs({ type: "button", "aria-pressed": String(mode === current) })
-    .on("click", MixingLabMessage.PickedMode({ mode }))
-    .children(Icon(h, icon), label)
 
 const Progress = (h: Html.H<MixingLabMessage>, done: number, text: Text) =>
   h.div
+    .key("progress")
     .class("flex flex-wrap justify-center gap-1.5")
     .attrs({ role: "img", "aria-label": fill(text.strings.ui.mixProgress, { done, total: MixChallenges.length }) })
     .children(
       MixChallenges.map((challenge, index) =>
         h.span
           .key(challenge.id)
-          .class("size-5 border-2 border-ink rounded-full", index < done ? "bg-sun" : "bg-card")
+          .class("size-5 border-2 border-ink rounded-full tall:size-4", index < done ? "bg-sun" : "bg-card")
           .style(index < done ? { background: targetOf(index) } : {})
       )
     )
-
-const ActionButton = (
-  h: Html.H<MixingLabMessage>,
-  options: {
-    readonly icon: IconName
-    readonly label: string
-    readonly message: MixingLabMessage
-    readonly tone?: "plain" | "primary" | "done" | "warn"
-    readonly disabled?: boolean
-    readonly glow?: boolean
-  }
-) =>
-  h.button
-    .class(
-      button(options.tone ?? "plain", "gap-2"),
-      "min-h-14 text-[1.05rem] disabled:opacity-40",
-      options.glow === true && "outline-4 outline-offset-4 outline-sun motion-safe:animate-bounce"
-    )
-    .attr("type", "button")
-    .disabled(options.disabled === true)
-    .on("click", options.message)
-    .children(Icon(h, options.icon), options.label)
 
 export const MixingLabPage = Html.component({
   name: "MixingLabPage",
@@ -91,6 +78,7 @@ export const MixingLabPage = Html.component({
     drops: DropsSchema,
     level: Schema.Number,
     solved: Schema.Boolean,
+    finished: Schema.Boolean,
     hint: NextStepSchema,
     kept: Schema.Array(KeptColor),
     notice: Schema.NullOr(Schema.String)
@@ -103,28 +91,45 @@ export const MixingLabPage = Html.component({
     drops: NoDrops,
     level: 0,
     solved: false,
+    finished: false,
     hint: null,
     kept: [],
     notice: null
   }),
   update: {
-    PickedMode: ($, { mode }) => $.evolve({ mode, drops: NoDrops, solved: false, hint: null, notice: null }),
+    PickedMode: ($, { mode }) =>
+      $.evolve({ mode, drops: NoDrops, solved: false, finished: false, hint: null, notice: null }),
     AddedDrop: ($, { pigment }) => {
       const challenge = $.model.mode === "challenge"
       if (challenge && $.model.solved) {
         return $.model
       }
       const drops = addDrop($.model.drops, pigment, MaxPaintDrops)
-      const solved = challenge && distanceTo(drops, targetOf($.model.level)) < AppConfig.mixingLab.matchDistance
+      const solved = challenge && distanceTo(drops, targetOf($.model.level)) < config.matchDistance
+      const finished = solved && $.model.level === MixChallenges.length - 1
+      const preferences = $.props.preferences
       const step = $.evolve({
         drops,
         solved,
+        finished,
         hint: null,
         notice: null,
         kept: (kept) => (solved ? keep(kept, drops) : kept)
       })
-      const sounded = step.run(...cueIf($.props.preferences.sound, solved ? "fanfare" : "blip"))
-      return solved ? sounded.run(Celebrate.make({})) : sounded
+      const sounded = step.run(...cueIf(preferences.sound, solved ? "fanfare" : "blip"))
+      return solved
+        ? sounded.run(
+            Celebrate.make({}),
+            ...(preferences.voice
+              ? [
+                  SpeakWords.make({
+                    words: madeText(textFor(preferences.language), $.model.level),
+                    language: preferences.language
+                  })
+                ]
+              : [])
+          )
+        : sounded
     },
     ClickedEmpty: ($) => $.evolve({ drops: NoDrops, hint: null, notice: null }),
     ClickedHint: ($) => $.evolve({ hint: nextStep($.model.drops, targetOf($.model.level), PaintCorners, search) }),
@@ -133,6 +138,17 @@ export const MixingLabPage = Html.component({
         level: ($.model.level + 1) % MixChallenges.length,
         drops: NoDrops,
         solved: false,
+        finished: false,
+        hint: null,
+        notice: null
+      }),
+    ClickedAgain: ($) =>
+      $.evolve({
+        mode: "challenge",
+        level: 0,
+        drops: NoDrops,
+        solved: false,
+        finished: false,
         hint: null,
         notice: null
       }),
@@ -141,7 +157,7 @@ export const MixingLabPage = Html.component({
       const item = $.model.kept[index]
       return item === undefined
         ? $.model
-        : $.evolve({ mode: "free", drops: item.drops, solved: false, hint: null, notice: null })
+        : $.evolve({ mode: "free", drops: item.drops, solved: false, finished: false, hint: null, notice: null })
     },
     ClickedUseColor: ($) => {
       const color = mixPaint($.model.drops, PaintCorners)
@@ -159,95 +175,149 @@ export const MixingLabPage = Html.component({
     }
   },
   view: (h, model) => {
-    const text = textFor(h.props.preferences.language)
+    const preferences = h.props.preferences
+    const text = textFor(preferences.language)
+    const ui = text.strings.ui
     const challenge = model.mode === "challenge"
     const target = challenge ? targetOf(model.level) : null
     const color = mixPaint(model.drops, PaintCorners)
     const count = dropCount(model.drops)
+    const full = count >= MaxPaintDrops
     const distance = target === null ? null : distanceTo(model.drops, target)
     const feeling =
       distance === null
         ? null
         : model.solved
           ? "solved"
-          : count > 0 && distance < AppConfig.mixingLab.closeDistance
+          : count > 0 && distance < config.closeDistance
             ? "close"
             : "far"
-    return h.main
-      .class("flex flex-col gap-6 max-w-[960px] mx-auto pt-3.5 pb-16 pl-(--gutter-left) pr-(--gutter-right)")
+    const header = [
+      h.div
+        .key("title")
+        .class(titleFit)
+        .children(
+          GameHeader(h, {
+            text,
+            title: text.strings.apps["mixing-lab"].name,
+            speak: { text: challenge ? ui.mixTarget : ui.mixFreeTip, preferences }
+          })
+        )
+    ]
+    const stage = [
+      PotStage(h, { target, color, drops: model.drops, count, feeling }, text),
+      model.finished &&
+        FinishCard(h, {
+          look: "spotlight",
+          title: ui.mixAllMade,
+          art: [
+            h.div
+              .key("made")
+              .class("flex flex-wrap justify-center gap-1.5 max-w-[260px]")
+              .children(
+                MixChallenges.map((item, index) =>
+                  h.span
+                    .key(item.id)
+                    .class("block size-8 border-2 border-ink rounded-full motion-safe:animate-bounce")
+                    .style({ background: targetOf(index) })
+                )
+              )
+          ],
+          actions: [
+            PanelButton(h, {
+              icon: "play",
+              label: ui.mixPlayAgain,
+              message: MixingLabMessage.ClickedAgain(),
+              tone: "primary",
+              big: true
+            }),
+            PanelButton(h, {
+              icon: "pot",
+              label: ui.mixFree,
+              message: MixingLabMessage.PickedMode({ mode: "free" }),
+              tone: "done",
+              big: true
+            })
+          ]
+        })
+    ]
+    const bubble =
+      model.notice !== null
+        ? Bubble(h, { key: "notice", tone: "bg-mint", icon: "fill", children: [model.notice] })
+        : feeling === "solved"
+          ? Bubble(h, {
+              key: `solved-${model.level}`,
+              tone: "bg-mint",
+              icon: "sticker",
+              children: [madeText(text, model.level)]
+            })
+          : full
+            ? Bubble(h, { key: "full", tone: "bg-blush", icon: "trash", children: [ui.mixFull] })
+            : feeling === "close"
+              ? Bubble(h, { key: "close", tone: "bg-sun", icon: "drop", children: [ui.mixClose] })
+              : Bubble(h, {
+                  key: challenge ? `ask-${model.level}` : "free",
+                  tone: "bg-butter",
+                  icon: "pot",
+                  children: [challenge ? ui.mixTarget : ui.mixFreeTip]
+                })
+    const actions = h.div
+      .key("actions")
+      .class("flex flex-wrap gap-2")
       .children(
-        GameHeader(h, {
-          text,
-          title: text.strings.apps["mixing-lab"].name,
-          speak: {
-            text: challenge ? text.strings.ui.mixTarget : text.strings.apps["mixing-lab"].hint,
-            preferences: h.props.preferences
-          }
-        }),
-        h.div
-          .class("flex flex-wrap justify-center gap-3")
-          .children(
-            ModeButton(h, "challenge", model.mode, "sparkle", text.strings.ui.mixChallenge),
-            ModeButton(h, "free", model.mode, "pot", text.strings.ui.mixFree)
-          ),
-        challenge && Progress(h, model.level + (model.solved ? 1 : 0), text),
-        PotStage(h, { target, color, count, feeling }, text),
-        h.p
-          .class("m-0 min-h-7 text-center font-display text-[1.3rem]")
-          .attr("role", "status")
-          .children(
-            model.notice ??
-              (feeling === "solved"
-                ? text.strings.ui.mixSolved
-                : feeling === "close"
-                  ? text.strings.ui.mixClose
-                  : count >= MaxPaintDrops
-                    ? text.strings.ui.mixFull
-                    : "")
-          ),
-        PaintBottles(
-          h,
-          { drops: model.drops, hint: model.hint, locked: challenge && model.solved, full: count >= MaxPaintDrops },
-          text
-        ),
-        h.div.class("flex flex-wrap justify-center gap-3").children(
-          challenge && model.solved
-            ? ActionButton(h, {
-                icon: "sparkle",
-                label: text.strings.ui.mixNext,
-                message: MixingLabMessage.ClickedNext(),
-                tone: "primary"
-              })
-            : challenge &&
-                ActionButton(h, {
-                  icon: "bulb",
-                  label: text.strings.ui.mixHint,
-                  message: MixingLabMessage.ClickedHint()
-                }),
-          ActionButton(h, {
-            icon: "trash",
-            label: text.strings.ui.mixEmpty,
-            message: MixingLabMessage.ClickedEmpty(),
-            disabled: count === 0,
-            glow: model.hint === "empty"
-          }),
-          !challenge &&
-            ActionButton(h, {
+        challenge
+          ? model.solved
+            ? h.div
+                .key("next")
+                .class("flex flex-1 rounded-2xl motion-safe:animate-nudge")
+                .children(
+                  PanelButton(h, {
+                    icon: "sparkle",
+                    label: ui.mixNext,
+                    message: MixingLabMessage.ClickedNext(),
+                    tone: "primary"
+                  })
+                )
+            : PanelButton(h, { icon: "bulb", label: ui.mixHint, message: MixingLabMessage.ClickedHint() })
+          : PanelButton(h, {
               icon: "heart",
-              label: text.strings.ui.mixKeep,
+              label: ui.mixKeep,
               message: MixingLabMessage.ClickedKeep(),
               disabled: color === null
             }),
-          ActionButton(h, {
-            icon: "fill",
-            label: text.strings.ui.mixUseColor,
-            message: MixingLabMessage.ClickedUseColor(),
-            tone: "done",
-            disabled: color === null
-          })
-        ),
-        KeptColors(h, model.kept, text)
+        h.button
+          .key("empty")
+          .class(
+            button("plain", "justify-center"),
+            "flex-none size-14 p-0 disabled:opacity-40 tall:size-13",
+            model.hint === "empty" && "outline-4 outline-offset-2 outline-sun motion-safe:animate-nudge"
+          )
+          .attrs({ type: "button", "aria-label": ui.mixEmpty, title: ui.mixEmpty })
+          .disabled(count === 0)
+          .on("click", MixingLabMessage.ClickedEmpty())
+          .children(Icon(h, "trash", "size-6")),
+        h.div
+          .key("use")
+          .class("flex basis-full tall:basis-auto tall:flex-none")
+          .children(
+            PanelButton(h, {
+              icon: "fill",
+              label: ui.mixUseColor,
+              iconOnlyWhenTall: true,
+              message: MixingLabMessage.ClickedUseColor(),
+              tone: "done",
+              disabled: color === null
+            })
+          )
       )
+    const side = [
+      ModeSwitch(h, model.mode, text),
+      bubble,
+      PaintBottles(h, { drops: model.drops, hint: model.hint, locked: challenge && model.solved, full }, text),
+      actions,
+      challenge ? Progress(h, model.level + (model.solved ? 1 : 0), text) : KeptColors(h, model.kept, text)
+    ]
+    return PanelLayout(h, { header, stage, side })
   }
 })
 

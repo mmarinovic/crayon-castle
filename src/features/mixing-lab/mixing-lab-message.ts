@@ -24,6 +24,7 @@ export const MixingLabMessage = UiSchema.TaggedEnum({
   ClickedEmpty: {},
   ClickedHint: {},
   ClickedNext: {},
+  ClickedAgain: {},
   ClickedKeep: {},
   ClickedUseColor: {},
   PickedKept: { index: Schema.Number }

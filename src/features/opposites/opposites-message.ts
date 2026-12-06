@@ -13,6 +13,7 @@ export const OppositesMessage = UiSchema.TaggedEnum({
   ...AgeMenuMessages,
   TappedPicture: { index: Schema.Number },
   ClickedListen: {},
+  CompletedWaitBeforeAsk: { seed: Schema.Number },
   CompletedWaitBeforeNextRound: { round: Schema.Number },
   ClickedAgain: {}
 })

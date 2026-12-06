@@ -15,6 +15,8 @@ import { LevelMeter } from "../../components/game-kit/level-meter.ts"
 import { PanelLayout } from "../../components/game-kit/panel-layout.ts"
 import { RoundDots } from "../../components/game-kit/round-dots.ts"
 import { AppConfig } from "../../config.ts"
+import { OppositePoles } from "../../constants/opposites.ts"
+import type { OppositePole } from "../../constants/opposites.ts"
 import { Preferences } from "../../domain/preferences.ts"
 import type { ProgressMark } from "../../domain/progress.ts"
 import { finishRound, newLevelSession, pickAge, sessionBand, sessionLevel } from "../../engine/level-session.ts"
@@ -41,20 +43,31 @@ export const WaitBeforeNextRound = Command.make(
     )
 )
 
+export const WaitBeforeAsk = Command.make(
+  "WaitBeforeAsk",
+  { mode: "switch", args: { seed: Schema.Number } },
+  ({ seed }) =>
+    Effect.sleep(Duration.millis(config.speakDelayMs)).pipe(
+      Effect.as(OppositesMessage.CompletedWaitBeforeAsk({ seed }))
+    )
+)
+
 const freshRound = { mistakes: 0, oops: 0, missed: null, solved: false } as const
 
 const strings = (text: Text) => text.strings.games[Game]
 
-const say = (preferences: Preferences, words: string, delay?: number) =>
-  preferences.voice
-    ? [
-        SpeakWords.make(
-          delay === undefined
-            ? { words, language: preferences.language }
-            : { words, language: preferences.language, delay: Duration.millis(delay) }
-        )
-      ]
-    : []
+const say = (preferences: Preferences, words: string) =>
+  preferences.voice ? [SpeakWords.make({ words, language: preferences.language })] : []
+
+const askSoon = (preferences: Preferences, seed: number) => (preferences.voice ? [WaitBeforeAsk.make({ seed })] : [])
+
+const otherPole = (round: OppositesRound): OppositePole =>
+  OppositePoles[round.kind].find((pole) => pole !== round.ask) ?? round.ask
+
+const missedText = (text: Text, round: OppositesRound): string => {
+  const s = strings(text)
+  return `${s.these[otherPole(round)]} ${s.asks[round.ask]}`
+}
 
 const askOf = (preferences: Preferences, round: OppositesRound): string =>
   strings(textFor(preferences.language)).asks[round.ask]
@@ -91,7 +104,6 @@ export const OppositesPageNoDeps = Html.component({
       const session = pickAge(band, savedMarks($.queries.progress), ladder)
       const seed = nextSeed($.model.seed)
       const preferences = $.props.preferences
-      const round = makeOppositesRound(session.level, seed, [])
       return $.evolve({
         ...freshRound,
         ...session,
@@ -102,11 +114,15 @@ export const OppositesPageNoDeps = Html.component({
         finished: false,
         ageOpen: false,
         bumped: true
-      }).run(
-        markLevel(Game, session.level),
-        ...cueIf(preferences.sound, "pop"),
-        ...say(preferences, askOf(preferences, round), config.speakDelayMs)
-      )
+      }).run(markLevel(Game, session.level), ...cueIf(preferences.sound, "pop"), ...askSoon(preferences, seed))
+    },
+    CompletedWaitBeforeAsk: ($, { seed }) => {
+      const model = $.model
+      if (seed !== model.seed || model.shown === null || model.solved || model.finished || model.oops > 0) {
+        return model
+      }
+      const preferences = $.props.preferences
+      return $.evolve({}).run(...say(preferences, askOf(preferences, roundOf(model, savedMarks($.queries.progress)))))
     },
     ClickedListen: ($) => {
       if ($.model.solved || $.model.finished) {
@@ -126,7 +142,10 @@ export const OppositesPageNoDeps = Html.component({
       const round = roundOf($.model, saved)
       if (!isAnswer(round, index)) {
         const step = $.evolve({ mistakes: $.model.mistakes + 1, oops: $.model.oops + 1, missed: index })
-        return step.run(...cueIf(preferences.sound, "blip"), ...say(preferences, askOf(preferences, round)))
+        return step.run(
+          ...cueIf(preferences.sound, "blip"),
+          ...say(preferences, missedText(textFor(preferences.language), round))
+        )
       }
       const played = finishRound($.model, saved, judgeRound($.model.mistakes, ladder), ladder)
       const up = played.move === "up"
@@ -157,16 +176,14 @@ export const OppositesPageNoDeps = Html.component({
       const seed = nextSeed($.model.seed)
       const shown = sessionLevel($.model, saved, ladder)
       const preferences = $.props.preferences
-      return $.evolve({ ...freshRound, seed, shown, recent, bumped: false }).run(
-        ...say(preferences, askOf(preferences, makeOppositesRound(shown, seed, recent)), config.speakDelayMs)
-      )
+      return $.evolve({ ...freshRound, seed, shown, recent, bumped: false }).run(...askSoon(preferences, seed))
     },
     ClickedAgain: ($) => {
       const seed = nextSeed($.model.seed)
       const shown = sessionLevel($.model, savedMarks($.queries.progress), ladder)
       const preferences = $.props.preferences
       return $.evolve({ ...freshRound, seed, shown, recent: [], round: 0, finished: false, bumped: false }).run(
-        ...say(preferences, askOf(preferences, makeOppositesRound(shown, seed, [])), config.speakDelayMs)
+        ...askSoon(preferences, seed)
       )
     }
   },
@@ -207,9 +224,12 @@ export const OppositesPageNoDeps = Html.component({
       h.button
         .key(`${index}-${model.missed === index ? model.oops : 0}`)
         .class(
-          "grid place-items-center w-[clamp(120px,min(44cqw,70cqh),340px)] aspect-square p-[clamp(8px,2cqw,20px)] border-3 border-ink rounded-5xl bg-card shadow-hard-5 transition-transform duration-150 active:scale-95 motion-reduce:transition-none",
-          model.missed === index && "motion-safe:animate-swirl bg-blush",
-          model.solved && index === round.answer && "bg-butter motion-safe:animate-bounce",
+          "grid place-items-center w-[clamp(120px,max(min(44cqw,70cqh),min(80cqw,44cqh)),340px)] aspect-square p-[clamp(8px,2cqw,20px)] border-3 border-ink rounded-5xl shadow-hard-5 transition-transform duration-150 active:scale-95 motion-reduce:transition-none",
+          model.solved && index === round.answer
+            ? "bg-butter motion-safe:animate-bounce"
+            : model.missed === index
+              ? "motion-safe:animate-swirl bg-blush"
+              : "bg-card",
           model.solved && index !== round.answer && "opacity-60"
         )
         .attrs({ type: "button", "aria-label": fill(s.picture, { number: index + 1 }) })
@@ -280,7 +300,7 @@ export const OppositesPageNoDeps = Html.component({
           children: [model.bumped ? `${solvedText} ${s.levelUp}` : solvedText]
         })
       : model.missed !== null
-        ? Bubble(h, { key: `oops-${model.oops}`, tone: "bg-blush", icon: "eye", children: [s.oops] })
+        ? Bubble(h, { key: `oops-${model.oops}`, tone: "bg-blush", icon: "eye", children: [missedText(text, round)] })
         : Bubble(h, {
             key: `ask-${model.seed}`,
             tone: "bg-butter",
