@@ -11,6 +11,7 @@ import { MatchRounds, OrderHueIds, ShadePaintColors, shadeHueColor } from "../..
 import { Preferences } from "../../domain/preferences.ts"
 import {
   addShadeDrop,
+  dropCount,
   fillsShelf,
   firstOpenCount,
   firstOpenRound,
@@ -71,6 +72,10 @@ const labOf = (model: LightAndDarkModel): ShadeLab => {
   const jar = paintJar(base, model.drops, paints)
   const target = paintJar(matchBase(model), matchRound(model), paints)
   const feeling = matchFeeling(model.drops, oklabDistance(jar, target), config)
+  const advice =
+    model.mode === "match" && feeling === "far" && dropCount(model.drops) > 0
+      ? nextShadeDrop(model.drops, base, target, paints, config.maxDrops)
+      : null
   return {
     orderHue,
     rungs: ladder(shadeHueColor(orderHue), model.jarCount, config.range, paints),
@@ -78,6 +83,7 @@ const labOf = (model: LightAndDarkModel): ShadeLab => {
     jar,
     target,
     feeling,
+    advice,
     finished:
       model.mode === "order"
         ? model.placed.length >= model.jarCount

@@ -80,7 +80,7 @@ export const LabStage = <C extends View.Children<LightAndDarkMessage>>(h: Html.H
 export const MakeStage = (h: Html.H<LightAndDarkMessage>, model: LightAndDarkModel, lab: ShadeLab, text: Text) => {
   const s = strings(text)
   const full = dropCount(model.drops) >= config.maxDrops
-  const slots = Array.from({ length: config.pourLimit }, (_, index) => model.shelf[index] ?? null)
+  const slots = Array.from({ length: config.ladderGoal }, (_, index) => model.shelf[index] ?? null)
   return [
     h.div
       .key("bench")

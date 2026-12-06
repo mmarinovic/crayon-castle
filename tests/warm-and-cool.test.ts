@@ -14,6 +14,8 @@ import {
   nearestSide,
   nextWarmCoolLevel,
   paintPart,
+  paletteFor,
+  pickCrayon,
   sortInto,
   startRound,
   temperatureOf,
@@ -147,4 +149,38 @@ test("painting every part of a picture finishes it with the picked crayon", () =
   assert.ok(finished)
   assert.ok(round.fills.every((color) => color === round.crayon))
   assert.deepEqual(paintPart(round, 0, rules).fields, {})
+})
+
+test("black and gray are neither warm nor cool", () => {
+  for (const id of ["black", "gray", "brown"]) {
+    assert.equal(temperatureOf(crayon(id), bounds), "neutral", id)
+  }
+})
+
+test("a wrong side remembers the item so the child can hear why", () => {
+  const round = startRound("basics", 2, rules)
+  const item = waitingItems(round, rules.roundSize)[0]
+  assert.ok(item !== undefined)
+  const wrong = nearestSide(item.color) === "warm" ? "cool" : "warm"
+  const missed = apply(round, sortInto(round, item.id, wrong, rules).fields)
+  assert.equal(missed.missed, item.id)
+  assert.equal(missed.oops, 1)
+  const fixed = apply(missed, sortInto(missed, item.id, nearestSide(item.color), rules).fields)
+  assert.equal(fixed.missed, null)
+})
+
+test("a picture offers warm and cool crayons, and only the right ones paint", () => {
+  const palette = paletteFor("warm", bounds, rules.pictureCrayons)
+  assert.equal(palette.length, rules.pictureCrayons * 2)
+  assert.equal(new Set(palette).size, palette.length)
+  assert.equal(colorsOf(palette, "warm", bounds).length, rules.pictureCrayons)
+  assert.equal(colorsOf(palette, "cool", bounds).length, rules.pictureCrayons)
+  const round = startRound("warm-picture", 1, rules)
+  const cool = crayon("blue")
+  const refused = apply(round, pickCrayon(round, cool, rules).fields)
+  assert.equal(refused.crayon, round.crayon)
+  assert.equal(refused.missed, cool)
+  const picked = apply(refused, pickCrayon(refused, crayon("orange"), rules).fields)
+  assert.equal(picked.crayon, crayon("orange"))
+  assert.equal(picked.missed, null)
 })

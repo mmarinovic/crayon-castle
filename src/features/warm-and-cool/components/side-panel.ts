@@ -1,14 +1,15 @@
 import type { Html } from "@effect/ui/html"
 import { FinishCard } from "../../../components/game-kit/finish-card.ts"
+import { animate } from "../../../components/game-kit/motion.ts"
 import { SideLabel, StatusBubble, ToolButton, ToolRow } from "../../../components/game-kit/learn-kit.ts"
 import { RoundDots } from "../../../components/game-kit/round-dots.ts"
 import { AppConfig } from "../../../config.ts"
 import {
-  crayonsFor,
   dealItems,
   isRoundFinished,
   isSortLevel,
   nextWarmCoolLevel,
+  paletteFor,
   pictureSide,
   temperatureOf
 } from "../../../engine/warm-and-cool.ts"
@@ -27,9 +28,10 @@ const CrayonGrid = (h: Html.H<WarmAndCoolMessage>, model: WarmAndCoolModel, text
     )
     .attrs({ role: "group", "aria-label": text.strings.ui.crayons })
     .children(
-      crayonsFor(pictureSide(model.level), config.bounds).map((color) =>
-        h.button
-          .key(color)
+      paletteFor(pictureSide(model.level), config.bounds, config.pictureCrayons).map((color) => {
+        const missed = model.missed === color
+        const button = h.button
+          .key(`${color}-${missed ? model.oops : 0}`)
           .class(
             "size-13 border-3 border-ink rounded-full transition-transform duration-120 active:scale-90 aria-pressed:scale-110 aria-pressed:shadow-picked motion-reduce:transition-none tall:size-11"
           )
@@ -40,8 +42,45 @@ const CrayonGrid = (h: Html.H<WarmAndCoolMessage>, model: WarmAndCoolModel, text
             "aria-pressed": String(model.crayon === color)
           })
           .on("click", WarmAndCoolMessage.PickedCrayon({ color }))
-      )
+        return missed ? button.onMount(animate("wobble")) : button
+      })
     )
+
+const Dot = (h: Html.H<WarmAndCoolMessage>, color: string) =>
+  h.span.key("dot").class("flex-none size-8 border-3 border-ink rounded-full tall:size-7").style({ background: color })
+
+const Missed = (h: Html.H<WarmAndCoolMessage>, model: WarmAndCoolModel, text: Text) => {
+  const s = strings(text)
+  const level = model.level
+  if (model.missed === null || level === null) {
+    return null
+  }
+  const color = isSortLevel(level)
+    ? dealItems(level, model.seed, config.roundSize).find((candidate) => candidate.id === model.missed)?.color
+    : model.missed
+  if (color === undefined) {
+    return null
+  }
+  const warm = temperatureOf(color, config.bounds) === "warm"
+  return StatusBubble(h, {
+    key: `missed-${model.oops}`,
+    tone: warm ? "bg-sun" : "bg-baby",
+    children: [
+      Dot(h, color),
+      h.span
+        .key("t")
+        .children(
+          isSortLevel(level)
+            ? warm
+              ? s.wrongWarm
+              : s.wrongCool
+            : pictureSide(level) === "warm"
+              ? s.notWarm
+              : s.notCool
+        )
+    ]
+  })
+}
 
 const Status = (h: Html.H<WarmAndCoolMessage>, model: WarmAndCoolModel, text: Text) => {
   const s = strings(text)
@@ -57,10 +96,7 @@ const Status = (h: Html.H<WarmAndCoolMessage>, model: WarmAndCoolModel, text: Te
     key: `last-${item.id}`,
     tone: temperature === "warm" ? "bg-sun" : temperature === "cool" ? "bg-baby" : "bg-blush",
     children: [
-      h.span
-        .key("dot")
-        .class("flex-none size-8 border-3 border-ink rounded-full tall:size-7")
-        .style({ background: item.color }),
+      Dot(h, item.color),
       h.span
         .key("t")
         .children(model.level === "tricky" && temperature === "between" ? s.either : temperatureLabel(text, item.color))
@@ -99,7 +135,7 @@ export const SidePanel = (h: Html.H<WarmAndCoolMessage>, model: WarmAndCoolModel
   if (isSortLevel(level)) {
     const done = model.landed.length
     return [
-      Status(h, model, text),
+      Missed(h, model, text) ?? Status(h, model, text),
       RoundDots(h, {
         look: "dots",
         done,
@@ -119,6 +155,7 @@ export const SidePanel = (h: Html.H<WarmAndCoolMessage>, model: WarmAndCoolModel
   }
   const painted = model.fills.filter((color) => color !== "").length
   return [
+    Missed(h, model, text),
     SideLabel(h, text.strings.ui.crayons),
     CrayonGrid(h, model, text),
     RoundDots(h, {

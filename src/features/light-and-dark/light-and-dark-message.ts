@@ -2,7 +2,7 @@ import { UiSchema } from "@effect/ui"
 import { Schema } from "effect"
 import { ShadeHueIds } from "../../constants/light-and-dark.ts"
 import type { ShadeHueId } from "../../constants/light-and-dark.ts"
-import type { MatchFeeling } from "../../engine/light-and-dark.ts"
+import type { MatchFeeling, ShadeStep } from "../../engine/light-and-dark.ts"
 import { indexedDragIds } from "../../board/gestures/drag-ids.ts"
 
 export const Modes = ["make", "order", "match"] as const
@@ -63,6 +63,7 @@ export interface ShadeLab {
   readonly jar: string
   readonly target: string
   readonly feeling: MatchFeeling
+  readonly advice: ShadeStep | null
   readonly finished: boolean
   readonly hintRung: number | null
 }

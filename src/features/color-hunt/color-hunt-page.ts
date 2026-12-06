@@ -4,6 +4,7 @@ import { Duration, Effect, Layer, Schema } from "effect"
 import { GameProgressLayer, MarkGameProgress, markLevelUp } from "../../commands/mark-game-progress.ts"
 import { PlayCue, cueIf } from "../../commands/play-cue.ts"
 import { rollSeed } from "../../commands/roll-seed.ts"
+import { SpeakWords } from "../../commands/speak-words.ts"
 import { GameHeader } from "../../components/game-header.ts"
 import { AppConfig } from "../../config.ts"
 import { HuntLevels, HuntScenes, ToddlerLevels, ToddlerShapes } from "../../constants/color-hunt.ts"
@@ -21,7 +22,7 @@ import {
   toddlerSpot,
   toddlerTilt
 } from "../../engine/color-hunt.ts"
-import { textFor } from "../../i18n/text.ts"
+import { fill, textFor } from "../../i18n/text.ts"
 import type { Text } from "../../i18n/text.ts"
 import { ListGameProgress, savedMarks } from "../../queries/list-game-progress.ts"
 import { PlayRail, RailButton, RailDivider, RailLayout, stageArea } from "../../components/game-kit/rail-layout.ts"
@@ -96,6 +97,20 @@ const roundOf = (toddler: boolean, levelIndex: number | null, seed: number): Hun
 }
 
 const currentRound = (model: ColorHuntModel): HuntRound | null => roundOf(model.toddler, model.index, model.seed)
+
+const announce = (preferences: Preferences, toddler: boolean, index: number | null, seed: number, round: number) => {
+  const target = roundOf(toddler, index, seed)?.deal.targets[round]
+  if (!preferences.voice || target === undefined) {
+    return []
+  }
+  const strings = textFor(preferences.language).strings.games[Game]
+  return [
+    SpeakWords.make({
+      words: fill(strings.find, { color: strings.colors[target] }),
+      language: preferences.language
+    })
+  ]
+}
 
 const fresh = {
   round: 0,
@@ -207,7 +222,10 @@ export const ColorHuntPageNoDeps = Html.component({
     PickedLevel: ($, { index }) => {
       const seed = nextSeed($.model.seed)
       const step = $.evolve({ index, seed, ...fresh, spoken: (spoken) => spoken + 1 })
-      return step.run(...cueIf($.props.preferences.sound, "pop"))
+      return step.run(
+        ...cueIf($.props.preferences.sound, "pop"),
+        ...announce($.props.preferences, $.model.toddler, index, seed, 0)
+      )
     },
     ClickedThing: ($, { index }) => {
       const round = currentRound($.model)
@@ -275,7 +293,7 @@ export const ColorHuntPageNoDeps = Html.component({
         wrong: null,
         spoken: (spoken) => spoken + 1
       })
-      return step
+      return step.run(...announce($.props.preferences, $.model.toddler, $.model.index, $.model.seed, round + 1))
     },
     ClickedHint: ($) => {
       const round = currentRound($.model)
@@ -290,19 +308,22 @@ export const ColorHuntPageNoDeps = Html.component({
     ClickedNewColors: ($) => {
       const seed = nextSeed($.model.seed)
       const step = $.evolve({ seed, ...fresh, spoken: (spoken) => spoken + 1 })
-      return step.run(...cueIf($.props.preferences.sound, "pop"))
+      return step.run(
+        ...cueIf($.props.preferences.sound, "pop"),
+        ...announce($.props.preferences, $.model.toddler, $.model.index, seed, 0)
+      )
     },
     ClickedAgain: ($) => {
       const seed = nextSeed($.model.seed)
       const step = $.evolve({ seed, ...fresh, spoken: (spoken) => spoken + 1 })
-      return step
+      return step.run(...announce($.props.preferences, $.model.toddler, $.model.index, seed, 0))
     },
     ClickedNext: ($) => {
       const count = levelsFor($.model.toddler).length
       const index = $.model.upcoming ?? (($.model.index ?? -1) + 1) % count
       const seed = nextSeed($.model.seed)
       const step = $.evolve({ index, seed, ...fresh, spoken: (spoken) => spoken + 1 })
-      return step
+      return step.run(...announce($.props.preferences, $.model.toddler, index, seed, 0))
     },
     ClickedAllLevels: ($) => $.evolve({ index: null, ...fresh }),
     ToggledSound: requestSound(ColorHuntEvents.RequestedPreferences)

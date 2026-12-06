@@ -44,18 +44,19 @@ const Status = (h: Html.H<ColorWheelMessage>, model: ColorWheelModel, text: Text
           children: [
             dot(asked, "a"),
             dot(complementOf(asked), "b"),
-            h.span
-              .key("t")
-              .children(
-                fill(strings.friends, { color: nameOf(text, asked), friend: nameOf(text, complementOf(asked)) })
-              )
+            h.span.key("t").children(
+              fill(strings.friends, {
+                color: nameOf(text, asked),
+                friend: nameOf(text, complementOf(asked)).toLowerCase()
+              })
+            )
           ]
         })
       : StatusBubble(h, {
           key: `ask-${model.friendRound}`,
           children: [
             dot(asked, "a"),
-            h.span.key("t").children(fill(strings.findFriend, { color: nameOf(text, asked).toLowerCase() }))
+            h.span.key("t").children(fill(strings.findFriend, { color: nameOf(text, asked) }))
           ]
         })
   }
@@ -65,8 +66,19 @@ const Status = (h: Html.H<ColorWheelMessage>, model: ColorWheelModel, text: Text
       key: `made-${mixed}`,
       tone: "bg-mint",
       children: [
-        dot(mixed, "a"),
-        h.span.key("t").children(fill(strings.made, { color: nameOf(text, mixed).toLowerCase() }))
+        h.span
+          .key("t")
+          .class("flex flex-col gap-1.5")
+          .children(
+            h.span
+              .class("flex items-center gap-1.5 font-display")
+              .attr("aria-hidden", "true")
+              .children(
+                ...model.bowl.flatMap((paint, index) => [dot(paint, `p${index}`), index === 0 ? "+" : "="]),
+                dot(mixed, "a")
+              ),
+            h.span.children(fill(strings.made, { color: nameOf(text, mixed).toLowerCase() }))
+          )
       ]
     })
   }

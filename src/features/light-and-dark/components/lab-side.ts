@@ -14,14 +14,14 @@ const config = AppConfig.lightAndDark
 
 const HuePicker = (h: Html.H<LightAndDarkMessage>, model: LightAndDarkModel, text: Text) =>
   h.div
-    .class("grid grid-cols-4 gap-2 justify-items-center tall:flex tall:justify-center tall:gap-1.5")
+    .class("grid grid-cols-4 gap-2 justify-items-center")
     .attrs({ role: "group", "aria-label": text.strings.games["light-and-dark"].pickColor })
     .children(
       ShadeHueIds.map((hue) =>
         h.button
           .key(hue)
           .class(
-            "size-13 border-3 border-ink rounded-full transition-transform duration-120 active:scale-90 aria-pressed:scale-110 aria-pressed:shadow-picked motion-reduce:transition-none tall:size-12 compact:size-9"
+            "size-12 border-3 border-ink rounded-full transition-transform duration-120 active:scale-90 aria-pressed:scale-110 aria-pressed:shadow-picked motion-reduce:transition-none"
           )
           .style({ background: shadeHueColor(hue) })
           .attrs({ type: "button", "aria-label": text.strings.crayons[hue], "aria-pressed": String(model.hue === hue) })
@@ -49,7 +49,15 @@ const Status = (h: Html.H<LightAndDarkMessage>, model: LightAndDarkModel, lab: S
           })
   }
   if (model.mode === "match") {
-    return lab.feeling === "close" ? StatusBubble(h, { key: `close-${model.dropKey}`, children: [s.close] }) : null
+    if (lab.feeling === "close") {
+      return StatusBubble(h, { key: `close-${model.dropKey}`, children: [s.close] })
+    }
+    return lab.advice === null
+      ? null
+      : StatusBubble(h, {
+          key: `advice-${model.dropKey}`,
+          children: [lab.advice === "white" ? s.tooDark : lab.advice === "black" ? s.tooLight : s.tryAgain]
+        })
   }
   return null
 }
@@ -65,13 +73,15 @@ const AllModesButton = (h: Html.H<LightAndDarkMessage>, text: Text) =>
 const FinishedSide = (h: Html.H<LightAndDarkMessage>, model: LightAndDarkModel, text: Text) => {
   const s = text.strings.games["light-and-dark"]
   const more =
-    model.mode === "order"
-      ? nextJarCount(config.orderCounts, model.jarCount) !== undefined
-      : model.round + 1 < MatchRounds.length
+    model.mode === "make"
+      ? false
+      : model.mode === "order"
+        ? nextJarCount(config.orderCounts, model.jarCount) !== undefined
+        : model.round + 1 < MatchRounds.length
   return [
     FinishCard(h, {
       look: "panel",
-      title: model.mode === "order" ? s.lineDone : s.matched,
+      title: model.mode === "order" ? s.lineDone : model.mode === "make" ? s.shelfDone : s.matched,
       actions: [
         more &&
           ToolButton(h, {
@@ -95,9 +105,7 @@ const FinishedSide = (h: Html.H<LightAndDarkMessage>, model: LightAndDarkModel, 
 const MakeSide = (h: Html.H<LightAndDarkMessage>, model: LightAndDarkModel, lab: ShadeLab, text: Text) => {
   const s = text.strings.games["light-and-dark"]
   return [
-    lab.finished
-      ? StatusBubble(h, { key: "shelf-done", tone: "bg-mint", children: [s.shelfDone] })
-      : Status(h, model, lab, text),
+    Status(h, model, lab, text),
     SideLabel(h, s.pickColor),
     HuePicker(h, model, text),
     ToolRow(h, [
@@ -106,7 +114,7 @@ const MakeSide = (h: Html.H<LightAndDarkMessage>, model: LightAndDarkModel, lab:
         label: s.pour,
         message: LightAndDarkMessage.ClickedPour(),
         tone: "primary",
-        glow: dropCount(model.drops) > 0 && !lab.finished
+        glow: dropCount(model.drops) > 0
       })
     ]),
     ToolRow(h, [
@@ -128,7 +136,7 @@ const OrderSide = (h: Html.H<LightAndDarkMessage>, model: LightAndDarkModel, tex
           h.button
             .key(String(count))
             .class(
-              "grid place-items-center size-12 border-3 border-ink rounded-2xl bg-snow font-display text-[1.2rem] shadow-hard-2 transition-transform duration-120 active:translate-0.5 active:shadow-press aria-pressed:bg-sun motion-reduce:transition-none tall:size-10"
+              "grid place-items-center size-12 border-3 border-ink rounded-2xl bg-snow font-display text-[1.2rem] shadow-hard-2 transition-transform duration-120 active:translate-0.5 active:shadow-press aria-pressed:bg-sun motion-reduce:transition-none tall:size-11"
             )
             .attrs({
               type: "button",
@@ -154,7 +162,7 @@ const MatchSide = (h: Html.H<LightAndDarkMessage>, model: LightAndDarkModel, lab
       look: "dots",
       done: model.round,
       total: MatchRounds.length,
-      label: fill(s.poured, { done: model.round, total: MatchRounds.length })
+      label: fill(s.progress, { done: model.round, total: MatchRounds.length })
     }),
     ToolRow(h, [
       ToolButton(h, {
@@ -168,7 +176,7 @@ const MatchSide = (h: Html.H<LightAndDarkMessage>, model: LightAndDarkModel, lab
         label: s.empty,
         message: LightAndDarkMessage.ClickedEmpty(),
         disabled: dropCount(model.drops) === 0,
-        glow: model.step === "empty"
+        glow: model.step === "empty" || lab.advice === "empty"
       }),
       AllModesButton(h, text)
     ])
@@ -177,7 +185,7 @@ const MatchSide = (h: Html.H<LightAndDarkMessage>, model: LightAndDarkModel, lab
 
 export const LabSide = (h: Html.H<LightAndDarkMessage>, model: LightAndDarkModel, lab: ShadeLab, text: Text) => {
   const mode = model.mode ?? "make"
-  if (mode !== "make" && lab.finished) {
+  if (lab.finished) {
     return FinishedSide(h, model, text)
   }
   return mode === "make"

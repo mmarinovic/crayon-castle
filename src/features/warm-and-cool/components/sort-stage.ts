@@ -9,6 +9,7 @@ import type { WarmAndCoolModel } from "../warm-and-cool-message.ts"
 import { crayonName, strings, temperatureLabel } from "./color-words.ts"
 import { Basket, LandedItem, SideZone } from "./sides.ts"
 import { ItemArt } from "./sort-items.ts"
+import { animate } from "../../../components/game-kit/motion.ts"
 
 const config = AppConfig.warmAndCool
 
@@ -18,9 +19,10 @@ const ItemButton = (
   item: SortItem,
   hinted: boolean,
   text: Text
-) =>
-  h.button
-    .key(item.id)
+) => {
+  const missed = model.missed === item.id
+  const button = h.button
+    .key(`${item.id}-${missed ? model.oops : 0}`)
     .class(
       "group grid place-items-center size-[clamp(64px,min(17cqw,15cqh),116px)] p-1 bg-transparent border-0 rounded-full touch-none cursor-grab data-dragging:animate-none",
       hinted
@@ -43,6 +45,8 @@ const ItemButton = (
         )
         .children(ItemArt(h, item.kind, item.color))
     )
+  return missed ? button.onMount(animate("wobble")) : button
+}
 
 export const SortStage = (h: Html.H<WarmAndCoolMessage>, model: WarmAndCoolModel, text: Text) => {
   const s = strings(text)

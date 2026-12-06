@@ -38,6 +38,8 @@ export const WarmAndCoolModel = Schema.Struct({
   misses: Schema.Number,
   hint: Schema.Boolean,
   last: Schema.NullOr(Schema.String),
+  missed: Schema.NullOr(Schema.String),
+  oops: Schema.Number,
   crayon: Schema.String,
   fills: Schema.Array(Schema.String),
   fresh: Schema.NullOr(Schema.Number),

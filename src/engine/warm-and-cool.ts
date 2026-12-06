@@ -97,6 +97,8 @@ export interface WarmCoolRound {
   readonly misses: number
   readonly hint: boolean
   readonly last: string | null
+  readonly missed: string | null
+  readonly oops: number
   readonly crayon: string
   readonly fills: ReadonlyArray<string>
   readonly fresh: number | null
@@ -104,12 +106,13 @@ export interface WarmCoolRound {
 
 export interface WarmCoolRules {
   readonly roundSize: number
+  readonly pictureCrayons: number
   readonly hintAfter: number
   readonly bounds: TemperatureBounds
   readonly parts: Readonly<Record<Side, number>>
 }
 
-export type WarmCoolCue = "pop" | "fanfare"
+export type WarmCoolCue = "blip" | "pop" | "fanfare"
 
 export interface WarmCoolOutcome {
   readonly fields: Partial<WarmCoolRound>
@@ -149,6 +152,22 @@ export const crayonsFor = (side: Side, bounds: TemperatureBounds): ReadonlyArray
     bounds
   )
 
+const spread = <A>(items: ReadonlyArray<A>, count: number): ReadonlyArray<A> =>
+  items.length <= count
+    ? items
+    : Array.from({ length: count }, (_, index) => items[Math.floor((index * items.length) / count)]).filter(
+        (item): item is A => item !== undefined
+      )
+
+export const paletteFor = (side: Side, bounds: TemperatureBounds, perSide: number): ReadonlyArray<string> => {
+  const own = spread(crayonsFor(side, bounds), perSide)
+  const other = spread(crayonsFor(side === "warm" ? "cool" : "warm", bounds), perSide)
+  return own.flatMap((color, index) => {
+    const partner = other[index]
+    return partner === undefined ? [color] : index % 2 === 0 ? [color, partner] : [partner, color]
+  })
+}
+
 export const waitingItems = (round: WarmCoolRound, size: number): ReadonlyArray<SortItem> =>
   round.level === null
     ? []
@@ -167,6 +186,8 @@ export const startRound = (level: WarmCoolLevel, seed: number, rules: WarmCoolRu
   misses: 0,
   hint: false,
   last: null,
+  missed: null,
+  oops: 0,
   crayon: crayonsFor(pictureSide(level), rules.bounds)[0] ?? "",
   fills: Array.from({ length: rules.parts[pictureSide(level)] }, () => ""),
   fresh: null
@@ -185,16 +206,30 @@ export const sortInto = (round: WarmCoolRound, id: string, side: Side, rules: Wa
   }
   if (!fitsSide(item.color, side, round.level === "tricky", rules.bounds)) {
     const misses = round.misses + 1
-    return quiet({ selected: null, misses, hint: round.hint || misses >= rules.hintAfter })
+    return quiet({
+      selected: null,
+      misses,
+      hint: round.hint || misses >= rules.hintAfter,
+      missed: id,
+      oops: round.oops + 1,
+      last: null
+    })
   }
   const landed = [...round.landed, { id, side }]
   const finished = isRoundFinished({ ...round, landed }, rules)
   return {
-    fields: { landed, selected: null, misses: 0, hint: false, last: id },
+    fields: { landed, selected: null, misses: 0, hint: false, last: id, missed: null },
     cue: finished ? "fanfare" : "pop",
     finished
   }
 }
+
+export const pickCrayon = (round: WarmCoolRound, color: string, rules: WarmCoolRules): WarmCoolOutcome =>
+  isSortLevel(round.level)
+    ? quiet({})
+    : temperatureOf(color, rules.bounds) === pictureSide(round.level)
+      ? quiet({ crayon: color, missed: null }, "blip")
+      : quiet({ missed: color, oops: round.oops + 1 }, "blip")
 
 export const paintPart = (round: WarmCoolRound, index: number, rules: WarmCoolRules): WarmCoolOutcome => {
   if (isSortLevel(round.level) || round.crayon === "" || isRoundFinished(round, rules)) {
@@ -202,7 +237,7 @@ export const paintPart = (round: WarmCoolRound, index: number, rules: WarmCoolRu
   }
   const fills = round.fills.map((color, part) => (part === index ? round.crayon : color))
   const finished = isRoundFinished({ ...round, fills }, rules)
-  return { fields: { fills, fresh: index }, cue: finished ? "fanfare" : "pop", finished }
+  return { fields: { fills, fresh: index, missed: null }, cue: finished ? "fanfare" : "pop", finished }
 }
 
 export const hintSide = (

@@ -51,6 +51,7 @@ export const Playing = (h: Html.H<ColorWheelMessage>, model: ColorWheelModel, te
           sparkles: model.sparkles,
           sparkleKey: model.sparkleKey,
           link,
+          asked: level === "friends" && !finished ? (asked ?? null) : null,
           tappable: finished || level === "friends"
         },
         spins: model.spins,

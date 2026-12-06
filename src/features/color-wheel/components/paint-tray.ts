@@ -36,7 +36,7 @@ export const PaintBlob = <M>(
           h.span.class("absolute top-[16%] left-[20%] w-[30%] h-[18%] rounded-full bg-white/55 -rotate-[25deg]")
         ),
       h.span
-        .class("max-w-[86px] text-[0.78rem] leading-tight text-center text-muted truncate tall:text-[0.7rem]")
+        .class("max-w-[86px] text-[0.78rem] leading-tight text-center text-muted text-balance tall:text-[0.7rem]")
         .children(options.caption)
     )
 

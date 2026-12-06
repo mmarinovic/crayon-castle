@@ -106,3 +106,18 @@ test("painting every part of the warm picture finishes the picture level", () =>
       assert.deepEqual(s.model.won, ["warm-picture"])
     })
   ))
+
+test("a cool crayon can't paint the warm picture, and the warm one still can", () =>
+  runStory(
+    Effect.gen(function* () {
+      const s = yield* startSorting(3)
+      s.send(WarmAndCoolMessage.PickedLevel({ level: "warm-picture" }))
+      const warm = s.model.crayon
+      s.send(WarmAndCoolMessage.PickedCrayon({ color: "#1E88E5" }))
+      assert.equal(s.model.crayon, warm)
+      assert.equal(s.model.missed, "#1E88E5")
+      s.send(WarmAndCoolMessage.PaintedPart({ index: 0 }))
+      assert.equal(s.model.fills[0], warm)
+      assert.equal(s.model.missed, null)
+    })
+  ))

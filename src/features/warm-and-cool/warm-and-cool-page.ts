@@ -5,7 +5,7 @@ import { GameProgressLayer, MarkGameProgress } from "../../commands/mark-game-pr
 import { PlayCue, cueIf } from "../../commands/play-cue.ts"
 import { rollSeed } from "../../commands/roll-seed.ts"
 import { Preferences } from "../../domain/preferences.ts"
-import { nextWarmCoolLevel, paintPart, quiet, sortInto, startRound } from "../../engine/warm-and-cool.ts"
+import { nextWarmCoolLevel, paintPart, pickCrayon, quiet, sortInto, startRound } from "../../engine/warm-and-cool.ts"
 import type { WarmCoolOutcome } from "../../engine/warm-and-cool.ts"
 import { textFor } from "../../i18n/text.ts"
 import { ListGameProgress, savedMarks } from "../../queries/list-game-progress.ts"
@@ -40,7 +40,7 @@ export const WarmAndCoolPageNoDeps = Html.component({
   model: WarmAndCoolModel,
   message: WarmAndCoolMessage,
   queries: { progress: { query: ListGameProgress, args: () => ({ game: Game }) } },
-  restore: (model) => ({ ...model, fresh: null, last: null })
+  restore: (model) => ({ ...model, fresh: null, last: null, missed: null })
 }).make({
   init: ($) =>
     $.set({ ...startRound("basics", 0, warmCoolRules), level: null, won: [] }).run(
@@ -64,7 +64,7 @@ export const WarmAndCoolPageNoDeps = Html.component({
       $.model.level === null ? $.model : $.evolve(startRound($.model.level, nextSeed($.model.seed), warmCoolRules)),
     ClickedHint: ($) => $.evolve({ hint: true }),
     PickedItem: ($, { id }) => {
-      const step = $.evolve({ selected: $.model.selected === id ? null : id })
+      const step = $.evolve({ selected: $.model.selected === id ? null : id, missed: null })
       return step.run(...cueIf($.props.preferences.sound, "blip"))
     },
     TappedSide: ($, { side }) => {
@@ -77,8 +77,8 @@ export const WarmAndCoolPageNoDeps = Html.component({
       return $.evolve(fieldsFor($.model, outcome)).run(...commandsFor($.model, outcome, $.props.preferences.sound))
     },
     PickedCrayon: ($, { color }) => {
-      const step = $.evolve({ crayon: color })
-      return step.run(...cueIf($.props.preferences.sound, "blip"))
+      const outcome = pickCrayon($.model, color, warmCoolRules)
+      return $.evolve(fieldsFor($.model, outcome)).run(...commandsFor($.model, outcome, $.props.preferences.sound))
     },
     PaintedPart: ($, { index }) => {
       const outcome = paintPart($.model, index, warmCoolRules)

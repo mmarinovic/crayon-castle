@@ -16,11 +16,11 @@ const JarTray = (h: Html.H<LightAndDarkMessage>, model: LightAndDarkModel, lab: 
     .children(
       lab.tray.map((jar) =>
         model.placed.includes(jar)
-          ? h.span.key(`gap-${jar}`).class("w-[clamp(44px,11cqw,104px)]").attr("aria-hidden", "true")
+          ? h.span.key(`gap-${jar}`).class("w-[clamp(56px,13cqw,104px)]").attr("aria-hidden", "true")
           : h.button
               .key(`jar-${jar}`)
               .class(
-                "w-[clamp(44px,11cqw,104px)] p-0 bg-transparent border-0 touch-none cursor-grab transition-transform duration-120 aria-pressed:-translate-y-2 aria-pressed:scale-110 motion-reduce:transition-none",
+                "w-[clamp(56px,13cqw,104px)] p-0 bg-transparent border-0 touch-none cursor-grab transition-transform duration-120 aria-pressed:-translate-y-2 aria-pressed:scale-110 motion-reduce:transition-none",
                 lab.hintRung === jar && "motion-safe:animate-bounce"
               )
               .attrs({

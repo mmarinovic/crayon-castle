@@ -23,6 +23,7 @@ export interface WheelState {
   readonly sparkles: ReadonlyArray<WheelColorId>
   readonly sparkleKey: number
   readonly link: readonly [WheelColorId, WheelColorId] | null
+  readonly asked: WheelColorId | null
   readonly tappable: boolean
 }
 
@@ -147,6 +148,31 @@ export const WheelArt = <M>(
       })
     )
 
+const AskedMark = <M>(h: Html.H<M>, id: WheelColorId) => {
+  const index = WheelSlots.find((slot) => slot.id === id)?.index ?? 0
+  const center = wedgeCenter(index, geometry)
+  return h.g
+    .key(`asked-${id}`)
+    .class("pointer-events-none")
+    .children(
+      h.path.attrs({
+        d: wedgePath(index, geometry),
+        fill: "none",
+        stroke: Ink,
+        "stroke-width": "9",
+        "stroke-linejoin": "round"
+      }),
+      h.circle.attrs({
+        cx: String(center.x),
+        cy: String(center.y),
+        r: "15",
+        fill: WheelColors.sparkleEdge,
+        stroke: Ink,
+        "stroke-width": "4"
+      })
+    )
+}
+
 const LinkLine = <M>(h: Html.H<M>, link: readonly [WheelColorId, WheelColorId], width: string) => {
   const [one, two] = link.map((id) => wedgeCenter(WheelSlots.find((slot) => slot.id === id)?.index ?? 0, geometry))
   return h.g.class("pointer-events-none").children(
@@ -211,6 +237,7 @@ export const WheelBoard = <M, C extends View.Children<M>>(
             "stroke-width": "4"
           }),
           WheelSlots.map((slot) => Wedge(h, state, slot.id, slot.index, options.onTap, options.slotLabel(slot.id))),
+          state.asked !== null && state.link === null && AskedMark(h, state.asked),
           state.link !== null && LinkLine(h, state.link, "8"),
           state.sparkles.map((id) => Sparkles(h, id, state.sparkleKey))
         )
