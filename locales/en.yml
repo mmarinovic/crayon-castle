@@ -3997,6 +3997,7 @@ games:
     solved: "A whole {name}! Look at the colors!"
     drawn: "{percent}% drawn"
     levelUp: Level up! Fewer dots to help you.
+    stray: Oops! Draw the missing half on the right, next to the middle line.
     finished: Every picture is finished!
     again: Play again
     done: All done

@@ -106,6 +106,14 @@ export const FinishBoard = <M>(h: Html.H<M>, options: FinishBoardOptions<M>) =>
               PathLine(h, `given-${index}`, path, { stroke: FinishColors.ink, "stroke-width": String(inkWidth) })
             )
           ),
+        options.solved &&
+          h.g
+            .key("closed")
+            .children(
+              missingPaths(options.picture).map((path, index) =>
+                PathLine(h, `closed-${index}`, path, { stroke: FinishColors.ink, "stroke-width": String(inkWidth / 2) })
+              )
+            ),
         h.g.key("ink").children(
           options.strokes.map((stroke, index) =>
             stroke.length === 1

@@ -55,7 +55,7 @@ test("drawing the missing half colors the picture in and plays through a session
         seen.push(currentPicture(s.model, []).id)
         drawMissingHalf(s)
         assert.equal(s.model.solved, true, `round ${round}`)
-        assert.equal(s.model.previous, seen.at(-1))
+        assert.equal(s.model.recent.at(-1), seen.at(-1))
         if (s.model.bumped) {
           s.resolve(MarkGameProgress, Component.noop)
         }
@@ -71,7 +71,7 @@ test("drawing the missing half colors the picture in and plays through a session
     })
   ))
 
-test("a scribble away from the missing half is a mistake, and undo takes a stroke back", () =>
+test("a scribble away from the missing half is a mistake and is taken back", () =>
   runStory(
     Effect.gen(function* () {
       const s = yield* start(4)
@@ -81,9 +81,14 @@ test("a scribble away from the missing half is a mistake, and undo takes a strok
       }
       s.send(FinishThePictureMessage.ReleasedBoard())
       assert.equal(s.model.mistakes, 1)
+      assert.equal(s.model.missed, true)
+      assert.equal(s.model.strokes.length, 0)
+      assert.ok(s.model.covered.every((covered) => !covered))
+      s.send(FinishThePictureMessage.PressedBoard({ x: 0.6, y: 0.5 }))
+      assert.equal(s.model.missed, false)
+      s.send(FinishThePictureMessage.ReleasedBoard())
       assert.equal(s.model.strokes.length, 1)
       s.send(FinishThePictureMessage.ClickedUndo())
       assert.equal(s.model.strokes.length, 0)
-      assert.ok(s.model.covered.every((covered) => !covered))
     })
   ))

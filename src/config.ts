@@ -1893,7 +1893,9 @@ export const AppConfig = {
     sceneSize: 200,
     inkWidth: 16,
     roundsPerSession: 3,
-    nextRoundDelayMs: 2600
+    nextRoundDelayMs: 2600,
+    avoidRecent: 3,
+    rememberRecent: 6
   },
   gridCopy: {
     ladder: {

@@ -4,6 +4,7 @@ import type { FinishPart, FinishPicture } from "../constants/finish-picture.ts"
 import type { HexColor } from "../domain/coloring.ts"
 import { distance } from "./geometry.ts"
 import type { Point } from "./geometry.ts"
+import { notRecent } from "./fresh-pick.ts"
 import { seededRandom, shuffle } from "./random.ts"
 import { levelAt } from "./staircase.ts"
 
@@ -116,10 +117,15 @@ export const anchorMarks = (picture: FinishPicture): ReadonlyArray<Point> =>
     return samples.filter((_, index) => index % Config.anchorEvery === 0 || index === samples.length - 1)
   })
 
-export const pictureFor = (level: number, seed: number, previous: string | null = null): FinishPicture => {
+export const pictureFor = (level: number, seed: number, recent: ReadonlyArray<string> = []): FinishPicture => {
   const spec = finishLevel(level)
   const pool = FinishPictures.filter((picture) => picture.pool === spec.pool)
-  const options = pool.length > 1 && previous !== null ? pool.filter((picture) => picture.id !== previous) : pool
+  const fresh = notRecent(
+    pool.map((picture) => picture.id),
+    recent.filter((id) => pool.some((picture) => picture.id === id)),
+    Config.avoidRecent
+  )
+  const options = pool.filter((picture) => fresh.includes(picture.id))
   return shuffle(options, seededRandom(seed))[0] ?? FinishPictures[0] ?? { id: "heart", pool: "simple", parts: [] }
 }
 

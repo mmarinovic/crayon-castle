@@ -4050,6 +4050,7 @@ games:
     solved: "Cijela slika: {name}! Pogledaj boje!"
     drawn: "Nacrtano {percent} %"
     levelUp: Nova razina! Manje točkica za pomoć.
+    stray: Ups! Nacrtaj polovicu koja nedostaje, desno od crte u sredini.
     finished: Sve slike su dovršene!
     again: Igraj opet
     done: Gotovo

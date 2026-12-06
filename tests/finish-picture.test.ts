@@ -1,6 +1,7 @@
 import assert from "node:assert/strict"
 import { test } from "bun:test"
 import { AppConfig } from "../src/config.ts"
+import { nextSeed } from "../src/engine/random.ts"
 import { FinishPictureIds, FinishPictures } from "../src/constants/finish-picture.ts"
 import {
   anchorMarks,
@@ -124,9 +125,25 @@ test("each picture fills both halves, and lines get no fill", () => {
 test("pictures come from the level's pool and don't repeat back to back", () => {
   for (let level = 1; level <= config.ladder.maxLevel; level++) {
     for (const seed of [1, 2, 3, 4]) {
-      const picture = pictureFor(level, seed, "heart")
+      const picture = pictureFor(level, seed, ["heart"])
       assert.equal(picture.pool, config.levels[level - 1]?.pool)
       assert.notEqual(picture.id, "heart")
+    }
+  }
+})
+
+test("a picture does not come back until the others in its pool have been played", () => {
+  for (let level = 1; level <= config.ladder.maxLevel; level++) {
+    const pool = FinishPictures.filter((picture) => picture.pool === config.levels[level - 1]?.pool).length
+    for (const seed of [1, 7, 42, 99]) {
+      const recent: Array<string> = []
+      let current = seed
+      for (let round = 0; round < 8; round++) {
+        const picture = pictureFor(level, current, recent)
+        assert.equal(recent.slice(-Math.min(config.avoidRecent, pool - 1)).includes(picture.id), false)
+        recent.push(picture.id)
+        current = nextSeed(current)
+      }
     }
   }
 })

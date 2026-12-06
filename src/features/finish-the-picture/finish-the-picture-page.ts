@@ -53,13 +53,13 @@ export const WaitBeforeNextRound = Command.make(
     )
 )
 
-const freshRound = { strokes: [], covered: [], pressing: false, mistakes: 0, solved: false } as const
+const freshRound = { strokes: [], covered: [], pressing: false, mistakes: 0, missed: false, solved: false } as const
 
 const strings = (text: Text) => text.strings.games[Game]
 
 export const currentPicture = (model: FinishThePictureModel, saved: ReadonlyArray<ProgressMark>): FinishPicture =>
-  (model.solved ? FinishPictures.find((picture) => picture.id === model.previous) : undefined) ??
-  pictureFor(sessionLevel(model, saved, ladder), model.seed, model.previous)
+  (model.solved ? FinishPictures.find((picture) => picture.id === model.recent.at(-1)) : undefined) ??
+  pictureFor(sessionLevel(model, saved, ladder), model.seed, model.recent)
 
 const coveredBy = (
   picture: FinishPicture,
@@ -80,14 +80,15 @@ export const FinishThePicturePageNoDeps = Html.component({
   message: FinishThePictureMessage,
   events: FinishThePictureEvents,
   queries: { progress: { query: ListGameProgress, args: () => ({ game: Game }) } },
-  restore: (model) => ({ ...model, pressing: false, bumped: false })
+  restore: (model) => ({ ...model, pressing: false, missed: false, bumped: false })
 }).make({
   init: ($) =>
     $.set({
       ...newLevelSession,
       seed: 0,
-      previous: null,
+      recent: [],
       round: 0,
+      oops: 0,
       finished: false,
       ageOpen: false,
       bumped: false,
@@ -112,7 +113,7 @@ export const FinishThePicturePageNoDeps = Html.component({
     PressedBoard: ($, point) =>
       $.model.solved || $.model.finished
         ? $.model
-        : $.evolve({ strokes: [...$.model.strokes, [point]], pressing: true }),
+        : $.evolve({ strokes: [...$.model.strokes, [point]], pressing: true, missed: false }),
     MovedPointer: ($, point) => {
       if (!$.model.pressing || $.model.solved || $.model.finished || inkCount($.model.strokes) > config.maxInkPoints) {
         return $.model
@@ -145,7 +146,7 @@ export const FinishThePicturePageNoDeps = Html.component({
         covered,
         pressing: false,
         solved: true,
-        previous: picture.id,
+        recent: [...$.model.recent, picture.id].slice(-config.rememberRecent),
         round: next,
         finished,
         bumped: up
@@ -161,7 +162,18 @@ export const FinishThePicturePageNoDeps = Html.component({
       const tolerance = finishLevel(sessionLevel($.model, savedMarks($.queries.progress), ladder)).tolerance
       const stray = stroke.length > 3 && strayShare(targetSamples(picture), stroke, tolerance * config.strayReach)
       const missed = stray !== false && stray > config.strayShare
-      return $.evolve({ pressing: false, mistakes: missed ? $.model.mistakes + 1 : $.model.mistakes })
+      if (!missed) {
+        return $.evolve({ pressing: false })
+      }
+      const strokes = $.model.strokes.slice(0, -1)
+      return $.evolve({
+        pressing: false,
+        strokes,
+        covered: coveredBy(picture, strokes, tolerance),
+        missed: true,
+        oops: $.model.oops + 1,
+        mistakes: $.model.mistakes + 1
+      }).run(...cueIf($.props.preferences.sound, "blip"))
     },
     ClickedUndo: ($) => {
       if ($.model.solved || $.model.strokes.length === 0) {
@@ -268,7 +280,9 @@ export const FinishThePicturePageNoDeps = Html.component({
             icon: "sticker",
             children: [model.bumped ? s.levelUp : fill(s.solved, { name })]
           })
-        : Bubble(h, { key: `ask-${picture.id}`, tone: "bg-butter", icon: "pen", children: [fill(s.ask, { name })] }),
+        : model.missed
+          ? Bubble(h, { key: `oops-${model.oops}`, tone: "bg-blush", icon: "halfHeart", children: [s.stray] })
+          : Bubble(h, { key: `ask-${picture.id}`, tone: "bg-butter", icon: "pen", children: [fill(s.ask, { name })] }),
       h.div
         .key("drawn")
         .class("flex items-center gap-2")
