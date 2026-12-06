@@ -1,4 +1,4 @@
-import { Command, Component, UiSchema } from "@effect/ui"
+import { Command, Component } from "@effect/ui"
 import { Html } from "@effect/ui/html"
 import { Duration, Effect, Layer, Schema } from "effect"
 import { AsyncResult } from "effect/reactivity"
@@ -8,62 +8,38 @@ import { PlayCue, cueIf } from "../../commands/play-cue.ts"
 import { rollSeed } from "../../commands/roll-seed.ts"
 import { GameHeader } from "../../components/game-header.ts"
 import { AgeChip } from "../../components/game-kit/age-chip.ts"
-import { AgeMenuMessages, LevelSessionFields } from "../../components/game-kit/level-session.ts"
 import { Bubble, PanelButton } from "../../components/game-kit/brain-kit.ts"
-import { AppConfig } from "../../config.ts"
 import { KidShapeArt } from "../../components/game-kit/kid-shape.ts"
 import { LevelMeter } from "../../components/game-kit/level-meter.ts"
 import { RoundDots } from "../../components/game-kit/round-dots.ts"
 import { FinishCard } from "../../components/game-kit/finish-card.ts"
 import { PanelLayout } from "../../components/game-kit/panel-layout.ts"
 import { BasicInks } from "../../constants/basic-colors.ts"
+import {
+  Game,
+  RobotWorkshopEvents,
+  RobotWorkshopMessage,
+  RobotWorkshopModel,
+  config,
+  freshRound,
+  strings
+} from "./robot-workshop-message.ts"
 import { Preferences } from "../../domain/preferences.ts"
 import { isRobotDone, makeRobotPlan, partChoices, partFits, slotAt } from "../../engine/robot-workshop.ts"
 import type { RobotPart, RobotPlan } from "../../engine/robot-workshop.ts"
+import { RobotTrims } from "../../constants/robot-workshop.ts"
 import type { RobotSlot } from "../../constants/robot-workshop.ts"
 import { finishRound, newLevelSession, pickAge, sessionBand, sessionLevel } from "../../engine/level-session.ts"
 import { judgeRound } from "../../engine/staircase.ts"
 import { fill, textFor } from "../../i18n/text.ts"
-import type { Text } from "../../i18n/text.ts"
 import { nextSeed } from "../../engine/random.ts"
 import { ListGameProgress, savedMarks } from "../../queries/list-game-progress.ts"
 import { button, titleFit } from "../../styles/ui.ts"
 import { RobotArt } from "./components/robot-art.ts"
 
-const Game = "robot-workshop" as const
-const config = AppConfig.robotWorkshop
 const ladder = config.ladder
 
-const RobotWorkshopMessage = UiSchema.TaggedEnum({
-  CompletedRollSeed: { seed: Schema.Number },
-  ClickedBack: {},
-  ...AgeMenuMessages,
-  PickedPart: { choice: Schema.Number },
-  CompletedWaitBeforeNextRound: { round: Schema.Number },
-  ClickedAgain: {}
-})
-type RobotWorkshopMessage = typeof RobotWorkshopMessage.Type
-
-export const RobotWorkshopEvents = UiSchema.TaggedEnum({
-  RequestedBack: {}
-})
-
-const RobotWorkshopModel = Schema.Struct({
-  ...LevelSessionFields,
-  seed: Schema.Number,
-  round: Schema.Number,
-  placed: Schema.Number,
-  mistakes: Schema.Number,
-  oops: Schema.Number,
-  missed: Schema.NullOr(Schema.Number),
-  solved: Schema.Boolean,
-  finished: Schema.Boolean,
-  ageOpen: Schema.Boolean,
-  bumped: Schema.Boolean
-})
-type RobotWorkshopModel = typeof RobotWorkshopModel.Type
-
-const WaitBeforeNextRound = Command.make(
+export const WaitBeforeNextRound = Command.make(
   "WaitBeforeNextRound",
   { mode: "switch", args: { round: Schema.Number } },
   ({ round }) =>
@@ -71,10 +47,6 @@ const WaitBeforeNextRound = Command.make(
       Effect.as(RobotWorkshopMessage.CompletedWaitBeforeNextRound({ round }))
     )
 )
-
-const freshRound = { placed: 0, mistakes: 0, oops: 0, missed: null, solved: false } as const
-
-const strings = (text: Text) => text.strings.games[Game]
 
 const placedParts = (plan: RobotPlan, placed: number): Partial<Record<RobotSlot, RobotPart>> =>
   Object.fromEntries(plan.slots.slice(0, placed).map((slot) => [slot, plan.parts[slot]]))
@@ -144,6 +116,7 @@ export const RobotWorkshopPageNoDeps = Html.component({
         placed,
         missed: null,
         solved: true,
+        dealt: level,
         ...played.session,
         round: next,
         finished,
@@ -165,7 +138,7 @@ export const RobotWorkshopPageNoDeps = Html.component({
     const saved = savedMarks(h.queries.progress)
     const loading = model.level === null && !AsyncResult.isSuccess(h.queries.progress)
     const level = sessionLevel(model, saved, ladder)
-    const plan = makeRobotPlan(level, model.seed)
+    const plan = makeRobotPlan(model.dealt ?? level, model.seed)
     const slot = slotAt(plan, model.placed)
     const choices = slot === null ? [] : partChoices(plan, slot, model.seed)
     const shapeName = (part: RobotPart): string =>
@@ -211,7 +184,7 @@ export const RobotWorkshopPageNoDeps = Html.component({
             .key(`${choice}-${part.shape}-${part.color}-${model.missed === choice ? model.oops : 0}`)
             .class(
               button("plain"),
-              "justify-center size-[clamp(58px,min(13cqw,17cqh),104px)] min-h-0 p-1.5",
+              "justify-center size-[clamp(58px,min(13cqw,17cqh),104px)] min-h-0 px-[6px] py-[6px]",
               model.missed === choice && "motion-safe:animate-swirl bg-blush"
             )
             .attrs({ type: "button", "aria-label": shapeName(part) })
@@ -234,42 +207,47 @@ export const RobotWorkshopPageNoDeps = Html.component({
             .key(`workshop-${model.seed}`)
             .class("flex flex-col items-center justify-between gap-[2cqh] size-full py-[1cqh]")
             .children(
-              h.div.class("flex items-center justify-center gap-[3cqw] w-full min-h-0 flex-1").children(
-                h.div
-                  .key("plan")
-                  .class(
-                    "flex flex-col items-center gap-1 w-[min(28cqw,32cqh)] p-2 border-3 border-ink rounded-3xl shadow-hard-3 -rotate-2 bg-[#2F6FD0] text-white"
-                  )
-                  .attrs({ role: "img", "aria-label": planLabel })
-                  .children(
-                    h.span.class("font-display text-[clamp(0.9rem,2.4cqh,1.2rem)] leading-none").children(s.plan),
-                    h.div.class("w-full aspect-[200/240]").children(
+              h.div
+                .class(
+                  "flex items-center justify-center gap-[3cqw] w-full min-h-0 flex-1 tall:flex-col tall:gap-[2cqh]"
+                )
+                .children(
+                  h.div
+                    .key("plan")
+                    .class(
+                      "flex flex-col items-center gap-1 w-[min(28cqw,38cqh)] p-2 border-3 border-ink rounded-3xl shadow-hard-3 -rotate-2 text-white tall:w-[min(34cqw,20cqh)]"
+                    )
+                    .style({ background: RobotTrims.plan })
+                    .attrs({ role: "img", "aria-label": planLabel })
+                    .children(
+                      h.span.class("font-display text-[clamp(0.9rem,2.4cqh,1.2rem)] leading-none").children(s.plan),
+                      h.div.class("w-full aspect-[200/240]").children(
+                        RobotArt(h, {
+                          parts: plan.parts,
+                          slots: plan.slots,
+                          next: null,
+                          mode: plan.colors ? "plan" : "plainPlan",
+                          happy: false
+                        })
+                      )
+                    ),
+                  h.div
+                    .key("bench")
+                    .class(
+                      "w-[min(44cqw,56cqh)] aspect-[200/240] p-2 border-3 border-ink rounded-5xl bg-card shadow-hard-5 tall:w-[min(70cqw,40cqh)]",
+                      model.solved && "motion-safe:animate-bounce"
+                    )
+                    .attrs({ role: "img", "aria-label": s.yourRobot })
+                    .children(
                       RobotArt(h, {
-                        parts: plan.parts,
+                        parts: placedParts(plan, model.placed),
                         slots: plan.slots,
-                        next: null,
-                        mode: plan.colors ? "plan" : "plainPlan",
-                        happy: false
+                        next: slot,
+                        mode: "build",
+                        happy: model.solved
                       })
                     )
-                  ),
-                h.div
-                  .key("bench")
-                  .class(
-                    "w-[min(44cqw,46cqh)] aspect-[200/240] p-2 border-3 border-ink rounded-5xl bg-card shadow-hard-5",
-                    model.solved && "motion-safe:animate-bounce"
-                  )
-                  .attrs({ role: "img", "aria-label": s.yourRobot })
-                  .children(
-                    RobotArt(h, {
-                      parts: placedParts(plan, model.placed),
-                      slots: plan.slots,
-                      next: slot,
-                      mode: "build",
-                      happy: model.solved
-                    })
-                  )
-              ),
+                ),
               tray
             ),
           model.finished &&

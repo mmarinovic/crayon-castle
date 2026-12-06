@@ -132,7 +132,7 @@ export const PuppetMakerPageNoDeps = Html.component({
       const prefs = $.props.preferences
       const words = greetingText(textFor(prefs.language), $.model.seed, $.model.talks)
       const step = $.evolve({ talks, talking: true }).run(WaitForTalk.make({ talks }))
-      return prefs.sound
+      return prefs.voice
         ? step.run(SpeakWords.make({ words, language: prefs.language, delay: Duration.millis(config.speakDelayMs) }))
         : step
     },
@@ -175,7 +175,7 @@ export const PuppetMakerPageNoDeps = Html.component({
         .key(key)
         .class(
           button("plain"),
-          "justify-center w-[clamp(58px,min(13cqw,17cqh),104px)] aspect-[200/270] min-h-0 p-1",
+          "justify-center w-[clamp(58px,min(13cqw,17cqh),104px)] aspect-[200/270] min-h-0 px-[4px] py-[4px]",
           pressed && "bg-sun"
         )
         .attrs({ type: "button", "aria-label": label, "aria-pressed": String(pressed) })
@@ -207,7 +207,7 @@ export const PuppetMakerPageNoDeps = Html.component({
                   h.button
                     .key(color)
                     .class(
-                      "size-[clamp(36px,min(8cqw,9cqh),56px)] border-3 border-ink rounded-full shadow-hard-2 transition-transform duration-120 active:scale-95 motion-reduce:transition-none",
+                      "size-[clamp(44px,min(8cqw,9cqh),56px)] border-3 border-ink rounded-full shadow-hard-2 transition-transform duration-120 active:scale-95 motion-reduce:transition-none",
                       puppet.color === color && "-translate-y-1 outline-4 outline-offset-2 outline-sun"
                     )
                     .style({ background: PuppetInks[color] })
@@ -288,10 +288,12 @@ export const PuppetMakerPageNoDeps = Html.component({
         tabs,
         h.div
           .key(`preview-${puppet.kind}`)
-          .class("flex-1 min-h-0 w-full grid place-items-center")
+          .class("relative flex-1 min-h-0 w-full")
           .children(
             h.div
-              .class("h-full max-h-full aspect-[200/270] p-2 border-3 border-ink rounded-5xl bg-card shadow-hard-5")
+              .class(
+                "absolute inset-y-0 left-1/2 -translate-x-1/2 h-full max-w-full aspect-[200/270] p-2 border-3 border-ink rounded-5xl bg-card shadow-hard-5"
+              )
               .attrs({ role: "img", "aria-label": s.yourPuppet })
               .children(PuppetArt(h, { puppet, talking: false }))
           ),

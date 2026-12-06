@@ -48,7 +48,7 @@ const startModel: KiteMakerModel = {
   finished: false
 }
 
-const choiceButton = "justify-center min-h-0 p-1"
+const choiceButton = "justify-center min-h-0 px-[4px] py-[4px]"
 
 export const KiteMakerPageNoDeps = Html.component({
   name: "KiteMakerPage",
@@ -271,9 +271,9 @@ export const KiteMakerPageNoDeps = Html.component({
         .key(`bench-${model.phase}`)
         .class("flex flex-col items-center justify-between gap-[1.5cqh] size-full py-[1cqh]")
         .children(
-          h.div.class("flex-1 min-h-0 w-full grid place-items-center").children(
+          h.div.class("relative flex-1 min-h-0 w-full").children(
             h.div
-              .class("h-full max-h-full max-w-full")
+              .class("absolute inset-y-0 left-1/2 -translate-x-1/2 h-full max-w-full")
               .style({ aspectRatio: `200 / ${kiteHeight(tail, model.bows.length)}` })
               .attrs({ role: "group", "aria-label": s.yourKite })
               .children(kite(`bench-${model.phase}`, model.phase === "decorate", tail))

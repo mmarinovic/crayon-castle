@@ -182,7 +182,7 @@ export const FlowerbedPageNoDeps = Html.component({
             h.span
               .key(`plan-${index}`)
               .class(
-                "block w-[clamp(22px,min(6cqw,7cqh),48px)] aspect-[40/100] rounded-xl",
+                "block w-[clamp(26px,min(9cqw,8cqh),52px)] aspect-[40/100] rounded-xl",
                 index === model.planted && !model.solved && "bg-butter outline-3 outline-ink outline-dashed"
               )
               .children(index < round.shown || index < model.planted ? FlowerIcon(h, flower) : AskIcon(h))
@@ -191,15 +191,11 @@ export const FlowerbedPageNoDeps = Html.component({
       )
     const planter = h.div
       .key("planter")
-      .class(
-        "w-full max-w-[min(92cqw,120cqh)] min-h-0 flex-1 grid place-items-center",
-        model.solved && "motion-safe:animate-bounce"
-      )
+      .class("relative w-full max-w-[min(92cqw,120cqh)] min-h-0 flex-1", model.solved && "motion-safe:animate-bounce")
       .attrs({ role: "img", "aria-label": model.solved ? s.solved : s.planter })
       .children(
         h.div
-          .class("h-full max-h-full max-w-full")
-          .style({ aspectRatio: `${round.plan.length * 50 + 24} / 160` })
+          .class("absolute inset-0")
           .children(PlanterArt(h, { plan: round.plan, planted: model.planted, open: model.solved }))
       )
     const tray = h.div
@@ -212,7 +208,7 @@ export const FlowerbedPageNoDeps = Html.component({
             .key(`${choice}-${model.missed === choice ? model.oops : 0}`)
             .class(
               button("plain"),
-              "justify-center w-[clamp(46px,min(10cqw,13cqh),78px)] h-[clamp(74px,min(17cqw,21cqh),124px)] min-h-0 p-1",
+              "justify-center w-[clamp(46px,min(10cqw,13cqh),78px)] h-[clamp(74px,min(17cqw,21cqh),124px)] min-h-0 px-[4px] py-[4px]",
               model.missed === choice && "motion-safe:animate-swirl bg-blush"
             )
             .attrs({ type: "button", "aria-label": flowerName(flower) })

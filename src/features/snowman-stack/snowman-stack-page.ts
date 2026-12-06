@@ -1,4 +1,4 @@
-import { Command, Component, UiSchema } from "@effect/ui"
+import { Command, Component } from "@effect/ui"
 import { Html } from "@effect/ui/html"
 import { Duration, Effect, Layer, Schema } from "effect"
 import { AsyncResult } from "effect/reactivity"
@@ -8,17 +8,23 @@ import { PlayCue, cueIf } from "../../commands/play-cue.ts"
 import { rollSeed } from "../../commands/roll-seed.ts"
 import { GameHeader } from "../../components/game-header.ts"
 import { AgeChip } from "../../components/game-kit/age-chip.ts"
-import { AgeMenuMessages, LevelSessionFields } from "../../components/game-kit/level-session.ts"
 import { Bubble, PanelButton } from "../../components/game-kit/brain-kit.ts"
-import { AppConfig } from "../../config.ts"
 import { BasicInks } from "../../constants/basic-colors.ts"
-import { ScarfColors } from "../../constants/snowman-stack.ts"
+import { ScarfColors, SnowTrims } from "../../constants/snowman-stack.ts"
+import {
+  Game,
+  SnowmanStackEvents,
+  SnowmanStackMessage,
+  SnowmanStackModel,
+  config,
+  freshRound,
+  strings
+} from "./snowman-stack-message.ts"
 import { Preferences } from "../../domain/preferences.ts"
 import { ballFits, isStacked, makeSnowRound, stackedBalls } from "../../engine/snowman-stack.ts"
 import { finishRound, newLevelSession, pickAge, sessionBand, sessionLevel } from "../../engine/level-session.ts"
 import { judgeRound } from "../../engine/staircase.ts"
 import { fill, textFor } from "../../i18n/text.ts"
-import type { Text } from "../../i18n/text.ts"
 import { nextSeed } from "../../engine/random.ts"
 import { ListGameProgress, savedMarks } from "../../queries/list-game-progress.ts"
 import { titleFit } from "../../styles/ui.ts"
@@ -29,42 +35,9 @@ import { FinishCard } from "../../components/game-kit/finish-card.ts"
 import { PanelLayout } from "../../components/game-kit/panel-layout.ts"
 import { BallArt, SnowmanArt } from "./components/snow-art.ts"
 
-const Game = "snowman-stack" as const
-const config = AppConfig.snowmanStack
 const ladder = config.ladder
 
-const SnowmanStackMessage = UiSchema.TaggedEnum({
-  CompletedRollSeed: { seed: Schema.Number },
-  ClickedBack: {},
-  ...AgeMenuMessages,
-  TappedBall: { ball: Schema.Number },
-  PickedScarf: { color: Schema.String },
-  CompletedWaitBeforeNextRound: { round: Schema.Number },
-  ClickedAgain: {}
-})
-type SnowmanStackMessage = typeof SnowmanStackMessage.Type
-
-export const SnowmanStackEvents = UiSchema.TaggedEnum({
-  RequestedBack: {}
-})
-
-const SnowmanStackModel = Schema.Struct({
-  ...LevelSessionFields,
-  seed: Schema.Number,
-  round: Schema.Number,
-  stacked: Schema.Array(Schema.Number),
-  scarf: Schema.NullOr(Schema.String),
-  mistakes: Schema.Number,
-  oops: Schema.Number,
-  missed: Schema.NullOr(Schema.Number),
-  solved: Schema.Boolean,
-  finished: Schema.Boolean,
-  ageOpen: Schema.Boolean,
-  bumped: Schema.Boolean
-})
-type SnowmanStackModel = typeof SnowmanStackModel.Type
-
-const WaitBeforeNextRound = Command.make(
+export const WaitBeforeNextRound = Command.make(
   "WaitBeforeNextRound",
   { mode: "switch", args: { round: Schema.Number } },
   ({ round }) =>
@@ -72,10 +45,6 @@ const WaitBeforeNextRound = Command.make(
       Effect.as(SnowmanStackMessage.CompletedWaitBeforeNextRound({ round }))
     )
 )
-
-const freshRound = { stacked: [], scarf: null, mistakes: 0, oops: 0, missed: null, solved: false } as const
-
-const strings = (text: Text) => text.strings.games[Game]
 
 export const SnowmanStackPageNoDeps = Html.component({
   name: "SnowmanStackPage",
@@ -148,6 +117,7 @@ export const SnowmanStackPageNoDeps = Html.component({
         scarf: color,
         missed: null,
         solved: true,
+        dealt: level,
         ...played.session,
         round: next,
         finished,
@@ -169,7 +139,7 @@ export const SnowmanStackPageNoDeps = Html.component({
     const saved = savedMarks(h.queries.progress)
     const loading = model.level === null && !AsyncResult.isSuccess(h.queries.progress)
     const level = sessionLevel(model, saved, ladder)
-    const round = makeSnowRound(level, model.seed)
+    const round = makeSnowRound(model.dealt ?? level, model.seed)
     const stacking = !isStacked(round, model.stacked)
     const sizes = stackedBalls(round, model.stacked).map((ball) => ball.size)
     const scarfInk =
@@ -241,9 +211,10 @@ export const SnowmanStackPageNoDeps = Html.component({
               h.div
                 .key("snowman")
                 .class(
-                  "h-full max-h-[min(100cqh,80cqw)] aspect-[200/300] p-2 border-3 border-ink rounded-5xl bg-[#CFE6FF] shadow-hard-5 tall:h-auto tall:w-[min(46cqw,40cqh)]",
+                  "h-full max-h-[min(100cqh,80cqw)] aspect-[200/300] p-2 border-3 border-ink rounded-5xl shadow-hard-5 tall:h-auto tall:w-[min(64cqw,40cqh)]",
                   model.solved && "motion-safe:animate-bounce"
                 )
+                .style({ background: SnowTrims.sky })
                 .attrs({ role: "img", "aria-label": model.solved ? s.solved : s.snowman })
                 .children(SnowmanArt(h, { sizes, total: round.balls.length, scarf: scarfInk, dressed: model.solved })),
               h.div.class("flex-1 grid place-items-center min-w-0 w-full").children(controls)

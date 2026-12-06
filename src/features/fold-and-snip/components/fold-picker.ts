@@ -14,9 +14,13 @@ const config = AppConfig.foldAndSnip
 const paperName = (id: PaperColor["id"], text: Text): string =>
   id === "white" ? text.strings.games["fold-and-snip"].whitePaper : text.strings.crayons[id]
 
-export const PaperSwatches = (h: Html.H<FoldAndSnipMessage>, current: string, text: Text) =>
+export const PaperSwatches = (h: Html.H<FoldAndSnipMessage>, current: string, text: Text, wrap = false) =>
   h.div
-    .class(`flex flex-wrap gap-2.5 tall:flex-nowrap tall:overflow-x-auto tall:p-1 ${ui.hideScrollbar}`)
+    .class(
+      wrap
+        ? "flex flex-wrap justify-center gap-2.5 max-w-full p-1"
+        : `flex flex-wrap gap-2.5 max-w-full tall:flex-nowrap tall:overflow-x-auto tall:p-1 ${ui.hideScrollbar}`
+    )
     .attrs({ role: "group", "aria-label": text.strings.games["fold-and-snip"].paperColor })
     .children(
       PaperColors.map((color) => {

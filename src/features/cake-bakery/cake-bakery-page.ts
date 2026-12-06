@@ -1,4 +1,4 @@
-import { Command, Component, UiSchema } from "@effect/ui"
+import { Command, Component } from "@effect/ui"
 import { Html } from "@effect/ui/html"
 import { Duration, Effect, Layer, Schema } from "effect"
 import { AsyncResult } from "effect/reactivity"
@@ -8,63 +8,34 @@ import { PlayCue, cueIf } from "../../commands/play-cue.ts"
 import { rollSeed } from "../../commands/roll-seed.ts"
 import { GameHeader } from "../../components/game-header.ts"
 import { AgeChip } from "../../components/game-kit/age-chip.ts"
-import { AgeMenuMessages, LevelSessionFields } from "../../components/game-kit/level-session.ts"
 import { Bubble, PanelButton } from "../../components/game-kit/brain-kit.ts"
 import { LevelMeter } from "../../components/game-kit/level-meter.ts"
 import { RoundDots } from "../../components/game-kit/round-dots.ts"
 import { FinishCard } from "../../components/game-kit/finish-card.ts"
 import { PanelLayout } from "../../components/game-kit/panel-layout.ts"
-import { AppConfig } from "../../config.ts"
-import { FlavorIds, FlavorInks } from "../../constants/cake-bakery.ts"
+import { FlavorInks } from "../../constants/cake-bakery.ts"
+import {
+  CakeBakeryEvents,
+  CakeBakeryMessage,
+  CakeBakeryModel,
+  Game,
+  config,
+  freshRound,
+  strings
+} from "./cake-bakery-message.ts"
 import { Preferences } from "../../domain/preferences.ts"
 import { candlesFit, clampCandles, layerFits, layersDone, makeCakeOrder } from "../../engine/cake-bakery.ts"
 import { finishRound, newLevelSession, pickAge, sessionBand, sessionLevel } from "../../engine/level-session.ts"
 import { judgeRound } from "../../engine/staircase.ts"
 import { fill, plural, textFor } from "../../i18n/text.ts"
-import type { Text } from "../../i18n/text.ts"
 import { nextSeed } from "../../engine/random.ts"
 import { ListGameProgress, savedMarks } from "../../queries/list-game-progress.ts"
 import { button, titleFit } from "../../styles/ui.ts"
 import { CakeArt } from "./components/cake-art.ts"
 
-const Game = "cake-bakery" as const
-const config = AppConfig.cakeBakery
 const ladder = config.ladder
 
-const CakeBakeryMessage = UiSchema.TaggedEnum({
-  CompletedRollSeed: { seed: Schema.Number },
-  ClickedBack: {},
-  ...AgeMenuMessages,
-  PickedFlavor: { flavor: Schema.Literals(FlavorIds) },
-  AddedCandle: {},
-  RemovedCandle: {},
-  ClickedServe: {},
-  CompletedWaitBeforeNextRound: { round: Schema.Number },
-  ClickedAgain: {}
-})
-type CakeBakeryMessage = typeof CakeBakeryMessage.Type
-
-export const CakeBakeryEvents = UiSchema.TaggedEnum({
-  RequestedBack: {}
-})
-
-const CakeBakeryModel = Schema.Struct({
-  ...LevelSessionFields,
-  seed: Schema.Number,
-  round: Schema.Number,
-  built: Schema.Number,
-  candles: Schema.Number,
-  mistakes: Schema.Number,
-  oops: Schema.Number,
-  missed: Schema.NullOr(Schema.String),
-  solved: Schema.Boolean,
-  finished: Schema.Boolean,
-  ageOpen: Schema.Boolean,
-  bumped: Schema.Boolean
-})
-type CakeBakeryModel = typeof CakeBakeryModel.Type
-
-const WaitBeforeNextRound = Command.make(
+export const WaitBeforeNextRound = Command.make(
   "WaitBeforeNextRound",
   { mode: "switch", args: { round: Schema.Number } },
   ({ round }) =>
@@ -72,10 +43,6 @@ const WaitBeforeNextRound = Command.make(
       Effect.as(CakeBakeryMessage.CompletedWaitBeforeNextRound({ round }))
     )
 )
-
-const freshRound = { built: 0, candles: 0, mistakes: 0, oops: 0, missed: null, solved: false } as const
-
-const strings = (text: Text) => text.strings.games[Game]
 
 export const CakeBakeryPageNoDeps = Html.component({
   name: "CakeBakeryPage",
@@ -162,6 +129,7 @@ export const CakeBakeryPageNoDeps = Html.component({
       const step = $.evolve({
         missed: null,
         solved: true,
+        dealt: level,
         ...played.session,
         round: next,
         finished,
@@ -183,7 +151,7 @@ export const CakeBakeryPageNoDeps = Html.component({
     const saved = savedMarks(h.queries.progress)
     const loading = model.level === null && !AsyncResult.isSuccess(h.queries.progress)
     const level = sessionLevel(model, saved, ladder)
-    const order = makeCakeOrder(level, model.seed)
+    const order = makeCakeOrder(model.dealt ?? level, model.seed)
     const stacking = !layersDone(order, model.built)
     const built = order.layers.slice(0, model.built)
     const header = [
@@ -225,7 +193,7 @@ export const CakeBakeryPageNoDeps = Html.component({
                 .key(`${flavor}-${model.missed === flavor ? model.oops : 0}`)
                 .class(
                   button("plain", "flex-col gap-1"),
-                  "min-w-[clamp(64px,13cqw,110px)] min-h-0 px-2 py-1.5 text-[clamp(0.8rem,2.2cqw,1rem)]",
+                  "min-w-[clamp(64px,13cqw,110px)] min-h-0 px-[8px] py-[6px] text-[clamp(0.8rem,2.2cqw,1rem)]",
                   model.missed === flavor && "motion-safe:animate-swirl bg-blush"
                 )
                 .attrs({ type: "button", "aria-label": s.flavors[flavor] })
@@ -281,42 +249,46 @@ export const CakeBakeryPageNoDeps = Html.component({
             .key(`bakery-${model.seed}`)
             .class("flex flex-col items-center justify-between gap-[2cqh] size-full py-[1cqh]")
             .children(
-              h.div.class("flex items-center justify-center gap-[3cqw] w-full min-h-0 flex-1").children(
-                h.div
-                  .key("order")
-                  .class(
-                    "flex flex-col items-center gap-1 w-[min(30cqw,34cqh)] p-2 border-3 border-ink rounded-3xl bg-cream shadow-hard-3 -rotate-2"
-                  )
-                  .attrs({ role: "img", "aria-label": orderLabel })
-                  .children(
-                    h.span.class("font-display text-[clamp(0.9rem,2.4cqh,1.2rem)] leading-none").children(s.order),
-                    h.div.class("w-full aspect-square").children(
+              h.div
+                .class(
+                  "flex items-center justify-center gap-[3cqw] w-full min-h-0 flex-1 tall:flex-col tall:gap-[2cqh]"
+                )
+                .children(
+                  h.div
+                    .key("order")
+                    .class(
+                      "flex flex-col items-center gap-1 w-[min(30cqw,34cqh)] p-2 border-3 border-ink rounded-3xl bg-cream shadow-hard-3 -rotate-2 tall:w-[min(36cqw,24cqh)]"
+                    )
+                    .attrs({ role: "img", "aria-label": orderLabel })
+                    .children(
+                      h.span.class("font-display text-[clamp(0.9rem,2.4cqh,1.2rem)] leading-none").children(s.order),
+                      h.div.class("w-full aspect-square").children(
+                        CakeArt(h, {
+                          layers: order.layers,
+                          slots: order.layers.length,
+                          candles: order.number ? 0 : order.candles,
+                          digit: order.number ? order.candles : null,
+                          lit: false
+                        })
+                      )
+                    ),
+                  h.div
+                    .key("plate")
+                    .class(
+                      "w-[min(52cqw,58cqh)] aspect-square p-2 border-3 border-ink rounded-5xl bg-card shadow-hard-5 tall:w-[min(80cqw,46cqh)]",
+                      model.solved && "motion-safe:animate-bounce"
+                    )
+                    .attrs({ role: "img", "aria-label": s.yourCake })
+                    .children(
                       CakeArt(h, {
-                        layers: order.layers,
+                        layers: built,
                         slots: order.layers.length,
-                        candles: order.number ? 0 : order.candles,
-                        digit: order.number ? order.candles : null,
-                        lit: false
+                        candles: model.candles,
+                        digit: null,
+                        lit: model.solved
                       })
                     )
-                  ),
-                h.div
-                  .key("plate")
-                  .class(
-                    "w-[min(52cqw,58cqh)] aspect-square p-2 border-3 border-ink rounded-5xl bg-card shadow-hard-5",
-                    model.solved && "motion-safe:animate-bounce"
-                  )
-                  .attrs({ role: "img", "aria-label": s.yourCake })
-                  .children(
-                    CakeArt(h, {
-                      layers: built,
-                      slots: order.layers.length,
-                      candles: model.candles,
-                      digit: null,
-                      lit: model.solved
-                    })
-                  )
-              ),
+                ),
               controls
             ),
           model.finished &&

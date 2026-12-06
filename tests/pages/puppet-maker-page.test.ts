@@ -58,7 +58,7 @@ test("a puppet is built part by part, puts on a show and takes a bow", () =>
 test("tapping the puppet says a greeting in the child's language", () =>
   runStory(
     Effect.gen(function* () {
-      const preferences = { ...quietPreferences, sound: true, language: "hr" as const }
+      const preferences = { ...quietPreferences, sound: true, voice: true, language: "hr" as const }
       const s = (yield* Story.make(PuppetMakerPageNoDeps, { preferences })).pipe(rolled(9))
       s.send(PuppetMakerMessage.ClickedSurprise()).resolve(PlayCue, Component.noop)
       s.send(PuppetMakerMessage.ClickedShow()).resolve(PlayCue, Component.noop)
@@ -75,6 +75,23 @@ test("tapping the puppet says a greeting in the child's language", () =>
       assert.equal(s.model.talks, 2)
       s.resolve(SpeakWords, Component.noop)
       s.resolve(WaitForTalk, PuppetMakerMessage.CompletedWaitForTalk({ talks: 2 }))
+      assert.equal(s.model.talking, false)
+    })
+  ))
+
+test("the puppet stays quiet when the voice setting is off", () =>
+  runStory(
+    Effect.gen(function* () {
+      const preferences = { ...quietPreferences, sound: true, voice: false }
+      const s = (yield* Story.make(PuppetMakerPageNoDeps, { preferences })).pipe(rolled(9))
+      s.send(PuppetMakerMessage.ClickedSurprise()).resolve(PlayCue, Component.noop)
+      s.send(PuppetMakerMessage.ClickedShow()).resolve(PlayCue, Component.noop)
+      s.send(PuppetMakerMessage.TappedPuppet())
+      assert.equal(
+        s.pending.some((pending) => pending.command.name === SpeakWords.key),
+        false
+      )
+      s.resolve(WaitForTalk, PuppetMakerMessage.CompletedWaitForTalk({ talks: 1 }))
       assert.equal(s.model.talking, false)
     })
   ))

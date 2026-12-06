@@ -3,8 +3,12 @@ import { Ink } from "../../../constants/brand.ts"
 import { CakeTrims, FlavorInks } from "../../../constants/cake-bakery.ts"
 import type { Flavor } from "../../../constants/cake-bakery.ts"
 
-const layerHeight = 28
 const plateY = 178
+const stackRoom = 118
+const tallestLayer = 46
+const candleRoom = 50
+
+const layerHeightFor = (slots: number): number => Math.min(tallestLayer, stackRoom / Math.max(1, slots))
 const outline = { stroke: Ink, "stroke-width": "3.5", "stroke-linejoin": "round" } as const
 
 export interface CakeArtOptions {
@@ -51,6 +55,8 @@ const Candle = <M>(h: Html.H<M>, x: number, y: number, index: number, lit: boole
   )
 
 export const CakeArt = <M>(h: Html.H<M>, options: CakeArtOptions) => {
+  const layerHeight = layerHeightFor(options.slots)
+  const lift = Math.max(0, (plateY - options.slots * layerHeight - candleRoom - 4) / 2)
   const top = plateY - options.layers.length * layerHeight
   const topWidth = widthAt(Math.max(0, options.layers.length - 1))
   const span = topWidth - 24
@@ -58,7 +64,7 @@ export const CakeArt = <M>(h: Html.H<M>, options: CakeArtOptions) => {
     options.candles <= 1 ? 100 : 100 - span / 2 + (span * index) / (options.candles - 1)
   return h.svg
     .class("size-full overflow-visible")
-    .attrs({ viewBox: "0 0 200 200", "aria-hidden": "true" })
+    .attrs({ viewBox: `0 ${lift.toFixed(1)} 200 200`, "aria-hidden": "true" })
     .children(
       h.ellipse.attrs({ cx: "100", cy: String(plateY + 6), rx: "92", ry: "12", fill: CakeTrims.plate, ...outline }),
       h.ellipse.attrs({ cx: "100", cy: String(plateY + 3), rx: "74", ry: "6", fill: CakeTrims.plateRim }),

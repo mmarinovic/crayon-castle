@@ -28,7 +28,7 @@ export const PickScreen = <R>(
         ),
       h.div
         .class("flex flex-col items-center gap-2")
-        .children(h.span.class(sectionLabel).children(strings.paperColor), PaperSwatches(h, paper, text)),
+        .children(h.span.class(sectionLabel).children(strings.paperColor), PaperSwatches(h, paper, text, true)),
       FoldPicker(h, paper, text)
     )
 }
