@@ -2072,6 +2072,9 @@ games:
   tint-scale:
     intro: "Napravi istu boju s više kapi: recept mora ostati u ravnoteži."
     target: Napravi ovu boju
+    copyTag: Napravi ovo
+    mineTag: Tvoja posuda
+    working: Dodaj kapi dok tvoja posuda ne bude iste boje.
     secret: Tajni recept
     addDrop: Dodaj kap boje {paint}
     paints:
@@ -2180,7 +2183,7 @@ games:
       blue: plava
       purple: ljubičasta
   color-conveyor:
-    intro: Poredaj strojeve da kantica izađe u pravoj boji.
+    intro: Poredaj strojeve da kuglica izađe u pravoj boji.
     tip: Stavi strojeve na traku, pa povuci ručicu.
     tipGate: Oko šalje kuglice svoje boje kamo pokazuje strelica.
     lever: Kreni!
@@ -2279,6 +2282,8 @@ games:
     tipSpin: Okreći stol dok kamera ne vidi kao na kartici.
     tipBuild: Složi kocke da svaka kartica bude točna.
     tipNet: Koji kvadrat dođe nasuprot zvjezdici kad se presavije?
+    goalCard: Neka izgleda ovako
+    seenCard: Kamera vidi
     hint: Pomoć
     undo: Vrati
     snap: Škljoc!
@@ -2899,6 +2904,7 @@ games:
   treasure-map:
     play: Traži blago
     hide: Sakrij blago za odraslu osobu
+    hideShort: Ti sakrij
     together: "Igrajte se zajedno: pitajte „Što je pokraj stabla? Što je iza živice?”"
     age: "Dob {band}"
     ageLabel: "Dob {band}. Odrasla osoba može dodirnuti i promijeniti."

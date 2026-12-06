@@ -2055,6 +2055,9 @@ games:
   tint-scale:
     intro: "Make the same color with more drops: keep the recipe balanced."
     target: Copy this color
+    copyTag: Copy this
+    mineTag: Your jar
+    working: Add drops until your jar looks the same.
     secret: Secret recipe
     addDrop: Add a drop of {paint}
     paints:
@@ -2161,7 +2164,7 @@ games:
       blue: blue
       purple: purple
   color-conveyor:
-    intro: Put the machines in order so the bucket comes out the right color.
+    intro: Put the machines in order so the marble comes out the right color.
     tip: Put the machines on the track, then pull the lever.
     tipGate: The eye gate sends marbles of its color where its arrow points.
     lever: Go!
@@ -2260,6 +2263,8 @@ games:
     tipSpin: Spin the table until the camera sees the card.
     tipBuild: Build blocks so every card looks right.
     tipNet: Which square lands opposite the star when it folds?
+    goalCard: Make it look like this
+    seenCard: The camera sees
     hint: Hint
     undo: Undo
     snap: Snap!
@@ -2858,6 +2863,7 @@ games:
   treasure-map:
     play: Find the treasure
     hide: Hide for a grown-up
+    hideShort: You hide
     together: "Play together: ask “What is next to the tree? What is behind the hedge?”"
     age: "Age {band}"
     ageLabel: "Age {band}. Grown-ups can tap to change it."

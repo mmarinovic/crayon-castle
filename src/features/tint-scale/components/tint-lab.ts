@@ -1,5 +1,6 @@
 import type { Html } from "@effect/ui/html"
 import { AppConfig } from "../../../config.ts"
+import { Icon } from "../../../components/icon.ts"
 import { TintDecor } from "../../../constants/tint-scale.ts"
 import { isFull, jarColor, nextTintStep, tintStatus, unitsOf, vesselOf } from "../../../engine/tint-scale.ts"
 import type { TintPuzzle, TintStatus } from "../../../engine/tint-scale.ts"
@@ -26,8 +27,26 @@ const statusLine = (text: Text, status: TintStatus, full: boolean): string => {
         ? strings.spoiled
         : full
           ? strings.full
-          : ""
+          : strings.working
 }
+
+const statusTone = (status: TintStatus, full: boolean): string =>
+  status === "solved"
+    ? "bg-mint"
+    : status === "spoiled" || full
+      ? "bg-pink text-white"
+      : status === "same"
+        ? "bg-sun"
+        : "bg-card"
+
+const JarTag = <M>(h: Html.H<M>, label: string, tone: string) =>
+  h.span
+    .class(
+      "justify-self-center mt-2 max-w-[calc(var(--jar-w)+5cqw)] px-2.5 py-1 border-2 border-ink rounded-full font-display text-[0.95rem] leading-tight text-center text-balance compact:text-[0.85rem] compact:px-2",
+      tone
+    )
+    .attr("aria-hidden", "true")
+    .children(label)
 
 const Bench = (
   h: Html.H<TintScaleMessage>,
@@ -77,7 +96,10 @@ const Bench = (
           .attr("aria-hidden", "true"),
         Beads(h, puzzle.target, unitsOf(puzzle.target), puzzle.showRecipe ? null : strings.secret),
         h.span,
-        Beads(h, mine, puzzle.capacity, null)
+        Beads(h, mine, puzzle.capacity, null),
+        JarTag(h, strings.copyTag, "bg-butter"),
+        h.span,
+        JarTag(h, strings.mineTag, "bg-card")
       )
   )
 }
@@ -136,12 +158,29 @@ export const Lab = (
           label: fill(strings.round, { done: model.matched.length, total: config.rounds })
         })
       ),
+      h.p
+        .key(`status-${status}-${full}`)
+        .class(
+          "m-0 self-center flex items-center gap-2 max-w-full min-h-11 px-3.5 py-1.5 border-3 border-ink rounded-full font-display text-[1rem] leading-tight text-center text-balance motion-safe:animate-swirl compact:min-h-9 compact:text-[0.88rem] compact:py-1",
+          statusTone(status, full)
+        )
+        .attrs({ role: "status", "aria-live": "polite" })
+        .children(
+          Icon(
+            h,
+            status === "solved"
+              ? "check"
+              : status === "spoiled" || full
+                ? "trash"
+                : status === "same"
+                  ? "plus"
+                  : "drop",
+            "size-5 flex-none"
+          ),
+          statusLine(text, status, full)
+        ),
       Bench(h, model, puzzle, status, text),
       Droppers(h, model, puzzle, level, text),
-      h.p
-        .class("sr-only")
-        .attrs({ role: "status", "aria-live": "polite" })
-        .children(statusLine(text, status, full)),
       model.finished &&
         FinishCard(h, {
           look: "medal",
