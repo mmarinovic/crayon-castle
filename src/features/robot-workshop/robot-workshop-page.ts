@@ -215,7 +215,7 @@ export const RobotWorkshopPageNoDeps = Html.component({
                   h.div
                     .key("plan")
                     .class(
-                      "flex flex-col items-center gap-1 w-[min(28cqw,38cqh)] p-2 border-3 border-ink rounded-3xl shadow-hard-3 -rotate-2 text-white tall:w-[min(34cqw,20cqh)]"
+                      "flex flex-col items-center gap-1 w-[min(28cqw,44cqh)] p-2 border-3 border-ink rounded-3xl shadow-hard-3 -rotate-2 text-white tall:w-[min(34cqw,20cqh)]"
                     )
                     .style({ background: RobotTrims.plan })
                     .attrs({ role: "img", "aria-label": planLabel })
@@ -234,7 +234,7 @@ export const RobotWorkshopPageNoDeps = Html.component({
                   h.div
                     .key("bench")
                     .class(
-                      "w-[min(44cqw,56cqh)] aspect-[200/240] p-2 border-3 border-ink rounded-5xl bg-card shadow-hard-5 tall:w-[min(70cqw,40cqh)]",
+                      "w-[min(44cqw,60cqh)] aspect-[200/240] p-2 border-3 border-ink rounded-5xl bg-card shadow-hard-5 tall:w-[min(70cqw,40cqh)]",
                       model.solved && "motion-safe:animate-nudge"
                     )
                     .attrs({ role: "img", "aria-label": s.yourRobot })

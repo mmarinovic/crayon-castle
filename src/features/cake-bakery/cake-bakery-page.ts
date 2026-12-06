@@ -257,7 +257,7 @@ export const CakeBakeryPageNoDeps = Html.component({
                   h.div
                     .key("order")
                     .class(
-                      "flex flex-col items-center gap-1 w-[min(30cqw,34cqh)] p-2 border-3 border-ink rounded-3xl bg-cream shadow-hard-3 -rotate-2 tall:w-[min(36cqw,24cqh)]"
+                      "flex flex-col items-center gap-1 w-[min(30cqw,42cqh)] p-2 border-3 border-ink rounded-3xl bg-cream shadow-hard-3 -rotate-2 tall:w-[min(36cqw,24cqh)]"
                     )
                     .attrs({ role: "img", "aria-label": orderLabel })
                     .children(
@@ -275,7 +275,7 @@ export const CakeBakeryPageNoDeps = Html.component({
                   h.div
                     .key("plate")
                     .class(
-                      "w-[min(52cqw,58cqh)] aspect-square p-2 border-3 border-ink rounded-5xl bg-card shadow-hard-5 tall:w-[min(80cqw,46cqh)]",
+                      "w-[min(52cqw,68cqh)] aspect-square p-2 border-3 border-ink rounded-5xl bg-card shadow-hard-5 tall:w-[min(80cqw,46cqh)]",
                       model.solved && "motion-safe:animate-nudge"
                     )
                     .attrs({ role: "img", "aria-label": s.yourCake })
