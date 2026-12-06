@@ -255,28 +255,28 @@ paints:
 rooms:
   color:
     name: Color
-    hint: Coloring pages, color by number, real colors, rainbows, butterfly wings and listen and color.
+    hint: Fill pictures with bright colors
   paint:
     name: Paint
-    hint: Magic brushes, a growing garden, marbling, spin art and stained glass.
+    hint: Paint with brushes and drops
   draw:
     name: Draw
-    hint: Draw with your finger. Mirror pictures, dot to dot, letters and line pictures.
+    hint: Draw and trace with your finger
   make:
     name: Make
-    hint: Make your own coloring pages, stickers and books. Bake cakes, build robots and stack snowmen.
+    hint: Bake, build and make your own
   learn:
     name: Learn
-    hint: Get to know colors. The color wheel, light and dark, warm and cool.
+    hint: Discover how colors work
   think:
     name: Think
-    hint: Thinking games with colors. Spot patterns, plan steps, remember, and build with light and blocks.
+    hint: Color puzzles to think about
   play:
     name: Play
-    hint: Jigsaws, memory, spot the difference, bead patterns, echo bells, fishing and odd one out.
+    hint: Puzzles, memory and fun games
   mine:
     name: My stuff
-    hint: Your gallery and everything you've started coloring.
+    hint: Your drawings and saved pictures
 howToPlay:
   coloring-pages:
     goal: "Color your picture any way you like."
@@ -2685,7 +2685,9 @@ games:
     ageBand: Ages {band}
     pickAge: Starting age, for grown-ups
     rounds: "{done} of {total} piles"
-    left: "{count} toys left"
+    left:
+      one: "{count} toy left"
+      other: "{count} toys left"
     solved: Every toy is in its basket!
     oops: Not that basket. Look at the color again.
     levelUp: Level up!

@@ -19,7 +19,7 @@ import { Preferences } from "../../domain/preferences.ts"
 import { countIn, isSorted, makeSortRound, sortLevel, sortsInto, toyAt } from "../../engine/color-sort.ts"
 import { finishRound, newLevelSession, pickAge, sessionBand, sessionLevel } from "../../engine/level-session.ts"
 import { judgeRound } from "../../engine/staircase.ts"
-import { fill, textFor } from "../../i18n/text.ts"
+import { fill, plural, textFor } from "../../i18n/text.ts"
 import type { Text } from "../../i18n/text.ts"
 import { nextSeed } from "../../engine/random.ts"
 import { ListGameProgress, savedMarks } from "../../queries/list-game-progress.ts"
@@ -279,7 +279,7 @@ export const ColorSortPageNoDeps = Html.component({
       h.p
         .key("left")
         .class("m-0 text-center font-display text-[1.2rem] tall:text-[1rem]")
-        .children(fill(s.left, { count: left })),
+        .children(plural(text, s.left, left)),
       RoundDots(h, {
         look: "checks",
         done: model.round,

@@ -44,7 +44,7 @@ export const BasketArt = <M>(h: Html.H<M>, tag: string, count: number) =>
     .children(
       Array.from({ length: Math.min(count, 6) }, (_, index) =>
         h.circle.key(String(index)).attrs({
-          cx: "34" + (index % 3) * 36,
+          cx: String(34 + (index % 3) * 36),
           cy: String(index < 3 ? 34 : 22),
           r: "15",
           fill: tag,

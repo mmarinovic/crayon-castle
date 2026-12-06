@@ -259,28 +259,28 @@ paints:
 rooms:
   color:
     name: Bojanje
-    hint: Slike za bojanje, bojanje po brojevima, prave boje, duge, krila leptira i slušaj i oboji.
+    hint: Oboji slike veselim bojama
   paint:
     name: Slikanje
-    hint: Čarobni kistovi, vrt koji raste, mramorni papir, vrtuljak boja i vitraji.
+    hint: Slikaj kistom i kapima boje
   draw:
     name: Crtanje
-    hint: Crtaj prstom. Zrcalne slike, spajanje točkica, slova i slike od crta.
+    hint: Crtaj i prati prstom
   make:
     name: Radionica
-    hint: Napravi svoje slike za bojanje, naljepnice i bojanke. Peci torte, sastavljaj robote i slaži snjegoviće.
+    hint: Peci, gradi i izradi svoje
   learn:
     name: Učenje
-    hint: Upoznaj boje. Krug boja, svijetlo i tamno, toplo i hladno.
+    hint: Otkrij kako boje djeluju
   think:
     name: Razmišljanje
-    hint: Igre razmišljanja s bojama. Pronađi uzorke, planiraj korake, zapamti i gradi svjetlom i kockama.
+    hint: Mozgalice s bojama
   play:
     name: Igre
-    hint: Slagalice, memori, pronađi razlike, nizanje perlica, zvončići, ribolov i pronađi uljeza.
+    hint: Slagalice, memori i zabavne igre
   mine:
     name: Moje
-    hint: Tvoja galerija i sve što bojaš.
+    hint: Tvoji crteži i spremljene slike
 howToPlay:
   coloring-pages:
     goal: "Oboji svoju sliku kako god želiš."
@@ -2725,7 +2725,10 @@ games:
     ageBand: Dob {band}
     pickAge: Početna dob, za odrasle
     rounds: "{done} od {total} hrpica"
-    left: "Još igračaka: {count}"
+    left:
+      one: "Još {count} igračka"
+      few: "Još {count} igračke"
+      other: "Još {count} igračaka"
     solved: Sve igračke su u košarama!
     oops: Ne ta košara. Pogledaj boju još jednom.
     levelUp: Nova razina!

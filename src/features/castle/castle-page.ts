@@ -59,10 +59,10 @@ const RoomView = (h: Html.H<CastleMessage>, room: Room, text: Text) => [
         .class(roomBadge, "size-20 small:size-16 shadow-hard-3", RoomTones[room.id].badge)
         .children(Icon(h, room.icon, "size-11")),
       h.div
-        .class("flex flex-col gap-1")
+        .class("flex flex-col gap-1 min-w-0")
         .children(
-          h.h1.class(title).children(text.strings.rooms[room.id].name),
-          h.p.class(intro).children(text.strings.rooms[room.id].hint)
+          h.h1.class(title, "truncate").children(text.strings.rooms[room.id].name),
+          h.p.class(intro, "truncate").children(text.strings.rooms[room.id].hint)
         )
     ),
   AppCards(h, room.id, text)
