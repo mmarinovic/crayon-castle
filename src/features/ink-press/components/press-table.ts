@@ -21,6 +21,9 @@ const TargetCard = (h: Html.H<InkPressMessage>, grid: number, plates: ReadonlyAr
       h.div
         .class("aspect-square overflow-hidden rounded-xl border-2 border-line")
         .children(PrintArt(h, { grid, plates, poses: targetPrint(plates) }, text.strings.games[Game].target)),
+      h.figcaption
+        .class("pt-1.5 text-center font-display text-[0.95rem] leading-tight tall:text-[0.75rem] tall:pt-1")
+        .children(text.strings.games[Game].target),
       h.span
         .class(
           "absolute -top-3 -left-3 grid place-items-center size-10 border-3 border-ink rounded-full bg-sun shadow-hard-2 tall:size-8 tall:-top-2.5 tall:-left-2.5"

@@ -231,6 +231,11 @@ export const PlateRack = <M>(h: Html.H<M>, options: RackOptions<M>, text: Text) 
     )
     .attrs({ role: "group", "aria-label": options.label })
     .children(
+      h.span
+        .key("rack-label")
+        .class("basis-full text-center font-display text-[0.95rem] leading-tight compact:hidden")
+        .attr("aria-hidden", "true")
+        .children(options.label),
       options.plates.map((plate, index) => {
         if (plate.fixed === true) {
           return null

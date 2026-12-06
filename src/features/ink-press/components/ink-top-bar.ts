@@ -17,11 +17,12 @@ export const InkTopBar = (
   h: Html.H<InkPressMessage>,
   model: InkPressModel,
   session: StartedLevelSession,
-  waiting: boolean,
+  table: { readonly waiting: boolean; readonly matched: boolean },
   text: Text
 ) => {
   const strings = text.strings.games[Game]
   const latest = model.fresh
+  const ready = table.matched && model.phase === "play"
   return h.div.class("flex items-center gap-2.5 min-w-0 compact:gap-2").children(
     LevelMeter(h, {
       look: "streak",
@@ -30,27 +31,35 @@ export const InkTopBar = (
       upAfter: AppConfig.inkPress.ladder.upAfter,
       label: fill(strings.level, { level: session.level })
     }),
-    latest !== null && model.tries === 0
+    ready
       ? h.p
-          .key(`fresh-${latest}`)
+          .key("ready")
           .class(
-            "m-0 flex-1 min-w-0 flex items-center gap-2 px-2 py-1.5 min-h-12 border-2 border-ink rounded-full bg-card text-[1rem] leading-tight compact:text-[0.88rem]"
+            "m-0 flex-1 min-w-0 flex items-center gap-2 px-3 py-1.5 min-h-12 border-2 border-ink rounded-full bg-mint font-display text-[1.05rem] leading-tight compact:text-[0.9rem]"
           )
           .attr("role", "status")
-          .children(
-            h.span
-              .class("flex-none size-8 rounded-full border-2 border-ink motion-safe:animate-swirl")
-              .style({ background: inkColor(latest, InkPalettes) }),
-            strings.newColor
-          )
-      : h.p
-          .class(
-            "m-0 flex-1 min-w-0 flex items-center gap-2 px-3 py-1.5 min-h-12 border-2 border-ink rounded-full bg-butter text-[0.98rem] leading-tight text-balance compact:text-[0.85rem] compact:px-2.5"
-          )
-          .children(
-            Icon(h, waiting ? "layers" : "spin", "size-5 flex-none"),
-            model.tries > 0 ? strings.almost : waiting ? strings.dragHere : strings.turnHint
-          ),
+          .children(Icon(h, "check", "size-5 flex-none"), strings.ready)
+      : latest !== null && model.tries === 0
+        ? h.p
+            .key(`fresh-${latest}`)
+            .class(
+              "m-0 flex-1 min-w-0 flex items-center gap-2 px-2 py-1.5 min-h-12 border-2 border-ink rounded-full bg-card text-[1rem] leading-tight compact:text-[0.88rem]"
+            )
+            .attr("role", "status")
+            .children(
+              h.span
+                .class("flex-none size-8 rounded-full border-2 border-ink motion-safe:animate-swirl")
+                .style({ background: inkColor(latest, InkPalettes) }),
+              strings.newColor
+            )
+        : h.p
+            .class(
+              "m-0 flex-1 min-w-0 flex items-center gap-2 px-3 py-1.5 min-h-12 border-2 border-ink rounded-full bg-butter text-[0.98rem] leading-tight text-balance compact:text-[0.85rem] compact:px-2.5"
+            )
+            .children(
+              Icon(h, table.waiting ? "layers" : "spin", "size-5 flex-none"),
+              model.tries > 0 ? strings.almost : table.waiting ? strings.dragHere : strings.turnHint
+            ),
     AgeChip(h, {
       variant: "cycle",
       look: "lilac",

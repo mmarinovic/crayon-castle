@@ -283,7 +283,7 @@ export const InkPressPageNoDeps = Html.component({
         })
       ),
       h.div.class(stageArea, "flex flex-col gap-3 compact:gap-2").children(
-        InkTopBar(h, model, session, isWaiting(round.plates, slots), text),
+        InkTopBar(h, model, session, { waiting: isWaiting(round.plates, slots), matched }, text),
         ready &&
           PressTable(
             h,
@@ -327,7 +327,7 @@ export const InkPressPageNoDeps = Html.component({
       ),
       PlayRail(h).children(
         RailButton(h, {
-          icon: "printer",
+          icon: "check",
           label: strings.print,
           message: InkPressMessage.ClickedPrint(),
           disabled: printed || model.phase === "rolling" || !anyOnBed,

@@ -31,7 +31,7 @@ export interface RailButtonOptions<M> {
 
 export const RailButton = <M>(h: Html.H<M>, options: RailButtonOptions<M>) =>
   h.button
-    .class(railItem, options.pressed === true && "bg-sun", options.glow === true && "bg-sun motion-safe:animate-pulse")
+    .class(railItem, options.pressed === true && "bg-sun", options.glow === true && "bg-sun motion-safe:animate-nudge")
     .attrs({ type: "button", "aria-label": options.label })
     .attr("aria-pressed", options.pressed === undefined ? undefined : String(options.pressed))
     .disabled(options.disabled === true)

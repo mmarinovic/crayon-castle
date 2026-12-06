@@ -376,7 +376,7 @@ howToPlay:
     goal: "Slaži prozirne pečate jedan preko drugoga i otisni sliku."
     step1: "Pogledaj sliku za otisak."
     step2: "Povuci pečate na stol. Dodirni pečat da ga okreneš."
-    step3: "Dodirni Otisni i vidi je li otisak isti."
+    step3: "Dodirni Gotovo! i vidi je li otisak isti."
   painted-towers:
     goal: "Složi toranj da izgleda točno kao na kartici."
     step1: "Dodirni Okreni lijevo ili Okreni desno da okreneš stol."
@@ -1828,16 +1828,17 @@ games:
     intro: Otiskuj prozirne boje jednu preko druge da dobiješ sliku.
     bed: Stol za tiskanje
     rack: Pečati
-    target: Slika za otisak
+    target: Napravi ovaj otisak
     dragHere: Povuci pečat na stol
     turnHint: Dodirni pečat na stolu da ga okreneš
-    print: Otisni
+    print: Gotovo!
     hint: Pomoć
     restart: Ispočetka
     next: Sljedeći otisak
     again: Igraj opet
     won: Tvoji pečati napravili su novi otisak!
     almost: Skoro! Prati točkaste oblike.
+    ready: Isto je! Dodirni Gotovo!
     newColor: Nova boja!
     level: Razina {level}
     agesBand: "Dob {band}, dodirni za promjenu"

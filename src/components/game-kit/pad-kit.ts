@@ -161,7 +161,7 @@ export const DockButton = <M>(
       button(options.tone ?? "plain", "gap-2"),
       "justify-center min-h-14 text-[1.05rem] font-display disabled:opacity-40",
       options.grow === true ? "flex-1 min-w-14 px-3" : "flex-none w-14 px-0",
-      options.glow === true && "outline-4 outline-offset-2 outline-sun motion-safe:animate-pulse"
+      options.glow === true && "outline-4 outline-offset-2 outline-sun motion-safe:animate-nudge"
     )
     .attrs({ type: "button", "aria-label": options.label, title: options.label })
     .disabled(options.disabled === true)

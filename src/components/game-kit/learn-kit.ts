@@ -109,7 +109,7 @@ export const ToolButton = <M>(
       "justify-center min-h-13 px-2.5 text-[1rem] disabled:opacity-40 tall:min-h-12 tall:gap-1.5 tall:px-2 tall:text-[0.92rem]",
       "flex-1 basis-[118px] min-w-0",
       options.iconOnlyWhenTall === true && "tall:flex-none tall:basis-auto tall:w-14 tall:px-0",
-      options.glow === true && "outline-4 outline-offset-2 outline-sun motion-safe:animate-pulse"
+      options.glow === true && "outline-4 outline-offset-2 outline-sun motion-safe:animate-nudge"
     )
     .attrs({ type: "button", "aria-label": options.label })
     .disabled(options.disabled === true)

@@ -372,7 +372,7 @@ howToPlay:
     goal: "Stack see-through stamps to print the picture you see."
     step1: "Look at the Picture to print."
     step2: "Drag the stamps onto the table. Tap a stamp to turn it."
-    step3: "Tap Print and see if your print matches."
+    step3: "Tap Done! and see if your print matches."
   painted-towers:
     goal: "Make the tower look just like the picture on the card."
     step1: "Tap Spin left or Spin right to turn the table."
@@ -1809,16 +1809,17 @@ games:
     intro: Stamp see-through colors on top of each other to match the picture.
     bed: Printing table
     rack: Stamps
-    target: Picture to print
+    target: Make this print
     dragHere: Drag a stamp onto the table
     turnHint: Tap a stamp on the table to turn it
-    print: Print
+    print: Done!
     hint: Hint
     restart: Start over
     next: Next print
     again: Play again
     won: Your stamps made a new print!
     almost: Almost! Follow the dotted shapes.
+    ready: It matches! Tap Done!
     newColor: New color!
     level: Level {level}
     agesBand: "Ages {band}, tap to change"
