@@ -1928,6 +1928,8 @@ export const AppConfig = {
       ages: startsAt({ "3-4": 1, "5-6": 2, "7-8": 3 })
     } satisfies LevelRules,
     roundsPerSession: 3,
-    speakDelayMs: 400
+    speakDelayMs: 400,
+    avoidRecent: 2,
+    rememberRecent: 4
   }
 } as const

@@ -61,8 +61,8 @@ const config = AppConfig.drawIt
 const ladder = config.ladder
 
 export const currentPrompt = (model: DrawItModel, saved: ReadonlyArray<ProgressMark>): DrawPrompt =>
-  (model.counted && model.previous !== null ? drawPromptById(model.previous) : undefined) ??
-  drawPromptFor(sessionLevel(model, saved, ladder), model.seed, model.previous)
+  (model.counted ? drawPromptById(model.recent.at(-1) ?? "") : undefined) ??
+  drawPromptFor(sessionLevel(model, saved, ladder), model.seed, model.recent)
 
 const askFor = (text: Text, prompt: DrawPrompt): string => {
   const s = text.strings.games[Game]
@@ -108,7 +108,7 @@ export const DrawItPageNoDeps = Html.component({
       ...newLevelSession,
       ...freshRound,
       seed: 0,
-      previous: null,
+      recent: [],
       round: 0,
       finished: false,
       ageOpen: false,
@@ -173,7 +173,7 @@ export const DrawItPageNoDeps = Html.component({
         framed: true,
         notice,
         counted: true,
-        previous: prompt.id,
+        recent: [...$.model.recent, prompt.id].slice(-config.rememberRecent),
         round: $.model.round + 1,
         bumped: played.move === "up"
       }).run(...markLevelUp(Game, played), Celebrate.make({}), ...cueIf($.props.preferences.sound, "fanfare"))

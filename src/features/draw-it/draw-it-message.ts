@@ -39,7 +39,7 @@ export type DrawItEvents = typeof DrawItEvents.Type
 export const DrawItModel = Schema.Struct({
   ...LevelSessionFields,
   seed: Schema.Number,
-  previous: Schema.NullOr(Schema.String),
+  recent: Schema.Array(Schema.String),
   round: Schema.Number,
   counted: Schema.Boolean,
   finished: Schema.Boolean,

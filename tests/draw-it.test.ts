@@ -26,11 +26,15 @@ test("levels past the last pool keep the hardest prompts, and level zero the eas
   assert.deepEqual(promptsAt(0), promptsAt(1))
 })
 
-test("the next prompt is never the one just drawn", () => {
+test("the next prompt is never one of the last few drawn", () => {
   for (let level = 1; level <= config.ladder.maxLevel; level++) {
     const first = drawPromptFor(level, 5)
+    const second = drawPromptFor(level, 9, [first.id])
+    assert.notEqual(second.id, first.id)
     for (const seed of [1, 2, 3, 4, 5, 6]) {
-      assert.notEqual(drawPromptFor(level, seed, first.id).id, first.id)
+      const third = drawPromptFor(level, seed, [first.id, second.id]).id
+      assert.notEqual(third, first.id)
+      assert.notEqual(third, second.id)
     }
   }
   assert.equal(drawPromptById("cat")?.level, 3)

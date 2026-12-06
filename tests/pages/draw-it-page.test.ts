@@ -32,7 +32,7 @@ const drawAndFinish = (s: Run): Run => {
   assert.deepEqual(s.pending[0]?.command.args, { pictureId: "draw-it", name: strings.prompts[prompt.id] })
   s.resolve(FinishPadDrawing, { image: "data:image/png;base64,AA", droppedOldest: false })
   assert.equal(s.model.framed, true)
-  assert.equal(s.model.previous, prompt.id)
+  assert.equal(s.model.recent.at(-1), prompt.id)
   assert.equal(currentPrompt(s.model, []).id, prompt.id)
   if (s.model.bumped) {
     s.resolve(MarkGameProgress, Component.noop)
