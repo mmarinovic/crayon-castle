@@ -49,20 +49,28 @@ export const ShoppingList = (
               .attrs({ "aria-label": colorName(text, order.color), "data-color": order.color })
               .children(
                 Swatch(h, order.color, current ? "size-16 compact:size-13" : "size-13 compact:size-11", left === 0),
-                h.span
-                  .class("flex flex-wrap gap-1 tall:justify-center")
-                  .attr("aria-hidden", "true")
-                  .children(
-                    Array.from({ length: order.count }, (_, index) =>
-                      h.span
-                        .key(`slot-${index}-${index < got ? "got" : "open"}`)
-                        .class(
-                          "size-5 border-3 border-ink rounded-full compact:size-4",
-                          index < got ? "motion-safe:animate-swirl" : "bg-card border-dashed"
-                        )
-                        .style(index < got ? { background: marketHex(order.color) } : {})
+                h.span.class("flex flex-col gap-1 min-w-0 tall:items-center").children(
+                  h.span
+                    .class(
+                      "font-display text-[1.05rem] leading-tight text-balance first-letter:uppercase tall:text-center compact:text-[0.92rem]"
                     )
-                  )
+                    .attr("aria-hidden", "true")
+                    .children(colorName(text, order.color)),
+                  h.span
+                    .class("flex flex-wrap gap-1 tall:justify-center")
+                    .attr("aria-hidden", "true")
+                    .children(
+                      Array.from({ length: order.count }, (_, index) =>
+                        h.span
+                          .key(`slot-${index}-${index < got ? "got" : "open"}`)
+                          .class(
+                            "size-5 border-3 border-ink rounded-full compact:size-4",
+                            index < got ? "motion-safe:animate-swirl" : "bg-card border-dashed"
+                          )
+                          .style(index < got ? { background: marketHex(order.color) } : {})
+                      )
+                    )
+                )
               )
           })
         ),
