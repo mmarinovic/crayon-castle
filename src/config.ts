@@ -339,7 +339,7 @@ export const AppConfig = {
   },
   watercolor: {
     scene: 1000,
-    cells: 240,
+    cells: 320,
     dryMs: 7000,
     spread: 90,
     edge: 16,
@@ -348,7 +348,7 @@ export const AppConfig = {
     creepRate: 14,
     rimDrying: 0,
     granulation: 0.6,
-    substeps: 8,
+    substeps: 5,
     maxDensity: 4.5,
     strength: 1.1,
     brush: { paint: 30, water: 60, drop: 78 },
