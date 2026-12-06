@@ -678,6 +678,11 @@ howToPlay:
     step1: "Look at one square of the small picture at a time."
     step2: "Find the same square on the big grid and draw the same lines, from dot to dot."
     step3: "A wrong line turns pink and goes away. Keep going until the picture is done."
+  draw-it:
+    goal: "Draw the thing on the card, any way you like."
+    step1: "Look at the card, or tap the speaker to hear what to draw."
+    step2: "Pick crayons and draw it on the big paper. There is no wrong way!"
+    step3: "Tap Done. Your drawing gets a frame and goes into the gallery."
 together:
   color-by-number:
     ask: "Ask: which number has the most areas? Count them together."
@@ -916,6 +921,9 @@ together:
   grid-copy:
     ask: "Ask: which square are you on? Does the line go across, up or from corner to corner?"
     talk: "Count the squares together, and use the numbers and letters to find the same spot."
+  draw-it:
+    ask: "Ask: what color will it be? What does it have, like legs, wheels or windows?"
+    talk: "Tell a little story about the drawing, then hang it up together."
 apps:
   coloring-pages:
     name: Coloring pages
@@ -1166,6 +1174,9 @@ apps:
   grid-copy:
     name: Square by square
     hint: Copy a picture onto a big grid, one square at a time.
+  draw-it:
+    name: Draw it!
+    hint: Hear what to draw, draw it your way and frame it.
 games:
   color-by-number:
     intro: Tap a number, then tap every area with that number.
@@ -3739,3 +3750,34 @@ games:
       robot: robot
       heart: heart
       cup: cup
+  draw-it:
+    intro: Look at the card and draw it your way!
+    ask: "Draw {name}!"
+    board: "Drawing paper: draw {name}"
+    framed: "My drawing: {name}"
+    next: Next drawing
+    allDrawn: Finish
+    keepDrawing: Keep drawing
+    startOverBody: Your whole drawing will be wiped away.
+    levelUp: Level up! The next drawings are a bit harder.
+    finished: What a gallery! Every drawing is done.
+    again: Draw more
+    done: All done
+    level: Level {level}
+    age: Age
+    ageBand: Ages {band}
+    pickAge: Starting age, for grown-ups
+    rounds: "{done} of {total} drawings"
+    prompts:
+      sun: a sun
+      ball: a ball
+      apple: an apple
+      house: a house
+      fish: a fish
+      tree: a tree
+      cat: a cat
+      car: a car
+      boat: a boat
+      rocket: a rocket
+      butterfly: a butterfly
+      castle: a castle

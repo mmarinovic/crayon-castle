@@ -14,6 +14,10 @@ export const PadSettings = Schema.Union([
     ink: Schema.String,
     brushSize: Schema.Number
   }),
+  Schema.TaggedStruct("Free", {
+    ink: Schema.String,
+    brushSize: Schema.Number
+  }),
   Schema.TaggedStruct("Kaleidoscope", {
     slices: Schema.Number,
     ink: Schema.String,

@@ -682,6 +682,11 @@ howToPlay:
     step1: "Gledaj jedan po jedan kvadratić male slike."
     step2: "Pronađi isti kvadratić na velikoj mreži i nacrtaj iste crte, od točke do točke."
     step3: "Kriva crta zasvijetli ružičasto i nestane. Nastavi dok slika ne bude gotova."
+  draw-it:
+    goal: "Nacrtaj ono što je na kartici, kako god želiš."
+    step1: "Pogledaj karticu ili dodirni zvučnik da čuješ što trebaš nacrtati."
+    step2: "Izaberi bojice i nacrtaj to na velikom papiru. Nema krivog načina!"
+    step3: "Dodirni Gotovo. Crtež dobije okvir i spremi se u galeriju."
 together:
   color-by-number:
     ask: "Pitajte: koji broj ima najviše polja? Prebrojite ih zajedno."
@@ -920,6 +925,9 @@ together:
   grid-copy:
     ask: "Pitajte: na kojem si kvadratiću? Ide li crta vodoravno, okomito ili od kuta do kuta?"
     talk: "Brojite kvadratiće zajedno i koristite brojeve i slova da pronađete isto mjesto."
+  draw-it:
+    ask: "Pitajte: koje će boje biti? Što ima, noge, kotače ili prozore?"
+    talk: "Ispričajte malu priču o crtežu, a onda ga zajedno objesite."
 apps:
   coloring-pages:
     name: Slike za bojanje
@@ -1170,6 +1178,9 @@ apps:
   grid-copy:
     name: Kvadratić po kvadratić
     hint: Precrtaj sliku na veliku mrežu, jedan po jedan kvadratić.
+  draw-it:
+    name: Nacrtaj!
+    hint: Poslušaj što trebaš nacrtati, nacrtaj na svoj način i stavi u okvir.
 games:
   color-by-number:
     intro: Dodirni broj, pa dodirni svaki dio s tim brojem.
@@ -3785,3 +3796,34 @@ games:
       robot: robot
       heart: srce
       cup: šalica
+  draw-it:
+    intro: Pogledaj karticu i nacrtaj to na svoj način!
+    ask: "Nacrtaj: {name}!"
+    board: "Papir za crtanje: {name}"
+    framed: "Moj crtež: {name}"
+    next: Sljedeći crtež
+    allDrawn: Završi
+    keepDrawing: Crtaj dalje
+    startOverBody: Cijeli crtež će se obrisati.
+    levelUp: Nova razina! Sljedeći crteži su malo teži.
+    finished: Kakva galerija! Svi crteži su gotovi.
+    again: Crtaj još
+    done: Gotovo
+    level: Razina {level}
+    age: Dob
+    ageBand: Dob {band}
+    pickAge: Početna dob, za odrasle
+    rounds: "{done} od {total} crteža"
+    prompts:
+      sun: sunce
+      ball: lopta
+      apple: jabuka
+      house: kuća
+      fish: riba
+      tree: stablo
+      cat: mačka
+      car: auto
+      boat: brod
+      rocket: raketa
+      butterfly: leptir
+      castle: dvorac

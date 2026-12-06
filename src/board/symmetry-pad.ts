@@ -14,6 +14,7 @@ import type { ScratchBackdrop } from "../constants/symmetry-drawing.ts"
 import {
   coverageOf,
   kaleidoscopeTransforms,
+  freeTransforms,
   mirrorTransforms,
   pointsAlong,
   rainbowHue,
@@ -33,6 +34,7 @@ import { BasicInks, White } from "../constants/basic-colors.ts"
 
 export type PadSettings =
   | { readonly _tag: "Mirror"; readonly axis: MirrorAxis; readonly ink: string; readonly brushSize: number }
+  | { readonly _tag: "Free"; readonly ink: string; readonly brushSize: number }
   | {
       readonly _tag: "Kaleidoscope"
       readonly slices: number
@@ -74,7 +76,9 @@ const transformsOf = (settings: PadSettings): ReadonlyArray<Transform> =>
     ? mirrorTransforms(settings.axis)
     : settings._tag === "Kaleidoscope"
       ? kaleidoscopeTransforms(settings.slices)
-      : []
+      : settings._tag === "Free"
+        ? freeTransforms
+        : []
 
 const starPath = (ctx: CanvasRenderingContext2D, x: number, y: number, outer: number) => {
   ctx.beginPath()

@@ -32,6 +32,8 @@ const compose = (outer: Transform, inner: Transform): Transform => ({
   d: outer.c * inner.b + outer.d * inner.d
 })
 
+export const freeTransforms: ReadonlyArray<Transform> = [Identity]
+
 export const mirrorTransforms = (axis: MirrorAxis): ReadonlyArray<Transform> =>
   axis === "sides" ? [Identity, FlipX] : axis === "updown" ? [Identity, FlipY] : [Identity, FlipX, FlipY, Turn]
 
