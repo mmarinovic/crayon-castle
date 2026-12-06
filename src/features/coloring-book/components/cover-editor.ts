@@ -69,7 +69,7 @@ export const CoverEditor = (h: Html.H<ColoringBookMessage>, options: CoverEditor
       ),
       h.fieldset.class("flex flex-col gap-2 m-0 p-0 border-0 min-w-0").children(
         h.legend.class(legend).children(strings.coverPicture),
-        h.div.class("flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden").children(
+        h.div.class("flex gap-2 overflow-x-auto p-1.5 -m-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden").children(
           options.pages.map((page) =>
             h.button
               .key(page.key)
