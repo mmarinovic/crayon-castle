@@ -173,7 +173,7 @@ const WovenCard = (h: Html.H<Message>, text: Text) => {
   return h.div
     .key("woven-card")
     .class(
-      "flex flex-wrap items-center justify-center gap-x-5 gap-y-2 px-4 py-2.5 border-3 border-ink rounded-4xl bg-butter shadow-hard compact:py-2"
+      "self-center order-first flex flex-col items-center justify-center gap-3 px-4 py-4 border-3 border-ink rounded-4xl bg-butter shadow-hard tall:order-none tall:self-auto tall:flex-row tall:flex-wrap tall:gap-x-5 tall:gap-y-2 tall:py-2.5 compact:py-2"
     )
     .onMount(animate("rise"))
     .attr("role", "status")
@@ -201,35 +201,37 @@ const Playing = (h: Html.H<Message>, model: Model, level: number, round: LoomRou
       round.kind === "translate" ? "eye" : round.kind === "matrix" ? "grid" : "loom",
       round.kind === "translate" ? strings.reference : strings.intro
     ),
-    LoomBoard(h, {
-      round,
-      placed: model.placed,
-      active: model.active,
-      woven: model.woven,
-      plays: model.plays,
-      lastPlaced: model.lastPlaced,
-      nopes: model.nopes,
-      gap: Config.noteGapMs,
-      onSlot: (slot) => LoomWeaverMessage.PickedSlot({ slot }),
-      label: strings.board,
-      referenceLabel: strings.reference,
-      yoursLabel: strings.yours,
-      slotLabel: (slot, color) =>
-        color === null
-          ? fill(strings.slot, { number: slot + 1 })
-          : fill(strings.slotFilled, { number: slot + 1, color: crayonName(text, color) })
-    }),
-    model.woven
-      ? WovenCard(h, text)
-      : ThreadTray(h, {
-          palette: round.palette,
-          hint,
-          nope: model.nope,
-          nopes: model.nopes,
-          onPick: (color) => LoomWeaverMessage.PickedThread({ color }),
-          label: strings.threads,
-          colorName: (color) => crayonName(text, color)
-        }),
+    h.div.class("flex-1 min-h-0 flex gap-3 tall:flex-col tall:gap-2").children(
+      LoomBoard(h, {
+        round,
+        placed: model.placed,
+        active: model.active,
+        woven: model.woven,
+        plays: model.plays,
+        lastPlaced: model.lastPlaced,
+        nopes: model.nopes,
+        gap: Config.noteGapMs,
+        onSlot: (slot) => LoomWeaverMessage.PickedSlot({ slot }),
+        label: strings.board,
+        referenceLabel: strings.reference,
+        yoursLabel: strings.yours,
+        slotLabel: (slot, color) =>
+          color === null
+            ? fill(strings.slot, { number: slot + 1 })
+            : fill(strings.slotFilled, { number: slot + 1, color: crayonName(text, color) })
+      }),
+      model.woven
+        ? WovenCard(h, text)
+        : ThreadTray(h, {
+            palette: round.palette,
+            hint,
+            nope: model.nope,
+            nopes: model.nopes,
+            onPick: (color) => LoomWeaverMessage.PickedThread({ color }),
+            label: strings.threads,
+            colorName: (color) => crayonName(text, color)
+          })
+    ),
     h.p
       .class("sr-only")
       .attr("role", "status")

@@ -39,7 +39,8 @@ const YarnBall = <M>(h: Html.H<M>, color: string, size: string) =>
 export const ThreadTray = <M>(h: Html.H<M>, options: ThreadTrayOptions<M>) =>
   h.div
     .class(
-      `flex flex-wrap items-center justify-center gap-[clamp(8px,2vw,18px)] px-3 py-2 ${ui.tray} compact:py-1.5 compact:px-2`
+      `self-center order-first grid content-center justify-center gap-2 p-2 ${ui.tray} tall:order-none tall:self-auto tall:flex tall:flex-wrap tall:items-center tall:gap-[clamp(8px,2vw,18px)] tall:px-3 tall:py-2 compact:py-1.5 compact:px-2`,
+      options.palette.length > 3 ? "grid-cols-2" : "grid-cols-1"
     )
     .attrs({ role: "group", "aria-label": options.label })
     .children(

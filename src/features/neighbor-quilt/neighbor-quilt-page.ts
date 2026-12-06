@@ -94,10 +94,10 @@ const spoolName = (text: Text, spool: number): string => crayonName(text, QuiltS
 const Board = (h: Html.H<Message>, model: NeighborQuiltModel, quilt: Quilt, text: Text) => {
   const strings = text.strings.games[Game]
   const ratio = quilt.columns / quilt.rows
-  return h.div.class("relative flex-1 min-h-0 w-full grid place-items-center @container-size").children(
+  return h.div.class("relative flex-1 min-h-0 min-w-0 w-full grid place-items-center @container-size").children(
     h.div
       .key(`board-${model.seed}`)
-      .style({ width: `min(calc(100cqw - 12px), calc((100cqh - 12px) * ${ratio.toFixed(3)}), 720px)` })
+      .style({ width: `min(calc(100cqw - 12px), calc((100cqh - 12px) * ${ratio.toFixed(3)}), 1000px)` })
       .onMount(animate("rise"))
       .children(
         QuiltView(h, {
@@ -130,7 +130,7 @@ const SewnCard = (h: Html.H<Message>, text: Text) => {
   return h.div
     .key("sewn-card")
     .class(
-      "flex flex-wrap items-center justify-center gap-x-5 gap-y-2 px-4 py-2.5 border-3 border-ink rounded-4xl bg-butter shadow-hard compact:py-2"
+      "self-center order-first flex flex-col items-center justify-center gap-3 px-4 py-4 border-3 border-ink rounded-4xl bg-butter shadow-hard tall:order-none tall:self-auto tall:flex-row tall:flex-wrap tall:gap-x-5 tall:gap-y-2 tall:py-2.5 compact:py-2"
     )
     .onMount(animate("rise"))
     .attr("role", "status")
@@ -233,17 +233,19 @@ const Playing = (h: Html.H<Message>, model: NeighborQuiltModel, quilt: Quilt, te
   const chip = quilt.links.length > 0 && !clashing ? strings.linked : clashing ? strings.clash : strings.intro
   return h.div.class("flex flex-col min-h-0 flex-1 gap-3 compact:gap-2").children(
     IntroChip(h, quilt.links.length > 0 && !clashing ? "heart" : "quilt", chip),
-    Board(h, model, quilt, text),
-    model.sewn
-      ? SewnCard(h, text)
-      : SpoolTray(h, {
-          spools: quilt.spools,
-          selected: model.spool,
-          hinted: model.hint?.color ?? null,
-          onPick: (spool) => NeighborQuiltMessage.PickedSpool({ spool }),
-          label: strings.spools,
-          spoolName: (spool) => spoolName(text, spool)
-        })
+    h.div.class("flex-1 min-h-0 flex gap-3 tall:flex-col tall:gap-2").children(
+      Board(h, model, quilt, text),
+      model.sewn
+        ? SewnCard(h, text)
+        : SpoolTray(h, {
+            spools: quilt.spools,
+            selected: model.spool,
+            hinted: model.hint?.color ?? null,
+            onPick: (spool) => NeighborQuiltMessage.PickedSpool({ spool }),
+            label: strings.spools,
+            spoolName: (spool) => spoolName(text, spool)
+          })
+    )
   )
 }
 

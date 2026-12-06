@@ -66,7 +66,8 @@ const Spool = <M>(h: Html.H<M>, spool: number, size: string) =>
 export const SpoolTray = <M>(h: Html.H<M>, options: SpoolTrayOptions<M>) =>
   h.div
     .class(
-      `flex flex-wrap items-center justify-center gap-[clamp(8px,2.4vw,20px)] px-3 py-2 ${ui.tray} compact:py-1.5 compact:px-2`
+      `self-center order-first grid content-center justify-center gap-2 p-2 ${ui.tray} tall:order-none tall:self-auto tall:flex tall:flex-wrap tall:items-center tall:gap-[clamp(8px,2.4vw,20px)] tall:px-3 tall:py-2 compact:py-1.5 compact:px-2`,
+      options.spools > 3 ? "grid-cols-2" : "grid-cols-1"
     )
     .attrs({ role: "group", "aria-label": options.label })
     .children(

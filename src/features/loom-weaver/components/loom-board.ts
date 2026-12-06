@@ -134,9 +134,9 @@ export const LoomBoard = <M>(h: Html.H<M>, options: LoomBoardOptions<M>) => {
   const offset = translate ? 2 : 0
   const totalRows = round.rows.length + offset
   const notes = round.answer.length + (translate ? round.reference.length : 0)
-  const big = round.kind === "matrix" ? 160 : 124
+  const big = round.kind === "matrix" ? 260 : 220
   const ratio = columns / (totalRows + (translate ? 0.4 : 0))
-  return h.div.class("relative flex-1 min-h-0 w-full grid place-items-center @container-size").children(
+  return h.div.class("relative flex-1 min-h-0 min-w-0 w-full grid place-items-center @container-size").children(
     h.div
       .key(`loom-${round.answer.join("")}-${round.given.join("")}`)
       .class(
