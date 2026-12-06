@@ -237,6 +237,9 @@ const MazePage = Component.lazy("MazePage", () =>
 const FinishThePicturePage = Component.lazy("FinishThePicturePage", () =>
   import("./features/finish-the-picture/finish-the-picture-page.ts").then((module) => module.FinishThePicturePage)
 )
+const GridCopyPage = Component.lazy("GridCopyPage", () =>
+  import("./features/grid-copy/grid-copy-page.ts").then((module) => module.GridCopyPage)
+)
 
 export interface GameHandlers<M> {
   readonly back: () => M
@@ -406,5 +409,7 @@ export const GamePage = <M>(h: Html.H<M>, game: GameId, preferences: Preferences
       return MazePage(h, { key: game, props, onEmit, fallback })
     case "finish-the-picture":
       return FinishThePicturePage(h, { key: game, props, onEmit, fallback })
+    case "grid-copy":
+      return GridCopyPage(h, { key: game, props, onEmit, fallback })
   }
 }

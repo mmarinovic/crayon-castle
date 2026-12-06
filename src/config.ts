@@ -1834,12 +1834,12 @@ export const AppConfig = {
       ages: sameStartForEveryAge(1)
     } satisfies LevelRules,
     levels: [
-      { size: 4, pool: 4, guided: true },
-      { size: 4, pool: 4, guided: false },
-      { size: 5, pool: 5, guided: true },
-      { size: 5, pool: 5, guided: false },
-      { size: 6, pool: 6, guided: true },
-      { size: 6, pool: 6, guided: false }
+      { size: 4, guided: true },
+      { size: 4, guided: false },
+      { size: 5, guided: true },
+      { size: 5, guided: false },
+      { size: 6, guided: true },
+      { size: 6, guided: false }
     ],
     snap: 0.38,
     boardSize: 1000,

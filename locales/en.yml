@@ -673,6 +673,11 @@ howToPlay:
     step1: "Look at the half that is already drawn."
     step2: "Draw the same line on the empty side, like a mirror. Follow the dots if you need help."
     step3: "When both halves are done, the picture colors itself in."
+  grid-copy:
+    goal: "Copy the small picture onto the big grid, square by square."
+    step1: "Look at one square of the small picture at a time."
+    step2: "Find the same square on the big grid and draw the same lines, from dot to dot."
+    step3: "A wrong line turns pink and goes away. Keep going until the picture is done."
 together:
   color-by-number:
     ask: "Ask: which number has the most areas? Count them together."
@@ -908,6 +913,9 @@ together:
   finish-the-picture:
     ask: "Ask: what is the same on both sides? Where does the line turn?"
     talk: "Point to a spot on one side and find its twin on the other."
+  grid-copy:
+    ask: "Ask: which square are you on? Does the line go across, up or from corner to corner?"
+    talk: "Count the squares together, and use the numbers and letters to find the same spot."
 apps:
   coloring-pages:
     name: Coloring pages
@@ -1155,6 +1163,9 @@ apps:
   finish-the-picture:
     name: Finish the picture
     hint: Draw the missing half and watch it color in.
+  grid-copy:
+    name: Square by square
+    hint: Copy a picture onto a big grid, one square at a time.
 games:
   color-by-number:
     intro: Tap a number, then tap every area with that number.
@@ -3700,3 +3711,31 @@ games:
       rocket: rocket
       cat: cat
       crown: crown
+  grid-copy:
+    intro: Copy the small picture onto the big grid, square by square.
+    ask: "Copy the {name}, square by square!"
+    board: Big grid for drawing, from dot to dot
+    model: "Small picture to copy: {name}"
+    wrong: That line is not in the picture. Look again!
+    solved: "Great copy! A {name}!"
+    levelUp: Level up! Bigger grid next.
+    finished: Every picture is copied!
+    again: Play again
+    done: All done
+    level: Level {level}
+    age: Age
+    ageBand: Ages {band}
+    pickAge: Starting age, for grown-ups
+    rounds: "{done} of {total} pictures"
+    pictures:
+      house: house
+      boat: boat
+      fish: fish
+      tree: tree
+      rocket: rocket
+      cat: cat
+      sailboat: sailboat
+      car: car
+      robot: robot
+      heart: heart
+      cup: cup

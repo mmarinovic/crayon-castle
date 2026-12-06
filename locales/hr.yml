@@ -677,6 +677,11 @@ howToPlay:
     step1: "Pogledaj polovicu koja je već nacrtana."
     step2: "Nacrtaj istu crtu na praznoj strani, kao u ogledalu. Prati točkice ako ti treba pomoć."
     step3: "Kad su obje polovice gotove, slika se sama oboji."
+  grid-copy:
+    goal: "Precrtaj malu sliku na veliku mrežu, kvadratić po kvadratić."
+    step1: "Gledaj jedan po jedan kvadratić male slike."
+    step2: "Pronađi isti kvadratić na velikoj mreži i nacrtaj iste crte, od točke do točke."
+    step3: "Kriva crta zasvijetli ružičasto i nestane. Nastavi dok slika ne bude gotova."
 together:
   color-by-number:
     ask: "Pitajte: koji broj ima najviše polja? Prebrojite ih zajedno."
@@ -912,6 +917,9 @@ together:
   finish-the-picture:
     ask: "Pitajte: što je isto na obje strane? Gdje crta skreće?"
     talk: "Pokažite točku na jednoj strani i pronađite njezin par na drugoj."
+  grid-copy:
+    ask: "Pitajte: na kojem si kvadratiću? Ide li crta vodoravno, okomito ili od kuta do kuta?"
+    talk: "Brojite kvadratiće zajedno i koristite brojeve i slova da pronađete isto mjesto."
 apps:
   coloring-pages:
     name: Slike za bojanje
@@ -1159,6 +1167,9 @@ apps:
   finish-the-picture:
     name: Dovrši sliku
     hint: Nacrtaj polovicu koja nedostaje i gledaj kako se slika oboji.
+  grid-copy:
+    name: Kvadratić po kvadratić
+    hint: Precrtaj sliku na veliku mrežu, jedan po jedan kvadratić.
 games:
   color-by-number:
     intro: Dodirni broj, pa dodirni svaki dio s tim brojem.
@@ -3746,3 +3757,31 @@ games:
       rocket: raketa
       cat: mačka
       crown: kruna
+  grid-copy:
+    intro: Precrtaj malu sliku na veliku mrežu, kvadratić po kvadratić.
+    ask: "Precrtaj sliku kvadratić po kvadratić: {name}!"
+    board: Velika mreža za crtanje, od točke do točke
+    model: "Mala slika za precrtavanje: {name}"
+    wrong: Te crte nema na slici. Pogledaj opet!
+    solved: "Odlično precrtano: {name}!"
+    levelUp: Nova razina! Sljedeća mreža je veća.
+    finished: Sve slike su precrtane!
+    again: Igraj opet
+    done: Gotovo
+    level: Razina {level}
+    age: Dob
+    ageBand: Dob {band}
+    pickAge: Početna dob, za odrasle
+    rounds: "{done} od {total} slika"
+    pictures:
+      house: kuća
+      boat: brod
+      fish: riba
+      tree: bor
+      rocket: raketa
+      cat: mačka
+      sailboat: jedrilica
+      car: auto
+      robot: robot
+      heart: srce
+      cup: šalica
