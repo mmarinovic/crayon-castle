@@ -488,6 +488,26 @@ howToPlay:
     step1: "Pick a glass color."
     step2: "Tap a pane to fill it with glass."
     step3: "When all panes are full, drag the sun to make them glow."
+  bubble-print:
+    goal: "Blow paint bubbles and print their rings on paper."
+    step1: "Pick a bubble wand and a paint color."
+    step2: "Tap or drag on the paper to blow bubbles."
+    step3: "Wait for them to pop, or tap a bubble to pop it."
+  splatter:
+    goal: "Flick paint from a brush and make a splatter painting."
+    step1: "Pick a brush and a paint color."
+    step2: "Press on the paper and pull back like a slingshot."
+    step3: "Let go to flick the paint. Pull further to flick it further."
+  stamp-prints:
+    goal: "Dip stamps in paint and press them on paper."
+    step1: "Pick a stamp, like a leaf, an apple half or a star."
+    step2: "Tap the paper to press the stamp, or drag to make a row."
+    step3: "When the print gets pale, dip the stamp in paint again."
+  watercolor:
+    goal: "Paint on wet paper and watch the colors bloom."
+    step1: "Paint some clean water on the paper first."
+    step2: "Pick a color and paint on the wet part. Watch it spread."
+    step3: "Wait a few seconds and the paper dries."
   fold-and-snip:
     goal: "Fold paper, snip it and open a surprise shape."
     step1: "Pick how to fold the paper, like Snowflake or In half."
@@ -681,6 +701,18 @@ together:
   stained-glass:
     ask: "Ask: which colors glow the most next to each other?"
     talk: "Look for real colored glass together, like a window or a bottle."
+  bubble-print:
+    ask: "Ask: what will the ring look like when this bubble pops?"
+    talk: "Use words like float, pop, ring and circle."
+  splatter:
+    ask: "Ask: what happens if you pull the brush back further?"
+    talk: "Talk about near and far, big drops and tiny drops."
+  stamp-prints:
+    ask: "Ask: why does the print get lighter each time you stamp?"
+    talk: "Find real leaves or cut an apple and print with them together."
+  watercolor:
+    ask: "Ask: what happens when two wet colors touch?"
+    talk: "Use words like wet, dry, spread, soft and bloom."
   fold-and-snip:
     ask: "Ask: what shape will this snip make when you open it?"
     talk: "Fold and cut a real paper snowflake together afterwards."
@@ -958,6 +990,18 @@ apps:
   stained-glass:
     name: Stained glass
     hint: Fill a window with glowing glass colors.
+  bubble-print:
+    name: Bubble prints
+    hint: Blow paint bubbles that pop into rings.
+  splatter:
+    name: Splatter painting
+    hint: Flick paint from a brush and make splashes.
+  stamp-prints:
+    name: Stamp prints
+    hint: Print with leaf, fruit and shape stamps.
+  watercolor:
+    name: Watercolor
+    hint: Paint on wet paper and watch colors bloom.
   fold-and-snip:
     name: Fold and snip
     hint: Fold paper, snip it and open a snowflake.
@@ -1467,6 +1511,57 @@ games:
     newWindow: New window
     keepColoring: Keep coloring
     progress: "Glass panes: {filled} of {total}"
+  bubble-print:
+    intro: Blow bubbles full of paint. When they pop, they leave rings on the paper.
+    board: Paper for bubble prints
+    hint: Tap or drag to blow bubbles
+    popHint: Tap a bubble to pop it
+    wands: Bubble wands
+    big: Big bubble
+    stream: Bubble trail
+    foam: Foam
+    startOverBody: Clear the paper and start new bubble prints?
+    newPaper: New paper
+    keepPainting: Keep blowing
+  splatter:
+    intro: Pull the brush back and let go to flick paint at the paper.
+    board: Paper for splatter painting
+    hint: Press, pull back and let go
+    brushes: Brushes
+    mist: Tiny drops
+    flick: Splatter brush
+    blob: Big blobs
+    startOverBody: Clear the paper and start a new splatter painting?
+    newPaper: New paper
+    keepPainting: Keep splattering
+  stamp-prints:
+    intro: Dip a stamp in paint and press it on the paper.
+    board: Paper for stamp prints
+    hint: Tap the paper to stamp
+    dipHint: The paint is running out. Dip your stamp again!
+    stamps: Stamps
+    leaf: Leaf
+    apple: Apple half
+    lemon: Lemon slice
+    star: Star
+    heart: Heart
+    circle: Circle
+    dip: Dip in paint
+    startOverBody: Clear the paper and start new stamp prints?
+    newPaper: New paper
+    keepPainting: Keep stamping
+  watercolor:
+    intro: Wet the paper, add paint and watch it spread. It dries in a few seconds.
+    board: Watercolor paper
+    hint: Paint with water first, then add color
+    wetHint: Now paint on the wet part
+    brushes: Brushes
+    water: Clean water
+    paint: Paint brush
+    drop: Paint drop
+    startOverBody: Clear the paper and start a new painting?
+    newPaper: New paper
+    keepPainting: Keep painting
   fold-and-snip:
     intro: Fold the paper, snip away pieces, then open it up.
     pickTitle: How shall we fold the paper?

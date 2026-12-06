@@ -492,6 +492,26 @@ howToPlay:
     step1: "Odaberi boju stakla."
     step2: "Dodirni okno da ga ispuniš staklom."
     step3: "Kad su sva okna puna, povuci sunce i gledaj kako svijetle."
+  bubble-print:
+    goal: "Puši mjehuriće s bojom i otisni njihove krugove na papir."
+    step1: "Odaberi puhalicu i boju."
+    step2: "Dodirni papir ili povuci prstom i puši mjehuriće."
+    step3: "Pričekaj da puknu ili dodirni mjehurić da ga probušiš."
+  splatter:
+    goal: "Otresi boju s kista i napravi sliku od mrlja."
+    step1: "Odaberi kist i boju."
+    step2: "Pritisni papir i povuci prst unatrag kao praćku."
+    step3: "Pusti i boja će poletjeti. Što jače povučeš, to dalje leti."
+  stamp-prints:
+    goal: "Umoči pečate u boju i otiskuj ih na papir."
+    step1: "Odaberi pečat, npr. list, pola jabuke ili zvijezdu."
+    step2: "Dodirni papir da otisneš pečat ili povuci prstom za cijeli niz."
+    step3: "Kad otisak postane blijed, ponovno umoči pečat u boju."
+  watercolor:
+    goal: "Slikaj na mokrom papiru i gledaj kako se boje razlijevaju."
+    step1: "Prvo premaži papir čistom vodom."
+    step2: "Odaberi boju i slikaj po mokrom dijelu. Gledaj kako se širi."
+    step3: "Pričekaj nekoliko sekundi i papir će se osušiti."
   fold-and-snip:
     goal: "Presavij papir, izreži ga i otvori iznenađenje."
     step1: "Odaberi kako ćeš presaviti papir, npr. Pahuljica ili Na pola."
@@ -685,6 +705,18 @@ together:
   stained-glass:
     ask: "Pitajte: koje boje najviše svijetle jedna uz drugu?"
     talk: "Zajedno potražite pravo obojeno staklo, poput prozora ili boce."
+  bubble-print:
+    ask: "Pitajte: kakav će krug ostaviti ovaj mjehurić kad pukne?"
+    talk: "Koristite riječi lebdi, pukne, krug i kolut."
+  splatter:
+    ask: "Pitajte: što će se dogoditi ako kist povučeš dalje unatrag?"
+    talk: "Razgovarajte o blizu i daleko, velikim i sitnim kapima."
+  stamp-prints:
+    ask: "Pitajte: zašto je svaki sljedeći otisak svjetliji?"
+    talk: "Potražite pravo lišće ili prerežite jabuku i zajedno otiskujte."
+  watercolor:
+    ask: "Pitajte: što se dogodi kad se dodirnu dvije mokre boje?"
+    talk: "Koristite riječi mokro, suho, razlijeva se, mekano i cvjeta."
   fold-and-snip:
     ask: "Pitajte: kakav će oblik dati ovaj rez kad se papir otvori?"
     talk: "Poslije zajedno presavijte i izrežite pravu papirnatu pahulju."
@@ -962,6 +994,18 @@ apps:
   stained-glass:
     name: Vitraj
     hint: Ispuni prozor svjetlucavim staklom.
+  bubble-print:
+    name: Otisci mjehurića
+    hint: Puši mjehuriće s bojom koji puknu u krugove.
+  splatter:
+    name: Prskanje bojom
+    hint: Otresi boju s kista i napravi mrlje.
+  stamp-prints:
+    name: Pečatići
+    hint: Otiskuj pečate od lišća, voća i oblika.
+  watercolor:
+    name: Akvarel
+    hint: Slikaj na mokrom papiru i gledaj kako boje cvjetaju.
   fold-and-snip:
     name: Presavij i izreži
     hint: Presavij papir, izreži ga i otvori pahuljicu.
@@ -1480,6 +1524,57 @@ games:
     newWindow: Novi prozor
     keepColoring: Bojanje dalje
     progress: "Staklena okna: {filled} od {total}"
+  bubble-print:
+    intro: Puši mjehuriće pune boje. Kad puknu, na papiru ostave krugove.
+    board: Papir za otiske mjehurića
+    hint: Dodirni ili povuci i puši mjehuriće
+    popHint: Dodirni mjehurić da pukne
+    wands: Puhalice
+    big: Veliki mjehurić
+    stream: Niz mjehurića
+    foam: Pjena
+    startOverBody: Očistiti papir i početi nove otiske?
+    newPaper: Novi papir
+    keepPainting: Puši dalje
+  splatter:
+    intro: Povuci kist unatrag i pusti da boja poprska papir.
+    board: Papir za prskanje bojom
+    hint: Pritisni, povuci unatrag i pusti
+    brushes: Kistovi
+    mist: Sitne kapi
+    flick: Kist za prskanje
+    blob: Velike mrlje
+    startOverBody: Očistiti papir i početi novu sliku?
+    newPaper: Novi papir
+    keepPainting: Prskaj dalje
+  stamp-prints:
+    intro: Umoči pečat u boju i pritisni ga na papir.
+    board: Papir za otiske pečata
+    hint: Dodirni papir i otisni pečat
+    dipHint: Boja se troši. Ponovno umoči pečat!
+    stamps: Pečati
+    leaf: List
+    apple: Pola jabuke
+    lemon: Kriška limuna
+    star: Zvijezda
+    heart: Srce
+    circle: Krug
+    dip: Umoči u boju
+    startOverBody: Očistiti papir i početi nove otiske?
+    newPaper: Novi papir
+    keepPainting: Otiskuj dalje
+  watercolor:
+    intro: Namoči papir, dodaj boju i gledaj kako se širi. Osuši se za nekoliko sekundi.
+    board: Papir za akvarel
+    hint: Prvo slikaj vodom, a onda dodaj boju
+    wetHint: Sada slikaj po mokrom dijelu
+    brushes: Kistovi
+    water: Čista voda
+    paint: Kist s bojom
+    drop: Kap boje
+    startOverBody: Očistiti papir i početi novu sliku?
+    newPaper: Novi papir
+    keepPainting: Slikaj dalje
   fold-and-snip:
     intro: Presavij papir, izreži komadiće pa ga otvori.
     pickTitle: Kako ćemo presaviti papir?

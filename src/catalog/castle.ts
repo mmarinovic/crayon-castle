@@ -48,6 +48,10 @@ export const CastleApps: ReadonlyArray<CastleApp> = [
   { id: "marbling", room: "paint", icon: "drop", route: AppRoute.Game({ params: { game: "marbling" } }) },
   { id: "music-painting", room: "paint", icon: "music", route: AppRoute.Game({ params: { game: "music-painting" } }) },
   { id: "stained-glass", room: "paint", icon: "window", route: AppRoute.Game({ params: { game: "stained-glass" } }) },
+  { id: "bubble-print", room: "paint", icon: "bubbles", route: AppRoute.Game({ params: { game: "bubble-print" } }) },
+  { id: "splatter", room: "paint", icon: "splat", route: AppRoute.Game({ params: { game: "splatter" } }) },
+  { id: "stamp-prints", room: "paint", icon: "stamp", route: AppRoute.Game({ params: { game: "stamp-prints" } }) },
+  { id: "watercolor", room: "paint", icon: "watercolor", route: AppRoute.Game({ params: { game: "watercolor" } }) },
   { id: "mirror-drawing", room: "draw", icon: "mirror", route: AppRoute.Game({ params: { game: "mirror-drawing" } }) },
   {
     id: "kaleidoscope",

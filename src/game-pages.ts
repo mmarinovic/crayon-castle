@@ -62,6 +62,18 @@ const MusicPaintingPage = Component.lazy("MusicPaintingPage", () =>
 const StainedGlassPage = Component.lazy("StainedGlassPage", () =>
   import("./features/stained-glass/stained-glass-page.ts").then((module) => module.StainedGlassPage)
 )
+const BubblePrintPage = Component.lazy("BubblePrintPage", () =>
+  import("./features/bubble-print/bubble-print-page.ts").then((module) => module.BubblePrintPage)
+)
+const SplatterPage = Component.lazy("SplatterPage", () =>
+  import("./features/splatter/splatter-page.ts").then((module) => module.SplatterPage)
+)
+const StampPrintsPage = Component.lazy("StampPrintsPage", () =>
+  import("./features/stamp-prints/stamp-prints-page.ts").then((module) => module.StampPrintsPage)
+)
+const WatercolorPage = Component.lazy("WatercolorPage", () =>
+  import("./features/watercolor/watercolor-page.ts").then((module) => module.WatercolorPage)
+)
 const FoldAndSnipPage = Component.lazy("FoldAndSnipPage", () =>
   import("./features/fold-and-snip/fold-and-snip-page.ts").then((module) => module.FoldAndSnipPage)
 )
@@ -260,6 +272,14 @@ export const GamePage = <M>(h: Html.H<M>, game: GameId, preferences: Preferences
       return MusicPaintingPage(h, { key: game, props, onEmit, fallback })
     case "stained-glass":
       return StainedGlassPage(h, { key: game, props, fallback })
+    case "bubble-print":
+      return BubblePrintPage(h, { key: game, props, fallback })
+    case "splatter":
+      return SplatterPage(h, { key: game, props, fallback })
+    case "stamp-prints":
+      return StampPrintsPage(h, { key: game, props, fallback })
+    case "watercolor":
+      return WatercolorPage(h, { key: game, props, fallback })
     case "fold-and-snip":
       return FoldAndSnipPage(h, { key: game, props, fallback })
     case "color-wheel":
