@@ -176,7 +176,7 @@ export const OppositesPageNoDeps = Html.component({
     const s = strings(text)
     const saved = savedMarks(h.queries.progress)
     const loading = model.level === null && !AsyncResult.isSuccess(h.queries.progress)
-    const level = model.shown ?? sessionLevel(model, saved, ladder)
+    const meter = sessionLevel(model, saved, ladder)
     const started = model.shown !== null
     const round = roundOf(model, saved)
     const header = [
@@ -190,7 +190,7 @@ export const OppositesPageNoDeps = Html.component({
             speak: { text: s.intro, preferences }
           })
         ),
-      LevelMeter(h, { look: "badge", level, label: fill(s.level, { level }), bumped: model.bumped }),
+      LevelMeter(h, { look: "badge", level: meter, label: fill(s.level, { level: meter }), bumped: model.bumped }),
       AgeChip(h, {
         variant: "menu",
         look: "row",
@@ -207,7 +207,7 @@ export const OppositesPageNoDeps = Html.component({
       h.button
         .key(`${index}-${model.missed === index ? model.oops : 0}`)
         .class(
-          "grid place-items-center w-[clamp(120px,min(40cqw,70cqh),340px)] aspect-square p-[clamp(8px,2cqw,20px)] border-3 border-ink rounded-5xl bg-card shadow-hard-5 transition-transform duration-150 active:scale-95 motion-reduce:transition-none",
+          "grid place-items-center w-[clamp(120px,min(44cqw,70cqh),340px)] aspect-square p-[clamp(8px,2cqw,20px)] border-3 border-ink rounded-5xl bg-card shadow-hard-5 transition-transform duration-150 active:scale-95 motion-reduce:transition-none",
           model.missed === index && "motion-safe:animate-swirl bg-blush",
           model.solved && index === round.answer && "bg-butter motion-safe:animate-bounce",
           model.solved && index !== round.answer && "opacity-60"

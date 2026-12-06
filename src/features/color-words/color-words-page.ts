@@ -218,7 +218,7 @@ export const ColorWordsPageNoDeps = Html.component({
     const other = otherLanguage(language, LanguageCodes)
     const saved = savedMarks(h.queries.progress)
     const loading = model.level === null && !AsyncResult.isSuccess(h.queries.progress)
-    const level = model.shown ?? sessionLevel(model, saved, ladder)
+    const meter = sessionLevel(model, saved, ladder)
     const round = roundOf(model, saved)
     const started = model.shown !== null
     const spoken = model.second ? other : language
@@ -233,7 +233,7 @@ export const ColorWordsPageNoDeps = Html.component({
             speak: { text: s.intro, preferences }
           })
         ),
-      LevelMeter(h, { look: "badge", level, label: fill(s.level, { level }), bumped: model.bumped }),
+      LevelMeter(h, { look: "badge", level: meter, label: fill(s.level, { level: meter }), bumped: model.bumped }),
       AgeChip(h, {
         variant: "menu",
         look: "row",

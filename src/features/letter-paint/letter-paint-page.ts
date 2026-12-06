@@ -239,7 +239,8 @@ export const LetterPaintPageNoDeps = Html.component({
     const s = strings(text)
     const saved = savedMarks(h.queries.progress)
     const loading = model.level === null && !AsyncResult.isSuccess(h.queries.progress)
-    const level = model.shown ?? sessionLevel(model, saved, ladder)
+    const meter = sessionLevel(model, saved, ladder)
+    const level = model.shown ?? meter
     const started = model.shown !== null
     const round = roundOf(model, language, saved)
     const letter = display(language, level, round.letter)
@@ -255,7 +256,7 @@ export const LetterPaintPageNoDeps = Html.component({
             speak: { text: s.intro, preferences }
           })
         ),
-      LevelMeter(h, { look: "badge", level, label: fill(s.level, { level }), bumped: model.bumped }),
+      LevelMeter(h, { look: "badge", level: meter, label: fill(s.level, { level: meter }), bumped: model.bumped }),
       AgeChip(h, {
         variant: "menu",
         look: "row",
@@ -280,7 +281,7 @@ export const LetterPaintPageNoDeps = Html.component({
                 .class(
                   "grid place-items-center w-[min(70cqw,62cqh)] aspect-square p-[2cqh] border-3 border-ink rounded-5xl bg-card shadow-hard-5",
                   model.missed !== null && "motion-safe:animate-swirl",
-                  model.solved && "motion-safe:animate-bounce"
+                  model.solved && "scale-105 bg-butter"
                 )
                 .attrs({ role: "img", "aria-label": fill(s.letter, { letter }) })
                 .children(

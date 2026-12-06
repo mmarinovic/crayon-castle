@@ -146,7 +146,7 @@ const Pencil = <M>(h: Html.H<M>, amount: number) => {
 
 const Rope = <M>(h: Html.H<M>, amount: number) => {
   const width = spanAt(art.width, amount)
-  const d = "M12 52C26 30 38 74 52 52S78 30 88 50"
+  const d = "M12 50C24 30 36 30 50 50S76 70 88 50"
   return [
     h.path.attrs({ d, fill: "none", stroke: Ink, "stroke-width": String(width + 6), "stroke-linecap": "round" }),
     h.path.attrs({
