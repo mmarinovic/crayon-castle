@@ -58,9 +58,12 @@ test("a new session starts from the highest saved level", () => {
   assert.equal(sessionBand(newLevelSession, marks(30), steps), "7-8")
 })
 
-test("a level ladder by start ages follows the level, not the picked age", () => {
+test("a level ladder by start ages keeps the picked age while the level climbs", () => {
   const session: LevelSession = { band: "3-4", level: 7, wins: 0, struggles: 0 }
-  assert.equal(sessionBand(session, [], steps), "7-8")
+  assert.equal(sessionBand(session, [], steps), "3-4")
+  assert.equal(sessionBand({ ...newLevelSession, level: 7 }, marks(4), steps), "5-6")
+  const same: Ladder = { minLevel: 1, maxLevel: 4, upAfter: 2, downAfter: 2, ages: sameStartForEveryAge(2) }
+  assert.equal(sessionBand(newLevelSession, marks(4), same), "3-4")
   assert.equal(bandOfLevel(3, steps), "3-4")
   assert.equal(bandOfLevel(4, steps), "5-6")
 })

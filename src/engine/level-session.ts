@@ -38,8 +38,10 @@ export const startsAt = (starts: BandStarts): AgeSplit => ({ by: "start", starts
 
 export const sameStartForEveryAge = (level: number): AgeSplit => startsAt({ "3-4": level, "5-6": level, "7-8": level })
 
-const bandByStart = (level: number, starts: BandStarts): AgeBand =>
-  level >= starts["7-8"] ? "7-8" : level >= starts["5-6"] ? "5-6" : "3-4"
+const bandByStart = (level: number, starts: BandStarts): AgeBand => {
+  const reached = [...AgeBands].reverse().find((band) => level >= starts[band]) ?? "3-4"
+  return AgeBands.find((band) => starts[band] === starts[reached]) ?? reached
+}
 
 const bandByRange = (level: number, ranges: BandRanges): AgeBand =>
   AgeBands.find((band) => level <= ranges[band][1]) ?? "7-8"
@@ -87,12 +89,8 @@ const savedLevel = (marks: ReadonlyArray<ProgressMark>, ladder: Ladder): number 
 export const sessionLevel = (session: LevelSession, marks: ReadonlyArray<ProgressMark>, ladder: Ladder): number =>
   session.level ?? (session.band === null ? savedLevel(marks, ladder) : ageStartLevel(session.band, marks, ladder))
 
-export const sessionBand = (session: LevelSession, marks: ReadonlyArray<ProgressMark>, ladder: Ladder): AgeBand => {
-  if (ladder.ages.by === "start") {
-    return bandOfLevel(sessionLevel(session, marks, ladder), ladder)
-  }
-  return session.band ?? savedBand(marks, ladder)
-}
+export const sessionBand = (session: LevelSession, marks: ReadonlyArray<ProgressMark>, ladder: Ladder): AgeBand =>
+  session.band ?? savedBand(marks, ladder)
 
 export const startSession = (
   session: LevelSession,

@@ -1,4 +1,4 @@
-import { sameStartForEveryAge, startsAt } from "./engine/level-session.ts"
+import { startsAt } from "./engine/level-session.ts"
 import type { Ladder, LevelRules } from "./engine/level-session.ts"
 
 const defaultLadder = {
@@ -154,7 +154,7 @@ export const AppConfig = {
       downAfter: 2,
       cleanMistakes: 0,
       struggleMistakes: 1,
-      ages: sameStartForEveryAge(1)
+      ages: startsAt({ "3-4": 1, "5-6": 2, "7-8": 3 })
     } satisfies LevelRules
   },
   memory: {
@@ -163,7 +163,13 @@ export const AppConfig = {
     stickerShare: 0.5,
     cleanShare: 1,
     struggleShare: 2.5,
-    ladder: { minLevel: 1, maxLevel: 4, upAfter: 2, downAfter: 2, ages: sameStartForEveryAge(2) } satisfies Ladder
+    ladder: {
+      minLevel: 1,
+      maxLevel: 4,
+      upAfter: 2,
+      downAfter: 2,
+      ages: startsAt({ "3-4": 2, "5-6": 3, "7-8": 4 })
+    } satisfies Ladder
   },
   spotTheDifference: {
     counts: [3, 5, 7],
@@ -191,7 +197,7 @@ export const AppConfig = {
       downAfter: 2,
       cleanMistakes: 0,
       struggleMistakes: 2,
-      ages: sameStartForEveryAge(1)
+      ages: startsAt({ "3-4": 1, "5-6": 2, "7-8": 3 })
     } satisfies LevelRules
   },
   dotToDot: {
