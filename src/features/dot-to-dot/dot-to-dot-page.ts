@@ -253,7 +253,7 @@ const Playing = (
           pointer: model.pointer,
           wrong: model.wrong,
           wiggles: model.wiggles,
-          hint: model.easy || model.hinted,
+          hint: model.easy || model.hinted || model.connected === 0,
           label: complete
             ? fill(strings.solved, { name: strings.puzzles[puzzle.id] })
             : fill(strings.board, { label: nextLabel })
