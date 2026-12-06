@@ -264,6 +264,64 @@ export const AppConfig = {
     paperHoldMs: 500,
     paperUpMs: 1000
   },
+  bubblePrint: {
+    scene: 1000,
+    startRadius: 34,
+    maxRadius: 150,
+    growPerSecond: 95,
+    streamGap: 46,
+    streamRadius: [16, 40],
+    foamCount: 9,
+    foamSpread: 80,
+    foamRadius: [12, 30],
+    lifeMs: [1100, 2400],
+    rise: 70,
+    wobble: 14,
+    maxBubbles: 70,
+    popMs: 320,
+    tint: 0.22,
+    undoLimit: 20
+  },
+  splatter: {
+    scene: 1000,
+    minPull: 22,
+    maxPull: 280,
+    reach: 640,
+    flightMs: 240,
+    dabRadius: 70,
+    brushes: {
+      mist: { count: 70, size: [2.5, 7], spread: 0.42, dab: 26 },
+      flick: { count: 24, size: [6, 18], spread: 0.26, dab: 12 },
+      blob: { count: 7, size: [18, 38], spread: 0.16, dab: 4 }
+    },
+    undoLimit: 20
+  },
+  stampPrints: {
+    scene: 1000,
+    size: 92,
+    tilt: 0.4,
+    inkStep: 0.14,
+    minInk: 0.38,
+    spacing: 1.7,
+    grain: 340,
+    roughness: 0.05,
+    undoLimit: 20
+  },
+  watercolor: {
+    scene: 1000,
+    cells: 240,
+    dryMs: 7000,
+    spread: 90,
+    edge: 6,
+    deposit: 0.8,
+    substeps: 8,
+    maxDensity: 4.5,
+    strength: 1.1,
+    brush: { paint: 30, water: 60, drop: 78 },
+    dropLoad: 2.4,
+    paintWater: 0.55,
+    undoLimit: 16
+  },
   colorHunt: {
     rounds: 3,
     toddlerRounds: 2,

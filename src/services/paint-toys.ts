@@ -5,6 +5,10 @@ import type { CanvasContextUnavailable } from "../domain/errors.ts"
 import { FlowerShapes, GardenTools } from "../engine/garden-brush.ts"
 import { MarblingTools } from "../engine/marbling.ts"
 import { CardShapes, SpinSpeeds } from "../engine/spin-art.ts"
+import { BubbleWands } from "../engine/bubble-print.ts"
+import { SplatterBrushes } from "../engine/splatter.ts"
+import { StampShapes } from "../engine/stamp-prints.ts"
+import { WatercolorBrushes } from "../engine/watercolor.ts"
 
 export const GardenSettings = Schema.TaggedStruct("Garden", {
   tool: Schema.Literals(GardenTools),
@@ -32,7 +36,44 @@ export const MarblingSettings = Schema.TaggedStruct("Marbling", {
 })
 export type MarblingSettings = typeof MarblingSettings.Type
 
-export const ToySettings = Schema.Union([GardenSettings, SpinSettings, MarblingSettings])
+export const BubbleSettings = Schema.TaggedStruct("Bubble", {
+  wand: Schema.Literals(BubbleWands),
+  ink: Schema.String,
+  seed: Schema.Number
+})
+export type BubbleSettings = typeof BubbleSettings.Type
+
+export const SplatterSettings = Schema.TaggedStruct("Splatter", {
+  brush: Schema.Literals(SplatterBrushes),
+  ink: Schema.String,
+  seed: Schema.Number
+})
+export type SplatterSettings = typeof SplatterSettings.Type
+
+export const StampSettings = Schema.TaggedStruct("Stamp", {
+  shape: Schema.Literals(StampShapes),
+  ink: Schema.String,
+  dips: Schema.Number,
+  seed: Schema.Number
+})
+export type StampSettings = typeof StampSettings.Type
+
+export const WatercolorSettings = Schema.TaggedStruct("Watercolor", {
+  brush: Schema.Literals(WatercolorBrushes),
+  ink: Schema.String,
+  seed: Schema.Number
+})
+export type WatercolorSettings = typeof WatercolorSettings.Type
+
+export const ToySettings = Schema.Union([
+  GardenSettings,
+  SpinSettings,
+  MarblingSettings,
+  BubbleSettings,
+  SplatterSettings,
+  StampSettings,
+  WatercolorSettings
+])
 export type ToySettings = typeof ToySettings.Type
 
 export interface ToyState {
