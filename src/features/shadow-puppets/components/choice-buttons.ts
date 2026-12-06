@@ -38,17 +38,28 @@ export const ChoiceButtons = (
       .class(
         ui.press,
         "flex flex-col items-center justify-center gap-1 min-w-[92px] min-h-[92px] px-3 py-2 border-3 border-ink rounded-4xl shadow-hard-3 font-display text-[1.1rem] leading-none compact:min-w-[78px] compact:min-h-[78px] compact:text-[0.95rem]",
-        chosen === answer ? (answer === challenge.answer ? "bg-mint" : "bg-blush") : "bg-card",
-        chosen === null && "motion-safe:animate-[bounce_1.6s_ease-in-out_infinite]"
+        chosen === null
+          ? "bg-card"
+          : answer === challenge.answer
+            ? "bg-mint"
+            : chosen === answer
+              ? "bg-blush motion-safe:animate-swirl"
+              : "bg-card opacity-60",
+        chosen === null && "motion-safe:animate-nudge"
       )
-      .attrs({ type: "button", "aria-pressed": String(chosen === answer), "aria-label": label })
+      .attrs({
+        type: "button",
+        "data-answer": answer,
+        "aria-pressed": String(chosen === answer),
+        "aria-label": label
+      })
       .disabled(chosen !== null)
       .on("click", ShadowPuppetsMessage.ClickedAnswer({ answer }))
       .children(face(answer), h.span.children(label))
   if (challenge.kind === "side") {
     return [
-      h.div.key("side-left").class("absolute left-[12%] top-[30%] z-10").children(pill("left", strings.left)),
-      h.div.key("side-right").class("absolute right-[12%] top-[30%] z-10").children(pill("right", strings.right))
+      h.div.key("side-left").class("absolute left-[12%] top-[8%] z-10").children(pill("left", strings.left)),
+      h.div.key("side-right").class("absolute right-[12%] top-[8%] z-10").children(pill("right", strings.right))
     ]
   }
   if (challenge.kind === "size") {

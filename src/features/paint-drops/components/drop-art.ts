@@ -52,7 +52,7 @@ export const TenFrame = <M>(h: Html.H<M>, options: TenFrameOptions<M>) =>
           .class(
             "relative grid place-items-center aspect-square min-w-0 border-3 border-ink/25 rounded-2xl bg-bg transition-transform duration-150 active:scale-95 motion-reduce:transition-none",
             cell !== null && "border-ink/40",
-            options.glowEmpty && firstEmpty && "border-sun bg-butter motion-safe:animate-pulse",
+            options.glowEmpty && firstEmpty && "border-sun bg-butter motion-safe:animate-nudge",
             message === null && "cursor-default"
           )
           .attrs({ type: "button", tabindex: "-1", "aria-hidden": "true" })

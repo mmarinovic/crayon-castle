@@ -460,20 +460,27 @@ export interface Goal {
 }
 
 export interface GoalRules {
-  readonly giantReach: number
+  readonly giantDepth: number
   readonly tinyHeight: number
 }
 
+const giantGoal = (arena: Arena, challenge: Challenge, outline: ReadonlyArray<Point>, rules: GoalRules): number => {
+  const lamp = challenge.lamps[0]
+  return lamp === undefined
+    ? arena.stage.wallBase / 2
+    : boxOf(shadowOf(arena, lamp, { x: challenge.pose.x, depth: rules.giantDepth }, outline)).top
+}
+
 export const goalOf = (
-  stage: Stage,
-  kind: ChallengeKind,
+  arena: Arena,
+  challenge: Challenge,
   outline: ReadonlyArray<Point>,
   rules: GoalRules
 ): Goal | null =>
-  kind === "giant"
-    ? { y: stage.wallBase * (1 - rules.giantReach), kind }
-    : kind === "tiny"
-      ? { y: stage.wallBase - boxOf(outline).bottom * rules.tinyHeight, kind }
+  challenge.kind === "giant"
+    ? { y: giantGoal(arena, challenge, outline, rules), kind: "giant" }
+    : challenge.kind === "tiny"
+      ? { y: arena.stage.wallBase - boxOf(outline).bottom * rules.tinyHeight, kind: "tiny" }
       : null
 
 export interface ReachRules extends GoalRules {
@@ -496,7 +503,7 @@ export const reached = (
   const seen = shadow.filter(
     (point) => point.x >= width * rules.seenMargin && point.x <= width * (1 - rules.seenMargin)
   )
-  const goal = goalOf(arena.stage, challenge.kind, outline, rules)
+  const goal = goalOf(arena, challenge, outline, rules)
   switch (challenge.kind) {
     case "giant":
       return goal !== null && seen.length > 0 && boxOf(seen).top <= goal.y

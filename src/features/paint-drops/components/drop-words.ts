@@ -6,16 +6,21 @@ import type { PaintDropsModel } from "../paint-drops-message.ts"
 
 export const colorName = (text: Text, paint: DropPaint): string => text.strings.games["paint-drops"].colors[paint]
 
+const countedColor = (text: Text, paint: DropPaint, count: number): string =>
+  plural(text, text.strings.games["paint-drops"].paints[paint], count)
+
+const countedColorTo = (text: Text, paint: DropPaint, count: number): string =>
+  plural(text, text.strings.games["paint-drops"].paintsTo[paint], count)
+
 export const promptOf = (text: Text, round: DropRound, covered: boolean): string => {
   const strings = text.strings.games["paint-drops"]
   switch (round.kind) {
     case "fill":
-      return plural(text, strings.fill, round.target, { color: colorName(text, round.paint) })
+      return plural(text, strings.fill, round.target, { color: countedColorTo(text, round.paint, round.target) })
     case "partner":
-      return fill(strings.partner, {
-        have: round.have,
-        color: colorName(text, round.paint),
-        other: colorName(text, round.other),
+      return plural(text, strings.partner, round.have, {
+        color: countedColorTo(text, round.paint, round.have),
+        other: strings.colorsPlural[round.other],
         whole: round.whole
       })
     case "snapshot":
@@ -26,8 +31,8 @@ export const promptOf = (text: Text, round: DropRound, covered: boolean): string
       return fill(strings.add, {
         first: round.first,
         second: round.second,
-        color: colorName(text, round.paint),
-        other: colorName(text, round.other)
+        color: countedColor(text, round.paint, round.first),
+        other: countedColor(text, round.other, round.second)
       })
     case "takeAway":
       return fill(strings.takeAway, { start: round.start, remove: round.remove })
@@ -69,7 +74,7 @@ export const feedbackText = (text: Text, model: PaintDropsModel, round: DropRoun
     case "many":
       return fill(strings.many, { have, need })
     case "wrong":
-      return strings.countTogether
+      return `${strings.countTogether} ${promptOf(text, round, model.covered)}`
     case "good":
       return praiseOf(text, round)
     case "none":

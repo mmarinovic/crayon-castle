@@ -68,8 +68,8 @@ const TrayCard = (h: H, model: StoryStripsModel, round: Round, panel: number, te
       cardSize,
       "relative aspect-square flex-none p-0 overflow-hidden border-3 border-ink rounded-2xl bg-white shadow-hard-3 touch-none select-none cursor-grab transition-transform duration-200 motion-reduce:transition-none compact:rounded-xl",
       selected && "-translate-y-2 outline-4 outline-offset-2 outline-sky",
-      wrong && "outline-4 outline-offset-2 outline-pink motion-safe:animate-pulse",
-      glow && !selected && "outline-4 outline-offset-2 outline-sun motion-safe:animate-bounce"
+      wrong && "outline-4 outline-offset-2 outline-pink motion-safe:animate-swirl",
+      glow && !selected && "outline-4 outline-offset-2 outline-sun motion-safe:animate-nudge"
     )
     .attrs({
       type: "button",

@@ -79,10 +79,7 @@ export const TellScreen = (h: H, model: StoryStripsModel, round: Round, text: Te
               ),
             last
               ? h.button
-                  .class(
-                    button("done", "gap-2"),
-                    "min-h-14 px-5 font-display text-[1.15rem] motion-safe:animate-bounce"
-                  )
+                  .class(button("done", "gap-2"), "min-h-14 px-5 font-display text-[1.15rem] motion-safe:animate-nudge")
                   .attrs({ type: "button" })
                   .on("click", StoryStripsMessage.ClickedTheEnd())
                   .children(Icon(h, "sparkle"), strings.finish)

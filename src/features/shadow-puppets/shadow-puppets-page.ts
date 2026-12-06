@@ -111,14 +111,19 @@ const challengeNow = (model: ShadowPuppetsModel): Challenge | null =>
 interface Env {
   readonly text: Text
   readonly sound: boolean
+  readonly speak: boolean
   readonly saved: ReadonlyArray<ProgressMark>
 }
+
+const sayIt = (env: Env, words: string): ReadonlyArray<ShadowCommand> =>
+  env.speak && words !== "" ? [SpeakWords.make({ words, language: env.text.language })] : []
 
 const startChallenge = (model: ShadowPuppetsModel, session: StartedLevelSession, env: Env): Plan => {
   const seed = nextSeed(model.seed)
   const count = model.count + 1
   const puppet = (model.puppet + 1) % PuppetIds.length
   const challenge = challengeOf(session.level, seed, puppet)
+  const said = askOf(env.text, challenge)
   return {
     model: {
       ...model,
@@ -136,15 +141,21 @@ const startChallenge = (model: ShadowPuppetsModel, session: StartedLevelSession,
       mistakes: 0,
       hinted: false,
       slow: false,
-      said: askOf(env.text, challenge)
+      said
     },
-    commands: [markLevel(Game, session.level), WaitSlow.make({ count }), ...cueIf(env.sound, "pop")]
+    commands: [
+      markLevel(Game, session.level),
+      WaitSlow.make({ count }),
+      ...cueIf(env.sound, "pop"),
+      ...sayIt(env, said)
+    ]
   }
 }
 
 const solveChallenge = (model: ShadowPuppetsModel, challenge: Challenge, env: Env): Plan => {
   const mistakes = model.mistakes + (model.hinted ? 1 : 0) + (model.slow && challenge.kind !== "color" ? 1 : 0)
   const played = finishRound(model, env.saved, judgeRound(mistakes, ladder), ladder)
+  const said = explainOf(env.text, challenge)
   return {
     model: {
       ...model,
@@ -153,10 +164,11 @@ const solveChallenge = (model: ShadowPuppetsModel, challenge: Challenge, env: En
       grab: null,
       played: model.played + 1,
       change: played.move === "stay" ? "same" : played.move,
-      said: explainOf(env.text, challenge)
+      said
     },
     commands: [
       ...cueIf(env.sound, "pop"),
+      ...sayIt(env, said),
       markLevel(Game, played.session.level),
       Celebrate.make({}),
       WaitNext.make({ count: model.count })
@@ -206,10 +218,14 @@ const afterMove = (model: ShadowPuppetsModel, layout: Layout, env: Env): Plan =>
 
 const envOf = (
   props: { readonly preferences: Preferences },
-  queries: { readonly progress: AsyncResult.AsyncResult<ReadonlyArray<ProgressMark>, unknown> }
+  queries: {
+    readonly progress: AsyncResult.AsyncResult<ReadonlyArray<ProgressMark>, unknown>
+    readonly voice: AsyncResult.AsyncResult<boolean, unknown>
+  }
 ): Env => ({
   text: textFor(props.preferences.language),
   sound: props.preferences.sound,
+  speak: props.preferences.sound && props.preferences.voice && AsyncResult.getOrElse(queries.voice, () => false),
   saved: savedMarks(queries.progress)
 })
 
@@ -271,7 +287,7 @@ export const ShadowPuppetsPageNoDeps = Html.component({
         solved: false,
         answer: null,
         said: env.text.strings.games[Game].showAsk
-      }).run(...cueIf(env.sound, "pop"))
+      }).run(...cueIf(env.sound, "pop"), ...sayIt(env, env.text.strings.games[Game].showAsk))
     },
     PickedAge: ($, { band }) => {
       const env = envOf($.props, $.queries)
@@ -317,7 +333,8 @@ export const ShadowPuppetsPageNoDeps = Html.component({
         return model
       }
       const env = envOf($.props, $.queries)
-      return $.set({ ...model, hinted: true, said: hintOf(env.text, challenge) }).run(...cueIf(env.sound, "blip"))
+      const said = hintOf(env.text, challenge)
+      return $.set({ ...model, hinted: true, said }).run(...cueIf(env.sound, "blip"), ...sayIt(env, said))
     },
     ClickedSkip: ($) => {
       const model = $.model
@@ -389,12 +406,12 @@ export const ShadowPuppetsPageNoDeps = Html.component({
       }
       const env = envOf($.props, $.queries)
       if (model.played >= config.challengesPerSession) {
-        const strings = env.text.strings.games[Game]
-        return $.set({
-          ...model,
-          phase: "done",
-          said: plural(env.text, strings.won, model.played)
-        }).run(...cueIf(env.sound, "fanfare"), Celebrate.make({}))
+        const said = plural(env.text, env.text.strings.games[Game].won, model.played)
+        return $.set({ ...model, phase: "done", said }).run(
+          ...cueIf(env.sound, "fanfare"),
+          Celebrate.make({}),
+          ...sayIt(env, said)
+        )
       }
       const plan = startChallenge(model, startSession(model, env.saved, ladder), env)
       return $.set(plan.model).run(...plan.commands)

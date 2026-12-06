@@ -49,6 +49,8 @@ import { AppConfig } from "../src/config.ts"
 import { seededRandom } from "../src/engine/random.ts"
 import type { Point } from "../src/engine/geometry.ts"
 import { near } from "./helpers.ts"
+import { PuppetIds } from "../src/constants/shadow-puppets.ts"
+import { arenaOf, outlineOf } from "../src/features/shadow-puppets/shadow-puppets-message.ts"
 
 const stage: Stage = { width: 1000, height: 700, wallBase: 430, lampDepth: 250 }
 const limits: Limits = { lampLow: 40, lampHigh: 600, near: 30, far: 200, side: 60 }
@@ -261,10 +263,27 @@ test("the scene glides from the start to the answer with an eased step", () => {
   near(end.lamps[0]?.x ?? 0, side.toLamp?.x ?? 1)
 })
 
-test("a giant goal is high on the wall and a tiny goal depends on the puppet", () => {
-  assert.equal(goalOf(stage, "giant", tall, rules)?.y, stage.wallBase * (1 - rules.giantReach))
-  near(goalOf(stage, "tiny", tall, rules)?.y ?? 0, stage.wallBase - 100 * rules.tinyHeight)
-  assert.equal(goalOf(stage, "match", tall, rules), null)
+test("a giant goal is the shadow with the puppet near the lamp and a tiny goal depends on the puppet", () => {
+  const giant = deal(spec("giant"))
+  const lamp = giant.lamps[0] ?? { x: 0.5, height: 0, light: White }
+  const close = shadowOf(arena, lamp, { x: giant.pose.x, depth: rules.giantDepth }, tall)
+  assert.equal(goalOf(arena, giant, tall, rules)?.y, boxOf(close).top)
+  assert.ok((goalOf(arena, giant, tall, rules)?.y ?? 0) < stage.wallBase)
+  assert.equal(goalOf(arena, deal(spec("tiny")), tall, rules)?.y, stage.wallBase - 100 * rules.tinyHeight)
+  assert.equal(goalOf(arena, deal(spec("match", 1, "all")), tall, rules), null)
+})
+
+test("every puppet can reach the giant goal from the starting lamp in both layouts", () => {
+  for (const layout of ["wide", "tall"] as const) {
+    for (const puppet of PuppetIds.keys()) {
+      const outline = outlineOf(puppet, layout)
+      const giant = deal(spec("giant"))
+      const at = (depth: number) =>
+        reached(arenaOf(layout), { lamps: giant.lamps, pose: { x: giant.pose.x, depth } }, outline, giant, rules)
+      assert.equal(at(1), true)
+      assert.equal(at(giant.pose.depth), false)
+    }
+  }
 })
 
 test("the giant goal is reached with the puppet by the lamp, not far away from it", () => {

@@ -63,7 +63,7 @@ const Tile = (
           dragging ? "pointer-events-none scale-110 shadow-hard-6 rotate-3" : "shadow-hard-2",
           selected && !dragging && "-translate-y-1 scale-105 shadow-hard-5 outline-4 outline-offset-2 outline-sun",
           target && "scale-90 outline-4 outline-offset-2 outline-ink",
-          hintFrom && !dragging && "outline-4 outline-offset-2 outline-sun motion-safe:animate-pulse",
+          hintFrom && !dragging && "outline-4 outline-offset-2 outline-sun motion-safe:animate-nudge",
           hintTo && "outline-4 outline-dashed outline-offset-2 outline-ink",
           solved && "motion-safe:animate-[swirl_0.6s_ease-out_both]",
           model.nudged === position && !solved && "motion-safe:animate-swirl"

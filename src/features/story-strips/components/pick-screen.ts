@@ -73,7 +73,7 @@ export const PickScreen = (h: H, model: StoryStripsModel, band: AgeBand, level: 
       .children(
         h.span
           .class(
-            "grid place-items-center flex-none size-24 border-4 border-ink rounded-full bg-card shadow-hard-3 motion-safe:animate-[bounce_1.6s_ease-in-out_infinite] narrow:size-18"
+            "grid place-items-center flex-none size-24 border-4 border-ink rounded-full bg-card shadow-hard-3 motion-safe:animate-nudge narrow:size-18"
           )
           .children(Icon(h, "play", "size-12 translate-x-1 narrow:size-9")),
         h.span

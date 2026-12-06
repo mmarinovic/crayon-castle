@@ -57,8 +57,8 @@ const ChoiceButtons = (
         .class(
           button("plain", "gap-1.5"),
           "flex-col justify-center min-w-[96px] min-h-[96px] px-3 rounded-4xl compact:min-w-[84px] compact:min-h-[84px]",
-          model.wrongPick === value && "bg-blush motion-safe:animate-[pulse_0.35s_ease-in-out_2]",
-          model.solved && answerOf(round) === value && "bg-mint"
+          model.wrongPick === value && "bg-blush! motion-safe:animate-swirl",
+          model.solved && answerOf(round) === value && "bg-mint!"
         )
         .attrs({
           type: "button",
@@ -83,7 +83,7 @@ const FillControls = (h: Html.H<PaintDropsMessage>, model: PaintDropsModel, roun
       .class(
         ui.press,
         "grid place-items-center size-[clamp(84px,14vmin,112px)] border-4 border-ink rounded-full shadow-hard-5 bg-card disabled:opacity-40",
-        !model.solved && model.dropped === 0 && "motion-safe:animate-[pulse_1.6s_ease-in-out_infinite]"
+        !model.solved && model.dropped === 0 && "outline-4 outline-offset-2 outline-sun motion-safe:animate-nudge"
       )
       .attrs({ type: "button", "aria-label": fill(strings.pipette, { color: colorName(text, paint) }) })
       .disabled(model.solved || full)
@@ -174,9 +174,12 @@ export const RoundBoard = (
           .key(`splat-${index}`)
           .class(
             ui.press,
-            "relative grid place-items-center aspect-square p-2 border-4 border-ink rounded-5xl bg-card shadow-hard-5 compact:p-1 compact:rounded-4xl compact:shadow-hard-3",
-            model.wrongPick === index && "bg-blush motion-safe:animate-[pulse_0.35s_ease-in-out_2]",
-            model.solved && correct && "bg-mint"
+            "relative grid place-items-center aspect-square p-2 border-4 border-ink rounded-5xl shadow-hard-5 compact:p-1 compact:rounded-4xl compact:shadow-hard-3",
+            model.solved && correct
+              ? "bg-mint"
+              : model.wrongPick === index
+                ? "bg-blush motion-safe:animate-swirl"
+                : "bg-card"
           )
           .style({ width: "min(46cqw, 100cqh, 360px)" })
           .attrs({ type: "button", "aria-label": plural(text, strings.splat, count) })

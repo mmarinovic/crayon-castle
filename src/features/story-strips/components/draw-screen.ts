@@ -27,7 +27,7 @@ type H = Html.H<StoryStripsMessage>
 
 const MiniStrip = (h: H, round: Round) =>
   h.div
-    .class(`flex justify-center gap-1.5 p-1.5 ${ui.tile}`)
+    .class(`flex justify-center gap-1.5 max-w-full p-1.5 ${ui.tile}`)
     .attr("aria-hidden", "true")
     .children(
       Array.from({ length: round.slots }, (_, slot) => {
@@ -35,9 +35,10 @@ const MiniStrip = (h: H, round: Round) =>
         return h.div
           .key(`mini-${slot}`)
           .class(
-            "size-16 overflow-hidden rounded-[10px] border-2 border-ink compact:size-[76px]",
+            "flex-none aspect-square max-w-16 overflow-hidden rounded-[10px] border-2 border-ink compact:max-w-[76px]",
             scene === undefined ? "grid place-items-center border-dashed border-grape bg-cream text-grape" : "bg-white"
           )
+          .style({ width: `calc((100vw - ${56 + (round.slots - 1) * 6}px) / ${round.slots})` })
           .children(scene === undefined ? Icon(h, "pen", "size-6") : StoryScene(h, scene))
       })
     )

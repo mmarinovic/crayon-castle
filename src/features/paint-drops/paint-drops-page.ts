@@ -188,6 +188,19 @@ const spokenNow = (model: PaintDropsModel, saved: ReadonlyArray<ProgressMark>, t
   return said === "" ? promptOf(text, round, model.covered) : said
 }
 
+const sayNow = (
+  preferences: Preferences,
+  voice: boolean,
+  model: PaintDropsModel,
+  saved: ReadonlyArray<ProgressMark>
+): ReadonlyArray<DropsCommand> => {
+  const text = textFor(preferences.language)
+  const line = spokenNow(model, saved, text)
+  return preferences.sound && preferences.voice && voice && line !== ""
+    ? [SpeakWords.make({ words: line, language: text.language })]
+    : []
+}
+
 export const PaintDropsPageNoDeps = Html.component({
   name: "PaintDropsPage",
   props: Schema.Struct({ preferences: Preferences }),
@@ -225,15 +238,20 @@ export const PaintDropsPageNoDeps = Html.component({
         return $.set({ ...reset, phase: "ready" }).run(...cueIf(sound, "pop"))
       }
       const plan = beginSession(reset, saved, sound)
-      return $.set(plan.model).run(...plan.commands)
+      const voice = AsyncResult.getOrElse($.queries.voice, () => false)
+      return $.set(plan.model).run(...plan.commands, ...sayNow($.props.preferences, voice, plan.model, saved))
     },
     ClickedPlay: ($) => {
-      const plan = beginSession($.model, savedMarks($.queries.progress), $.props.preferences.sound)
-      return $.set(plan.model).run(...plan.commands)
+      const saved = savedMarks($.queries.progress)
+      const plan = beginSession($.model, saved, $.props.preferences.sound)
+      const voice = AsyncResult.getOrElse($.queries.voice, () => false)
+      return $.set(plan.model).run(...plan.commands, ...sayNow($.props.preferences, voice, plan.model, saved))
     },
     ClickedPlayAgain: ($) => {
-      const plan = beginSession($.model, savedMarks($.queries.progress), $.props.preferences.sound)
-      return $.set(plan.model).run(...plan.commands)
+      const saved = savedMarks($.queries.progress)
+      const plan = beginSession($.model, saved, $.props.preferences.sound)
+      const voice = AsyncResult.getOrElse($.queries.voice, () => false)
+      return $.set(plan.model).run(...plan.commands, ...sayNow($.props.preferences, voice, plan.model, saved))
     },
     ClickedPipette: ($) => {
       const model = $.model
@@ -266,7 +284,11 @@ export const PaintDropsPageNoDeps = Html.component({
       }
       const result = fillCheck(dropStart(round) + model.dropped, dropGoal(round))
       const plan = result === "ok" ? solve(model, round, sound) : miss(model, result, null, sound)
-      return $.set(plan.model).run(...plan.commands)
+      const voice = AsyncResult.getOrElse($.queries.voice, () => false)
+      return $.set(plan.model).run(
+        ...plan.commands,
+        ...sayNow($.props.preferences, voice, plan.model, savedMarks($.queries.progress))
+      )
     },
     ClickedChoice: ($, { value }) => {
       const model = $.model
@@ -276,7 +298,11 @@ export const PaintDropsPageNoDeps = Html.component({
         return model
       }
       const plan = value === answerOf(round) ? solve(model, round, sound) : miss(model, "wrong", value, sound)
-      return $.set(plan.model).run(...plan.commands)
+      const voice = AsyncResult.getOrElse($.queries.voice, () => false)
+      return $.set(plan.model).run(
+        ...plan.commands,
+        ...sayNow($.props.preferences, voice, plan.model, savedMarks($.queries.progress))
+      )
     },
     ClickedPeek: ($) => {
       const model = $.model
@@ -310,11 +336,17 @@ export const PaintDropsPageNoDeps = Html.component({
       if (model.phase !== "playing" || step !== model.step) {
         return model
       }
+      const saved = savedMarks($.queries.progress)
+      const voice = AsyncResult.getOrElse($.queries.voice, () => false)
       if (kind === "cover") {
-        return model.solved || model.mistakes > 0 ? model : $.set({ ...model, covered: true })
+        if (model.solved || model.mistakes > 0) {
+          return model
+        }
+        const covered = { ...model, covered: true }
+        return $.set(covered).run(...sayNow($.props.preferences, voice, covered, saved))
       }
-      const plan = advance(model, savedMarks($.queries.progress), $.props.preferences.sound)
-      return $.set(plan.model).run(...plan.commands)
+      const plan = advance(model, saved, $.props.preferences.sound)
+      return $.set(plan.model).run(...plan.commands, ...sayNow($.props.preferences, voice, plan.model, saved))
     }
   },
   view: (h, model) => {

@@ -88,6 +88,14 @@ const lineFor = (text: Text, model: StoryStripsModel): string => {
   }
 }
 
+const sayLine = (preferences: Preferences, voice: boolean, model: StoryStripsModel) =>
+  preferences.sound && preferences.voice && voice
+    ? [SpeakWords.make({ words: lineFor(textFor(preferences.language), model), language: preferences.language })]
+    : []
+
+const voiceOf = (result: AsyncResult.AsyncResult<boolean, unknown>): boolean =>
+  AsyncResult.getOrElse(result, () => false)
+
 const begin = (model: StoryStripsModel, storyId: string, level: number): StoryStripsModel => {
   const seed = nextSeed(model.seed)
   const story = findStory(storyId)
@@ -218,7 +226,11 @@ export const StoryStripsPageNoDeps = Html.component({
       const session = startSession($.model, savedMarks($.queries.progress), ladder)
       const id = pickStory(StoryInfos, levelOf(session.level), $.model.seen, seededRandom($.model.seed))
       const model = begin({ ...$.model, ...session }, id, session.level)
-      return $.set(model).run(...cueIf($.props.preferences.sound, "pop"), markLevel(Game, session.level))
+      return $.set(model).run(
+        ...cueIf($.props.preferences.sound, "pop"),
+        markLevel(Game, session.level),
+        ...sayLine($.props.preferences, voiceOf($.queries.voice), model)
+      )
     },
     PickedStory: ($, { id }) => {
       const story = StoryInfos.find((info) => info.id === id)
@@ -227,7 +239,11 @@ export const StoryStripsPageNoDeps = Html.component({
       }
       const session = startSession($.model, savedMarks($.queries.progress), ladder)
       const level = levelForStory(config.levels, story, session.level)
-      return $.set(begin({ ...$.model, ...session }, id, level)).run(...cueIf($.props.preferences.sound, "pop"))
+      const model = begin({ ...$.model, ...session }, id, level)
+      return $.set(model).run(
+        ...cueIf($.props.preferences.sound, "pop"),
+        ...sayLine($.props.preferences, voiceOf($.queries.voice), model)
+      )
     },
     ClickedStories: ($) => $.evolve({ phase: "pick", drawer: null, startOverOpen: false }),
     ClickedCard: ($, { panel }) =>
@@ -261,9 +277,14 @@ export const StoryStripsPageNoDeps = Html.component({
       if (step === "wrong") {
         return $.evolve({ wrong: null })
       }
-      return $.model.phase === "order"
-        ? $.evolve({ phase: "draw", undoable: 0, strokes: 0 }).run(...cueIf($.props.preferences.sound, "fanfare"))
-        : $.model
+      if ($.model.phase !== "order") {
+        return $.model
+      }
+      const drawing = { ...$.model, phase: "draw" as const, undoable: 0, strokes: 0 }
+      return $.set(drawing).run(
+        ...cueIf($.props.preferences.sound, "fanfare"),
+        ...sayLine($.props.preferences, voiceOf($.queries.voice), drawing)
+      )
     },
     ChangedPad: ($, { undoable, strokes }) => $.evolve({ undoable, strokes }),
     PickedCrayon: ($, { ink }) => $.evolve({ ink, drawer: null }).run(...cueIf($.props.preferences.sound, "blip")),
@@ -296,22 +317,36 @@ export const StoryStripsPageNoDeps = Html.component({
         )
       )
     },
-    SucceededFinishStoryStrip: ($, { image, drawing, droppedOldest }) =>
-      $.evolve({
-        phase: "tell",
+    SucceededFinishStoryStrip: ($, { image, drawing, droppedOldest }) => {
+      const telling = {
+        ...$.model,
+        phase: "tell" as const,
         image,
         drawing,
         tell: 0,
         drawer: null,
         notice: droppedOldest ? textFor($.props.preferences.language).strings.ui.galleryFull : null
-      }).run(...cueIf($.props.preferences.sound, "pop")),
+      }
+      return $.set(telling).run(
+        ...cueIf($.props.preferences.sound, "pop"),
+        ...sayLine($.props.preferences, voiceOf($.queries.voice), telling)
+      )
+    },
     FailedFinishStoryStrip: ($) =>
       $.evolve({ notice: textFor($.props.preferences.language).strings.ui.saveUnavailable }),
-    ClickedTellNext: ($) =>
-      $.evolve({ tell: (tell) => Math.min(roundOf($.model).slots - 1, tell + 1) }).run(
-        ...cueIf($.props.preferences.sound, "blip")
-      ),
-    ClickedTellPrevious: ($) => $.evolve({ tell: (tell) => Math.max(0, tell - 1) }),
+    ClickedTellNext: ($) => {
+      const telling = { ...$.model, tell: Math.min(roundOf($.model).slots - 1, $.model.tell + 1) }
+      return $.set(telling).run(
+        ...cueIf($.props.preferences.sound, "blip"),
+        ...(telling.tellSelf ? [] : sayLine($.props.preferences, voiceOf($.queries.voice), telling))
+      )
+    },
+    ClickedTellPrevious: ($) => {
+      const telling = { ...$.model, tell: Math.max(0, $.model.tell - 1) }
+      return $.set(telling).run(
+        ...(telling.tellSelf ? [] : sayLine($.props.preferences, voiceOf($.queries.voice), telling))
+      )
+    },
     ToggledTellSelf: ($, { tellSelf }) => $.evolve({ tellSelf }).run(...cueIf($.props.preferences.sound, "blip")),
     ClickedTheEnd: ($) => {
       if ($.model.phase !== "tell") {
@@ -319,11 +354,18 @@ export const StoryStripsPageNoDeps = Html.component({
       }
       const result = roundResult($.model.misses, $.model.hints, config.rules)
       const climbed = finishRound($.model, savedMarks($.queries.progress), result, ladder)
-      return $.evolve({
+      const finished = {
+        ...$.model,
         ...climbed.session,
-        phase: "finished",
-        change: climbed.move === "stay" ? "same" : climbed.move
-      }).run(Celebrate.make(), markLevel(Game, climbed.session.level), ...cueIf($.props.preferences.sound, "fanfare"))
+        phase: "finished" as const,
+        change: climbed.move === "stay" ? ("same" as const) : climbed.move
+      }
+      return $.set(finished).run(
+        Celebrate.make(),
+        markLevel(Game, climbed.session.level),
+        ...cueIf($.props.preferences.sound, "fanfare"),
+        ...sayLine($.props.preferences, voiceOf($.queries.voice), finished)
+      )
     },
     ClickedSaveStrip: ($) =>
       $.model.image === null

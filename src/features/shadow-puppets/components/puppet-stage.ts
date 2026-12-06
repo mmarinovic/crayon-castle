@@ -139,7 +139,7 @@ export const PuppetStage = (
         parts,
         scale: config.puppetScale[layout],
         target,
-        goal: playing ? goalOf(stage, challenge.kind, outlineOf(model.puppet, layout), config) : null,
+        goal: playing ? goalOf(arenaOf(layout), challenge, outlineOf(model.puppet, layout), config) : null,
         ghostLamp,
         ghostPose,
         mark: markOf(layout, scene, model, challenge),
