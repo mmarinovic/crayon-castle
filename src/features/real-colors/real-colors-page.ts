@@ -55,6 +55,7 @@ const RealColorsModel = Schema.Struct({
   oops: Schema.Number,
   missed: Schema.NullOr(Schema.String),
   solved: Schema.Boolean,
+  dealt: Schema.NullOr(Schema.Number),
   finished: Schema.Boolean,
   ageOpen: Schema.Boolean,
   bumped: Schema.Boolean
@@ -70,7 +71,7 @@ const WaitBeforeNextRound = Command.make(
     )
 )
 
-const freshRound = { mistakes: 0, oops: 0, missed: null, solved: false } as const
+const freshRound = { mistakes: 0, oops: 0, missed: null, solved: false, dealt: null } as const
 
 const strings = (text: Text) => text.strings.games[Game]
 
@@ -83,7 +84,10 @@ export const RealColorsPageNoDeps = Html.component({
   message: RealColorsMessage,
   events: RealColorsEvents,
   queries: { progress: { query: ListGameProgress, args: () => ({ game: Game }) } },
-  restore: (model) => ({ ...model, missed: null, bumped: false })
+  restore: (model) =>
+    model.solved && !model.finished
+      ? { ...model, ...freshRound, bumped: false }
+      : { ...model, missed: null, bumped: false }
 }).make({
   init: ($) =>
     $.set({
@@ -130,6 +134,7 @@ export const RealColorsPageNoDeps = Html.component({
       const step = $.evolve({
         missed: null,
         solved: true,
+        dealt: level,
         ...played.session,
         round: next,
         finished,
@@ -152,7 +157,7 @@ export const RealColorsPageNoDeps = Html.component({
     const loading = model.level === null && !AsyncResult.isSuccess(h.queries.progress)
     const level = sessionLevel(model, saved, ladder)
     const index = shownRound(model)
-    const round = makeRealRound(level, model.seed, index)
+    const round = makeRealRound(model.dealt ?? level, model.seed, index)
     const thing = s.things[round.thing]
     const header = [
       h.div

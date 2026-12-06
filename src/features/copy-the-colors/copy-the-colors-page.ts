@@ -73,7 +73,10 @@ export const CopyTheColorsPageNoDeps = Html.component({
   message: CopyTheColorsMessage,
   events: CopyTheColorsEvents,
   queries: { progress: { query: ListGameProgress, args: () => ({ game: Game }) } },
-  restore: (model) => ({ ...model, missed: null, bumped: false })
+  restore: (model) =>
+    model.solved && !model.finished
+      ? { ...model, ...freshRound, picked: null, bumped: false }
+      : { ...model, missed: null, bumped: false }
 }).make({
   init: ($) =>
     $.set({
@@ -206,7 +209,7 @@ export const CopyTheColorsPageNoDeps = Html.component({
       : [
           h.div
             .key(`copy-${model.seed}-${shown}`)
-            .class("flex flex-col items-center justify-between gap-[2.5cqh] size-full py-[1.5cqh]")
+            .class("flex flex-col items-center justify-center gap-[3cqh] size-full py-[1.5cqh]")
             .children(
               h.div
                 .key("pair")

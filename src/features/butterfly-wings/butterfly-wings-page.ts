@@ -59,6 +59,7 @@ const ButterflyWingsModel = Schema.Struct({
   oops: Schema.Number,
   missed: Schema.NullOr(Schema.String),
   solved: Schema.Boolean,
+  dealt: Schema.NullOr(Schema.Number),
   finished: Schema.Boolean,
   ageOpen: Schema.Boolean,
   bumped: Schema.Boolean
@@ -74,7 +75,15 @@ const WaitBeforeNextRound = Command.make(
     )
 )
 
-const freshRound = { painted: [], needCrayon: false, mistakes: 0, oops: 0, missed: null, solved: false } as const
+const freshRound = {
+  painted: [],
+  needCrayon: false,
+  mistakes: 0,
+  oops: 0,
+  missed: null,
+  solved: false,
+  dealt: null
+} as const
 
 const strings = (text: Text) => text.strings.games[Game]
 
@@ -85,7 +94,10 @@ export const ButterflyWingsPageNoDeps = Html.component({
   message: ButterflyWingsMessage,
   events: ButterflyWingsEvents,
   queries: { progress: { query: ListGameProgress, args: () => ({ game: Game }) } },
-  restore: (model) => ({ ...model, missed: null, bumped: false })
+  restore: (model) =>
+    model.solved && !model.finished
+      ? { ...model, ...freshRound, seed: nextSeed(model.seed), picked: null, bumped: false }
+      : { ...model, missed: null, bumped: false }
 }).make({
   init: ($) =>
     $.set({
@@ -149,6 +161,7 @@ export const ButterflyWingsPageNoDeps = Html.component({
         painted,
         missed: null,
         solved: true,
+        dealt: level,
         ...played.session,
         round: next,
         finished,
@@ -170,7 +183,7 @@ export const ButterflyWingsPageNoDeps = Html.component({
     const saved = savedMarks(h.queries.progress)
     const loading = model.level === null && !AsyncResult.isSuccess(h.queries.progress)
     const level = sessionLevel(model, saved, ladder)
-    const butterfly = makeButterfly(level, model.seed)
+    const butterfly = makeButterfly(model.dealt ?? level, model.seed)
     const header = [
       h.div
         .key("title")
@@ -200,7 +213,7 @@ export const ButterflyWingsPageNoDeps = Html.component({
       : [
           h.div
             .key(`meadow-${model.seed}`)
-            .class("flex flex-col items-center justify-between gap-[3cqh] size-full py-[2cqh]")
+            .class("flex flex-col items-center justify-center gap-[5cqh] size-full py-[2cqh]")
             .children(
               h.div
                 .key("butterfly")

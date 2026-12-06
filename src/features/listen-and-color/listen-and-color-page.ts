@@ -62,6 +62,7 @@ const ListenAndColorModel = Schema.Struct({
   oops: Schema.Number,
   missed: Schema.NullOr(Schema.String),
   solved: Schema.Boolean,
+  dealt: Schema.NullOr(Schema.Number),
   finished: Schema.Boolean,
   ageOpen: Schema.Boolean,
   bumped: Schema.Boolean
@@ -77,7 +78,15 @@ const WaitBeforeNextRound = Command.make(
     )
 )
 
-const freshRound = { step: 0, needCrayon: false, mistakes: 0, oops: 0, missed: null, solved: false } as const
+const freshRound = {
+  step: 0,
+  needCrayon: false,
+  mistakes: 0,
+  oops: 0,
+  missed: null,
+  solved: false,
+  dealt: null
+} as const
 
 const strings = (text: Text) => text.strings.games[Game]
 
@@ -96,7 +105,10 @@ export const ListenAndColorPageNoDeps = Html.component({
   message: ListenAndColorMessage,
   events: ListenAndColorEvents,
   queries: { progress: { query: ListGameProgress, args: () => ({ game: Game }) } },
-  restore: (model) => ({ ...model, missed: null, bumped: false })
+  restore: (model) =>
+    model.solved && !model.finished
+      ? { ...model, ...freshRound, seed: nextSeed(model.seed), picked: null, bumped: false }
+      : { ...model, missed: null, bumped: false }
 }).make({
   init: ($) =>
     $.set({
@@ -175,6 +187,7 @@ export const ListenAndColorPageNoDeps = Html.component({
         step: reached,
         missed: null,
         solved: true,
+        dealt: level,
         ...played.session,
         round: next,
         finished,
@@ -209,7 +222,7 @@ export const ListenAndColorPageNoDeps = Html.component({
     const saved = savedMarks(h.queries.progress)
     const loading = model.level === null && !AsyncResult.isSuccess(h.queries.progress)
     const level = sessionLevel(model, saved, ladder)
-    const round = makeListenRound(level, model.seed)
+    const round = makeListenRound(model.dealt ?? level, model.seed)
     const target = model.solved ? undefined : round.steps[model.step]
     const said = instruction(text, round, model.step)
     const showColor = round.cue === "both" || round.cue === "color"
@@ -243,7 +256,7 @@ export const ListenAndColorPageNoDeps = Html.component({
       : [
           h.div
             .key(`scene-${model.seed}`)
-            .class("flex flex-col items-center justify-between gap-[3cqh] size-full py-[2cqh]")
+            .class("flex flex-col items-center justify-center gap-[5cqh] size-full py-[2cqh]")
             .children(
               h.div
                 .key("scene")

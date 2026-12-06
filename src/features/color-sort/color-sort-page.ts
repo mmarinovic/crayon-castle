@@ -54,6 +54,7 @@ const ColorSortModel = Schema.Struct({
   missed: Schema.NullOr(Schema.String),
   landed: Schema.NullOr(Schema.String),
   solved: Schema.Boolean,
+  dealt: Schema.NullOr(Schema.Number),
   finished: Schema.Boolean,
   ageOpen: Schema.Boolean,
   bumped: Schema.Boolean
@@ -69,7 +70,7 @@ const WaitBeforeNextRound = Command.make(
     )
 )
 
-const freshRound = { sorted: 0, mistakes: 0, oops: 0, missed: null, landed: null, solved: false } as const
+const freshRound = { sorted: 0, mistakes: 0, oops: 0, missed: null, landed: null, solved: false, dealt: null } as const
 
 const strings = (text: Text) => text.strings.games["color-sort"]
 
@@ -85,7 +86,10 @@ export const ColorSortPageNoDeps = Html.component({
   message: ColorSortMessage,
   events: ColorSortEvents,
   queries: { progress: { query: ListGameProgress, args: () => ({ game: Game }) } },
-  restore: (model) => ({ ...model, missed: null, landed: null, bumped: false })
+  restore: (model) =>
+    model.solved && !model.finished
+      ? { ...model, ...freshRound, seed: nextSeed(model.seed), bumped: false }
+      : { ...model, missed: null, landed: null, bumped: false }
 }).make({
   init: ($) =>
     $.set({
@@ -145,6 +149,7 @@ export const ColorSortPageNoDeps = Html.component({
         missed: null,
         landed: basket,
         solved: true,
+        dealt: level,
         ...played.session,
         round: next,
         finished,
@@ -166,7 +171,7 @@ export const ColorSortPageNoDeps = Html.component({
     const saved = savedMarks(h.queries.progress)
     const loading = model.level === null && !AsyncResult.isSuccess(h.queries.progress)
     const level = sessionLevel(model, saved, ladder)
-    const round = makeSortRound(level, model.seed)
+    const round = makeSortRound(model.dealt ?? level, model.seed)
     const toy = toyAt(round, model.sorted)
     const left = round.toys.length - model.sorted
     const header = [
@@ -198,7 +203,7 @@ export const ColorSortPageNoDeps = Html.component({
       : [
           h.div
             .key(`table-${model.seed}`)
-            .class("flex flex-col items-center justify-between gap-[3cqh] size-full py-[2cqh]")
+            .class("flex flex-col items-center justify-center gap-[5cqh] size-full py-[2cqh]")
             .children(
               h.div
                 .class("grid place-items-center size-[min(34cqh,46cqw)] min-h-20")
