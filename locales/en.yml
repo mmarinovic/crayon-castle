@@ -628,6 +628,26 @@ howToPlay:
     step1: "Find the biggest snowball and tap it first."
     step2: "Then tap the next biggest, all the way to the smallest."
     step3: "Pick a scarf to finish your snowman."
+  kite-maker:
+    goal: "Make your own kite and fly it in the wind."
+    step1: "Pick a kite shape."
+    step2: "Choose a color and a pattern, then tap each panel to paint it."
+    step3: "Add bows to the tail and tap Fly!"
+  pizza-maker:
+    goal: "Make the pizza on the order card."
+    step1: "Look at the order: which toppings, and how many?"
+    step2: "Tap a topping to put it on. Tap it on the pizza to take it off."
+    step3: "Count them all, then tap Serve. Older kids fill two halves."
+  puppet-maker:
+    goal: "Build a puppet and make it talk."
+    step1: "Pick a sock or a stick puppet and its color."
+    step2: "Give it eyes, a mouth, hair and a hat."
+    step3: "Tap Show time, then tap your puppet to hear it say hello."
+  flowerbed:
+    goal: "Plant the flowers just like the plan."
+    step1: "Look at the plan card from left to right."
+    step2: "Tap the flower that comes next: the right color and the right height."
+    step3: "Older kids find the pattern and fill in the question marks."
   fish-pond:
     goal: "Catch just the fish on the card."
     step1: "Look at the card: how many fish, and which color?"
@@ -891,6 +911,18 @@ together:
   snowman-stack:
     ask: "Ask: which ball is the biggest? Which is the smallest?"
     talk: "Use the words big, bigger and biggest, small, smaller and smallest."
+  kite-maker:
+    ask: "Ask: which panel will you paint next? Which pattern do you like best?"
+    talk: "Talk about the wind: what else does the wind move?"
+  pizza-maker:
+    ask: "Ask: how many olives are on the card? How many are on the pizza?"
+    talk: "Play pizza shop: one of you orders, the other one makes it."
+  puppet-maker:
+    ask: "Ask: what is your puppet's name? How does it feel today?"
+    talk: "Make your own puppet show and give the puppet a voice."
+  flowerbed:
+    ask: "Ask: which flower comes next? How do you know?"
+    talk: "Say the pattern out loud together: red, yellow, red, yellow..."
   fish-pond:
     ask: "Ask: how many more fish do you need?"
     talk: "Count out loud together for every fish you catch."
@@ -1144,6 +1176,18 @@ apps:
   snowman-stack:
     name: Snowman stack
     hint: Stack snowballs from big to small and give your snowman a scarf.
+  kite-maker:
+    name: Kite maker
+    hint: Paint a kite with colors and patterns, tie bows to its tail and let it fly.
+  pizza-maker:
+    name: Pizza maker
+    hint: Count the toppings on the order card and make the pizza to match.
+  puppet-maker:
+    name: Puppet maker
+    hint: Build a sock or stick puppet, then tap it to hear it talk.
+  flowerbed:
+    name: Flowerbed
+    hint: Plant flowers by color and height, then watch them grow and bloom.
   fish-pond:
     name: Fish pond
     hint: Count and catch the right number of colored fish.
@@ -3457,6 +3501,191 @@ games:
     oops: There's a bigger one. Look again!
     levelUp: Level up!
     finished: A whole family of snowmen!
+  kite-maker:
+    tipShape: Which kite shape do you like? Tap one.
+    tipDecorate: Pick a color and a pattern, then tap each panel of the kite.
+    tipDecorated: What a kite! Now give it a tail.
+    tipTail: A tail keeps the kite steady. Tap a bow to tie it on.
+    tipFly: Ready? Tap Fly!
+    flying: Whoosh! Your kite is flying in the wind.
+    shapes: Kite shapes
+    shapeNames:
+      diamond: Diamond
+      delta: Triangle
+      hexagon: Hexagon
+    colorsLabel: Colors
+    patternsLabel: Patterns
+    colors:
+      red: Red
+      orange: Orange
+      yellow: Yellow
+      green: Green
+      blue: Blue
+      purple: Purple
+      pink: Pink
+    patterns:
+      plain: Plain
+      dots: Dots
+      stripes: Stripes
+      zigzag: Zigzag
+    panelBlank: "Panel {number}, not painted yet"
+    panelPainted: "Panel {number}: {color}, {pattern}"
+    paintedCount: "{done} of {total} panels painted"
+    yourKite: Your kite
+    bowsLabel: Bows
+    addBow: Add a {color} bow
+    removeBow: Take off a bow
+    bowColors:
+      pink: pink
+      sky: blue
+      sun: yellow
+      mint: green
+      grape: purple
+    toTail: Add a tail
+    fly: Fly!
+    steps: "Step {done} of {total}"
+    finished: Look how high your kite flies!
+    again: Make another kite
+    done: All done
+  pizza-maker:
+    intro: Look at the order card and make the pizza to match.
+    order: Order
+    orderLabel: "Order: {items}"
+    ask: "{topping}: {count}"
+    leftHalf: Left half
+    rightHalf: Right half
+    pickHalf: Which half?
+    toppingsLabel: Toppings
+    add: "Add: {topping}"
+    remove: "Take off: {topping}"
+    yourPizza: Your pizza
+    serve: Serve
+    freePizza: Free pizza
+    orders: Orders
+    bake: Bake
+    freshPizza: New pizza
+    tip: Count the toppings onto the pizza, then tap Serve.
+    tipHalves: Two halves! Pick a half, then add the toppings for that half.
+    tipFree: Make any pizza you like, then bake it!
+    baked: Mmm, it smells yummy!
+    full: That half is full. Tap a topping on the pizza to take it off.
+    oops: "Count again: {topping}"
+    oopsHalf: "{half} — count again: {topping}"
+    again: Play again
+    done: All done
+    level: Level {level}
+    age: Age
+    ageBand: Ages {band}
+    pickAge: Starting age, for grown-ups
+    rounds: "{done} of {total} pizzas"
+    solved: Just right! Here comes the pizza!
+    levelUp: Level up!
+    finished: Every order served!
+    toppings:
+      pepperoni: Salami
+      mushroom: Mushrooms
+      olive: Olives
+      pepper: Peppers
+      pineapple: Pineapple
+      tomato: Tomatoes
+  puppet-maker:
+    tips:
+      body: Sock or stick? Pick your puppet and its color.
+      eyes: Pick the eyes.
+      mouth: Pick the mouth.
+      hair: Pick the hair.
+      hat: Pick a hat, then tap Show time.
+    tipReady: Your puppet is ready. Tap Show time!
+    tipShow: Tap your puppet to make it talk.
+    tipBow: Tap it again, or take a bow when the show is over.
+    kinds:
+      sock: Sock puppet
+      stick: Stick puppet
+    colorsLabel: Colors
+    colors:
+      red: Red
+      orange: Orange
+      green: Green
+      blue: Blue
+      purple: Purple
+      pink: Pink
+    eyes:
+      round: Round eyes
+      sleepy: Sleepy eyes
+      googly: Googly eyes
+      stars: Star eyes
+    mouths:
+      smile: Smile
+      open: Surprised
+      tongue: Silly tongue
+      teeth: Big grin
+    hair:
+      none: No hair
+      curly: Curly hair
+      spiky: Spiky hair
+      yarn: Yarn hair
+    hats:
+      none: No hat
+      crown: Crown
+      party: Party hat
+      tophat: Top hat
+      bow: Bow
+    stepsLabel: Puppet parts
+    steps:
+      body: Puppet
+      eyes: Eyes
+      mouth: Mouth
+      hair: Hair
+      hat: Hat
+    yourPuppet: Your puppet
+    next: Next
+    surprise: Surprise me
+    show: Show time
+    bow: Take a bow
+    change: Change it
+    tapPuppet: Tap the puppet to make it talk
+    greetings:
+      hello: Hello! I'm your new puppet!
+      friend: Will you be my friend?
+      dance: Look, I can dance!
+      color: I love all the colors!
+      show: Welcome to my puppet show!
+    finished: Bravo! What a show!
+    again: Make another puppet
+    done: All done
+  flowerbed:
+    intro: Plant the flowers in the planter just like the plan.
+    plan: Plan
+    rule: What comes next?
+    planLabel: "Plan: {flowers}"
+    planter: Planter
+    tray: Flowers
+    flower: "{color} flower"
+    tallFlower: "Tall {color} flower"
+    shortFlower: "Short {color} flower"
+    colors:
+      red: red
+      yellow: yellow
+      purple: purple
+      pink: pink
+      orange: orange
+      blue: blue
+    tipFirst: Which flower goes first? Look at the plan.
+    tipNext: Which flower comes next?
+    tipPattern: Find the pattern. Which flower goes under the question mark?
+    oops: Not that one. Look at the plan again.
+    oopsHeight: The right color! Is it tall or short?
+    oopsPattern: Say the pattern out loud. What comes next?
+    again: Play again
+    done: All done
+    level: Level {level}
+    age: Age
+    ageBand: Ages {band}
+    pickAge: Starting age, for grown-ups
+    rounds: "{done} of {total} flowerbeds"
+    solved: Look, they grow and bloom!
+    levelUp: Level up!
+    finished: Your garden is full of flowers!
   fish-pond:
     ask: Catch {fish}!
     and: " and "

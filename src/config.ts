@@ -1635,6 +1635,53 @@ export const AppConfig = {
     scarves: 5,
     nextRoundDelayMs: 2000
   },
+  kiteMaker: {
+    maxBows: 6,
+    gusts: 6,
+    gustMs: 1100
+  },
+  pizzaMaker: {
+    ladder: {
+      ...defaultLadder,
+      maxLevel: 7,
+      ages: startsAt({ "3-4": 1, "5-6": 3, "7-8": 5 })
+    } satisfies LevelRules,
+    levels: [
+      { kinds: 1, counts: [1, 3], halves: false, extra: 1, digits: false },
+      { kinds: 2, counts: [1, 3], halves: false, extra: 1, digits: false },
+      { kinds: 2, counts: [2, 5], halves: false, extra: 2, digits: false },
+      { kinds: 3, counts: [1, 5], halves: false, extra: 2, digits: true },
+      { kinds: 1, counts: [2, 4], halves: true, extra: 2, digits: true },
+      { kinds: 2, counts: [1, 4], halves: true, extra: 2, digits: true },
+      { kinds: 2, counts: [2, 6], halves: true, extra: 3, digits: true }
+    ],
+    spotsPerHalf: 12,
+    spotsWhole: 18,
+    roundsPerSession: 4,
+    nextRoundDelayMs: 2000
+  },
+  puppetMaker: {
+    talkMs: 1400,
+    speakDelayMs: 150
+  },
+  flowerbed: {
+    ladder: {
+      ...defaultLadder,
+      maxLevel: 7,
+      ages: startsAt({ "3-4": 1, "5-6": 3, "7-8": 5 })
+    } satisfies LevelRules,
+    levels: [
+      { slots: 3, choices: 2, heights: false, unit: null, shown: 3 },
+      { slots: 4, choices: 3, heights: false, unit: null, shown: 4 },
+      { slots: 4, choices: 3, heights: true, unit: null, shown: 4 },
+      { slots: 5, choices: 4, heights: true, unit: null, shown: 5 },
+      { slots: 6, choices: 3, heights: false, unit: [2, 2], shown: 4 },
+      { slots: 6, choices: 4, heights: true, unit: [2, 3], shown: 4 },
+      { slots: 6, choices: 5, heights: true, unit: [3, 3], shown: 4 }
+    ],
+    roundsPerSession: 4,
+    nextRoundDelayMs: 2600
+  },
   fishPond: {
     ghostFill: 0.25,
     ladder: {

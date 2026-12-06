@@ -210,6 +210,18 @@ const RobotWorkshopPage = Component.lazy("RobotWorkshopPage", () =>
 const SnowmanStackPage = Component.lazy("SnowmanStackPage", () =>
   import("./features/snowman-stack/snowman-stack-page.ts").then((module) => module.SnowmanStackPage)
 )
+const KiteMakerPage = Component.lazy("KiteMakerPage", () =>
+  import("./features/kite-maker/kite-maker-page.ts").then((module) => module.KiteMakerPage)
+)
+const PizzaMakerPage = Component.lazy("PizzaMakerPage", () =>
+  import("./features/pizza-maker/pizza-maker-page.ts").then((module) => module.PizzaMakerPage)
+)
+const PuppetMakerPage = Component.lazy("PuppetMakerPage", () =>
+  import("./features/puppet-maker/puppet-maker-page.ts").then((module) => module.PuppetMakerPage)
+)
+const FlowerbedPage = Component.lazy("FlowerbedPage", () =>
+  import("./features/flowerbed/flowerbed-page.ts").then((module) => module.FlowerbedPage)
+)
 const FishPondPage = Component.lazy("FishPondPage", () =>
   import("./features/fish-pond/fish-pond-page.ts").then((module) => module.FishPondPage)
 )
@@ -394,6 +406,14 @@ export const GamePage = <M>(h: Html.H<M>, game: GameId, preferences: Preferences
       return RobotWorkshopPage(h, { key: game, props, onEmit, fallback })
     case "snowman-stack":
       return SnowmanStackPage(h, { key: game, props, onEmit, fallback })
+    case "kite-maker":
+      return KiteMakerPage(h, { key: game, props, onEmit, fallback })
+    case "pizza-maker":
+      return PizzaMakerPage(h, { key: game, props, onEmit, fallback })
+    case "puppet-maker":
+      return PuppetMakerPage(h, { key: game, props, onEmit, fallback })
+    case "flowerbed":
+      return FlowerbedPage(h, { key: game, props, onEmit, fallback })
     case "fish-pond":
       return FishPondPage(h, { key: game, props, onEmit, fallback })
     case "odd-one-out":

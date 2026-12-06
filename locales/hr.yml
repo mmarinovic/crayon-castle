@@ -632,6 +632,26 @@ howToPlay:
     step1: "Pronađi najveću snježnu kuglu i dodirni je prvu."
     step2: "Zatim dodirni sljedeću po veličini, sve do najmanje."
     step3: "Odaberi šal i snjegović je gotov."
+  kite-maker:
+    goal: "Napravi svojega zmaja i pusti ga da leti na vjetru."
+    step1: "Odaberi oblik zmaja."
+    step2: "Odaberi boju i uzorak, pa dodirni svako polje da ga obojiš."
+    step3: "Dodaj mašne na rep i dodirni Leti!"
+  pizza-maker:
+    goal: "Napravi pizzu s narudžbe."
+    step1: "Pogledaj narudžbu: koji dodaci i koliko njih?"
+    step2: "Dodirni dodatak da ga staviš. Dodirni ga na pizzi da ga makneš."
+    step3: "Sve prebroji, pa dodirni Posluži. Starija djeca slažu dvije polovice."
+  puppet-maker:
+    goal: "Napravi lutku i natjeraj je da progovori."
+    step1: "Odaberi lutku od čarape ili lutku na štapiću i njezinu boju."
+    step2: "Daj joj oči, usta, kosu i šešir."
+    step3: "Dodirni Predstava, pa dodirni lutku da čuješ kako te pozdravlja."
+  flowerbed:
+    goal: "Posadi cvijeće baš kao na planu."
+    step1: "Pogledaj plan slijeva nadesno."
+    step2: "Dodirni cvijet koji dolazi sljedeći: prave boje i prave visine."
+    step3: "Starija djeca pronalaze uzorak i popunjavaju upitnike."
   fish-pond:
     goal: "Ulovi baš one ribe koje su na kartici."
     step1: "Pogledaj karticu: koliko riba i koje boje?"
@@ -895,6 +915,18 @@ together:
   snowman-stack:
     ask: "Pitajte: koja je kugla najveća? A koja najmanja?"
     talk: "Koristite riječi velik, veći i najveći, malen, manji i najmanji."
+  kite-maker:
+    ask: "Pitajte: koje ćeš polje sljedeće obojiti? Koji ti se uzorak najviše sviđa?"
+    talk: "Razgovarajte o vjetru: što još vjetar pokreće?"
+  pizza-maker:
+    ask: "Pitajte: koliko je maslina na narudžbi? A koliko na pizzi?"
+    talk: "Igrajte se pizzerije: jedan naručuje, drugi radi pizzu."
+  puppet-maker:
+    ask: "Pitajte: kako se zove tvoja lutka? Kako se danas osjeća?"
+    talk: "Smislite svoju lutkarsku predstavu i dajte lutki glas."
+  flowerbed:
+    ask: "Pitajte: koji cvijet dolazi sljedeći? Kako to znaš?"
+    talk: "Zajedno naglas izgovarajte uzorak: crveni, žuti, crveni, žuti..."
   fish-pond:
     ask: "Pitajte: koliko ti još riba treba?"
     talk: "Zajedno naglas brojite svaku ulovljenu ribu."
@@ -1148,6 +1180,18 @@ apps:
   snowman-stack:
     name: Složi snjegovića
     hint: Složi snježne kugle od velike do male i daj snjegoviću šal.
+  kite-maker:
+    name: Zmaj od papira
+    hint: Oboji zmaja bojama i uzorcima, priveži mašne na rep i pusti ga da leti.
+  pizza-maker:
+    name: Pizzerija
+    hint: Prebroji dodatke na narudžbi i napravi istu takvu pizzu.
+  puppet-maker:
+    name: Radionica lutaka
+    hint: Napravi lutku od čarape ili na štapiću, pa je dodirni da progovori.
+  flowerbed:
+    name: Cvjetna gredica
+    hint: Posadi cvijeće po boji i visini, pa gledaj kako raste i cvjeta.
   fish-pond:
     name: Ribolov
     hint: Prebroji i ulovi pravi broj riba u boji.
@@ -3499,6 +3543,191 @@ games:
     oops: Ima i veća. Pogledaj opet!
     levelUp: Nova razina!
     finished: Cijela obitelj snjegovića!
+  kite-maker:
+    tipShape: Koji ti se oblik zmaja sviđa? Dodirni jedan.
+    tipDecorate: Odaberi boju i uzorak, pa dodirni svako polje zmaja.
+    tipDecorated: Kakav zmaj! Sad mu dodaj rep.
+    tipTail: Rep drži zmaja mirnim. Dodirni mašnu da je privežeš.
+    tipFly: Spreman? Dodirni Leti!
+    flying: Fiju! Tvoj zmaj leti na vjetru.
+    shapes: Oblici zmaja
+    shapeNames:
+      diamond: Romb
+      delta: Trokut
+      hexagon: Šesterokut
+    colorsLabel: Boje
+    patternsLabel: Uzorci
+    colors:
+      red: Crvena
+      orange: Narančasta
+      yellow: Žuta
+      green: Zelena
+      blue: Plava
+      purple: Ljubičasta
+      pink: Ružičasta
+    patterns:
+      plain: Bez uzorka
+      dots: Točkice
+      stripes: Pruge
+      zigzag: Cik-cak
+    panelBlank: "Polje {number}, još nije obojeno"
+    panelPainted: "Polje {number}: {color}, {pattern}"
+    paintedCount: "Obojeno {done} od {total} polja"
+    yourKite: Tvoj zmaj
+    bowsLabel: Mašne
+    addBow: Dodaj {color} mašnu
+    removeBow: Makni mašnu
+    bowColors:
+      pink: ružičastu
+      sky: plavu
+      sun: žutu
+      mint: zelenu
+      grape: ljubičastu
+    toTail: Dodaj rep
+    fly: Leti!
+    steps: "Korak {done} od {total}"
+    finished: Gle kako visoko leti tvoj zmaj!
+    again: Napravi još jednog zmaja
+    done: Gotovo
+  pizza-maker:
+    intro: Pogledaj narudžbu i napravi istu takvu pizzu.
+    order: Narudžba
+    orderLabel: "Narudžba: {items}"
+    ask: "{topping}: {count}"
+    leftHalf: Lijeva polovica
+    rightHalf: Desna polovica
+    pickHalf: Koja polovica?
+    toppingsLabel: Dodaci
+    add: "Dodaj: {topping}"
+    remove: "Makni: {topping}"
+    yourPizza: Tvoja pizza
+    serve: Posluži
+    freePizza: Slobodna pizza
+    orders: Narudžbe
+    bake: Ispeci
+    freshPizza: Nova pizza
+    tip: Prebroji dodatke na pizzu, pa dodirni Posluži.
+    tipHalves: Dvije polovice! Odaberi polovicu, pa dodaj njezine dodatke.
+    tipFree: Napravi pizzu kakvu god želiš, pa je ispeci!
+    baked: Mmm, kako fino miriše!
+    full: Ta je polovica puna. Dodirni dodatak na pizzi da ga makneš.
+    oops: "Prebroji opet: {topping}"
+    oopsHalf: "{half} — prebroji opet: {topping}"
+    again: Igraj opet
+    done: Gotovo
+    level: Razina {level}
+    age: Dob
+    ageBand: Dob {band}
+    pickAge: Početna dob, za odrasle
+    rounds: "{done} od {total} pizza"
+    solved: Baš kako treba! Stiže pizza!
+    levelUp: Nova razina!
+    finished: Sve su narudžbe poslužene!
+    toppings:
+      pepperoni: Salama
+      mushroom: Gljive
+      olive: Masline
+      pepper: Paprika
+      pineapple: Ananas
+      tomato: Rajčice
+  puppet-maker:
+    tips:
+      body: Čarapa ili štapić? Odaberi lutku i njezinu boju.
+      eyes: Odaberi oči.
+      mouth: Odaberi usta.
+      hair: Odaberi kosu.
+      hat: Odaberi šešir, pa dodirni Predstava.
+    tipReady: Lutka je spremna. Dodirni Predstava!
+    tipShow: Dodirni lutku da progovori.
+    tipBow: Dodirni je opet ili se nakloni kad predstava završi.
+    kinds:
+      sock: Lutka od čarape
+      stick: Lutka na štapiću
+    colorsLabel: Boje
+    colors:
+      red: Crvena
+      orange: Narančasta
+      green: Zelena
+      blue: Plava
+      purple: Ljubičasta
+      pink: Ružičasta
+    eyes:
+      round: Okrugle oči
+      sleepy: Pospane oči
+      googly: Klimave oči
+      stars: Zvjezdane oči
+    mouths:
+      smile: Osmijeh
+      open: Iznenađena usta
+      tongue: Isplaženi jezik
+      teeth: Veliki smiješak
+    hair:
+      none: Bez kose
+      curly: Kovrčava kosa
+      spiky: Šiljasta kosa
+      yarn: Kosa od vune
+    hats:
+      none: Bez šešira
+      crown: Kruna
+      party: Kapica za zabavu
+      tophat: Cilindar
+      bow: Mašna
+    stepsLabel: Dijelovi lutke
+    steps:
+      body: Lutka
+      eyes: Oči
+      mouth: Usta
+      hair: Kosa
+      hat: Šešir
+    yourPuppet: Tvoja lutka
+    next: Dalje
+    surprise: Iznenadi me
+    show: Predstava
+    bow: Nakloni se
+    change: Promijeni
+    tapPuppet: Dodirni lutku da progovori
+    greetings:
+      hello: Bok! Ja sam tvoja nova lutka!
+      friend: Hoćeš li biti moj prijatelj?
+      dance: Gledaj, znam plesati!
+      color: Volim sve boje!
+      show: Dobro došli na moju lutkarsku predstavu!
+    finished: Bravo! Kakva predstava!
+    again: Napravi još jednu lutku
+    done: Gotovo
+  flowerbed:
+    intro: Posadi cvijeće u žardinjeru baš kao na planu.
+    plan: Plan
+    rule: Što dolazi sljedeće?
+    planLabel: "Plan: {flowers}"
+    planter: Žardinjera
+    tray: Cvijeće
+    flower: "{color} cvijet"
+    tallFlower: "Visoki {color} cvijet"
+    shortFlower: "Niski {color} cvijet"
+    colors:
+      red: crveni
+      yellow: žuti
+      purple: ljubičasti
+      pink: ružičasti
+      orange: narančasti
+      blue: plavi
+    tipFirst: Koji cvijet ide prvi? Pogledaj plan.
+    tipNext: Koji cvijet dolazi sljedeći?
+    tipPattern: Pronađi uzorak. Koji cvijet ide ispod upitnika?
+    oops: Ne taj. Pogledaj plan još jednom.
+    oopsHeight: Boja je dobra! Je li visok ili nizak?
+    oopsPattern: Izgovori uzorak naglas. Što dolazi sljedeće?
+    again: Igraj opet
+    done: Gotovo
+    level: Razina {level}
+    age: Dob
+    ageBand: Dob {band}
+    pickAge: Početna dob, za odrasle
+    rounds: "{done} od {total} gredica"
+    solved: Gle, rastu i cvjetaju!
+    levelUp: Nova razina!
+    finished: Tvoj je vrt pun cvijeća!
   fish-pond:
     ask: Ulovi {fish}!
     and: " i "
