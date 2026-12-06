@@ -259,28 +259,32 @@ export const SpinArtPage = Html.component({
               ]
             : [
                 h.div.class("flex flex-wrap gap-x-5 gap-y-3 tall:flex-nowrap tall:gap-x-3").children(
-                  TileRow(h, {
-                    label: strings.speed,
-                    children: SpinSpeeds.map((speed) =>
-                      ToggleTile(h, {
-                        pressed: model.speed === speed,
-                        label: speedLabels[speed],
-                        message: SpinArtMessage.PickedSpeed({ speed }),
-                        children: [SpeedIcon(h, speed)]
-                      }).key(speed)
-                    )
-                  }),
-                  TileRow(h, {
-                    label: strings.paint,
-                    children: SpinDrops.map((drop) =>
-                      ToggleTile(h, {
-                        pressed: model.drop === drop,
-                        label: dropLabels[drop],
-                        message: SpinArtMessage.PickedDrop({ drop }),
-                        children: [DropIcon(h, drop, model.ink)]
-                      }).key(drop)
-                    )
-                  })
+                  h.div.class("w-[188px] flex-none tall:w-auto").children(
+                    TileRow(h, {
+                      label: strings.speed,
+                      children: SpinSpeeds.map((speed) =>
+                        ToggleTile(h, {
+                          pressed: model.speed === speed,
+                          label: speedLabels[speed],
+                          message: SpinArtMessage.PickedSpeed({ speed }),
+                          children: [SpeedIcon(h, speed)]
+                        }).key(speed)
+                      )
+                    })
+                  ),
+                  h.div.class("w-[122px] flex-none tall:w-auto").children(
+                    TileRow(h, {
+                      label: strings.paint,
+                      children: SpinDrops.map((drop) =>
+                        ToggleTile(h, {
+                          pressed: model.drop === drop,
+                          label: dropLabels[drop],
+                          message: SpinArtMessage.PickedDrop({ drop }),
+                          children: [DropIcon(h, drop, model.ink)]
+                        }).key(drop)
+                      )
+                    })
+                  )
                 ),
                 TileRow(h, {
                   label: strings.shape,
