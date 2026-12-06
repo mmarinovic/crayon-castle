@@ -274,7 +274,7 @@ export const BubblePopPageNoDeps = Html.component({
         })
       : model.missed !== null
         ? Bubble(h, { key: `oops-${model.oops}`, tone: "bg-blush", icon: "eye", children: [s.oops] })
-        : Bubble(h, { key: `ask-${model.seed}`, tone: "bg-butter", icon: "bubbles", children: [askText] })
+        : Bubble(h, { key: `ask-${model.seed}`, tone: "bg-butter", icon: "bubblePop", children: [askText] })
     const side = [
       bubble,
       RoundDots(h, {
