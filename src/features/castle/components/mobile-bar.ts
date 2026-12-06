@@ -72,5 +72,5 @@ export const MobileBar = (h: Html.H<NavMessage>, place: NavPlace | null, bar: bo
         tile: "bg-snow text-ink",
         message: NavMessage.OpenedSheet({ sheet: "settings" })
       }),
-      HideBarButton(h, text, "tab")
+      HideBarButton(h, text)
     )

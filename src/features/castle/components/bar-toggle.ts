@@ -5,15 +5,11 @@ import { NavMessage } from "../castle-nav-message.ts"
 
 export const barShown = (bar: boolean) => (bar ? "shown" : undefined)
 
-const hideLooks = {
-  round:
-    "hidden playing:grid place-items-center flex-none self-center size-11 border-3 border-ink rounded-full bg-card shadow-hard-2 active:translate-0.5 active:shadow-none",
-  tab: "hidden playing:grid place-items-center absolute bottom-full right-(--gutter-right) w-16 h-8 border-3 border-b-0 border-ink rounded-t-2xl bg-card"
-} as const
-
-export const HideBarButton = (h: Html.H<NavMessage>, text: Text, look: keyof typeof hideLooks = "round") =>
+export const HideBarButton = (h: Html.H<NavMessage>, text: Text) =>
   h.button
-    .class(hideLooks[look])
+    .class(
+      "hidden playing:grid place-items-center absolute bottom-full right-(--gutter-right) w-16 h-8 border-3 border-b-0 border-ink rounded-t-2xl bg-card"
+    )
     .attrs({ type: "button", "aria-label": text.strings.ui.hideBar, title: text.strings.ui.hideBar })
     .on("click", NavMessage.ToggledBar({ bar: false }))
     .children(Icon(h, "chevronDown", "size-6"))
