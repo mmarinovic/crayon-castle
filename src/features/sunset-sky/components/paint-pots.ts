@@ -20,7 +20,7 @@ export const PaintPots = <M>(
         h.button
           .key(color)
           .class(
-            "size-[clamp(38px,min(7cqw,10cqh),58px)] p-0 border-3 border-ink rounded-full shadow-hard-2 touch-none cursor-grab transition-transform duration-150 motion-reduce:transition-none disabled:opacity-50 data-dragging:shadow-hard-5",
+            "size-[clamp(44px,min(7cqw,10cqh),58px)] p-0 border-3 border-ink rounded-full shadow-hard-2 touch-none cursor-grab transition-transform duration-150 motion-reduce:transition-none disabled:opacity-50 data-dragging:shadow-hard-5",
             options.picked === color ? "-translate-y-2 scale-110 shadow-picked" : "active:scale-95"
           )
           .style({ background: SunsetInks[color] })

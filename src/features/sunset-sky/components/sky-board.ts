@@ -3,6 +3,7 @@ import { SunsetDrawings, SunsetTrims } from "../../../constants/sunset-sky.ts"
 import type { Sunset } from "../../../engine/sunset-sky.ts"
 import { skyGradient, skyStops } from "../../../engine/sunset-sky.ts"
 import { BandDropIds } from "../sunset-sky-message.ts"
+import { animate } from "../../../components/game-kit/motion.ts"
 
 export interface SkyBoardOptions<M> {
   readonly sunset: Sunset
@@ -63,12 +64,11 @@ export const SkyBoard = <M>(h: Html.H<M>, options: SkyBoardOptions<M>) => {
         : h.div.class("absolute inset-0 flex flex-col").children(
             options.inks.map((ink, band) => {
               const lit = options.painted?.band === band
-              const base = h.button
+              const plain = h.button
                 .key(`band-${band}-${lit ? (options.painted?.count ?? 0) : 0}`)
                 .class(
                   "relative flex-1 min-h-0 p-0 border-0 transition-colors duration-150 data-drop-over:bg-sun/60 data-drop-over:outline-4 data-drop-over:outline-sun",
-                  ink === null ? "bg-card/95 border-b-3 border-dashed border-ink/40 last:border-b-0" : "bg-transparent",
-                  lit && "motion-safe:animate-pulse"
+                  ink === null ? "bg-card/95 border-b-3 border-dashed border-ink/40 last:border-b-0" : "bg-transparent"
                 )
                 .attrs({
                   type: "button",
@@ -76,6 +76,7 @@ export const SkyBoard = <M>(h: Html.H<M>, options: SkyBoardOptions<M>) => {
                 })
                 .attr("data-drop-id", BandDropIds.id(band))
                 .disabled(options.tap === null)
+              const base = lit ? plain.onMount(animate("glow")) : plain
               return (options.tap === null ? base : base.on("click", options.tap(band))).children(
                 ink === null &&
                   h.span

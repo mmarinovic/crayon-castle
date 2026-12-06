@@ -152,7 +152,7 @@ export const SunsetSkyPageNoDeps = Html.component({
   message: SunsetSkyMessage,
   events: SunsetSkyEvents,
   queries: { progress: { query: ListGameProgress, args: () => ({ game: Game }) } },
-  restore: (model) => ({ ...model, painted: null, bumped: false })
+  restore: (model) => ({ ...model, painted: null, bumped: false, cardOpen: model.cardOpen || model.finished })
 }).make({
   init: ($) =>
     $.set({ ...newLevelSession, ...fresh, seed: 0, ageOpen: false, bumped: false }).run(
@@ -246,7 +246,7 @@ export const SunsetSkyPageNoDeps = Html.component({
       : [
           h.div
             .key(`sky-${model.seed}-${model.solvedLevel ?? level}`)
-            .class("flex flex-col items-center justify-between gap-[3cqh] size-full py-[2cqh]")
+            .class("flex flex-col items-center justify-center gap-[5cqh] size-full py-[2cqh]")
             .children(
               h.div
                 .key("frame")
@@ -310,12 +310,17 @@ export const SunsetSkyPageNoDeps = Html.component({
         total: sunset.bands,
         label: fill(s.bands, { done: filled, total: sunset.bands })
       }),
-      PanelButton(h, {
-        icon: "shuffle",
-        label: s.newSky,
-        message: SunsetSkyMessage.ClickedNewSky(),
-        disabled: model.finished
-      })
+      h.div
+        .key("actions")
+        .class("flex")
+        .children(
+          PanelButton(h, {
+            icon: "shuffle",
+            label: s.newSky,
+            message: SunsetSkyMessage.ClickedNewSky(),
+            disabled: model.finished
+          })
+        )
     ]
     return PanelLayout(h, {
       header,
