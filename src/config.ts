@@ -1903,7 +1903,7 @@ export const AppConfig = {
       maxLevel: 6,
       cleanMistakes: 1,
       struggleMistakes: 4,
-      ages: sameStartForEveryAge(1)
+      ages: startsAt({ "3-4": 1, "5-6": 2, "7-8": 3 })
     } satisfies LevelRules,
     levels: [
       { size: 4, guided: true },
