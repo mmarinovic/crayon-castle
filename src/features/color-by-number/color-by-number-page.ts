@@ -246,7 +246,9 @@ export const ColorByNumberPageNoDeps = ColorByNumberDef.make({
         return model
       }
       if (number !== model.picked) {
-        return $.evolve({ wrong: { area, tries: (model.wrong?.tries ?? 0) + 1 }, missed: true })
+        return $.evolve({ wrong: { area, tries: (model.wrong?.tries ?? 0) + 1 }, missed: true }).run(
+          ...cueIf($.props.preferences.sound, "blip")
+        )
       }
       const filled = [...model.filled, area]
       if (isSolved(model.numbers, filled)) {
