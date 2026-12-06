@@ -3,8 +3,6 @@ import { existsSync } from "node:fs"
 import { copyFile, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises"
 import { Schema } from "effect"
 import { parse as parseYaml } from "yaml"
-import { CoverPalette } from "../src/constants/palette.ts"
-import { colorize } from "./lib/colorize.ts"
 import { toGuideDocument, toSvgDocument } from "../src/catalog/svg-document.ts"
 import { measureAreas } from "./lib/area-check.ts"
 import { Pack, readPictureFile } from "./lib/picture-file.ts"
@@ -166,10 +164,7 @@ for (const { svg, guide: guideShapes, ...entry } of pictures) {
   }
   await writeFile(new URL(`${entry.id}.svg`, artFolder), toSvgDocument(svg, ArtSize))
   if (coverIds.has(entry.id)) {
-    await writeFile(
-      new URL(`covers/${entry.id}.svg`, artFolder),
-      toSvgDocument(colorize(svg, CoverPalette, entry.id), ArtSize)
-    )
+    await writeFile(new URL(`covers/${entry.id}.svg`, artFolder), toSvgDocument(svg, ArtSize))
   }
   const guide = guideShapes === null ? null : versionOf(guideShapes)
   if (guideShapes !== null) {

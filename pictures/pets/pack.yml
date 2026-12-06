@@ -2,6 +2,7 @@ name: Pets
 description: Puppies, kittens, bunnies and other friends at home
 author: crayon-castle
 order: 60
+cover: cat-box
 words: [pets, pet, puppy, kitten, dog, cat, bunny, hamster, home]
 hr:
   name: Kućni ljubimci

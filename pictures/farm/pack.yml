@@ -2,6 +2,7 @@ name: Farm
 description: Cows, pigs, tractors and harvest time
 author: crayon-castle
 order: 72
+cover: piglets
 words: [farm, cow, pig, sheep, horse, chicken, tractor, barn]
 hr:
   name: Farma

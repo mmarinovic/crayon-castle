@@ -2,6 +2,7 @@ name: Halloween
 description: Friendly pumpkins, costumes and a not-so-spooky night
 author: crayon-castle
 order: 5
+cover: jack-o-lantern
 words: [halloween, pumpkin, costume, ghost, witch, bat, trick or treat, autumn]
 season:
   from: "10-01"

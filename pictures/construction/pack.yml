@@ -2,6 +2,7 @@ name: Diggers & Construction
 description: Diggers, cranes, dump trucks and builders
 author: crayon-castle
 order: 85
+cover: road-roller
 words: [digger, excavator, crane, truck, construction, builder, bulldozer]
 hr:
   name: Bageri i gradilište

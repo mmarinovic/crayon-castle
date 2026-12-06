@@ -1,4 +1,4 @@
-import type { Finish, HexColor, Ink } from "../domain/coloring.ts"
+import type { Finish, Ink } from "../domain/coloring.ts"
 import type { UiStrings } from "../generated/locales.ts"
 
 export type CrayonId = keyof UiStrings["crayons"]
@@ -78,16 +78,6 @@ export const Finishes: ReadonlyArray<Finish> = [
 ]
 
 export const MaxCustomColors = 6
-
-export const CoverPalette: ReadonlyArray<HexColor> = [
-  "#FFB3C7",
-  "#9ED8FF",
-  "#FFE08A",
-  "#A8E6CF",
-  "#D7C2FF",
-  "#FFC9A3",
-  "#B5EAD7"
-]
 
 export const FinishesFollowingCrayon: ReadonlyArray<Finish> = [
   "stripes",

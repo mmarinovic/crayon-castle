@@ -2,6 +2,7 @@ name: Easter & Spring
 description: Eggs, bunnies, chicks and spring blossoms
 author: crayon-castle
 order: 6
+cover: chick-hatching
 words: [easter, egg, eggs, bunny, chick, spring, blossom]
 season:
   from: "03-15"

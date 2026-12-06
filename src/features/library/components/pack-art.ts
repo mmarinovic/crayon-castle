@@ -6,9 +6,6 @@ import type { ThemeFilter } from "../../../domain/preferences.ts"
 import { coverUrl } from "../../../catalog/pictures.ts"
 import type { LibraryMessage } from "../library-message.ts"
 
-const iconBackground = (theme: ThemeFilter): string =>
-  theme === "mine" ? "bg-blush" : theme === "custom" ? "bg-baby" : "bg-sun"
-
 const FilterIcons = { all: "gallery", mine: "brush", custom: "plus" } as const
 
 const isFilter = (theme: ThemeFilter): theme is keyof typeof FilterIcons => theme in FilterIcons
@@ -27,11 +24,7 @@ export const PackArt = (
 ) => {
   const cover = isFilter(theme) ? undefined : coverFor(theme, pictures)
   return h.span
-    .class(
-      "flex-none grid place-items-center overflow-hidden border-ink rounded-full text-ink",
-      look.frame,
-      cover === undefined ? iconBackground(theme) : "bg-white"
-    )
+    .class("flex-none grid place-items-center overflow-hidden border-ink rounded-full bg-white text-ink", look.frame)
     .children(
       cover === undefined
         ? Icon(h, isFilter(theme) ? FilterIcons[theme] : "sparkle", look.icon)

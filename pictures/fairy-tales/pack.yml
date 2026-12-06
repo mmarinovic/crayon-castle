@@ -2,6 +2,7 @@ name: Fairy Tales
 description: Classic stories from long ago, freshly drawn
 author: crayon-castle
 order: 20
+cover: golden-goose
 words: [fairy tale, story, wolf, pigs, giant, beanstalk, gingerbread, frog]
 hr:
   name: Bajke

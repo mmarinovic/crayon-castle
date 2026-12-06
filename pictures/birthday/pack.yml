@@ -2,6 +2,7 @@ name: Birthday Party
 description: Cakes, balloons, presents and party games
 author: crayon-castle
 order: 65
+cover: big-cake
 words: [birthday, party, cake, balloons, presents, candles]
 hr:
   name: Rođendan
