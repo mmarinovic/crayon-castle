@@ -206,7 +206,7 @@ export const ColorSortPageNoDeps = Html.component({
             .class("flex flex-col items-center justify-center gap-[5cqh] size-full py-[2cqh]")
             .children(
               h.div
-                .class("grid place-items-center size-[min(34cqh,46cqw)] min-h-20")
+                .class("grid place-items-center size-[min(36cqh,60cqw)] min-h-20")
                 .attrs({ role: "img", "aria-label": s.toy })
                 .children(
                   toy === null
@@ -281,10 +281,11 @@ export const ColorSortPageNoDeps = Html.component({
         : Bubble(h, { key: `tip-${round.mode}`, tone: "bg-butter", icon: "sort", children: [tip] })
     const side = [
       bubble,
-      h.p
-        .key("left")
-        .class("m-0 text-center font-display text-[1.2rem] tall:text-[1rem]")
-        .children(plural(text, s.left, left)),
+      left > 0 &&
+        h.p
+          .key("left")
+          .class("m-0 text-center font-display text-[1.2rem] tall:text-[1rem]")
+          .children(plural(text, s.left, left)),
       RoundDots(h, {
         look: "checks",
         done: model.round,
