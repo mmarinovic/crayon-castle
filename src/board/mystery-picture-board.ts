@@ -45,12 +45,12 @@ export class MysteryBoard {
     this.#host = host
     this.#loaded = loaded
     const limits = AppConfig.colorByNumber
-    const tappable = new Set<number>()
-    for (let id = 0; id < layout.count; id++) {
-      if (isTappable({ pixels: layout.pixels[id] ?? 0, radius: layout.radii[id] ?? 0 }, limits)) {
-        tappable.add(id)
-      }
-    }
+    const largest = size * size * AppConfig.mysteryPicture.largestPieceShare
+    const sized = Array.from({ length: layout.count }, (_, id) => id).filter((id) =>
+      isTappable({ pixels: layout.pixels[id] ?? 0, radius: layout.radii[id] ?? 0 }, limits)
+    )
+    const small = sized.filter((id) => (layout.pixels[id] ?? 0) <= largest)
+    const tappable = new Set<number>(small.length >= AppConfig.mysteryPicture.minReveals ? small : sized)
     this.tappable = [...tappable]
     this.#pieces = nearestArea(layout.labels, size, (id) => tappable.has(id))
     const side = Math.round(Math.sqrt(wall.length))

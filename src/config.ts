@@ -129,7 +129,15 @@ export const AppConfig = {
     popMs: 520,
     wiggleMs: 480
   },
-  mysteryPicture: { minReveals: 3, share: 0.15, choices: 3, recent: 6, sparkleMs: 700, revealMs: 900 },
+  mysteryPicture: {
+    minReveals: 3,
+    share: 0.15,
+    choices: 3,
+    recent: 6,
+    sparkleMs: 700,
+    revealMs: 900,
+    largestPieceShare: 0.12
+  },
   jigsaw: {
     pieceCounts: [4, 9, 16, 25],
     boardSize: 600,
