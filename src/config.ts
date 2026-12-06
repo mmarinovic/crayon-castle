@@ -1549,7 +1549,8 @@ export const AppConfig = {
       { parts: 8, crayons: 6, decoys: 2 },
       { parts: 9, crayons: 6, decoys: 2 }
     ],
-    nightfallMs: 1400
+    nightfallMs: 1400,
+    imageSize: 800
   },
   copyTheColors: {
     ladder: {

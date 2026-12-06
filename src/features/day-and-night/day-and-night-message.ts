@@ -10,6 +10,8 @@ export const DayAndNightMessage = UiSchema.TaggedEnum({
   PickedCrayon: { color: Schema.String },
   TappedPart: { part: Schema.Literals(NightPartIds) },
   CompletedWaitForNightfall: { seed: Schema.Number },
+  SucceededSaveDayNight: { droppedOldest: Schema.Boolean },
+  FailedSaveDayNight: {},
   ClickedAgain: {}
 })
 export type DayAndNightMessage = typeof DayAndNightMessage.Type
@@ -34,6 +36,7 @@ export const DayAndNightModel = Schema.Struct({
   missed: Schema.NullOr(Schema.String),
   finished: Schema.Boolean,
   solvedLevel: Schema.NullOr(Schema.Number),
+  notice: Schema.NullOr(Schema.String),
   ageOpen: Schema.Boolean,
   bumped: Schema.Boolean
 })

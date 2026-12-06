@@ -3283,6 +3283,7 @@ games:
     ageBand: Ages {band}
     pickAge: Starting age, for grown-ups
     levelUp: Level up!
+    saved: It's in your gallery.
     parts:
       sky: sky
       light: sun and moon

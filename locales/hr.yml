@@ -3315,7 +3315,7 @@ games:
     day: Dan
     night: Noć
     count: "{done} od {total}"
-    progress: "Obojeno {done} od {total} dijelova"
+    progress: "Obojeni dijelovi: {done} od {total}"
     finished: Dan i noć!
     again: Igraj opet
     done: Gotovo
@@ -3324,6 +3324,7 @@ games:
     ageBand: Dob {band}
     pickAge: Početna dob, za odrasle
     levelUp: Nova razina!
+    saved: Nalazi se u tvojoj galeriji.
     parts:
       sky: nebo
       light: sunce i mjesec

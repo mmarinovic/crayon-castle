@@ -1,5 +1,15 @@
 import { AppConfig } from "../config.ts"
-import { NightPartIds, PartDefaults, PhaseCrayons, PhaseDecoys } from "../constants/day-and-night.ts"
+import {
+  DayNightInks,
+  NightDrawOrder,
+  NightPartIds,
+  NightPartPaths,
+  NightTrims,
+  PartDefaults,
+  PhaseCrayons,
+  PhaseDecoys,
+  PhaseIds
+} from "../constants/day-and-night.ts"
 import type { DayNightCrayon, NightPart, Phase } from "../constants/day-and-night.ts"
 import { seededRandom, shuffle } from "./random.ts"
 import { levelAt } from "./staircase.ts"
@@ -63,3 +73,43 @@ export const crayonOf = (
 
 export const isPhaseDone = (round: DayNightRound, fills: ReadonlyArray<PartFill>): boolean =>
   round.parts.every((part) => fills.some((fill) => fill.part === part))
+
+export const sparklePath = (x: number, y: number, r: number): string =>
+  `M${x} ${y - r}L${x + r * 0.3} ${y - r * 0.3}L${x + r} ${y}L${x + r * 0.3} ${y + r * 0.3}L${x} ${y + r}L${x - r * 0.3} ${y + r * 0.3}L${x - r} ${y}L${x - r * 0.3} ${y - r * 0.3}z`
+
+const sceneSvg = (round: DayNightRound, phase: Phase, fills: ReadonlyArray<PartFill>, outline: string): string =>
+  NightDrawOrder.map((part) => {
+    const crayon = crayonOf(round, phase, fills, part)
+    const fill = crayon === null ? NightTrims.unpainted : DayNightInks[crayon]
+    const shape = `<path d="${NightPartPaths[phase][part]}" fill="${fill}" stroke="${outline}" stroke-width="3" stroke-linejoin="round"/>`
+    const stars =
+      part === "sky" && phase === "night"
+        ? NightTrims.stars
+            .map(
+              (spot) =>
+                `<path d="${sparklePath(spot.x, spot.y, spot.r)}" fill="${NightTrims.star}" stroke="${outline}" stroke-width="1" stroke-linejoin="round"/>`
+            )
+            .join("")
+        : ""
+    const trunk =
+      part === "tree"
+        ? `<path d="${NightTrims.trunkPath}" fill="${NightTrims.trunk}" stroke="${outline}" stroke-width="3" stroke-linejoin="round"/>`
+        : ""
+    const knob =
+      part === "door"
+        ? `<circle cx="${NightTrims.knob.x}" cy="${NightTrims.knob.y}" r="${NightTrims.knob.r}" fill="${outline}"/>`
+        : ""
+    return shape + stars + trunk + knob
+  }).join("")
+
+export const dayNightSvg = (
+  round: DayNightRound,
+  fills: Readonly<Record<Phase, ReadonlyArray<PartFill>>>,
+  outline: string,
+  size: number
+): string => {
+  const scenes = PhaseIds.map(
+    (phase, index) => `<g transform="translate(0 ${index * 210})">${sceneSvg(round, phase, fills[phase], outline)}</g>`
+  ).join("")
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="-60 -10 420 420"><rect x="-60" y="-10" width="420" height="420" fill="${NightTrims.backdrop}"/>${scenes}</svg>`
+}

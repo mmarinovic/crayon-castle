@@ -5,6 +5,7 @@ import { DayNightInks, PartDefaults, PhaseCrayons } from "../src/constants/day-a
 import {
   crayonOf,
   dayNightLevel,
+  dayNightSvg,
   fitsPhase,
   isOpenPart,
   isPhaseDone,
@@ -50,4 +51,18 @@ test("a phase is done once every open part is painted, and closed parts keep the
   assert.equal(isPhaseDone(round, fills), true)
   assert.equal(isPhaseDone(round, fills.slice(1)), false)
   assert.equal(crayonOf(round, "night", fills, "sky"), null)
+})
+
+test("the saved picture shows the day above the night in the colors the child picked", () => {
+  const round = makeDayNight(1, 3)
+  const day = round.parts.map((part) => ({ part, crayon: "sun" }))
+  const night = round.parts.map((part) => ({ part, crayon: "plum" }))
+  const svg = dayNightSvg(round, { day, night }, "#000000", 800)
+  assert.ok(svg.startsWith("<svg"))
+  assert.ok(svg.includes(`width="800"`))
+  assert.ok(svg.includes(DayNightInks.sun))
+  assert.ok(svg.includes(DayNightInks.plum))
+  assert.ok(svg.includes("translate(0 210)"))
+  const blank = dayNightSvg(round, { day: [], night: [] }, "#000000", 800)
+  assert.ok(!blank.includes(DayNightInks.plum))
 })

@@ -9,8 +9,18 @@ import { PhaseCrayons } from "../../src/constants/day-and-night.ts"
 import { levelMark } from "../../src/domain/progress.ts"
 import { fitsPhase, makeDayNight } from "../../src/engine/day-and-night.ts"
 import { DayAndNightMessage } from "../../src/features/day-and-night/day-and-night-message.ts"
-import { DayAndNightPageNoDeps, WaitForNightfall } from "../../src/features/day-and-night/day-and-night-page.ts"
+import {
+  DayAndNightPageNoDeps,
+  SaveDayNight,
+  WaitForNightfall
+} from "../../src/features/day-and-night/day-and-night-page.ts"
+import { textFor } from "../../src/i18n/text.ts"
 import { quietPreferences, rolled, runStory } from "../helpers.ts"
+
+const text = textFor(quietPreferences.language).strings
+
+const saved = (s: Scene): Scene =>
+  s.resolve(SaveDayNight, DayAndNightMessage.SucceededSaveDayNight({ droppedOldest: false }))
 
 const startScene = (seed: number) =>
   Story.make(DayAndNightPageNoDeps, { preferences: quietPreferences }).pipe(
@@ -59,7 +69,9 @@ test("coloring the night too finishes with both pictures, then plays again", () 
       colorPhase(s)
       assert.equal(s.model.finished, true)
       assert.equal(s.model.solvedLevel, 1)
-      s.resolve(Celebrate, Component.noop)
+      assert.equal(s.model.notice, null)
+      saved(s).resolve(Celebrate, Component.noop)
+      assert.equal(s.model.notice, text.games["day-and-night"].saved)
       const seed = s.model.seed
       s.send(DayAndNightMessage.ClickedAgain())
       assert.equal(s.model.finished, false)
@@ -96,7 +108,7 @@ test("two clean days and nights climb a level", () =>
       colorPhase(s)
       nightfall(s)
       colorPhase(s)
-      s.resolve(Celebrate, Component.noop).send(DayAndNightMessage.ClickedAgain())
+      saved(s).resolve(Celebrate, Component.noop).send(DayAndNightMessage.ClickedAgain())
       colorPhase(s)
       nightfall(s)
       colorPhase(s)
@@ -104,7 +116,22 @@ test("two clean days and nights climb a level", () =>
         game: "day-and-night",
         mark: levelMark(2)
       })
-      s.resolve(Celebrate, Component.noop).resolve(MarkGameProgress, Component.noop)
+      saved(s).resolve(Celebrate, Component.noop).resolve(MarkGameProgress, Component.noop)
       assert.equal(s.model.level, 2)
+    })
+  ))
+
+test("a full gallery says so after the finished pair is saved", () =>
+  runStory(
+    Effect.gen(function* () {
+      const s = yield* startScene(5)
+      colorPhase(s)
+      nightfall(s)
+      colorPhase(s)
+      s.resolve(SaveDayNight, DayAndNightMessage.SucceededSaveDayNight({ droppedOldest: true })).resolve(
+        Celebrate,
+        Component.noop
+      )
+      assert.equal(s.model.notice, text.ui.galleryFull)
     })
   ))

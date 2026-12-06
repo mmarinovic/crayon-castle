@@ -87,8 +87,23 @@ export const NightPartPaths: Readonly<Record<Phase, Readonly<Record<NightPart, s
   night: { ...SharedPaths, light: "M252 22a24 24 0 1 0 14 40 20 20 0 1 1-14-40z" }
 }
 
+export const NightDrawOrder: ReadonlyArray<NightPart> = [
+  "sky",
+  "light",
+  "cloud",
+  "hill",
+  "path",
+  "tree",
+  "wall",
+  "roof",
+  "door",
+  "window"
+]
+
 export const NightTrims = {
   trunk: "#6D4C41",
+  trunkPath: "M220 158h12v18h-12z",
+  knob: { x: 111, y: 152, r: 2.5 },
   stars: [
     { x: 150, y: 26, r: 5 },
     { x: 196, y: 58, r: 4 },
@@ -98,5 +113,6 @@ export const NightTrims = {
     { x: 176, y: 18, r: 3 }
   ],
   star: "#FFF3B0",
-  unpainted: "#FFFFFF"
+  unpainted: "#FFFFFF",
+  backdrop: "#FFF8E1"
 } as const

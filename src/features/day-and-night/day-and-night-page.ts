@@ -6,6 +6,7 @@ import { Celebrate } from "../../commands/celebrate.ts"
 import { GameProgressLayer, markLevel, markLevelUp } from "../../commands/mark-game-progress.ts"
 import { PlayCue, cueIf } from "../../commands/play-cue.ts"
 import { rollSeed } from "../../commands/roll-seed.ts"
+import { galleryImage, saveToGallery } from "../../commands/save-artwork.ts"
 import { GameHeader } from "../../components/game-header.ts"
 import { AgeChip } from "../../components/game-kit/age-chip.ts"
 import { Bubble, PanelButton } from "../../components/game-kit/brain-kit.ts"
@@ -15,17 +16,29 @@ import { LevelMeter } from "../../components/game-kit/level-meter.ts"
 import { PanelLayout } from "../../components/game-kit/panel-layout.ts"
 import { Icon } from "../../components/icon.ts"
 import { AppConfig } from "../../config.ts"
+import { Ink } from "../../constants/brand.ts"
 import { DayNightInks, DayNightCrayonIds, PhaseIds } from "../../constants/day-and-night.ts"
+import { GalleryTag, appPictureId } from "../../domain/gallery.ts"
 import type { NightPart, Phase } from "../../constants/day-and-night.ts"
 import { Preferences } from "../../domain/preferences.ts"
-import { crayonOf, fitsPhase, isOpenPart, isPhaseDone, makeDayNight, paintPart } from "../../engine/day-and-night.ts"
+import {
+  crayonOf,
+  dayNightSvg,
+  fitsPhase,
+  isOpenPart,
+  isPhaseDone,
+  makeDayNight,
+  paintPart
+} from "../../engine/day-and-night.ts"
 import type { DayNightRound, PartFill } from "../../engine/day-and-night.ts"
 import { finishRound, newLevelSession, pickAge, sessionBand, sessionLevel } from "../../engine/level-session.ts"
 import { nextSeed } from "../../engine/random.ts"
 import { judgeRound } from "../../engine/staircase.ts"
 import { fill, textFor } from "../../i18n/text.ts"
 import type { Text } from "../../i18n/text.ts"
+import { svgCanvas } from "../../platform/images.ts"
 import { ListGameProgress, savedMarks } from "../../queries/list-game-progress.ts"
+import { GalleryStore } from "../../services/gallery-store.ts"
 import { titleFit } from "../../styles/ui.ts"
 import { NightScene } from "./components/night-scene.ts"
 import { DayAndNightEvents, DayAndNightMessage, DayAndNightModel } from "./day-and-night-message.ts"
@@ -33,6 +46,28 @@ import { DayAndNightEvents, DayAndNightMessage, DayAndNightModel } from "./day-a
 const Game = "day-and-night" as const
 const config = AppConfig.dayAndNight
 const ladder = config.ladder
+
+export class SaveDayNight extends Command.Service<SaveDayNight>()("color/SaveDayNight", {
+  args: { svg: Schema.String, name: Schema.String },
+  success: DayAndNightMessage,
+  invalidates: () => [GalleryTag]
+}) {
+  static readonly layer = this.toLayer(
+    Effect.gen(function* () {
+      const gallery = yield* GalleryStore
+      return ({ svg, name }) =>
+        svgCanvas(svg, config.imageSize).pipe(
+          Effect.flatMap((canvas) =>
+            saveToGallery(gallery, { pictureId: appPictureId(Game), name, image: galleryImage(canvas) })
+          ),
+          Effect.match({
+            onSuccess: ({ droppedOldest }) => DayAndNightMessage.SucceededSaveDayNight({ droppedOldest }),
+            onFailure: () => DayAndNightMessage.FailedSaveDayNight()
+          })
+        )
+    })
+  )
+}
 
 export const WaitForNightfall = Command.make(
   "WaitForNightfall",
@@ -56,7 +91,8 @@ const freshRound = {
   oops: 0,
   missed: null,
   finished: false,
-  solvedLevel: null
+  solvedLevel: null,
+  notice: null
 } as const
 
 const crayonName = (text: Text, color: string): string =>
@@ -89,7 +125,12 @@ export const DayAndNightPageNoDeps = Html.component({
   message: DayAndNightMessage,
   events: DayAndNightEvents,
   queries: { progress: { query: ListGameProgress, args: () => ({ game: Game }) } },
-  restore: (model) => ({ ...model, missed: null, bumped: false })
+  restore: (model) => ({
+    ...model,
+    missed: null,
+    bumped: false,
+    ...(model.setting ? { phase: "night" as const, setting: false, picked: null, needCrayon: false } : {})
+  })
 }).make({
   init: ($) =>
     $.set({ ...newLevelSession, ...freshRound, seed: 0, ageOpen: false, bumped: false }).run(
@@ -148,6 +189,8 @@ export const DayAndNightPageNoDeps = Html.component({
         )
       }
       const played = finishRound($.model, saved, judgeRound($.model.mistakes, ladder), ladder)
+      const name = textFor($.props.preferences.language).strings.apps[Game].name
+      const svg = dayNightSvg(round, { day: $.model.day, night: fills }, Ink, config.imageSize)
       return $.evolve({
         night: fills,
         missed: null,
@@ -155,8 +198,18 @@ export const DayAndNightPageNoDeps = Html.component({
         solvedLevel: level,
         ...played.session,
         bumped: played.move === "up"
-      }).run(Celebrate.make({}), ...markLevelUp(Game, played), ...cueIf(sound, "fanfare"))
+      }).run(
+        SaveDayNight.make({ svg, name }),
+        Celebrate.make({}),
+        ...markLevelUp(Game, played),
+        ...cueIf(sound, "fanfare")
+      )
     },
+    SucceededSaveDayNight: ($, { droppedOldest }) => {
+      const text = textFor($.props.preferences.language)
+      return $.evolve({ notice: droppedOldest ? text.strings.ui.galleryFull : strings(text).saved })
+    },
+    FailedSaveDayNight: ($) => $.evolve({ notice: textFor($.props.preferences.language).strings.ui.saveUnavailable }),
     CompletedWaitForNightfall: ($, { seed }) =>
       seed === $.model.seed && $.model.setting
         ? $.evolve({ phase: "night", setting: false, picked: null, needCrayon: false })
@@ -213,7 +266,7 @@ export const DayAndNightPageNoDeps = Html.component({
       : [
           h.div
             .key(`scene-${model.seed}`)
-            .class("flex flex-col items-center justify-between gap-[3cqh] size-full py-[2cqh]")
+            .class("flex flex-col items-center justify-center gap-[5cqh] size-full py-[2cqh]")
             .children(
               h.div
                 .key(`frame-${phase}`)
@@ -250,6 +303,7 @@ export const DayAndNightPageNoDeps = Html.component({
             FinishCard(h, {
               look: "spotlight",
               title: s.finished,
+              detail: model.notice,
               levelUp: model.bumped ? s.levelUp : null,
               art: PhaseIds.map(postcard),
               actions: [
@@ -315,5 +369,5 @@ export const DayAndNightPageNoDeps = Html.component({
 })
 
 export const DayAndNightPage = DayAndNightPageNoDeps.pipe(
-  Component.provide(Layer.mergeAll(PlayCue.layer, GameProgressLayer))
+  Component.provide(Layer.mergeAll(SaveDayNight.layer, PlayCue.layer, GameProgressLayer))
 )

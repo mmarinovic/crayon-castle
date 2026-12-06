@@ -1,20 +1,8 @@
 import type { Html } from "@effect/ui/html"
 import { Ink } from "../../../constants/brand.ts"
-import { DayNightInks, NightPartPaths, NightTrims } from "../../../constants/day-and-night.ts"
+import { DayNightInks, NightDrawOrder, NightPartPaths, NightTrims } from "../../../constants/day-and-night.ts"
 import type { DayNightCrayon, NightPart, Phase } from "../../../constants/day-and-night.ts"
-
-const DrawOrder: ReadonlyArray<NightPart> = [
-  "sky",
-  "light",
-  "cloud",
-  "hill",
-  "path",
-  "tree",
-  "wall",
-  "roof",
-  "door",
-  "window"
-]
+import { sparklePath } from "../../../engine/day-and-night.ts"
 
 export interface NightSceneOptions<M> {
   readonly phase: Phase
@@ -27,15 +15,12 @@ export interface NightSceneOptions<M> {
 
 const outline = { stroke: Ink, "stroke-width": "3", "stroke-linejoin": "round" } as const
 
-const star = (x: number, y: number, r: number): string =>
-  `M${x} ${y - r}L${x + r * 0.3} ${y - r * 0.3}L${x + r} ${y}L${x + r * 0.3} ${y + r * 0.3}L${x} ${y + r}L${x - r * 0.3} ${y + r * 0.3}L${x - r} ${y}L${x - r * 0.3} ${y - r * 0.3}z`
-
 export const NightScene = <M>(h: Html.H<M>, options: NightSceneOptions<M>) =>
   h.svg
     .class("block size-full overflow-visible")
     .attrs({ viewBox: "0 0 300 200", "aria-hidden": options.tap === null ? "true" : undefined })
     .children(
-      DrawOrder.map((part) => {
+      NightDrawOrder.map((part) => {
         const crayon = options.crayon(part)
         const open = options.open(part)
         const shape = h.path.class("transition-[fill] duration-300 motion-reduce:transition-none").attrs({
@@ -61,7 +46,7 @@ export const NightScene = <M>(h: Html.H<M>, options: NightSceneOptions<M>) =>
             options.phase === "night" &&
             NightTrims.stars.map((spot, index) =>
               h.path.key(`star-${index}`).attrs({
-                d: star(spot.x, spot.y, spot.r),
+                d: sparklePath(spot.x, spot.y, spot.r),
                 fill: NightTrims.star,
                 stroke: Ink,
                 "stroke-width": "1",
@@ -71,12 +56,19 @@ export const NightScene = <M>(h: Html.H<M>, options: NightSceneOptions<M>) =>
             ),
           part === "tree" &&
             h.path.attrs({
-              d: "M220 158h12v18h-12z",
+              d: NightTrims.trunkPath,
               fill: NightTrims.trunk,
               ...outline,
               "pointer-events": "none"
             }),
-          part === "door" && h.circle.attrs({ cx: "111", cy: "152", r: "2.5", fill: Ink, "pointer-events": "none" })
+          part === "door" &&
+            h.circle.attrs({
+              cx: String(NightTrims.knob.x),
+              cy: String(NightTrims.knob.y),
+              r: String(NightTrims.knob.r),
+              fill: Ink,
+              "pointer-events": "none"
+            })
         )
       })
     )
