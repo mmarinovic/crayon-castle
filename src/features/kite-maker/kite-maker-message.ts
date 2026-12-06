@@ -22,10 +22,13 @@ export const KiteMakerMessage = UiSchema.TaggedEnum({
   PickedPattern: { pattern: PatternSchema },
   TappedPanel: { index: Schema.Number },
   ClickedTail: {},
+  ClickedRepaint: {},
   PickedBow: { bow: BowSchema },
   ClickedRemoveBow: {},
   ClickedFly: {},
   CompletedWaitForGust: { gust: Schema.Number },
+  SucceededSaveKite: { droppedOldest: Schema.Boolean },
+  FailedSaveKite: {},
   ClickedAgain: {}
 })
 export type KiteMakerMessage = typeof KiteMakerMessage.Type
@@ -45,7 +48,8 @@ export const KiteMakerModel = Schema.Struct({
   bows: Schema.Array(BowSchema),
   gust: Schema.Number,
   painted: Schema.NullOr(Schema.Number),
-  finished: Schema.Boolean
+  finished: Schema.Boolean,
+  notice: Schema.NullOr(Schema.String)
 })
 export type KiteMakerModel = typeof KiteMakerModel.Type
 

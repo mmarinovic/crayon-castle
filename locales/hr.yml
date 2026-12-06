@@ -3663,6 +3663,8 @@ games:
     fly: Leti!
     steps: "Korak {done} od {total}"
     finished: Gle kako visoko leti tvoj zmaj!
+    repaint: Oboji polja
+    saved: Nalazi se u tvojoj galeriji.
     again: Novi zmaj
     done: Gotovo
   pizza-maker:
@@ -3769,6 +3771,7 @@ games:
       color: Volim sve boje!
       show: Dobro došli na moju lutkarsku predstavu!
     finished: Bravo! Kakva predstava!
+    saved: Nalazi se u tvojoj galeriji.
     again: Nova lutka
     done: Gotovo
   flowerbed:

@@ -1,7 +1,8 @@
 import assert from "node:assert/strict"
 import { test } from "bun:test"
 import { AppConfig } from "../src/config.ts"
-import { KiteShapeIds } from "../src/constants/kite-maker.ts"
+import { BowInks, KiteInks, KiteShapeIds } from "../src/constants/kite-maker.ts"
+import { partSvg } from "../src/engine/svg-parts.ts"
 import { polygonArea } from "../src/engine/geometry.ts"
 import {
   addBow,
@@ -10,8 +11,10 @@ import {
   canFly,
   flightAt,
   flightDone,
+  drawKite,
   kiteOutline,
   kitePanels,
+  kiteSvg,
   paintPanel,
   removeBow
 } from "../src/engine/kite-maker.ts"
@@ -52,4 +55,31 @@ test("the kite climbs into the sky with each gust and stays in view", () => {
   assert.ok(flightAt(3).y < flightAt(1).y)
   assert.equal(flightDone(AppConfig.kiteMaker.gusts - 1), false)
   assert.equal(flightDone(AppConfig.kiteMaker.gusts), true)
+})
+
+test("the saved kite carries its painted panels, patterns and bows", () => {
+  const look = {
+    shape: "delta",
+    panels: [
+      { color: "orange", pattern: "plain" },
+      { color: "green", pattern: "zigzag" },
+      { color: "purple", pattern: "dots" }
+    ],
+    bows: ["sun", "grape"],
+    tail: true,
+    gust: 6
+  } as const
+  const svg = kiteSvg(look, 800)
+  assert.match(svg, /^<svg [^>]*width="800" height="800"/)
+  for (const ink of [KiteInks.orange, KiteInks.green, KiteInks.purple, BowInks.sun, BowInks.grape]) {
+    assert.ok(svg.includes(ink), ink)
+  }
+  assert.ok(svg.includes('id="saved-zigzag"'))
+  assert.ok(svg.includes("url(#saved-dots)"))
+  const drawing = drawKite(look, "saved")
+  for (const part of [...drawing.panels.flat(), ...drawing.frame]) {
+    assert.ok(svg.includes(partSvg(part)))
+  }
+  assert.equal(drawing.bows.length, 2)
+  assert.equal(drawKite({ ...look, tail: false }, "bench").bows.length, 0)
 })

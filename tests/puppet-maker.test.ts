@@ -1,5 +1,7 @@
 import assert from "node:assert/strict"
 import { test } from "bun:test"
+import { PuppetInks, PuppetTrims } from "../src/constants/puppet-maker.ts"
+import { partSvg } from "../src/engine/svg-parts.ts"
 import {
   blankPuppet,
   greetingAt,
@@ -7,6 +9,8 @@ import {
   isReady,
   nextStep,
   PuppetStepIds,
+  puppetParts,
+  puppetSvg,
   startPuppet,
   stepDone,
   surprisePuppet
@@ -49,4 +53,22 @@ test("greetings take turns, so every greeting is said once before any repeats", 
     [0, 1, 2, 3, 4]
   )
   assert.ok(greetingAt(3, 12, count) >= 0 && greetingAt(3, 12, count) < count)
+})
+
+test("the saved puppet is drawn from the same parts as the one on stage", () => {
+  const puppet = {
+    kind: "stick",
+    color: "purple",
+    eyes: "stars",
+    mouth: "teeth",
+    hair: "spiky",
+    hat: "tophat"
+  } as const
+  const svg = puppetSvg(puppet, 800)
+  assert.match(svg, /^<svg [^>]*width="800" height="800"/)
+  assert.ok(svg.includes(PuppetTrims.curtain))
+  assert.ok(svg.includes(PuppetInks.purple))
+  for (const part of puppetParts(puppet, false)) {
+    assert.ok(svg.includes(partSvg(part)))
+  }
 })

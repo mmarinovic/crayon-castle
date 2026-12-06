@@ -1673,7 +1673,8 @@ export const AppConfig = {
   kiteMaker: {
     maxBows: 6,
     gusts: 6,
-    gustMs: 1100
+    gustMs: 1100,
+    imageSize: 800
   },
   pizzaMaker: {
     ladder: {
@@ -1697,7 +1698,8 @@ export const AppConfig = {
   },
   puppetMaker: {
     talkMs: 1400,
-    speakDelayMs: 150
+    speakDelayMs: 150,
+    imageSize: 800
   },
   flowerbed: {
     ladder: {

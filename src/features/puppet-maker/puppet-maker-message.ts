@@ -33,6 +33,8 @@ export const PuppetMakerMessage = UiSchema.TaggedEnum({
   TappedPuppet: {},
   CompletedWaitForTalk: { talks: Schema.Number },
   ClickedBow: {},
+  SucceededSavePuppet: { droppedOldest: Schema.Boolean },
+  FailedSavePuppet: {},
   ClickedAgain: {}
 })
 export type PuppetMakerMessage = typeof PuppetMakerMessage.Type
@@ -57,7 +59,8 @@ export const PuppetMakerModel = Schema.Struct({
   puppet: PuppetSchema,
   talks: Schema.Number,
   talking: Schema.Boolean,
-  finished: Schema.Boolean
+  finished: Schema.Boolean,
+  notice: Schema.NullOr(Schema.String)
 })
 export type PuppetMakerModel = typeof PuppetMakerModel.Type
 

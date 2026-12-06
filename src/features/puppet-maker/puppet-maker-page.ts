@@ -4,6 +4,7 @@ import { Duration, Effect, Layer, Schema } from "effect"
 import { Celebrate } from "../../commands/celebrate.ts"
 import { PlayCue, cueIf } from "../../commands/play-cue.ts"
 import { rollSeed } from "../../commands/roll-seed.ts"
+import { galleryImage, saveToGallery } from "../../commands/save-artwork.ts"
 import { SpeakWords } from "../../commands/speak-words.ts"
 import { GameHeader } from "../../components/game-header.ts"
 import { Bubble, PanelButton } from "../../components/game-kit/brain-kit.ts"
@@ -23,12 +24,15 @@ import {
   PuppetKindIds,
   PuppetTrims
 } from "../../constants/puppet-maker.ts"
+import { GalleryTag, appPictureId } from "../../domain/gallery.ts"
 import { Preferences } from "../../domain/preferences.ts"
 import {
   PuppetStepIds,
   greetingAt,
   isReady,
   nextStep,
+  puppetSvg,
+  stageParts,
   startPuppet,
   stepDone,
   surprisePuppet
@@ -37,7 +41,10 @@ import type { Puppet, PuppetStep } from "../../engine/puppet-maker.ts"
 import { nextSeed } from "../../engine/random.ts"
 import { textFor } from "../../i18n/text.ts"
 import type { Text } from "../../i18n/text.ts"
+import { svgCanvas } from "../../platform/images.ts"
+import { GalleryStore } from "../../services/gallery-store.ts"
 import { button, titleFit } from "../../styles/ui.ts"
+import { SvgParts } from "../../components/svg-parts.ts"
 import { PuppetArt } from "./components/puppet-art.ts"
 import {
   Game,
@@ -56,6 +63,28 @@ export const WaitForTalk = Command.make(
     Effect.sleep(Duration.millis(config.talkMs)).pipe(Effect.as(PuppetMakerMessage.CompletedWaitForTalk({ talks })))
 )
 
+export class SavePuppet extends Command.Service<SavePuppet>()("color/SavePuppet", {
+  args: { svg: Schema.String, name: Schema.String },
+  success: PuppetMakerMessage,
+  invalidates: () => [GalleryTag]
+}) {
+  static readonly layer = this.toLayer(
+    Effect.gen(function* () {
+      const gallery = yield* GalleryStore
+      return ({ svg, name }) =>
+        svgCanvas(svg, config.imageSize).pipe(
+          Effect.flatMap((canvas) =>
+            saveToGallery(gallery, { pictureId: appPictureId(Game), name, image: galleryImage(canvas) })
+          ),
+          Effect.match({
+            onSuccess: ({ droppedOldest }) => PuppetMakerMessage.SucceededSavePuppet({ droppedOldest }),
+            onFailure: () => PuppetMakerMessage.FailedSavePuppet()
+          })
+        )
+    })
+  )
+}
+
 const StepIcons: Readonly<Record<PuppetStep, IconName>> = {
   body: "puppet",
   eyes: "eye",
@@ -71,7 +100,8 @@ const fresh = (seed: number) => ({
   puppet: startPuppet(seed),
   talks: 0,
   talking: false,
-  finished: false
+  finished: false,
+  notice: null
 })
 
 export const greetingText = (text: Text, seed: number, talks: number): string => {
@@ -123,7 +153,7 @@ export const PuppetMakerPageNoDeps = Html.component({
       $.model.phase !== "build" || !isReady($.model.puppet)
         ? $.model
         : $.evolve({ phase: "show", talks: 0, talking: false }).run(...cueIf($.props.preferences.sound, "fanfare")),
-    ClickedChange: ($) => $.evolve({ phase: "build", talking: false, finished: false }),
+    ClickedChange: ($) => $.evolve({ phase: "build", talking: false, finished: false, notice: null }),
     TappedPuppet: ($) => {
       if ($.model.phase !== "show" || $.model.finished) {
         return $.model
@@ -140,10 +170,19 @@ export const PuppetMakerPageNoDeps = Html.component({
     ClickedBow: ($) =>
       $.model.phase !== "show" || $.model.finished
         ? $.model
-        : $.evolve({ finished: true, talking: false }).run(
+        : $.evolve({ finished: true, talking: false, notice: null }).run(
+            SavePuppet.make({
+              svg: puppetSvg($.model.puppet, config.imageSize),
+              name: textFor($.props.preferences.language).strings.apps[Game].name
+            }),
             ...cueIf($.props.preferences.sound, "fanfare"),
             Celebrate.make({})
           ),
+    SucceededSavePuppet: ($, { droppedOldest }) => {
+      const text = textFor($.props.preferences.language)
+      return $.evolve({ notice: droppedOldest ? text.strings.ui.galleryFull : strings(text).saved })
+    },
+    FailedSavePuppet: ($) => $.evolve({ notice: textFor($.props.preferences.language).strings.ui.saveUnavailable }),
     ClickedAgain: ($) => $.set(fresh(nextSeed($.model.seed)))
   },
   view: (h, model) => {
@@ -312,21 +351,7 @@ export const PuppetMakerPageNoDeps = Html.component({
         h.svg
           .class("absolute inset-0 size-full pointer-events-none")
           .attrs({ viewBox: "0 0 400 300", preserveAspectRatio: "none", "aria-hidden": "true" })
-          .children(
-            h.path.attrs({ d: "M0 0h70c-10 80 10 200 0 300H0z", fill: PuppetTrims.curtain }),
-            h.path.attrs({ d: "M400 0h-70c10 80-10 200 0 300h70z", fill: PuppetTrims.curtain }),
-            h.path.attrs({
-              d: "M24 0c-6 100 6 200 0 300 M48 0c-4 100 4 200 0 300 M376 0c6 100-6 200 0 300 M352 0c4 100-4 200 0 300",
-              stroke: PuppetTrims.curtainFold,
-              "stroke-width": "6",
-              fill: "none"
-            }),
-            h.path.attrs({
-              d: "M0 0h400v26c-30 14-60 14-80 0-30 14-60 14-80 0-30 14-60 14-80 0-30 14-60 14-80 0-30 14-60 14-80 0z",
-              fill: PuppetTrims.curtain
-            }),
-            h.rect.attrs({ x: "0", y: "252", width: "400", height: "48", fill: PuppetTrims.stage })
-          ),
+          .children(SvgParts(h, stageParts)),
         greeting !== null &&
           h.p
             .key(`say-${model.talks}`)
@@ -355,6 +380,7 @@ export const PuppetMakerPageNoDeps = Html.component({
         FinishCard(h, {
           look: "spotlight",
           title: s.finished,
+          detail: model.notice,
           art: [
             h.span
               .key("puppet")
@@ -432,4 +458,6 @@ export const PuppetMakerPageNoDeps = Html.component({
   }
 })
 
-export const PuppetMakerPage = PuppetMakerPageNoDeps.pipe(Component.provide(Layer.mergeAll(PlayCue.layer)))
+export const PuppetMakerPage = PuppetMakerPageNoDeps.pipe(
+  Component.provide(Layer.mergeAll(SavePuppet.layer, PlayCue.layer))
+)

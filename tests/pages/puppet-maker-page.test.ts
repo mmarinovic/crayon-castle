@@ -8,7 +8,13 @@ import { AppConfig } from "../../src/config.ts"
 import { PlayCue } from "../../src/commands/play-cue.ts"
 import { SpeakWords } from "../../src/commands/speak-words.ts"
 import { textFor } from "../../src/i18n/text.ts"
-import { PuppetMakerPageNoDeps, WaitForTalk, greetingText } from "../../src/features/puppet-maker/puppet-maker-page.ts"
+import { puppetSvg } from "../../src/engine/puppet-maker.ts"
+import {
+  PuppetMakerPageNoDeps,
+  SavePuppet,
+  WaitForTalk,
+  greetingText
+} from "../../src/features/puppet-maker/puppet-maker-page.ts"
 import { PuppetMakerEvents, PuppetMakerMessage } from "../../src/features/puppet-maker/puppet-maker-message.ts"
 import { quietPreferences, rolled, runStory } from "../helpers.ts"
 
@@ -45,6 +51,13 @@ test("a puppet is built part by part, puts on a show and takes a bow", () =>
       assert.equal(s.model.talking, false)
       s.send(PuppetMakerMessage.ClickedBow())
       assert.equal(s.model.finished, true)
+      const save = s.pending.find((pending) => pending.command.name === SavePuppet.key)
+      assert.deepEqual(save?.command.args, {
+        svg: puppetSvg(s.model.puppet, AppConfig.puppetMaker.imageSize),
+        name: textFor(quietPreferences.language).strings.apps["puppet-maker"].name
+      })
+      s.resolve(SavePuppet, PuppetMakerMessage.SucceededSavePuppet({ droppedOldest: false }))
+      assert.equal(s.model.notice, textFor(quietPreferences.language).strings.games["puppet-maker"].saved)
       s.resolve(Celebrate, Component.noop)
       s.send(PuppetMakerMessage.TappedPuppet())
       assert.equal(s.model.talks, 1)
@@ -93,5 +106,20 @@ test("the puppet stays quiet when the voice setting is off", () =>
       )
       s.resolve(WaitForTalk, PuppetMakerMessage.CompletedWaitForTalk({ talks: 1 }))
       assert.equal(s.model.talking, false)
+    })
+  ))
+
+test("a puppet that can't be saved says so on the finish card", () =>
+  runStory(
+    Effect.gen(function* () {
+      const s = (yield* Story.make(PuppetMakerPageNoDeps, { preferences: quietPreferences })).pipe(rolled(9))
+      s.send(PuppetMakerMessage.ClickedSurprise())
+      s.send(PuppetMakerMessage.ClickedShow())
+      s.send(PuppetMakerMessage.ClickedBow())
+      s.resolve(SavePuppet, PuppetMakerMessage.FailedSavePuppet())
+      assert.equal(s.model.notice, textFor(quietPreferences.language).strings.ui.saveUnavailable)
+      s.resolve(Celebrate, Component.noop)
+      s.send(PuppetMakerMessage.ClickedChange())
+      assert.equal(s.model.notice, null)
     })
   ))

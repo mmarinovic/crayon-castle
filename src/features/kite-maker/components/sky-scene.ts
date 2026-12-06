@@ -1,17 +1,9 @@
 import type { View } from "@effect/ui"
 import type { Html } from "@effect/ui/html"
-import { Ink } from "../../../constants/brand.ts"
+import { SvgParts } from "../../../components/svg-parts.ts"
 import { KiteTrims } from "../../../constants/kite-maker.ts"
+import { skyParts } from "../../../engine/kite-maker.ts"
 import type { KiteFlight } from "../../../engine/kite-maker.ts"
-
-const Cloud = <M>(h: Html.H<M>, x: number, y: number, scale: number, key: string) =>
-  h.path.key(key).attrs({
-    d: `M${x} ${y}a${12 * scale} ${12 * scale} 0 0 1 ${22 * scale} -${8 * scale}a${16 * scale} ${16 * scale} 0 0 1 ${30 * scale} ${4 * scale}a${10 * scale} ${10 * scale} 0 0 1 ${4 * scale} ${18 * scale}h-${56 * scale}a${8 * scale} ${8 * scale} 0 0 1 0 -${14 * scale}z`,
-    fill: KiteTrims.cloud,
-    stroke: Ink,
-    "stroke-width": "2",
-    opacity: "0.95"
-  })
 
 export interface SkySceneOptions<C> {
   readonly flight: KiteFlight
@@ -30,19 +22,7 @@ export const SkyScene = <M, C extends View.Children<M>>(h: Html.H<M>, options: S
       h.svg
         .class("absolute inset-0 size-full")
         .attrs({ viewBox: "0 0 400 300", preserveAspectRatio: "xMidYMax slice", "aria-hidden": "true" })
-        .children(
-          h.circle.attrs({ cx: "350", cy: "48", r: "24", fill: KiteTrims.sun, stroke: Ink, "stroke-width": "2.5" }),
-          Cloud(h, 40, 60, 1, "cloud-a"),
-          Cloud(h, 230, 96, 0.8, "cloud-b"),
-          Cloud(h, 120, 140, 0.6, "cloud-c"),
-          h.path.attrs({
-            d: "M0 262c60-30 120-30 190-8s150 12 210-14V300H0z",
-            fill: KiteTrims.hill,
-            stroke: Ink,
-            "stroke-width": "2.5"
-          }),
-          h.path.attrs({ d: "M0 285c80-18 160-14 230 0s120 4 170-8V300H0z", fill: KiteTrims.hillDark })
-        ),
+        .children(SvgParts(h, skyParts)),
       h.svg
         .class("absolute inset-0 size-full pointer-events-none")
         .attrs({ viewBox: "0 0 100 100", preserveAspectRatio: "none", "aria-hidden": "true" })

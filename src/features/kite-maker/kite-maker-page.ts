@@ -4,6 +4,7 @@ import { Html } from "@effect/ui/html"
 import { Duration, Effect, Layer, Schema } from "effect"
 import { Celebrate } from "../../commands/celebrate.ts"
 import { PlayCue, cueIf } from "../../commands/play-cue.ts"
+import { galleryImage, saveToGallery } from "../../commands/save-artwork.ts"
 import { GameHeader } from "../../components/game-header.ts"
 import { Icon } from "../../components/icon.ts"
 import { Bubble, PanelButton } from "../../components/game-kit/brain-kit.ts"
@@ -11,6 +12,7 @@ import { FinishCard } from "../../components/game-kit/finish-card.ts"
 import { PanelLayout } from "../../components/game-kit/panel-layout.ts"
 import { RoundDots } from "../../components/game-kit/round-dots.ts"
 import { BowColorIds, BowInks, KiteColorIds, KitePatternIds, KiteShapeIds } from "../../constants/kite-maker.ts"
+import { GalleryTag, appPictureId } from "../../domain/gallery.ts"
 import { Preferences } from "../../domain/preferences.ts"
 import {
   addBow,
@@ -19,13 +21,17 @@ import {
   canFly,
   flightAt,
   flightDone,
+  kiteHeight,
+  kiteSvg,
   paintPanel,
   paintedCount,
   removeBow
 } from "../../engine/kite-maker.ts"
 import { fill, textFor } from "../../i18n/text.ts"
+import { svgCanvas } from "../../platform/images.ts"
+import { GalleryStore } from "../../services/gallery-store.ts"
 import { button, titleFit } from "../../styles/ui.ts"
-import { KiteArt, Swatch, kiteHeight } from "./components/kite-art.ts"
+import { KiteArt, Swatch } from "./components/kite-art.ts"
 import { SkyScene } from "./components/sky-scene.ts"
 import { Game, KiteMakerEvents, KiteMakerMessage, KiteMakerModel, config, strings } from "./kite-maker-message.ts"
 import type { KiteMakerMessage as KiteMakerMessageType, KitePhase } from "./kite-maker-message.ts"
@@ -33,6 +39,28 @@ import type { KiteMakerMessage as KiteMakerMessageType, KitePhase } from "./kite
 export const WaitForGust = Command.make("WaitForGust", { mode: "switch", args: { gust: Schema.Number } }, ({ gust }) =>
   Effect.sleep(Duration.millis(config.gustMs)).pipe(Effect.as(KiteMakerMessage.CompletedWaitForGust({ gust })))
 )
+
+export class SaveKite extends Command.Service<SaveKite>()("color/SaveKite", {
+  args: { svg: Schema.String, name: Schema.String },
+  success: KiteMakerMessage,
+  invalidates: () => [GalleryTag]
+}) {
+  static readonly layer = this.toLayer(
+    Effect.gen(function* () {
+      const gallery = yield* GalleryStore
+      return ({ svg, name }) =>
+        svgCanvas(svg, config.imageSize).pipe(
+          Effect.flatMap((canvas) =>
+            saveToGallery(gallery, { pictureId: appPictureId(Game), name, image: galleryImage(canvas) })
+          ),
+          Effect.match({
+            onSuccess: ({ droppedOldest }) => KiteMakerMessage.SucceededSaveKite({ droppedOldest }),
+            onFailure: () => KiteMakerMessage.FailedSaveKite()
+          })
+        )
+    })
+  )
+}
 
 const PhaseOrder: ReadonlyArray<KitePhase> = ["shape", "decorate", "tail", "flying"]
 
@@ -45,7 +73,8 @@ const startModel: KiteMakerModel = {
   bows: [],
   gust: 0,
   painted: null,
-  finished: false
+  finished: false,
+  notice: null
 }
 
 const choiceButton = "justify-center min-h-0 px-[4px] py-[4px]"
@@ -58,7 +87,7 @@ export const KiteMakerPageNoDeps = Html.component({
   events: KiteMakerEvents,
   restore: (model) =>
     model.phase === "flying"
-      ? { ...model, phase: "tail" as const, gust: 0, finished: false }
+      ? { ...model, phase: "tail" as const, gust: 0, finished: false, notice: null }
       : { ...model, painted: null }
 }).make({
   init: ($) => $.set(startModel),
@@ -83,6 +112,7 @@ export const KiteMakerPageNoDeps = Html.component({
       $.model.phase !== "decorate" || !allPainted($.model.panels)
         ? $.model
         : $.evolve({ phase: "tail", painted: null }).run(...cueIf($.props.preferences.sound, "pop")),
+    ClickedRepaint: ($) => ($.model.phase !== "tail" ? $.model : $.evolve({ phase: "decorate", painted: null })),
     PickedBow: ($, { bow }) =>
       $.model.phase !== "tail"
         ? $.model
@@ -102,8 +132,19 @@ export const KiteMakerPageNoDeps = Html.component({
       if (!flightDone(gust)) {
         return $.evolve({ gust }).run(WaitForGust.make({ gust: gust + 1 }))
       }
-      return $.evolve({ gust, finished: true }).run(...cueIf($.props.preferences.sound, "fanfare"), Celebrate.make({}))
+      const svg = kiteSvg({ ...$.model, tail: true, gust }, config.imageSize)
+      const name = textFor($.props.preferences.language).strings.apps[Game].name
+      return $.evolve({ gust, finished: true, notice: null }).run(
+        SaveKite.make({ svg, name }),
+        ...cueIf($.props.preferences.sound, "fanfare"),
+        Celebrate.make({})
+      )
     },
+    SucceededSaveKite: ($, { droppedOldest }) => {
+      const text = textFor($.props.preferences.language)
+      return $.evolve({ notice: droppedOldest ? text.strings.ui.galleryFull : strings(text).saved })
+    },
+    FailedSaveKite: ($) => $.evolve({ notice: textFor($.props.preferences.language).strings.ui.saveUnavailable }),
     ClickedAgain: ($) => $.set(startModel)
   },
   view: (h, model) => {
@@ -303,6 +344,7 @@ export const KiteMakerPageNoDeps = Html.component({
                   FinishCard(h, {
                     look: "spotlight",
                     title: s.finished,
+                    detail: model.notice,
                     art: [
                       h.span
                         .key("kite")
@@ -350,6 +392,14 @@ export const KiteMakerPageNoDeps = Html.component({
               disabled: !canFly(model.panels, model.bows)
             })
           : null
+    const back =
+      model.phase === "tail"
+        ? PanelButton(h, {
+            icon: "brush",
+            label: s.repaint,
+            message: KiteMakerMessage.ClickedRepaint()
+          })
+        : null
     const progress =
       model.phase === "decorate"
         ? fill(s.paintedCount, { done: paintedCount(model.panels), total: model.panels.length })
@@ -365,6 +415,7 @@ export const KiteMakerPageNoDeps = Html.component({
       progress !== null &&
         h.p.key("progress").class("m-0 font-display text-center text-[1.05rem] tall:text-[0.95rem]").children(progress),
       action !== null && h.div.key("action").class("flex").children(action),
+      back !== null && h.div.key("back").class("flex").children(back),
       RoundDots(h, {
         look: "dots",
         done: model.finished ? PhaseOrder.length : step,
@@ -376,4 +427,4 @@ export const KiteMakerPageNoDeps = Html.component({
   }
 })
 
-export const KiteMakerPage = KiteMakerPageNoDeps.pipe(Component.provide(Layer.mergeAll(PlayCue.layer)))
+export const KiteMakerPage = KiteMakerPageNoDeps.pipe(Component.provide(Layer.mergeAll(SaveKite.layer, PlayCue.layer)))

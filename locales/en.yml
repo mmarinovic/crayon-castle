@@ -3614,6 +3614,8 @@ games:
     fly: Fly!
     steps: "Step {done} of {total}"
     finished: Look how high your kite flies!
+    repaint: Paint the panels
+    saved: It's in your gallery.
     again: New kite
     done: All done
   pizza-maker:
@@ -3720,6 +3722,7 @@ games:
       color: I love all the colors!
       show: Welcome to my puppet show!
     finished: Bravo! What a show!
+    saved: It's in your gallery.
     again: New puppet
     done: All done
   flowerbed:
