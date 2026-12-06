@@ -4,7 +4,7 @@ import { Icon } from "../../../components/icon.ts"
 import { AppConfig } from "../../../config.ts"
 import type { AgeBand } from "../../../domain/age-band.ts"
 import type { Preferences } from "../../../domain/preferences.ts"
-import { allSlots, framesOf, hasGate, isFull, machineAt, oopsTrace } from "../../../engine/color-conveyor.ts"
+import { allSlots, framesOf, hasGate, hintFor, isFull, machineAt, oopsTrace } from "../../../engine/color-conveyor.ts"
 import type { Machine, Puzzle } from "../../../engine/color-conveyor.ts"
 import { fill } from "../../../i18n/text.ts"
 import type { Text } from "../../../i18n/text.ts"
@@ -154,6 +154,8 @@ export const FactorySide = (h: H, model: ColorConveyorModel, puzzle: Puzzle, lev
   const placedIds = new Set(Object.values(model.placement))
   const full = isFull(puzzle, model.placement)
   const hintPiece = model.hint?.piece ?? null
+  const showHand = level <= config.handUntilLevel && placedIds.size === 0 && model.result === "none" && !model.running
+  const handPiece = showHand ? (hintFor(puzzle, {})?.piece ?? null) : null
   const glowHint = model.fails >= config.hintAfter && model.hint === null && !busy
   const bubble =
     model.result === "solved"
@@ -173,7 +175,7 @@ export const FactorySide = (h: H, model: ColorConveyorModel, puzzle: Puzzle, lev
           })
   const tray = h.div
     .key("tray")
-    .class("relative flex flex-wrap justify-center gap-2 tall:gap-1.5")
+    .class("flex flex-wrap justify-center gap-2 tall:gap-1.5")
     .attrs({ role: "group", "aria-label": s.tray })
     .children(
       puzzle.pieces.map((piece) => {
@@ -181,24 +183,25 @@ export const FactorySide = (h: H, model: ColorConveyorModel, puzzle: Puzzle, lev
         return h.button
           .key(piece.id)
           .class(
-            "grid place-items-center size-[76px] p-1 border-3 border-ink rounded-3xl bg-cream shadow-hard-3 transition-[transform,opacity] duration-150 active:scale-90 active:shadow-hard-2 motion-reduce:transition-none disabled:opacity-40 tall:size-[62px] tall:rounded-2xl",
+            "relative grid place-items-center size-[76px] p-1 border-3 border-ink rounded-3xl bg-cream shadow-hard-3 transition-[transform,opacity] duration-150 active:scale-90 active:shadow-hard-2 motion-reduce:transition-none disabled:opacity-40 tall:size-[62px] tall:rounded-2xl",
             placed && "opacity-30 bg-snow shadow-none scale-90",
             hintPiece === piece.id && "outline-4 outline-offset-2 outline-sun motion-safe:animate-bounce"
           )
           .attrs({ type: "button", "aria-label": machineName(text, piece.machine), "aria-pressed": String(placed) })
           .disabled(busy)
           .on("click", ColorConveyorMessage.PickedPiece({ piece: piece.id }))
-          .children(MachineIcon(h, piece.machine, "size-full"))
-      }),
-      level <= config.handUntilLevel && placedIds.size === 0 && model.result === "none" && !model.running
-        ? h.span
-            .key("hand")
-            .class(
-              "pointer-events-none absolute -bottom-3 left-[calc(50%+18px)] grid place-items-center size-11 rounded-full bg-sun border-3 border-ink shadow-hard-2 motion-safe:animate-bounce tall:size-9"
-            )
-            .attr("aria-hidden", "true")
-            .children(Icon(h, "hand", "size-6 tall:size-5"))
-        : null
+          .children(
+            MachineIcon(h, piece.machine, "size-full"),
+            showHand &&
+              piece.id === handPiece &&
+              h.span
+                .class(
+                  "pointer-events-none absolute -bottom-3 -right-3 grid place-items-center size-11 rounded-full bg-sun border-3 border-ink shadow-hard-2 motion-safe:animate-bounce tall:size-9"
+                )
+                .attr("aria-hidden", "true")
+                .children(Icon(h, "hand", "size-6 tall:size-5"))
+          )
+      })
     )
   return [
     bubble,
