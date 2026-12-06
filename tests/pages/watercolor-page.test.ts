@@ -21,7 +21,7 @@ test("painting counts strokes and a new brush or color is used next", () =>
     Effect.gen(function* () {
       const s = yield* open(5)
       assert.equal(s.model.seed, 5)
-      assert.equal(s.model.brush, "water")
+      assert.equal(s.model.brush, "paint")
       assert.equal(s.model.strokes, 0)
       s.send(WatercolorMessage.PickedBrush({ brush: "drop" }))
       assert.equal(s.model.brush, "drop")

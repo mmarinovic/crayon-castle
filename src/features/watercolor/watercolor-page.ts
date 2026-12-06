@@ -60,7 +60,7 @@ export const WatercolorPage = Html.component({
   .make({
     init: ($) =>
       $.set({
-        brush: "water",
+        brush: "paint",
         ink: startInk($.props.preferences.ink),
         seed: 0,
         undoable: 0,
@@ -153,7 +153,7 @@ export const WatercolorPage = Html.component({
         ? null
         : model.strokes === 0
           ? strings.hint
-          : model.strokes === 1 && model.brush === "water"
+          : model.strokes === 1 && model.brush === "paint"
             ? strings.wetHint
             : null
       return h.main.children(

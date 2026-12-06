@@ -508,8 +508,8 @@ howToPlay:
     step3: "Kad otisak postane blijed, ponovno umoči pečat u boju."
   watercolor:
     goal: "Slikaj na mokrom papiru i gledaj kako se boje razlijevaju."
-    step1: "Prvo premaži papir čistom vodom."
-    step2: "Odaberi boju i slikaj po mokrom dijelu. Gledaj kako se širi."
+    step1: "Odaberi boju i slikaj po papiru."
+    step2: "Dodaj čistu vodu ili kap boje na mokru boju. Gledaj kako cvjeta i miješa se."
     step3: "Pričekaj nekoliko sekundi i papir će se osušiti."
   fold-and-snip:
     goal: "Presavij papir, izreži ga i otvori iznenađenje."
@@ -1695,10 +1695,10 @@ games:
     newPaper: Novi papir
     keepPainting: Otiskuj dalje
   watercolor:
-    intro: Namoči papir, dodaj boju i gledaj kako se širi. Osuši se za nekoliko sekundi.
+    intro: Slikaj bojom, pa dodaj vodu ili kap boje i gledaj kako cvjeta. Osuši se za nekoliko sekundi.
     board: Papir za akvarel
-    hint: Prvo slikaj vodom, a onda dodaj boju
-    wetHint: Sada slikaj po mokrom dijelu
+    hint: Oboji papir bojom
+    wetHint: Brzo, dodaj vodu ili drugu boju dok je mokro!
     brushes: Kistovi
     water: Čista voda
     paint: Kist s bojom

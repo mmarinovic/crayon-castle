@@ -23,15 +23,8 @@ import { makeCanvas, PaperToy, paperSurfaces } from "./paper-toy.ts"
 import type { PaperSurfaces } from "./paper-toy.ts"
 
 const config = AppConfig.watercolor
-const tint = { ...WatercolorPaper.wet, alpha: WatercolorPaper.wetAlpha }
-const paperTone = { sheet: WatercolorPaper.sheet, grain: WatercolorPaper.tooth, shade: WatercolorPaper.speck }
-
-const Taps = [
-  [-1, -1],
-  [1, 1],
-  [1, -1],
-  [-1, 1]
-] as const
+const tint = { ...WatercolorPaper.wet, alpha: WatercolorPaper.wetAlpha, granulation: config.granulation }
+const paperTone = { sheet: WatercolorPaper.clear, grain: WatercolorPaper.tooth, shade: WatercolorPaper.speck }
 
 interface Wash {
   readonly canvas: HTMLCanvasElement
@@ -44,6 +37,7 @@ export class WatercolorBoard extends PaperToy<WatercolorSettings, WetField> {
   readonly #wash: Wash
   readonly #cell: number
   #last: Point | null = null
+  #charge = 1
   #ticked: number | null = null
 
   static make(options: ToyOptions<WatercolorSettings>): Effect.Effect<WatercolorBoard, CanvasContextUnavailable> {
@@ -53,7 +47,7 @@ export class WatercolorBoard extends PaperToy<WatercolorSettings, WetField> {
       const canvas = makeCanvas(cols, rows)
       const ctx = yield* context2d(canvas)
       const wash = { canvas, ctx, image: ctx.createImageData(cols, rows) }
-      return new WatercolorBoard(options, surfaces, makeField(cols, rows), wash)
+      return new WatercolorBoard(options, surfaces, makeField(cols, rows, options.settings.seed), wash)
     })
   }
 
@@ -94,15 +88,7 @@ export class WatercolorBoard extends PaperToy<WatercolorSettings, WetField> {
     ctx.save()
     ctx.imageSmoothingEnabled = true
     ctx.imageSmoothingQuality = "high"
-    ctx.fillStyle = WatercolorPaper.sheet
-    ctx.fillRect(0, 0, this.width, this.height)
-    const shift = this.#cell * 0.5
-    Taps.forEach(([dx, dy], index) => {
-      ctx.globalAlpha = 1 / (index + 1)
-      ctx.drawImage(this.#wash.canvas, dx * shift, dy * shift, this.width, this.height)
-    })
-    ctx.globalAlpha = 1
-    ctx.globalCompositeOperation = "multiply"
+    ctx.drawImage(this.#wash.canvas, 0, 0, this.width, this.height)
     ctx.drawImage(this.paper, 0, 0)
     ctx.restore()
   }
@@ -117,17 +103,20 @@ export class WatercolorBoard extends PaperToy<WatercolorSettings, WetField> {
 
   #touch(point: Point, fresh: boolean): void {
     const at = this.#toCells(point)
-    const radius = this.#radius()
+    const wobble = 1 + (this.random() - 0.5) * config.wobble
+    const radius = this.#radius() * wobble
     const field = this.#field
     const max = config.maxDensity
     const brush = this.settings.brush
+    const pigment = pigmentOf(this.settings.ink, config.strength)
     if (brush === "water") {
-      dab(field, at, radius, 1, null, 0, max)
+      dab(field, at, radius, 1, null, 0, max, config.waterDab)
     } else if (brush === "paint") {
-      dab(field, at, radius, config.paintWater, pigmentOf(this.settings.ink, config.strength), fresh ? 0.55 : 0.22, max)
+      const load = (fresh ? config.pressLoad : config.strokeLoad) * this.#charge * (0.75 + this.random() * 0.5)
+      dab(field, at, radius, config.paintWater, pigment, load, max, config.paintDab)
     } else {
-      dab(field, at, radius, 1, null, 0, max)
-      dab(field, at, radius * 0.55, 1, pigmentOf(this.settings.ink, config.strength), config.dropLoad, max)
+      dab(field, at, radius, 1, null, 0, max, config.dropDab)
+      dab(field, at, radius * 0.55, 1, pigment, config.dropLoad, max, config.paintDab)
     }
   }
 
@@ -139,6 +128,7 @@ export class WatercolorBoard extends PaperToy<WatercolorSettings, WetField> {
     this.remember()
     this.strokes++
     this.report()
+    this.#charge = 1
     this.#touch(point, true)
     this.#last = point
     this.#render()
@@ -155,6 +145,7 @@ export class WatercolorBoard extends PaperToy<WatercolorSettings, WetField> {
     for (let step = 1; step <= steps; step++) {
       const share = (step * spacing) / length
       const spot = { x: last.x + (point.x - last.x) * share, y: last.y + (point.y - last.y) * share }
+      this.#charge = Math.max(config.fadeFloor, this.#charge - spacing / (config.fadeLength * this.unit))
       this.#touch(spot, false)
       this.#last = spot
     }

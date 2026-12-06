@@ -8,6 +8,7 @@ import {
   fieldSize,
   isWet,
   makeField,
+  paperGrain,
   pigmentOf,
   restoreField,
   stepField,
@@ -15,8 +16,8 @@ import {
 } from "../src/engine/watercolor.ts"
 import { near } from "./helpers.ts"
 
-const rules = { spread: 60, edge: 4, deposit: 0.8, dryMs: 2000 }
-const tint = { r: 0, g: 0, b: 0, alpha: 0 }
+const rules = { spread: 60, edge: 16, deposit: 0.45, dryMs: 2000, creep: 0.55, creepRate: 14, rimDrying: 0 }
+const tint = { r: 0, g: 0, b: 0, alpha: 0, granulation: 0 }
 
 const run = (field: ReturnType<typeof makeField>, seconds: number) => {
   let wet = true
@@ -92,4 +93,36 @@ test("undo snapshots bring the paper back and a fresh sheet is empty", () => {
   emptyField(field)
   assert.equal(totalPigment(field), 0)
   assert.equal(isWet(field), false)
+})
+
+test("a dried stroke is darker at its edge than in its middle", () => {
+  const field = makeField(40, 40)
+  dab(field, { x: 20, y: 20 }, 10, 0.6, pigmentOf("#1e88e5", 1), 0.6, 5)
+  run(field, 4)
+  const middle = colorAt(field, 20, 20)[0]
+  const edges = [11, 12, 13].map((x) => colorAt(field, x, 20)[0])
+  assert.ok(Math.min(...edges) < middle - 10)
+})
+
+test("clean water pushes wet paint out into a bloom", () => {
+  const field = makeField(40, 40)
+  dab(field, { x: 20, y: 20 }, 10, 0.6, pigmentOf("#e53935", 1), 0.6, 5)
+  const before = colorAt(field, 20, 20)[1]
+  dab(field, { x: 20, y: 20 }, 6, 1, null, 0, 5, { ragged: 0, bloom: 0.5, lift: 0 })
+  assert.ok(colorAt(field, 20, 20)[1] > before + 20)
+  assert.ok(colorAt(field, 25, 20)[1] < before)
+})
+
+test("very wet paint creeps a little past where it was put", () => {
+  const field = makeField(40, 40)
+  dab(field, { x: 20, y: 20 }, 5, 1, pigmentOf("#43a047", 1), 1, 5)
+  assert.equal(colorAt(field, 25, 20)[0], 255)
+  run(field, 3)
+  assert.ok(colorAt(field, 25, 20)[0] < 255)
+})
+
+test("the same seed gives the same paper grain", () => {
+  assert.deepEqual(paperGrain(12, 8, 4), paperGrain(12, 8, 4))
+  assert.notDeepEqual(paperGrain(12, 8, 4), paperGrain(12, 8, 5))
+  assert.ok(paperGrain(12, 8, 4).every((value) => value >= 0 && value <= 1))
 })

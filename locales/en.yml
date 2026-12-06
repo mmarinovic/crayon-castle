@@ -504,8 +504,8 @@ howToPlay:
     step3: "When the print gets pale, dip the stamp in paint again."
   watercolor:
     goal: "Paint on wet paper and watch the colors bloom."
-    step1: "Paint some clean water on the paper first."
-    step2: "Pick a color and paint on the wet part. Watch it spread."
+    step1: "Pick a color and paint on the paper."
+    step2: "Brush clean water or drop paint on the wet color. Watch it bloom and mix."
     step3: "Wait a few seconds and the paper dries."
   fold-and-snip:
     goal: "Fold paper, snip it and open a surprise shape."
@@ -1682,10 +1682,10 @@ games:
     newPaper: New paper
     keepPainting: Keep stamping
   watercolor:
-    intro: Wet the paper, add paint and watch it spread. It dries in a few seconds.
+    intro: Paint with color, then add water or a drop of paint and watch it bloom. It dries in a few seconds.
     board: Watercolor paper
-    hint: Paint with water first, then add color
-    wetHint: Now paint on the wet part
+    hint: Paint a color on the paper
+    wetHint: Quick, add water or another color while it is wet!
     brushes: Brushes
     water: Clean water
     paint: Paint brush
