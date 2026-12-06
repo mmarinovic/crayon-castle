@@ -667,6 +667,11 @@ howToPlay:
     step1: "Stavi prst na zelenu točku."
     step2: "Prati točkasti put prstom, bez podizanja."
     step3: "Svaka dovršena crta oživi: duga, more, planine i još mnogo toga."
+  maze:
+    goal: "Nacrtaj put iz labirinta."
+    step1: "Stavi prst na zelenu točku."
+    step2: "Crtaj po stazama do žute zvijezde. Zidovi zaustavljaju crtu."
+    step3: "Zid na putu? Vrati se po svojoj crti i pokušaj drugim putem."
 together:
   color-by-number:
     ask: "Pitajte: koji broj ima najviše polja? Prebrojite ih zajedno."
@@ -896,6 +901,9 @@ together:
   line-pictures:
     ask: "Pitajte: je li ova crta ravna, valovita, cik-cak ili s petljama?"
     talk: "Dok crtate, izgovarajte pokret: „gore-dolje, gore-dolje.”"
+  maze:
+    ask: "Pitajte: koji put vodi do zvijezde?"
+    talk: "Prije crtanja zajedno očima pratite staze."
 apps:
   coloring-pages:
     name: Slike za bojanje
@@ -1137,6 +1145,9 @@ apps:
   line-pictures:
     name: Slike od crta
     hint: Crtaj ravne, valovite, cik-cak crte i petlje koje postaju slika.
+  maze:
+    name: Labirint
+    hint: Nacrtaj put van. Labirinti rastu dok igraš.
 games:
   color-by-number:
     intro: Dodirni broj, pa dodirni svaki dio s tim brojem.
@@ -3683,3 +3694,20 @@ games:
       hills: brežuljci
       wind: vjetar
       sun: sunce
+  maze:
+    intro: Nacrtaj crtu od zelene točke do zvijezde. Zidovi zaustavljaju crtu!
+    board: Labirint
+    start: Stavi prst na zelenu točku.
+    going: Samo naprijed do zvijezde!
+    wall: Ups, zid! Pokušaj drugim putem.
+    oops: Počni od zelene točke ili na svojoj crti.
+    solved: Put van je pronađen!
+    levelUp: Nova razina! Veći labirinti!
+    finished: Svi labirinti su riješeni, bravo!
+    again: Igraj opet
+    done: Gotovo
+    level: Razina {level}
+    age: Dob
+    ageBand: Dob {band}
+    pickAge: Početna dob, za odrasle
+    rounds: "{done} od {total} labirinata"

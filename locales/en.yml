@@ -663,6 +663,11 @@ howToPlay:
     step1: "Put your finger on the green dot."
     step2: "Follow the dotted path with your finger, without lifting it."
     step3: "Every line you finish comes to life: a rainbow, the sea, mountains and more."
+  maze:
+    goal: "Draw the way out of the maze."
+    step1: "Put your finger on the green dot."
+    step2: "Draw along the paths to the yellow star. Walls stop your line."
+    step3: "Bumped into a wall? Go back along your line and try another way."
 together:
   color-by-number:
     ask: "Ask: which number has the most areas? Count them together."
@@ -892,6 +897,9 @@ together:
   line-pictures:
     ask: "Ask: is this line straight, wavy, zigzag or loopy?"
     talk: 'Say the movement while drawing: "up and down, up and down."'
+  maze:
+    ask: "Ask: which way do you think leads to the star?"
+    talk: "Follow the paths with your eyes together before drawing."
 apps:
   coloring-pages:
     name: Coloring pages
@@ -1133,6 +1141,9 @@ apps:
   line-pictures:
     name: Line pictures
     hint: Draw straight, wavy, zigzag and loopy lines that become a picture.
+  maze:
+    name: Maze
+    hint: Draw the way out. The mazes grow as you play.
 games:
   color-by-number:
     intro: Tap a number, then tap every area with that number.
@@ -3637,3 +3648,20 @@ games:
       hills: the hills
       wind: the wind
       sun: the sun
+  maze:
+    intro: Draw a line from the green dot to the star. Walls stop the line!
+    board: Maze
+    start: Put your finger on the green dot.
+    going: Keep going to the star!
+    wall: Oops, a wall! Try another way.
+    oops: Start at the green dot, or on your line.
+    solved: You found the way out!
+    levelUp: Level up! Bigger mazes!
+    finished: You're a maze master!
+    again: Play again
+    done: All done
+    level: Level {level}
+    age: Age
+    ageBand: Ages {band}
+    pickAge: Starting age, for grown-ups
+    rounds: "{done} of {total} mazes"

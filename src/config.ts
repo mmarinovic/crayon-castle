@@ -1770,5 +1770,90 @@ export const AppConfig = {
     sceneSize: 200,
     roundsPerSession: 3,
     nextRoundDelayMs: 1900
+  },
+  maze: {
+    ladder: {
+      ...defaultLadder,
+      maxLevel: 8,
+      cleanMistakes: 1,
+      struggleMistakes: 5,
+      ages: startsAt({ "3-4": 1, "5-6": 3, "7-8": 5 })
+    } satisfies LevelRules,
+    levels: [
+      { columns: 3, rows: 3, loops: 0 },
+      { columns: 4, rows: 3, loops: 0 },
+      { columns: 4, rows: 4, loops: 1 },
+      { columns: 5, rows: 4, loops: 1 },
+      { columns: 6, rows: 5, loops: 2 },
+      { columns: 7, rows: 6, loops: 2 },
+      { columns: 9, rows: 7, loops: 3 },
+      { columns: 11, rows: 8, loops: 4 }
+    ],
+    sampleStep: 0.2,
+    boardSize: 1000,
+    sceneSize: 200,
+    margin: 0.06,
+    roundsPerSession: 4,
+    nextRoundDelayMs: 1700
+  },
+  finishPicture: {
+    ladder: {
+      ...defaultLadder,
+      maxLevel: 6,
+      cleanMistakes: 1,
+      struggleMistakes: 4,
+      ages: startsAt({ "3-4": 1, "5-6": 2, "7-8": 4 })
+    } satisfies LevelRules,
+    levels: [
+      { pool: "simple", guide: "dashes", guideOpacity: 0.9, tolerance: 0.07 },
+      { pool: "simple", guide: "dots", guideOpacity: 0.65, tolerance: 0.065 },
+      { pool: "detailed", guide: "dots", guideOpacity: 0.5, tolerance: 0.06 },
+      { pool: "detailed", guide: "dots", guideOpacity: 0.28, tolerance: 0.055 },
+      { pool: "detailed", guide: "anchors", guideOpacity: 0.6, tolerance: 0.05 },
+      { pool: "detailed", guide: "none", guideOpacity: 0, tolerance: 0.05 }
+    ],
+    sampleSpacing: 0.012,
+    inkSpacing: 0.008,
+    coverage: 0.86,
+    strayShare: 0.5,
+    strayReach: 2.2,
+    anchorEvery: 6,
+    maxInkPoints: 4000,
+    boardSize: 1000,
+    sceneSize: 200,
+    inkWidth: 16,
+    roundsPerSession: 3,
+    nextRoundDelayMs: 2600
+  },
+  gridCopy: {
+    ladder: {
+      ...defaultLadder,
+      maxLevel: 6,
+      cleanMistakes: 1,
+      struggleMistakes: 4,
+      ages: sameStartForEveryAge(1)
+    } satisfies LevelRules,
+    levels: [
+      { size: 4, pool: 4, guided: true },
+      { size: 4, pool: 4, guided: false },
+      { size: 5, pool: 5, guided: true },
+      { size: 5, pool: 5, guided: false },
+      { size: 6, pool: 6, guided: true },
+      { size: 6, pool: 6, guided: false }
+    ],
+    snap: 0.38,
+    boardSize: 1000,
+    sceneSize: 200,
+    roundsPerSession: 3,
+    nextRoundDelayMs: 2200
+  },
+  drawIt: {
+    ladder: {
+      ...defaultLadder,
+      maxLevel: 4,
+      ages: startsAt({ "3-4": 1, "5-6": 2, "7-8": 3 })
+    } satisfies LevelRules,
+    roundsPerSession: 3,
+    speakDelayMs: 400
   }
 } as const

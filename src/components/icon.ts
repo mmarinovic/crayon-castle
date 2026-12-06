@@ -151,6 +151,11 @@ export const IconPaths = {
     "M8 8.5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7z M8 3v2 M8 19v2 M2 12h2 M3.8 7.8l1.4 1.4 M3.8 16.2l1.4-1.4 M21.5 15.5A5.5 5.5 0 1 1 15 7a4.5 4.5 0 0 0 6.5 8.5z",
   copyColors: "M3 4h7v7H3z M12 10h9v10h-9z M5 15c0 3 2 4.5 5 4.5 M8 17.5l2 2-2 2",
   sunset: "M2 18h20 M6 21h12 M7 18a5 5 0 0 1 10 0 M12 3v5 M9.5 5.5L12 8l2.5-2.5 M4.5 11.5l1.8 1 M19.5 11.5l-1.8 1"
+  maze: "M3 8V3h18v13 M21 21H3V12 M7 7h10v5 M11 11v6h6 M7 12v5",
+  halfHeart: "M12 7C10 3 3 3 3 9c0 5 9 11 9 11 M15.5 4.5h.01 M19.5 6.5h.01 M20.5 11h.01 M18 15h.01 M15 18h.01",
+  gridPencil: "M3 3h12v12H3z M3 9h12 M9 3v12 M14 21l1-3 5-5 2 2-5 5z",
+  easel: "M4 3h16v11H4z M8 14l-3 7 M16 14l3 7 M12 14v4 M8 10l3-3 2 2 3-3",
+  chest: "M3 11a6 6 0 0 1 6-6h6a6 6 0 0 1 6 6v8H3z M3 12h18 M11 11h2v3h-2z"
 } as const
 
 export type IconName = keyof typeof IconPaths

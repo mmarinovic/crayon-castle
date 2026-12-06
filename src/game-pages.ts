@@ -231,6 +231,9 @@ const HideAndSeekPage = Component.lazy("HideAndSeekPage", () =>
 const LinePicturesPage = Component.lazy("LinePicturesPage", () =>
   import("./features/line-pictures/line-pictures-page.ts").then((module) => module.LinePicturesPage)
 )
+const MazePage = Component.lazy("MazePage", () =>
+  import("./features/maze/maze-page.ts").then((module) => module.MazePage)
+)
 
 export interface GameHandlers<M> {
   readonly back: () => M
@@ -396,5 +399,7 @@ export const GamePage = <M>(h: Html.H<M>, game: GameId, preferences: Preferences
       return HideAndSeekPage(h, { key: game, props, onEmit, fallback })
     case "line-pictures":
       return LinePicturesPage(h, { key: game, props, onEmit, fallback })
+    case "maze":
+      return MazePage(h, { key: game, props, onEmit, fallback })
   }
 }

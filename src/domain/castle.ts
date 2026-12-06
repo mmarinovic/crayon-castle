@@ -80,6 +80,8 @@ export const GameIds = [
   "bubble-pop",
   "hide-and-seek",
   "line-pictures"
+  "line-pictures",
+  "maze"
 ] as const
 export const GameId = Schema.Literals(GameIds)
 export type GameId = typeof GameId.Type
