@@ -79,7 +79,6 @@ export const GameIds = [
   "paint-pipes",
   "bubble-pop",
   "hide-and-seek",
-  "line-pictures"
   "line-pictures",
   "maze",
   "finish-the-picture",
