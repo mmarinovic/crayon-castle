@@ -29,6 +29,9 @@ import { nextSeed } from "../../engine/random.ts"
 import { ListGameProgress, savedMarks } from "../../queries/list-game-progress.ts"
 import { titleFit } from "../../styles/ui.ts"
 
+const itemWidth = (count: number): string =>
+  `clamp(72px, max(min(calc(80cqw / ${count}), 62cqh), min(calc(80cqw / ${Math.ceil(count / 2)}), 36cqh)), 420px)`
+
 const Game = "odd-one-out" as const
 const config = AppConfig.oddOneOut
 const ladder = config.ladder
@@ -207,11 +210,12 @@ export const OddOneOutPageNoDeps = Html.component({
                 h.button
                   .key(`${index}-${model.missed === index ? model.oops : 0}`)
                   .class(
-                    "grid place-items-center w-[clamp(72px,min(44cqw,34cqh),240px)] aspect-square p-2 border-3 border-ink rounded-4xl bg-card shadow-hard-3 transition-transform duration-150 active:scale-95 motion-reduce:transition-none",
+                    "grid place-items-center aspect-square p-2 border-3 border-ink rounded-4xl bg-card shadow-hard-3 transition-transform duration-150 active:scale-95 motion-reduce:transition-none",
                     model.missed === index && "motion-safe:animate-swirl bg-blush",
                     model.solved && index === round.odd && "bg-butter motion-safe:animate-bounce",
                     model.solved && index !== round.odd && "opacity-60"
                   )
+                  .style({ width: itemWidth(round.items.length) })
                   .attrs({ type: "button", "aria-label": describe(item) })
                   .disabled(model.solved || model.finished)
                   .on("click", OddOneOutMessage.TappedItem({ index }))

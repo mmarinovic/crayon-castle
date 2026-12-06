@@ -305,14 +305,14 @@ export const EchoBellsPageNoDeps = Html.component({
       : [
           h.div
             .key(`bells-${tune.bells}`)
-            .class("flex flex-wrap items-end justify-center gap-[clamp(8px,2.5cqw,28px)] w-full max-w-[900px] px-2")
+            .class("flex flex-wrap items-end justify-center gap-[clamp(8px,2.5cqw,28px)] w-full max-w-[1400px] px-2")
             .attrs({ role: "group", "aria-label": s.bells })
             .children(
               bells.map((bell) =>
                 h.button
                   .key(String(bell))
                   .class(
-                    "relative w-[clamp(64px,min(28cqw,36cqh),200px)] aspect-[100/110] p-0 border-0 bg-transparent transition-transform duration-150 motion-reduce:transition-none",
+                    "relative w-[clamp(64px,min(28cqw,46cqh),340px)] aspect-[100/110] p-0 border-0 bg-transparent transition-transform duration-150 motion-reduce:transition-none",
                     model.lit === bell ? "-translate-y-2 scale-110 motion-safe:-rotate-6" : "active:scale-95",
                     model.phase !== "turn" && model.lit !== bell && "opacity-90"
                   )

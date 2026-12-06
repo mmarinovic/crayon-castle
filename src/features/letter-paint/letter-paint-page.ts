@@ -286,7 +286,7 @@ export const LetterPaintPageNoDeps = Html.component({
               h.div
                 .key("letter")
                 .class(
-                  "grid place-items-center w-[min(62cqw,46cqh)] aspect-square p-[2cqh] border-3 border-ink rounded-5xl bg-card shadow-hard-5",
+                  "grid place-items-center w-[min(62cqw,54cqh)] tall:w-[min(62cqw,46cqh)] aspect-square p-[2cqh] border-3 border-ink rounded-5xl bg-card shadow-hard-5",
                   model.missed !== null && "motion-safe:animate-swirl",
                   model.solved && "scale-105 bg-butter"
                 )

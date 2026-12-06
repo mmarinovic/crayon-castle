@@ -206,7 +206,7 @@ export const ColorSortPageNoDeps = Html.component({
             .class("flex flex-col items-center justify-center gap-[5cqh] size-full py-[2cqh]")
             .children(
               h.div
-                .class("grid place-items-center size-[min(36cqh,60cqw)] min-h-20")
+                .class("grid place-items-center size-[min(40cqh,60cqw)] min-h-20")
                 .attrs({ role: "img", "aria-label": s.toy })
                 .children(
                   toy === null
@@ -229,7 +229,7 @@ export const ColorSortPageNoDeps = Html.component({
                     return h.button
                       .key(basket.id)
                       .class(
-                        "flex flex-col items-center gap-1 w-[clamp(84px,min(21cqw,30cqh),180px)] p-1.5 border-3 border-ink rounded-4xl bg-card shadow-hard-3 transition-transform duration-150 active:scale-95 active:shadow-hard-2 motion-reduce:transition-none disabled:opacity-60",
+                        "flex flex-col items-center gap-1 w-[clamp(84px,min(24cqw,32cqh),280px)] p-1.5 border-3 border-ink rounded-4xl bg-card shadow-hard-3 transition-transform duration-150 active:scale-95 active:shadow-hard-2 motion-reduce:transition-none disabled:opacity-60",
                         model.missed === basket.id && "motion-safe:animate-swirl bg-blush",
                         model.landed === basket.id && "bg-butter"
                       )

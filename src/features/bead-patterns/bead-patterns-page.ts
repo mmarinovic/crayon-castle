@@ -222,15 +222,17 @@ export const BeadPatternsPageNoDeps = Html.component({
       : [
           h.div
             .key(`row-${model.seed}`)
-            .class("w-full max-w-[1000px] px-2 motion-safe:animate-swirl tall:hidden")
+            .class("w-full max-w-[1500px] px-2 motion-safe:animate-swirl tall:hidden")
             .children(BeadRow(h, { label, cheer: model.solved, slots })),
           h.div
             .key(`rows-${model.seed}`)
-            .class("hidden flex-col gap-[2cqh] w-full max-h-full motion-safe:animate-swirl tall:flex")
+            .class("hidden flex-col justify-center gap-[2cqh] w-full h-full motion-safe:animate-swirl tall:flex")
             .children(
               lines.map((line, index) =>
                 h.div
                   .key(String(index))
+                  .class("flex justify-center [&>svg]:max-h-(--line-height)")
+                  .style({ "--line-height": `${Math.floor(92 / lineCount)}cqh` })
                   .children(BeadRow(h, { label, cheer: model.solved, slots: line, columns: perLine }))
               )
             ),

@@ -202,7 +202,7 @@ export const KiteMakerPageNoDeps = Html.component({
             .key(shape)
             .class(
               button("plain", "flex-col gap-2"),
-              "justify-center w-[clamp(110px,min(26cqw,40cqh),240px)] aspect-[4/5] min-h-0 p-3 rounded-4xl"
+              "justify-center w-[clamp(110px,min(27cqw,56cqh),360px)] aspect-[4/5] min-h-0 p-3 rounded-4xl"
             )
             .attrs({ type: "button", "aria-label": s.shapeNames[shape] })
             .on("click", KiteMakerMessage.PickedShape({ shape }))

@@ -193,7 +193,7 @@ export const RealColorsPageNoDeps = Html.component({
               h.div
                 .key(`thing-${index}`)
                 .class(
-                  "grid place-items-center size-[min(50cqh,86cqw)] min-h-24 p-[3cqh] border-3 border-ink rounded-5xl bg-card shadow-hard-5",
+                  "grid place-items-center size-[min(56cqh,86cqw)] min-h-24 p-[3cqh] border-3 border-ink rounded-5xl bg-card shadow-hard-5",
                   model.solved ? "motion-safe:animate-bounce" : "motion-safe:animate-swirl"
                 )
                 .attrs({ role: "img", "aria-label": model.solved ? thing.fact : thing.name })
