@@ -1219,7 +1219,7 @@ apps:
     name: Dovrši sliku
     hint: Nacrtaj polovicu koja nedostaje i gledaj kako se slika oboji.
   grid-copy:
-    name: Kvadratić po kvadratić
+    name: Kvadratići
     hint: Precrtaj sliku na veliku mrežu, jedan po jedan kvadratić.
   draw-it:
     name: Nacrtaj!
