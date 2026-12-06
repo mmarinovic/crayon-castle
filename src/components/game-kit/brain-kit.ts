@@ -47,7 +47,7 @@ export const PanelButton = <M>(
       "min-w-0",
       options.wide === true && "col-span-2",
       options.iconOnlyWhenTall === true && "tall:flex-none tall:basis-auto tall:w-14 tall:px-0",
-      options.glow === true && "outline-4 outline-offset-2 outline-sun motion-safe:animate-pulse"
+      options.glow === true && "outline-4 outline-offset-2 outline-sun motion-safe:animate-nudge"
     )
     .attrs({ type: "button", "aria-label": options.label })
     .disabled(options.disabled === true)

@@ -12,7 +12,7 @@ export const HowToPlayId = "how-to-play"
 export const HowToPlayButton = <M>(h: Html.H<M>, label: string) =>
   h.button
     .class(
-      "grid place-items-center flex-none size-11 border-3 border-ink rounded-full bg-sun shadow-hard-2 active:translate-0.5 active:shadow-none print:hidden compact:size-10"
+      "grid place-items-center flex-none size-11 border-3 border-ink rounded-full bg-sun shadow-hard-2 active:translate-0.5 active:shadow-none print:hidden"
     )
     .attrs({ type: "button", popovertarget: HowToPlayId, "aria-label": label, title: label })
     .children(Icon(h, "bulb", "size-6"))

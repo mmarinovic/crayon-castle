@@ -481,7 +481,9 @@ export const PadAction = <M>(
     )
 
 export const PadActions = <M, C extends View.Children<M>>(h: Html.H<M>, children: C) =>
-  h.div.class("flex gap-2.5 mt-auto tall:mt-0").children(children)
+  h.div
+    .class("sticky bottom-0 z-10 flex gap-2.5 mt-auto pt-2 bg-card tall:static tall:mt-0 tall:pt-0 tall:bg-transparent")
+    .children(children)
 
 export const StartOverDialog = <M>(
   h: Html.H<M>,
