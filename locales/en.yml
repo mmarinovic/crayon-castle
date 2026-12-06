@@ -1327,7 +1327,7 @@ games:
     tip: Scratcher
     hint: Rub with your finger to scratch!
     keepScratching: Keep scratching! More colors are peeking out.
-    ready: Almost all uncovered! Tap the button to see it all!
+    ready: Great scratching! Tap the button to see it all!
     revealAll: Show it all!
     progress: "{percent}% scratched"
     newCard: New card

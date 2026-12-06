@@ -260,7 +260,7 @@ export class SymmetryPad {
     this.#grid = this.#freshGrid()
     this.#tip = surfaces.tip
     this.#tipCtx = surfaces.tipCtx
-    drawTip(this.#tip, this.#tipCtx, this.#scaled(this.#tipSize()))
+    drawTip(this.#tip, this.#tipCtx, this.#scaledTip(this.#tipSize()))
     this.#host.prepend(this.#paper, this.#cover)
     this.#reset()
     const signal = this.#listeners.signal
@@ -277,7 +277,7 @@ export class SymmetryPad {
     this.#settings = settings
     this.#transforms = transformsOf(settings)
     if (settings._tag === "Scratch") {
-      drawTip(this.#tip, this.#tipCtx, this.#scaled(settings.tipSize))
+      drawTip(this.#tip, this.#tipCtx, this.#scaledTip(settings.tipSize))
       if (previous._tag !== "Scratch" || previous.backdrop !== settings.backdrop) {
         this.#reset()
         this.#report()
@@ -351,6 +351,10 @@ export class SymmetryPad {
 
   #scaled(value: number): number {
     return (value * Math.min(this.width, this.height)) / AppConfig.canvasSize
+  }
+
+  #scaledTip(value: number): number {
+    return (value * Math.sqrt(this.width * this.height)) / AppConfig.canvasSize
   }
 
   #freshGrid(): ScratchGrid {

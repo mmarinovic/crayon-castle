@@ -1331,7 +1331,7 @@ games:
     tip: Grebalica
     hint: Trljaj prstom i grebi!
     keepScratching: Samo nastavi grepsti! Proviruje sve više boja.
-    ready: Gotovo sve je otkriveno! Dodirni gumb i vidi sve!
+    ready: Super grebeš! Dodirni gumb i vidi sve!
     revealAll: Pokaži sve!
     progress: "Ogrebeno {percent}%"
     newCard: Nova kartica
