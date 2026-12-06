@@ -47,10 +47,7 @@ const LayerTabs = (h: H, model: MoodStageModel, level: number, text: Text) => {
 const Palette = (h: H, model: MoodStageModel, level: number, text: Text) => {
   const current = pickColor(model.colors, model.layer)
   return h.div
-    .class(
-      "grid grid-cols-[repeat(auto-fill,48px)] gap-2 p-1 tall:grid-flow-col tall:grid-cols-none tall:grid-rows-[48px] tall:auto-cols-[48px] tall:overflow-x-auto tall:py-1.5 tall:px-1",
-      ui.hideScrollbar
-    )
+    .class("grid grid-cols-[repeat(auto-fill,48px)] gap-2 p-1 tall:justify-center tall:gap-1.5")
     .attrs({ role: "group", "aria-label": stringsOf(text).colors })
     .children(
       paletteFor(level).map((color) =>
