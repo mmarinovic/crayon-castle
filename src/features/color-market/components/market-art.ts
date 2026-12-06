@@ -39,7 +39,7 @@ export const ShelfItem = <M>(h: Html.H<M>, options: ShelfItemOptions<M>) => {
   const button = h.button
     .key(options.key)
     .class(
-      "relative grid place-items-center min-h-0 min-w-0 size-full px-[4%] pt-[4%] pb-[20px] rounded-4xl transition-[scale,opacity] duration-300 ease-out active:scale-90 motion-reduce:transition-none",
+      "relative grid place-items-center min-h-0 min-w-0 size-full px-[4%] pt-[4%] pb-[20px] rounded-4xl @container-size transition-[scale,opacity] duration-300 ease-out active:scale-90 motion-reduce:transition-none",
       options.taken ? "scale-50 opacity-0 pointer-events-none" : "scale-100 opacity-100",
       options.hint && "bg-sun/60 outline-4 outline-sun motion-safe:animate-pulse"
     )
@@ -50,7 +50,7 @@ export const ShelfItem = <M>(h: Html.H<M>, options: ShelfItemOptions<M>) => {
     h.span
       .key(`art-${options.wrong ? options.wiggles : "still"}`)
       .class(
-        "block size-full max-w-[180px] max-h-[180px] drop-shadow-[3px_4px_0_rgba(42,35,80,0.25)]",
+        "block size-[min(100cqw,100cqh,360px)] drop-shadow-[3px_4px_0_rgba(42,35,80,0.25)]",
         options.wrong && "motion-safe:animate-[swirl_0.45s_ease-out_2]"
       )
       .children(ItemArt(h, options.shape, options.color))

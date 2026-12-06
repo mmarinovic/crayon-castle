@@ -43,21 +43,21 @@ export const ShoppingList = (
             return h.li
               .key(order.color)
               .class(
-                "flex items-center gap-2.5 rounded-2xl p-1 transition-transform duration-300 tall:flex-col tall:gap-1.5",
+                "flex items-center gap-2.5 rounded-2xl p-1 transition-transform duration-300 tall:gap-1.5",
                 current && !done && "scale-105"
               )
               .attrs({ "aria-label": colorName(text, order.color), "data-color": order.color })
               .children(
-                Swatch(h, order.color, current ? "size-16 compact:size-13" : "size-13 compact:size-11", left === 0),
-                h.span.class("flex flex-col gap-1 min-w-0 tall:items-center").children(
+                Swatch(h, order.color, current ? "size-16 compact:size-11" : "size-13 compact:size-9", left === 0),
+                h.span.class("flex flex-col gap-1 min-w-0").children(
                   h.span
                     .class(
-                      "font-display text-[1.05rem] leading-tight text-balance first-letter:uppercase tall:text-center compact:text-[0.92rem]"
+                      "font-display text-[1.05rem] leading-tight text-balance first-letter:uppercase compact:text-[0.92rem]"
                     )
                     .attr("aria-hidden", "true")
                     .children(colorName(text, order.color)),
                   h.span
-                    .class("flex flex-wrap gap-1 tall:justify-center")
+                    .class("flex flex-wrap gap-1")
                     .attr("aria-hidden", "true")
                     .children(
                       Array.from({ length: order.count }, (_, index) =>

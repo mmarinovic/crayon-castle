@@ -16,7 +16,7 @@ export const Shelf = (h: Html.H<ColorMarketMessage>, model: ColorMarketModel, ro
   const playing = !model.between && !model.finished
   return h.div
     .class(
-      "relative flex-1 min-h-0 min-w-0 grid gap-x-2 px-2 grid-cols-[repeat(var(--cw),minmax(0,1fr))] grid-rows-[repeat(var(--rw),minmax(0,1fr))] tall:grid-cols-[repeat(var(--ct),minmax(0,1fr))] tall:grid-rows-[repeat(var(--rt),minmax(0,1fr))]"
+      "relative flex-1 min-h-0 min-w-0 grid gap-x-2 px-2 grid-cols-[repeat(var(--cw),minmax(0,1fr))] grid-rows-[repeat(var(--rw),minmax(0,1fr))] tall:grid-cols-[repeat(var(--ct),minmax(0,1fr))] tall:grid-rows-[repeat(var(--rt),minmax(0,1fr))] [@media(max-aspect-ratio:5/4)_and_(max-height:720px)]:grid-cols-[repeat(var(--cw),minmax(0,1fr))] [@media(max-aspect-ratio:5/4)_and_(max-height:720px)]:grid-rows-[repeat(var(--rw),minmax(0,1fr))]"
     )
     .style({
       "--cw": String(grid.wide.columns),
@@ -25,7 +25,9 @@ export const Shelf = (h: Html.H<ColorMarketMessage>, model: ColorMarketModel, ro
       "--ct": String(grid.tall.columns),
       background: `linear-gradient(transparent calc(100% - 16px), ${MarketDecor.wood} calc(100% - 16px), ${MarketDecor.wood} calc(100% - 5px), ${MarketDecor.woodDark} calc(100% - 5px)) 0 0 / 100% calc(100% / var(--rows))`
     })
-    .class("[--rows:var(--rw)] tall:[--rows:var(--rt)]")
+    .class(
+      "[--rows:var(--rw)] tall:[--rows:var(--rt)] [@media(max-aspect-ratio:5/4)_and_(max-height:720px)]:[--rows:var(--rw)]"
+    )
     .attrs({ role: "group", "aria-label": strings.shelf })
     .children(
       round.shelf.map((item, index) =>
@@ -52,7 +54,9 @@ export const Basket = (
   label: string
 ) =>
   h.div
-    .class("relative flex items-end justify-center h-[92px] pt-5 compact:h-[74px] compact:pt-4")
+    .class(
+      "relative flex items-end justify-center h-[92px] pt-5 compact:h-[74px] compact:pt-4 [@media(max-aspect-ratio:5/4)_and_(max-height:720px)]:h-16"
+    )
     .attrs({ role: "img", "aria-label": label })
     .children(
       h.div
