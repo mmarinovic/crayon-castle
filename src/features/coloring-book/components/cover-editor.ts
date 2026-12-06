@@ -69,23 +69,25 @@ export const CoverEditor = (h: Html.H<ColoringBookMessage>, options: CoverEditor
       ),
       h.fieldset.class("flex flex-col gap-2 m-0 p-0 border-0 min-w-0").children(
         h.legend.class(legend).children(strings.coverPicture),
-        h.div.class("flex gap-2 overflow-x-auto p-1.5 -m-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden").children(
-          options.pages.map((page) =>
-            h.button
-              .key(page.key)
-              .class(
-                "flex-none size-20 p-1 border-3 border-ink rounded-2xl bg-white",
-                page.key === options.cover ? "shadow-picked" : "shadow-hard-2"
-              )
-              .attrs({
-                type: "button",
-                "aria-pressed": String(page.key === options.cover),
-                "aria-label": page.name
-              })
-              .on("click", ColoringBookMessage.PickedCover({ key: page.key }))
-              .children(h.img.class("size-full object-contain").attrs({ src: page.image, alt: "" }))
+        h.div
+          .class("flex gap-2 overflow-x-auto p-1.5 -m-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden")
+          .children(
+            options.pages.map((page) =>
+              h.button
+                .key(page.key)
+                .class(
+                  "flex-none size-20 p-1 border-3 border-ink rounded-2xl bg-white",
+                  page.key === options.cover ? "shadow-picked" : "shadow-hard-2"
+                )
+                .attrs({
+                  type: "button",
+                  "aria-pressed": String(page.key === options.cover),
+                  "aria-label": page.name
+                })
+                .on("click", ColoringBookMessage.PickedCover({ key: page.key }))
+                .children(h.img.class("size-full object-contain").attrs({ src: page.image, alt: "" }))
+            )
           )
-        )
       ),
       h.fieldset.class("flex flex-col gap-2 m-0 p-0 border-0").children(
         h.legend.class(legend).children(strings.coverColor),
