@@ -106,6 +106,8 @@ export class MarblingBoard implements PaintToy {
   #drop: ActiveDrop | null = null
   #pointer: number | null = null
   #last: Point | null = null
+  #pressed: Point | null = null
+  #swirling = false
   #cursor: Point | null = null
   #normal: Point = { x: 0, y: 1 }
   #frame: number | null = null
@@ -252,6 +254,8 @@ export class MarblingBoard implements PaintToy {
       }
     }
     this.#last = point
+    this.#pressed = point
+    this.#swirling = false
     this.#cursor = point
     this.#report()
     this.#schedule()
@@ -264,7 +268,16 @@ export class MarblingBoard implements PaintToy {
     event.preventDefault()
     const point = this.#toScene(event)
     this.#cursor = point
-    if (this.#settings.tool === "drop" || this.#last === null) {
+    const pressed = this.#pressed
+    if (this.#settings.tool === "drop" && !this.#swirling && pressed !== null) {
+      if (Math.hypot(point.x - pressed.x, point.y - pressed.y) < config.swirlAfter) {
+        this.#schedule()
+        return
+      }
+      this.#finishDrop()
+      this.#swirling = true
+    }
+    if (this.#last === null) {
       this.#schedule()
       return
     }
@@ -293,6 +306,8 @@ export class MarblingBoard implements PaintToy {
     }
     this.#pointer = null
     this.#last = null
+    this.#pressed = null
+    this.#swirling = false
     this.#cursor = null
     if (this.#drop) {
       this.#drop.held = false
@@ -431,7 +446,7 @@ export class MarblingBoard implements PaintToy {
 
   #paintCursor(ctx: CanvasRenderingContext2D): void {
     const cursor = this.#cursor
-    if (cursor === null || this.#settings.tool === "drop") {
+    if (cursor === null || (this.#settings.tool === "drop" && !this.#swirling)) {
       return
     }
     ctx.save()

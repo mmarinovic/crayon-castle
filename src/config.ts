@@ -286,6 +286,7 @@ export const AppConfig = {
     holdGrowth: 130,
     maxRadius: 300,
     spreadMs: 280,
+    swirlAfter: 30,
     stylus: { strength: 0.9, falloff: 22 },
     rake: { tines: 5, spacing: 95, strength: 0.65, falloff: 12 },
     undoLimit: 20,
