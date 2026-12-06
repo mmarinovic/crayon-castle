@@ -33,7 +33,7 @@ const Game = "odd-one-out" as const
 const config = AppConfig.oddOneOut
 const ladder = config.ladder
 
-const OddOneOutMessage = UiSchema.TaggedEnum({
+export const OddOneOutMessage = UiSchema.TaggedEnum({
   CompletedRollSeed: { seed: Schema.Number },
   ClickedBack: {},
   ...AgeMenuMessages,
@@ -62,7 +62,7 @@ const OddOneOutModel = Schema.Struct({
 })
 type OddOneOutModel = typeof OddOneOutModel.Type
 
-const WaitBeforeNextRound = Command.make(
+export const WaitBeforeNextRound = Command.make(
   "WaitBeforeNextRound",
   { mode: "switch", args: { round: Schema.Number } },
   ({ round }) =>

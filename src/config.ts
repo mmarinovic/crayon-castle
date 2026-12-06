@@ -181,6 +181,9 @@ export const AppConfig = {
     stickerSize: 56,
     tapSlop: 10,
     hintMs: 2400,
+    missMs: 900,
+    missRadius: 16,
+    glowHintAfterMisses: 3,
     ladder: {
       minLevel: 1,
       maxLevel: 3,

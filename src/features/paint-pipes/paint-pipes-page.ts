@@ -180,9 +180,13 @@ export const PaintPipesPageNoDeps = Html.component({
       })
     ]
     const span = round.columns + 1.6
-    const place = (row: number, column: number) => ({ "--row": String(row), "--column": String(column) })
+    const place = (row: number, column: number) => ({
+      "--row": String(row),
+      "--column": String(column),
+      "--flip": String(round.rows + 1 - row)
+    })
     const placed =
-      "[grid-row:var(--row)] [grid-column:var(--column)] tall:[grid-row:var(--column)] tall:[grid-column:var(--row)]"
+      "[grid-row:var(--row)] [grid-column:var(--column)] tall:[grid-row:var(--column)] tall:[grid-column:var(--flip)]"
     const tiles = round.tiles.map((tile, cell) => {
       const row = Math.floor(cell / round.columns)
       const column = cell % round.columns
@@ -197,7 +201,7 @@ export const PaintPipesPageNoDeps = Html.component({
         .disabled(model.solved || model.finished)
         .on("click", PaintPipesMessage.TappedPipe({ cell }))
         .children(
-          h.span.class("block size-full tall:[transform:matrix(0,1,1,0,0,0)]").children(
+          h.span.class("block size-full tall:rotate-90").children(
             h.span
               .class("block size-full transition-transform duration-200 ease-out motion-reduce:transition-none")
               .style({ transform: `rotate(${turnOf(round, model.taps, cell) * 90}deg)` })

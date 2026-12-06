@@ -83,12 +83,7 @@ const buttonFrame =
 
 export const Spinner = <M>(h: Html.H<M>, options: SpinnerOptions<M>) =>
   h.button
-    .class(
-      ui.press,
-      buttonFrame,
-      "size-[clamp(112px,22vmin,176px)]",
-      options.glow && "motion-safe:animate-[pulse_1.6s_ease-in-out_infinite]"
-    )
+    .class(ui.press, buttonFrame, "size-[clamp(112px,22vmin,176px)]", options.glow && "motion-safe:animate-nudge")
     .attrs({ type: "button", "aria-label": options.label })
     .disabled(!options.enabled)
     .on("click", options.message)
@@ -144,7 +139,7 @@ export const Dice = <M>(h: Html.H<M>, options: DiceOptions<M>) =>
     .class(
       ui.press,
       "relative flex items-center justify-center gap-3 rounded-4xl bg-transparent disabled:cursor-default focus-visible:outline-4 focus-visible:outline-sky",
-      options.glow && "motion-safe:animate-[pulse_1.6s_ease-in-out_infinite]"
+      options.glow && "motion-safe:animate-nudge"
     )
     .attrs({ type: "button", "aria-label": options.label })
     .disabled(!options.enabled)

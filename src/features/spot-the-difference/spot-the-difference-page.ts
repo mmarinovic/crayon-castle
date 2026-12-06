@@ -43,7 +43,7 @@ import type { LevelSession } from "../../engine/level-session.ts"
 
 const Status = Schema.Literals(["idle", "loading", "ready", "failed"])
 
-const SpotTheDifferenceMessage = UiSchema.TaggedEnum({
+export const SpotTheDifferenceMessage = UiSchema.TaggedEnum({
   CompletedRollSeed: { seed: Schema.Number },
   PickedCount: { count: Schema.Number },
   PickedPicture: { choice: PictureChoice },
@@ -53,12 +53,13 @@ const SpotTheDifferenceMessage = UiSchema.TaggedEnum({
   TappedPicture: { x: Schema.Number, y: Schema.Number },
   ClickedHint: {},
   CompletedWaitForHint: { index: Schema.Number },
+  CompletedWaitForMiss: { misses: Schema.Number },
   ClickedAgain: {},
   ClickedNewPicture: {}
 })
 type SpotTheDifferenceMessage = typeof SpotTheDifferenceMessage.Type
 
-class BuildDifferences extends Command.Service<BuildDifferences>()("play/BuildDifferences", {
+export class BuildDifferences extends Command.Service<BuildDifferences>()("play/BuildDifferences", {
   args: { image: Schema.String, art: Schema.String, count: Schema.Number, seed: Schema.Number },
   success: SpotTheDifferenceMessage,
   mode: "switch"
@@ -90,11 +91,22 @@ const levelOf = (count: number): number => Math.max(1, counts.findIndex((candida
 const sessionCount = (session: LevelSession, saved: ReadonlyArray<ProgressMark>): number =>
   countAt(sessionLevel(session, saved, ladder))
 
-const WaitForHint = Command.make("WaitForHint", { args: { index: Schema.Number } }, ({ index }) =>
+export const WaitForHint = Command.make("WaitForHint", { args: { index: Schema.Number } }, ({ index }) =>
   Effect.sleep(Duration.millis(AppConfig.spotTheDifference.hintMs)).pipe(
     Effect.as(SpotTheDifferenceMessage.CompletedWaitForHint({ index }))
   )
 )
+
+export const WaitForMiss = Command.make(
+  "WaitForMiss",
+  { mode: "switch", args: { misses: Schema.Number } },
+  ({ misses }) =>
+    Effect.sleep(Duration.millis(AppConfig.spotTheDifference.missMs)).pipe(
+      Effect.as(SpotTheDifferenceMessage.CompletedWaitForMiss({ misses }))
+    )
+)
+
+const Miss = Schema.Struct({ x: Schema.Number, y: Schema.Number })
 
 const build = (choice: PictureChoice, count: number, seed: number) => {
   const art = findPicture(choice.pictureId)?.art ?? ""
@@ -107,7 +119,7 @@ const Ring = (
   h: Html.H<SpotTheDifferenceMessage>,
   spot: { readonly x: number; readonly y: number; readonly radius: number },
   key: string,
-  kind: "found" | "hint"
+  kind: "found" | "hint" | "miss"
 ) =>
   h.span
     .key(key)
@@ -115,14 +127,16 @@ const Ring = (
       "absolute rounded-full border-[5px] pointer-events-none",
       kind === "found"
         ? "motion-safe:animate-swirl shadow-[0_0_0_3px_#fff]"
-        : "motion-safe:animate-pulse border-dashed bg-sun/30"
+        : kind === "miss"
+          ? "motion-safe:animate-swirl border-dashed shadow-[0_0_0_3px_#fff]"
+          : "motion-safe:animate-pulse border-dashed bg-sun/30"
     )
     .style({
       left: percent(spot.x - spot.radius),
       top: percent(spot.y - spot.radius),
       width: percent(spot.radius * 2),
       height: percent(spot.radius * 2),
-      borderColor: kind === "found" ? DifferenceColors.found : DifferenceColors.hint
+      borderColor: DifferenceColors[kind]
     })
 
 const Picture = (
@@ -134,6 +148,8 @@ const Picture = (
     readonly set: DifferenceSet
     readonly found: ReadonlyArray<number>
     readonly hint: number | null
+    readonly miss: { readonly x: number; readonly y: number } | null
+    readonly misses: number
   }
 ) => {
   const size = AppConfig.spotTheDifference.size
@@ -158,7 +174,9 @@ const Picture = (
         const spot = options.set.spots[index]
         return spot === undefined ? null : Ring(h, spot, `found-${index}`, "found")
       }),
-      hinted !== undefined && Ring(h, hinted, `hint-${options.hint}`, "hint")
+      hinted !== undefined && Ring(h, hinted, `hint-${options.hint}`, "hint"),
+      options.miss !== null &&
+        Ring(h, { ...options.miss, radius: AppConfig.spotTheDifference.missRadius }, `miss-${options.misses}`, "miss")
     )
 }
 
@@ -194,6 +212,8 @@ export const SpotTheDifferencePageNoDeps = Html.component({
     found: Schema.Array(Schema.Number),
     hint: Schema.NullOr(Schema.Number),
     hints: Schema.Number,
+    miss: Schema.NullOr(Miss),
+    misses: Schema.Number,
     seed: Schema.Number,
     change: Schema.NullOr(Schema.Literals(["up", "down"]))
   }),
@@ -202,7 +222,16 @@ export const SpotTheDifferencePageNoDeps = Html.component({
     gallery: { query: ListGallery, args: () => ({}) },
     progress: { query: ListGameProgress, args: () => ({ game: Game }) }
   },
-  restore: (model) => ({ ...model, choice: null, status: "idle" as const, set: null, found: [], hint: null })
+  restore: (model) => ({
+    ...model,
+    choice: null,
+    status: "idle" as const,
+    set: null,
+    found: [],
+    hint: null,
+    miss: null,
+    misses: 0
+  })
 }).make({
   init: ($) =>
     $.set({
@@ -214,6 +243,8 @@ export const SpotTheDifferencePageNoDeps = Html.component({
       found: [],
       hint: null,
       hints: 0,
+      miss: null,
+      misses: 0,
       seed: 0,
       change: null
     }).run(rollSeed(SpotTheDifferenceMessage.CompletedRollSeed)),
@@ -235,6 +266,8 @@ export const SpotTheDifferencePageNoDeps = Html.component({
         found: [],
         hint: null,
         hints: 0,
+        miss: null,
+        misses: 0,
         change: null
       }).run(build(choice, countAt(session.level), seed))
     },
@@ -242,7 +275,7 @@ export const SpotTheDifferencePageNoDeps = Html.component({
     SucceededBuildDifferences: ($, { set }) =>
       set.spots.length === 0
         ? $.evolve({ status: "failed" })
-        : $.evolve({ status: "ready", set, found: [], hint: null, hints: 0, change: null }),
+        : $.evolve({ status: "ready", set, found: [], hint: null, hints: 0, miss: null, misses: 0, change: null }),
     FailedBuildDifferences: ($) => $.evolve({ status: "failed" }),
     TappedPicture: ($, { x, y }) => {
       const set = $.model.set
@@ -251,12 +284,16 @@ export const SpotTheDifferencePageNoDeps = Html.component({
       }
       const index = hitDifference(set.spots, $.model.found, x, y, AppConfig.spotTheDifference.tapSlop)
       if (index < 0) {
-        return $.model
+        const misses = $.model.misses + 1
+        return $.evolve({ miss: { x, y }, misses }).run(
+          WaitForMiss.make({ misses }),
+          ...cueIf($.props.preferences.sound, "blip")
+        )
       }
       const found = [...$.model.found, index]
       const done = found.length >= set.spots.length
       if (!done) {
-        const step = $.evolve({ found, hint: (hint) => (hint === index ? null : hint) })
+        const step = $.evolve({ found, miss: null, misses: 0, hint: (hint) => (hint === index ? null : hint) })
         return step.run(...cueIf($.props.preferences.sound, "pop"))
       }
       const played = finishRound($.model, savedMarks($.queries.progress), judgeRound($.model.hints, ladder), ladder)
@@ -264,6 +301,8 @@ export const SpotTheDifferencePageNoDeps = Html.component({
         ...played.session,
         found,
         hint: null,
+        miss: null,
+        misses: 0,
         change: played.move === "stay" ? null : played.move
       }).run(Celebrate.make({}), ...markLevelUp(Game, played), ...cueIf($.props.preferences.sound, "fanfare"))
     },
@@ -277,14 +316,23 @@ export const SpotTheDifferencePageNoDeps = Html.component({
       return step.run(...cueIf($.props.preferences.sound, "blip"))
     },
     CompletedWaitForHint: ($, { index }) => ($.model.hint === index ? $.evolve({ hint: null }) : $.model),
+    CompletedWaitForMiss: ($, { misses }) => ($.model.misses === misses ? $.evolve({ miss: null }) : $.model),
     ClickedAgain: ($) => {
       const choice = $.model.choice
       const seed = nextSeed($.model.seed)
       return choice === null
         ? $.model
-        : $.evolve({ status: "loading", set: null, found: [], hint: null, hints: 0, seed, change: null }).run(
-            build(choice, sessionCount($.model, savedMarks($.queries.progress)), seed)
-          )
+        : $.evolve({
+            status: "loading",
+            set: null,
+            found: [],
+            hint: null,
+            hints: 0,
+            miss: null,
+            misses: 0,
+            seed,
+            change: null
+          }).run(build(choice, sessionCount($.model, savedMarks($.queries.progress)), seed))
     },
     ClickedNewPicture: ($) =>
       $.evolve({
@@ -294,6 +342,8 @@ export const SpotTheDifferencePageNoDeps = Html.component({
         found: [],
         hint: null,
         hints: 0,
+        miss: null,
+        misses: 0,
         change: null,
         pickSeed: (seed) => seed + 1
       })
@@ -371,7 +421,9 @@ export const SpotTheDifferencePageNoDeps = Html.component({
                 label: strings.firstLabel,
                 set,
                 found: model.found,
-                hint: model.hint
+                hint: model.hint,
+                miss: model.miss,
+                misses: model.misses
               }),
               Picture(h, {
                 key: "right",
@@ -379,7 +431,9 @@ export const SpotTheDifferencePageNoDeps = Html.component({
                 label: strings.secondLabel,
                 set,
                 found: model.found,
-                hint: model.hint
+                hint: model.hint,
+                miss: model.miss,
+                misses: model.misses
               })
             ),
         done &&
@@ -413,6 +467,7 @@ export const SpotTheDifferencePageNoDeps = Html.component({
           icon: "bulb",
           label: strings.hint,
           message: SpotTheDifferenceMessage.ClickedHint(),
+          glow: model.misses >= AppConfig.spotTheDifference.glowHintAfterMisses && model.hint === null && !done,
           disabled: set === null || done
         }),
         RailDivider(h),

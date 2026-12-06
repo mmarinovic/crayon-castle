@@ -1,4 +1,4 @@
-import { BrandMint, BrandSun, Ink } from "./brand.ts"
+import { BrandMint, BrandPink, BrandSun, Ink } from "./brand.ts"
 import type { HexColor } from "../domain/coloring.ts"
 
 export const JigsawColors = {
@@ -13,7 +13,8 @@ export const MemoryPlayerColors = ["#3aa8f0", "#ff5c8a"] as const
 
 export const DifferenceColors = {
   found: BrandMint,
-  hint: BrandSun
+  hint: BrandSun,
+  miss: BrandPink
 } as const
 
 export const DifferencePalette: ReadonlyArray<HexColor> = [

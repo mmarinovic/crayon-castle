@@ -35,7 +35,7 @@ const ladder = config.ladder
 
 const BeadColorSchema = Schema.Literals(BeadColorIds)
 
-const BeadPatternsMessage = UiSchema.TaggedEnum({
+export const BeadPatternsMessage = UiSchema.TaggedEnum({
   CompletedRollSeed: { seed: Schema.Number },
   ClickedBack: {},
   ...AgeMenuMessages,
@@ -66,7 +66,7 @@ const BeadPatternsModel = Schema.Struct({
 })
 type BeadPatternsModel = typeof BeadPatternsModel.Type
 
-const WaitBeforeNextRound = Command.make(
+export const WaitBeforeNextRound = Command.make(
   "WaitBeforeNextRound",
   { mode: "switch", args: { round: Schema.Number } },
   ({ round }) =>

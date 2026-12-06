@@ -186,9 +186,14 @@ export const FishPondPageNoDeps = Html.component({
         pick: (band) => FishPondMessage.PickedAge({ band })
       })
     ]
+    const caughtInks = model.caught.map((id) => {
+      const color = round.fish.find((fish) => fish.id === id)?.color
+      return color === undefined ? PondTrims.anyFish : BasicInks[color]
+    })
     const wantCard = (want: FishWant, index: number) => {
       const got = caughtFor(round, model.caught, want)
       const ink = want.color === null ? PondTrims.anyFish : BasicInks[want.color]
+      const slotInk = (slot: number): string => (want.color === null && slot < got ? (caughtInks[slot] ?? ink) : ink)
       return h.div
         .key(`want-${index}`)
         .class(`flex items-center gap-2 px-2.5 py-1.5 ${ui.strip}`)
@@ -212,7 +217,7 @@ export const FishPondPageNoDeps = Html.component({
                 h.span
                   .key(`slot-${slot}`)
                   .class("block w-[clamp(52px,11cqh,84px)]", slot < got && "motion-safe:animate-swirl")
-                  .children(FishArt(h, ink, { ghost: slot >= got }))
+                  .children(FishArt(h, slotInk(slot), { ghost: slot >= got }))
               )
         )
     }
@@ -230,7 +235,7 @@ export const FishPondPageNoDeps = Html.component({
               h.div
                 .key("water")
                 .class(
-                  "relative flex-1 w-full min-h-0 border-3 border-ink rounded-[40%_44%_38%_42%/30%_32%_34%_30%] bg-[#7FCBF5] shadow-hard-5 overflow-hidden"
+                  "relative flex-1 w-full min-h-0 border-3 border-ink rounded-[40%_44%_38%_42%/30%_32%_34%_30%] bg-[#7FCBF5] shadow-hard-5 overflow-hidden tall:rounded-[34%_38%_32%_36%/18%_20%_22%_18%]"
                 )
                 .attrs({ role: "group", "aria-label": s.pond })
                 .children(
@@ -240,12 +245,14 @@ export const FishPondPageNoDeps = Html.component({
                       h.button
                         .key(`${fish.id}-${model.missed === fish.id ? model.oops : 0}`)
                         .class(
-                          "absolute -translate-x-1/2 -translate-y-1/2 w-[clamp(54px,min(14cqw,16cqh),120px)] aspect-[100/64] p-0 border-0 bg-transparent",
+                          "absolute left-(--across) top-(--down) -translate-x-1/2 -translate-y-1/2 w-[clamp(54px,min(22cqw,16cqh),120px)] aspect-[100/64] p-0 border-0 bg-transparent tall:left-(--down-tall) tall:top-(--across-tall)",
                           model.missed === fish.id ? "motion-safe:animate-swirl" : "motion-safe:animate-bounce"
                         )
                         .style({
-                          left: `${8 + fish.x * 0.84}%`,
-                          top: `${10 + fish.y * 0.8}%`,
+                          "--across": `${8 + fish.x * 0.84}%`,
+                          "--down": `${10 + fish.y * 0.8}%`,
+                          "--down-tall": `${14 + fish.y * 0.72}%`,
+                          "--across-tall": `${8 + fish.x * 0.84}%`,
                           animationDuration: `${2.4 + (order % 4) * 0.35}s`,
                           animationDelay: `${(order % 5) * -0.4}s`
                         })
