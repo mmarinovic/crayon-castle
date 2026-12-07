@@ -246,15 +246,17 @@ export const SunsetSkyPageNoDeps = Html.component({
       : [
           h.div
             .key(`sky-${model.seed}-${model.solvedLevel ?? level}`)
-            .class("flex flex-col items-center justify-center gap-[5cqh] size-full py-[2cqh]")
+            .class("flex flex-col items-center justify-center gap-[3cqh] size-full py-[2cqh]")
             .children(
-              h.div
-                .key("frame")
-                .class(
-                  "w-[min(100cqw,105cqh)] max-w-[780px] aspect-[3/2] overflow-hidden border-3 border-ink rounded-5xl shadow-hard-5"
-                )
-                .attrs({ role: "group", "aria-label": model.finished ? s.finished : s.sky })
-                .children(sky(model.finished, !model.finished)),
+              h.div.class("flex-1 min-h-0 w-full grid place-items-center @container-size").children(
+                h.div
+                  .key("frame")
+                  .class(
+                    "w-[min(100cqw,146cqh)] aspect-[3/2] overflow-hidden border-3 border-ink rounded-5xl shadow-hard-5"
+                  )
+                  .attrs({ role: "group", "aria-label": model.finished ? s.finished : s.sky })
+                  .children(sky(model.finished, !model.finished))
+              ),
               PaintPots(h, {
                 label: s.paints,
                 picked: model.picked,

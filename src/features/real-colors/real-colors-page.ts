@@ -188,21 +188,23 @@ export const RealColorsPageNoDeps = Html.component({
       : [
           h.div
             .key(`table-${model.seed}`)
-            .class("flex flex-col items-center justify-center gap-[4cqh] size-full py-[2cqh]")
+            .class("flex flex-col items-center justify-center gap-[3cqh] size-full py-[2cqh]")
             .children(
-              h.div
-                .key(`thing-${index}`)
-                .class(
-                  "grid place-items-center size-[min(56cqh,86cqw)] min-h-24 p-[3cqh] border-3 border-ink rounded-5xl bg-card shadow-hard-5",
-                  model.solved ? "motion-safe:animate-bounce" : "motion-safe:animate-swirl"
-                )
-                .attrs({ role: "img", "aria-label": model.solved ? thing.fact : thing.name })
-                .children(
-                  h.div
-                    .key(`art-${model.oops}`)
-                    .class("size-full", model.missed !== null && "motion-safe:animate-swirl")
-                    .children(ThingArt(h, round.thing, model.solved ? BasicInks[round.color] : Unpainted))
-                ),
+              h.div.class("flex-1 min-h-0 w-full grid place-items-center @container-size").children(
+                h.div
+                  .key(`thing-${index}`)
+                  .class(
+                    "grid place-items-center size-[min(92cqh,100cqw)] min-h-24 p-[3cqh] border-3 border-ink rounded-5xl bg-card shadow-hard-5",
+                    model.solved ? "motion-safe:animate-bounce" : "motion-safe:animate-swirl"
+                  )
+                  .attrs({ role: "img", "aria-label": model.solved ? thing.fact : thing.name })
+                  .children(
+                    h.div
+                      .key(`art-${model.oops}`)
+                      .class("size-full", model.missed !== null && "motion-safe:animate-swirl")
+                      .children(ThingArt(h, round.thing, model.solved ? BasicInks[round.color] : Unpainted))
+                  )
+              ),
               h.p
                 .key("name")
                 .class("m-0 font-display text-[clamp(1.3rem,4cqh,2rem)] leading-none")

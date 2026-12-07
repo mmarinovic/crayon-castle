@@ -210,7 +210,7 @@ export const PizzaMakerPageNoDeps = Html.component({
               .key(`half-${index}`)
               .class(
                 button("plain"),
-                "justify-center size-[clamp(48px,min(10cqw,12cqh),96px)] min-h-0 px-[4px] py-[4px]",
+                "justify-center size-[clamp(48px,min(10cqw,12cqh),124px)] min-h-0 px-[4px] py-[4px]",
                 half === index && "bg-sun"
               )
               .attrs({ type: "button", "aria-label": halfLabel(index), "aria-pressed": String(half === index) })
@@ -234,7 +234,7 @@ export const PizzaMakerPageNoDeps = Html.component({
                 .key(topping)
                 .class(
                   button("plain"),
-                  "justify-center size-[clamp(52px,min(11cqw,14cqh),116px)] min-h-0 px-[8px] py-[8px]"
+                  "justify-center size-[clamp(52px,min(11cqw,14cqh),150px)] min-h-0 px-[8px] py-[8px]"
                 )
                 .attrs({ type: "button", "aria-label": fill(s.add, { topping: toppingName(topping) }) })
                 .disabled(busy)

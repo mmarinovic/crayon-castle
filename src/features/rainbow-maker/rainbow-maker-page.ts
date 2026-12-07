@@ -191,23 +191,25 @@ export const RainbowMakerPageNoDeps = Html.component({
       : [
           h.div
             .key(`sky-${model.seed}`)
-            .class("flex flex-col items-center justify-center gap-[5cqh] size-full py-[2cqh]")
+            .class("flex flex-col items-center justify-center gap-[3cqh] size-full py-[2cqh]")
             .children(
-              h.div
-                .key("rainbow")
-                .class(
-                  "w-[min(100cqw,150cqh)] max-w-[760px] p-[2cqh] border-3 border-ink rounded-5xl bg-[#DDF1FF] shadow-hard-5",
-                  model.solved && "motion-safe:animate-swirl"
-                )
-                .attrs({ role: "img", "aria-label": model.solved ? s.solved : s.rainbow })
-                .children(
-                  RainbowArt(h, {
-                    painted: (arch) => isPainted(rainbow, model.done, arch),
-                    next,
-                    hint: rainbow.hint,
-                    done: model.solved
-                  })
-                ),
+              h.div.class("flex-1 min-h-0 w-full grid place-items-center @container-size").children(
+                h.div
+                  .key("rainbow")
+                  .class(
+                    "w-[min(100cqw,160cqh)] p-[2cqh] border-3 border-ink rounded-5xl bg-[#DDF1FF] shadow-hard-5",
+                    model.solved && "motion-safe:animate-swirl"
+                  )
+                  .attrs({ role: "img", "aria-label": model.solved ? s.solved : s.rainbow })
+                  .children(
+                    RainbowArt(h, {
+                      painted: (arch) => isPainted(rainbow, model.done, arch),
+                      next,
+                      hint: rainbow.hint,
+                      done: model.solved
+                    })
+                  )
+              ),
               CrayonRow(h, {
                 label: s.crayons,
                 choices: rainbow.crayons.map((color) => ({

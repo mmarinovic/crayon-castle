@@ -214,7 +214,7 @@ export const PuppetMakerPageNoDeps = Html.component({
         .key(key)
         .class(
           button("plain"),
-          "justify-center w-[clamp(58px,min(11cqw,21cqh),132px)] aspect-[200/270] min-h-0 px-[4px] py-[4px] tall:w-[clamp(58px,min(13cqw,17cqh),104px)]",
+          "justify-center w-[clamp(58px,min(11cqw,21cqh),170px)] aspect-[200/270] min-h-0 px-[4px] py-[4px] tall:w-[clamp(58px,min(13cqw,17cqh),104px)]",
           pressed && "bg-sun"
         )
         .attrs({ type: "button", "aria-label": label, "aria-pressed": String(pressed) })
@@ -248,7 +248,7 @@ export const PuppetMakerPageNoDeps = Html.component({
                   h.button
                     .key(color)
                     .class(
-                      "size-[clamp(44px,min(6cqw,11cqh),72px)] tall:size-[clamp(44px,min(8cqw,9cqh),56px)] border-3 border-ink rounded-full shadow-hard-2 transition-transform duration-120 active:scale-95 motion-reduce:transition-none",
+                      "size-[clamp(44px,min(6cqw,11cqh),96px)] tall:size-[clamp(44px,min(8cqw,9cqh),56px)] border-3 border-ink rounded-full shadow-hard-2 transition-transform duration-120 active:scale-95 motion-reduce:transition-none",
                       puppet.color === color && "-translate-y-1 outline-4 outline-offset-2 outline-sun"
                     )
                     .style({ background: PuppetInks[color] })

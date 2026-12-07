@@ -182,7 +182,7 @@ export const FlowerbedPageNoDeps = Html.component({
             h.span
               .key(`plan-${index}`)
               .class(
-                "block w-[clamp(26px,min(5.4cqw,13cqh),84px)] aspect-[40/100] rounded-xl tall:w-[clamp(26px,min(9cqw,8cqh),52px)]",
+                "block w-[clamp(26px,min(5.4cqw,13cqh),120px)] aspect-[40/100] rounded-xl tall:w-[clamp(26px,min(9cqw,8cqh),52px)]",
                 index === model.planted && !model.solved && "bg-butter outline-3 outline-ink outline-dashed"
               )
               .children(index < round.shown || index < model.planted ? FlowerIcon(h, flower) : AskIcon(h))
@@ -212,7 +212,7 @@ export const FlowerbedPageNoDeps = Html.component({
             .key(`${choice}-${model.missed === choice ? model.oops : 0}`)
             .class(
               button("plain"),
-              "justify-center w-[clamp(46px,min(10cqw,12cqh),100px)] h-[clamp(74px,min(17cqw,19cqh),160px)] min-h-0 px-[4px] py-[4px]",
+              "justify-center w-[clamp(46px,min(10cqw,12cqh),140px)] h-[clamp(74px,min(17cqw,19cqh),224px)] min-h-0 px-[4px] py-[4px]",
               model.missed === choice && "motion-safe:animate-swirl bg-blush"
             )
             .attrs({ type: "button", "aria-label": flowerName(flower) })

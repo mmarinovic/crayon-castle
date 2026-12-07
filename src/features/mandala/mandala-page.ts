@@ -227,13 +227,15 @@ export const MandalaPageNoDeps = Html.component({
             .key(`mandala-${model.seed}-${model.solvedLevel ?? level}`)
             .class("flex flex-col items-center justify-between gap-[3cqh] size-full py-[2cqh]")
             .children(
-              h.div
-                .key("board")
-                .class(
-                  "grid place-items-center w-[min(100cqw,78cqh)] max-w-[640px] aspect-square p-[2.5cqh] border-3 border-ink rounded-5xl bg-cream shadow-hard-5"
-                )
-                .attrs({ role: "group", "aria-label": model.finished ? s.finished : s.board })
-                .children(art(model.finished, !model.finished)),
+              h.div.class("flex-1 min-h-0 w-full grid place-items-center @container-size").children(
+                h.div
+                  .key("board")
+                  .class(
+                    "grid place-items-center w-[min(100cqw,100cqh)] aspect-square p-[2.5cqh] border-3 border-ink rounded-5xl bg-cream shadow-hard-5"
+                  )
+                  .attrs({ role: "group", "aria-label": model.finished ? s.finished : s.board })
+                  .children(art(model.finished, !model.finished))
+              ),
               CrayonRow(h, {
                 label: s.crayons,
                 choices: MandalaColorIds.map((color) => ({

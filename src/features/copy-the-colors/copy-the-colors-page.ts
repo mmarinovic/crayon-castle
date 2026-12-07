@@ -211,44 +211,48 @@ export const CopyTheColorsPageNoDeps = Html.component({
             .key(`copy-${model.seed}-${shown}`)
             .class("flex flex-col items-center justify-center gap-[3cqh] size-full py-[1.5cqh]")
             .children(
-              h.div
-                .key("pair")
-                .class("flex items-start justify-center gap-[3cqw] w-full min-h-0 tall:flex-col tall:items-center")
-                .children(
-                  h.figure
-                    .key("example")
-                    .class(
-                      "flex flex-col items-center gap-1 m-0 flex-none w-[min(26cqw,36cqh)] tall:w-[min(42cqw,24cqh)]"
-                    )
-                    .children(
-                      h.div
-                        .class("w-full p-[1cqh] border-3 border-ink rounded-4xl bg-card shadow-hard-3")
-                        .attrs({ role: "img", "aria-label": s.example })
-                        .children(example()),
-                      h.figcaption
-                        .class("inline-flex items-center gap-1.5 font-display text-[1.1rem]")
-                        .children(Icon(h, "eye", "size-5"), s.look)
-                    ),
-                  h.div
-                    .key("copy")
-                    .class(
-                      "w-[min(62cqw,82cqh)] max-w-[640px] p-[1.5cqh] border-3 border-ink rounded-5xl bg-meadow shadow-hard-5 tall:w-[min(100cqw,64cqh)]",
-                      model.solved && "motion-safe:animate-bounce"
-                    )
-                    .attrs({ role: "group", "aria-label": model.solved ? s.solved : s.copy })
-                    .children(
-                      CopyArt(h, {
-                        picture: round.picture,
-                        ink: (area) => (waiting(area) ? Unpainted : inkOf(round, area)),
-                        open: waiting,
-                        missed: model.missed,
-                        oops: model.oops,
-                        tap:
-                          model.solved || model.finished ? null : (area) => CopyTheColorsMessage.TappedArea({ area }),
-                        label: (area) => areaLabel(text, area)
-                      })
-                    )
-                ),
+              h.div.class("flex-1 min-h-0 w-full grid place-items-center @container-size").children(
+                h.div
+                  .key("pair")
+                  .class(
+                    "flex items-center justify-center gap-[3cqw] w-full h-full min-h-0 tall:flex-col tall:items-center"
+                  )
+                  .children(
+                    h.figure
+                      .key("example")
+                      .class(
+                        "flex flex-col items-center gap-1 m-0 flex-none w-[min(26cqw,40cqh)] tall:w-[min(42cqw,26cqh)]"
+                      )
+                      .children(
+                        h.div
+                          .class("w-full p-[1cqh] border-3 border-ink rounded-4xl bg-card shadow-hard-3")
+                          .attrs({ role: "img", "aria-label": s.example })
+                          .children(example()),
+                        h.figcaption
+                          .class("inline-flex items-center gap-1.5 font-display text-[1.1rem]")
+                          .children(Icon(h, "eye", "size-5"), s.look)
+                      ),
+                    h.div
+                      .key("copy")
+                      .class(
+                        "w-[min(62cqw,120cqh)] p-[1.5cqh] border-3 border-ink rounded-5xl bg-meadow shadow-hard-5 tall:w-[min(100cqw,76cqh)]",
+                        model.solved && "motion-safe:animate-bounce"
+                      )
+                      .attrs({ role: "group", "aria-label": model.solved ? s.solved : s.copy })
+                      .children(
+                        CopyArt(h, {
+                          picture: round.picture,
+                          ink: (area) => (waiting(area) ? Unpainted : inkOf(round, area)),
+                          open: waiting,
+                          missed: model.missed,
+                          oops: model.oops,
+                          tap:
+                            model.solved || model.finished ? null : (area) => CopyTheColorsMessage.TappedArea({ area }),
+                          label: (area) => areaLabel(text, area)
+                        })
+                      )
+                  )
+              ),
               CrayonRow(h, {
                 label: s.crayons,
                 choices: round.crayons.map((color) => ({

@@ -31,7 +31,7 @@ export const OrderCard = <M>(h: Html.H<M>, options: OrderCardOptions) => {
             halves > 1 && options.half === half && "bg-butter outline-3 outline-ink outline-dashed"
           )
           .children(
-            halves > 1 && h.span.class("flex-none size-[clamp(26px,6cqh,56px)]").children(HalfIcon(h, half, halves)),
+            halves > 1 && h.span.class("flex-none size-[clamp(26px,6cqh,76px)]").children(HalfIcon(h, half, halves)),
             h.div.class("flex flex-col gap-1 min-w-0 flex-1").children(
               asks.map((ask) => {
                 const miss =
@@ -39,7 +39,7 @@ export const OrderCard = <M>(h: Html.H<M>, options: OrderCardOptions) => {
                 return h.div
                   .key(`${ask.topping}-${miss ? options.oops : 0}`)
                   .class(
-                    "flex flex-wrap items-center gap-1 min-h-[clamp(26px,7cqh,64px)] px-1 rounded-xl",
+                    "flex flex-wrap items-center gap-1 min-h-[clamp(26px,7cqh,88px)] px-1 rounded-xl",
                     miss && "bg-blush motion-safe:animate-swirl"
                   )
                   .attrs({ "aria-label": options.askLabel(ask.topping, ask.count) })
@@ -49,15 +49,15 @@ export const OrderCard = <M>(h: Html.H<M>, options: OrderCardOptions) => {
                           h.span
                             .key("digit")
                             .class(
-                              "font-display text-[clamp(1.2rem,4.6cqh,3rem)] leading-none min-w-[1.2ch] text-center"
+                              "font-display text-[clamp(1.2rem,4.6cqh,4rem)] leading-none min-w-[1.2ch] text-center"
                             )
                             .children(String(ask.count)),
-                          h.span.key("icon").class("size-[clamp(26px,7cqh,64px)]").children(ToppingIcon(h, ask.topping))
+                          h.span.key("icon").class("size-[clamp(26px,7cqh,88px)]").children(ToppingIcon(h, ask.topping))
                         ]
                       : Array.from({ length: ask.count }, (_, index) =>
                           h.span
                             .key(`icon-${index}`)
-                            .class("size-[clamp(22px,6cqh,56px)]")
+                            .class("size-[clamp(22px,6cqh,76px)]")
                             .children(ToppingIcon(h, ask.topping))
                         )
                   )
