@@ -88,10 +88,10 @@ const askSoon = (preferences: Preferences, seed: number) => (preferences.voice ?
 
 const potSize = (count: number): string =>
   count <= 4
-    ? "w-[clamp(72px,min(40cqw,40cqh),320px)]"
+    ? "w-[clamp(72px,min(40cqw,40cqh),440px)]"
     : count <= 6
-      ? "w-[clamp(64px,min(28cqw,28cqh),280px)]"
-      : "w-[clamp(56px,min(22cqw,23cqh),240px)]"
+      ? "w-[clamp(64px,min(28cqw,28cqh),380px)]"
+      : "w-[clamp(56px,min(22cqw,23cqh),320px)]"
 
 const roundOf = (model: ColorWordsModel, saved: ReadonlyArray<ProgressMark>): ColorWordsRound =>
   makeColorWordsRound(model.shown ?? sessionLevel(model, saved, ladder), model.seed, model.recent)

@@ -224,7 +224,7 @@ export const OppositesPageNoDeps = Html.component({
       h.button
         .key(`${index}-${model.missed === index ? model.oops : 0}`)
         .class(
-          "grid place-items-center w-[clamp(120px,max(min(44cqw,70cqh),min(80cqw,44cqh)),480px)] aspect-square p-[clamp(8px,2cqw,20px)] border-3 border-ink rounded-5xl shadow-hard-5 transition-transform duration-150 active:scale-95 motion-reduce:transition-none",
+          "grid place-items-center w-[clamp(120px,max(min(44cqw,70cqh),min(80cqw,44cqh)),640px)] aspect-square p-[clamp(8px,2cqw,20px)] border-3 border-ink rounded-5xl shadow-hard-5 transition-transform duration-150 active:scale-95 motion-reduce:transition-none",
           model.solved && index === round.answer
             ? "bg-butter motion-safe:animate-bounce"
             : model.missed === index

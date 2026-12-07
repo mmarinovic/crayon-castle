@@ -54,7 +54,7 @@ export const CrayonRow = <M>(
         h.button
           .key(choice.id)
           .class(
-            "relative w-[clamp(34px,min(7cqw,11cqh),64px)] aspect-[40/100] p-0 border-0 bg-transparent transition-transform duration-150 motion-reduce:transition-none disabled:opacity-60",
+            "relative w-[clamp(34px,min(7cqw,11cqh),84px)] aspect-[40/100] p-0 border-0 bg-transparent transition-transform duration-150 motion-reduce:transition-none disabled:opacity-60",
             options.picked === choice.id ? "-translate-y-3 scale-110" : "active:scale-95",
             options.missed === choice.id && "motion-safe:animate-swirl"
           )
