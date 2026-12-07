@@ -383,7 +383,7 @@ export const FoldAndSnipPage = Html.component({
           ],
           side:
             model.phase === "open"
-              ? OpenPanel(h, model, features, text)
+              ? [OpenPanel(h, model, features, text)]
               : [
                   h.span.class("font-display text-[1.3rem] leading-tight tall:hidden").children(strings[model.fold]),
                   SnipTools(h, model, text),

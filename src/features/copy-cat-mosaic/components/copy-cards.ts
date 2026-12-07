@@ -1,16 +1,13 @@
 import type { Html } from "@effect/ui/html"
-import { AppConfig } from "../../../config.ts"
-import { fill } from "../../../i18n/text.ts"
 import type { Text } from "../../../i18n/text.ts"
 import { FinishCard } from "../../../components/game-kit/finish-card.ts"
 import { CardTitle, MosaicTip, Overlay, PlayCircle } from "../../../components/game-kit/mosaic-kit.ts"
 import { BigButton } from "../../../components/game-kit/play-controls.ts"
 import { CopyCatMosaicMessage } from "../copy-cat-mosaic-message.ts"
 import type { CopyCatMosaicModel } from "../copy-cat-mosaic-message.ts"
-import { wonText } from "./copy-prompt.ts"
+import { doneTitle } from "./copy-prompt.ts"
 
 const Game = "copy-cat-mosaic" as const
-const config = AppConfig.copyCatMosaic
 
 export const CopyReadyCard = (h: Html.H<CopyCatMosaicMessage>, text: Text) => {
   const strings = text.strings.games[Game]
@@ -27,10 +24,9 @@ export const CopyReadyCard = (h: Html.H<CopyCatMosaicMessage>, text: Text) => {
 
 export const CopyDoneCard = (h: Html.H<CopyCatMosaicMessage>, model: CopyCatMosaicModel, text: Text) => {
   const strings = text.strings.games[Game]
-  const sessionDone = !model.together && model.rounds > 0 && model.rounds % config.roundsPerSession === 0
   return FinishCard(h, {
     look: "bottom",
-    title: sessionDone ? fill(strings.sessionDone, { count: config.roundsPerSession }) : wonText(model, text),
+    title: doneTitle(model, text),
     levelUp: model.move === "up" && !model.together ? strings.levelUp : null,
     actions: model.together
       ? [

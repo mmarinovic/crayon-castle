@@ -57,18 +57,27 @@ export const MosaicPromptBar = (h: Html.H<ShapeMosaicMessage>, model: ShapeMosai
   const nudged = model.nudge !== null && model.phase === "playing"
   return h.div
     .class(
-      "flex items-center self-center gap-2 w-fit max-w-full min-h-11 pl-1.5 pr-4 py-1 border-3 border-ink rounded-full bg-card shadow-hard-2 compact:min-h-10 compact:py-0.5"
+      "flex items-center self-center gap-2 w-fit max-w-full min-h-11 pl-1.5 py-1 border-3 border-ink rounded-full bg-card shadow-hard-2 compact:min-h-10 compact:py-0.5",
+      model.phase === "done" ? "pr-1.5" : "pr-4"
     )
     .children(
       speak && SpeakButton(h, strings.speak),
-      h.p
-        .key(nudged ? "nudge" : model.phase)
-        .class(
-          "m-0 flex-1 min-w-0 font-display text-[1.15rem] leading-tight text-balance motion-safe:animate-swirl compact:text-[0.95rem]",
-          !speak && "pl-2"
-        )
-        .attr("role", "status")
-        .children(nudged ? strings.turnMe : promptOf(model, text)),
+      model.phase === "done"
+        ? h.span
+            .key("won")
+            .class(
+              "grid place-items-center flex-none size-9 border-2 border-ink rounded-full bg-sun motion-safe:animate-swirl"
+            )
+            .attr("aria-hidden", "true")
+            .children(Icon(h, "sparkle", "size-6"))
+        : h.p
+            .key(nudged ? "nudge" : model.phase)
+            .class(
+              "m-0 flex-1 min-w-0 font-display text-[1.15rem] leading-tight text-balance motion-safe:animate-swirl compact:text-[0.95rem]",
+              !speak && "pl-2"
+            )
+            .attr("role", "status")
+            .children(nudged ? strings.turnMe : promptOf(model, text)),
       counter !== null &&
         h.span
           .class(

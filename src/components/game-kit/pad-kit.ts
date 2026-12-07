@@ -5,6 +5,7 @@ import { Button, Dialog, ToggleGroup } from "@effect/ui-kit"
 import { Effect, Queue, Schema, Stream } from "effect"
 import type { PadState } from "../../board/symmetry-pad.ts"
 import { Icon } from "../icon.ts"
+import { FinishCard } from "./finish-card.ts"
 import type { IconName } from "../icon.ts"
 import { AppConfig } from "../../config.ts"
 import { BrushSizes, Crayons } from "../../constants/palette.ts"
@@ -547,41 +548,28 @@ export interface FinishedOptions<M> {
 }
 
 export const FinishedPanel = <M>(h: Html.H<M>, options: FinishedOptions<M>, text: Text) =>
-  h.div
-    .class("flex flex-col gap-3 tall:gap-2")
-    .attr("role", "status")
-    .children(
-      h.div
-        .class("flex items-center gap-3")
-        .children(
-          h.span
-            .class(
-              "grid place-items-center flex-none size-14 rounded-full border-3 border-ink bg-sun shadow-hard-3 motion-safe:animate-swirl tall:size-12"
-            )
-            .children(Icon(h, "sparkle", "size-7")),
-          h.div
-            .class("flex flex-col min-w-0")
-            .children(
-              h.h2
-                .class("m-0 font-display text-[1.5rem] leading-tight tall:text-[1.25rem]")
-                .children(text.strings.ui.finishedTitle),
-              h.p.class("m-0 text-muted text-[0.95rem]").children(options.notice ?? text.strings.ui.finishedBody)
-            )
-        ),
-      h.div.class("grid grid-cols-1 gap-2.5 tall:grid-cols-2").children(
+  FinishCard(h, {
+    look: "panel",
+    title: text.strings.ui.finishedTitle,
+    detail: options.notice ?? text.strings.ui.finishedBody,
+    actions: [
+      h.div.class("grid grid-cols-1 gap-2 tall:grid-cols-2 tall:[&>:last-child:nth-child(even)]:col-span-2").children(
+        PadAction(h, {
+          icon: "plus",
+          label: options.again,
+          message: options.onAgain,
+          tone: "primary",
+          wide: true,
+          glow: true
+        }).class("mx-1.5 tall:col-span-2"),
         options.canSave &&
-          PadAction(h, {
-            icon: "download",
-            label: text.strings.ui.savePicture,
-            message: options.onSave,
-            tone: "primary"
-          }),
+          PadAction(h, { icon: "download", label: text.strings.ui.savePicture, message: options.onSave, wide: true }),
         options.canPrint &&
-          PadAction(h, { icon: "printer", label: text.strings.ui.printPicture, message: options.onPrint }),
-        PadAction(h, { icon: "plus", label: options.again, message: options.onAgain }),
-        PadAction(h, { icon: "brush", label: options.keep, message: options.onKeep, tone: "done" })
+          PadAction(h, { icon: "printer", label: text.strings.ui.printPicture, message: options.onPrint, wide: true }),
+        PadAction(h, { icon: "brush", label: options.keep, message: options.onKeep, tone: "done", wide: true })
       )
-    )
+    ]
+  })
 
 export const PadHint = <M>(h: Html.H<M>, message: string) =>
   h.p

@@ -22,6 +22,8 @@ import { MyStickerStore } from "../../services/my-sticker-store.ts"
 import type { MySticker } from "../../services/my-sticker-store.ts"
 import { StickerPads } from "../../services/sticker-pads.ts"
 import { button, ui } from "../../styles/ui.ts"
+import { FinishCard } from "../../components/game-kit/finish-card.ts"
+import { BigButton } from "../../components/game-kit/play-controls.ts"
 import { MakerTray } from "./components/maker-tray.ts"
 import { MyStickerGrid } from "./components/my-sticker-grid.ts"
 import { checker, StickerPadCanvas } from "./components/sticker-pad-canvas.ts"
@@ -152,35 +154,41 @@ const ViewTab = (
 
 const MadeScreen = (h: Html.H<StickerMakerMessage>, image: string, notice: string | null, text: Text) => {
   const strings = text.strings.games["sticker-maker"]
-  return h.section
-    .class(`flex-1 min-h-0 flex flex-col items-center justify-center gap-4 p-4 ${ui.panel} text-center`)
-    .children(
-      h.div
-        .class(
-          "grid place-items-center w-[min(78vw,44dvh,380px)] aspect-square border-3 border-ink rounded-5xl shadow-hard-6 motion-safe:animate-swirl",
-          checker
-        )
-        .children(h.img.class("block size-full").attrs({ src: image, alt: strings.mySticker })),
-      h.h2.class("m-0 font-display text-[clamp(1.6rem,5vw,2.2rem)] leading-tight").children(strings.made),
-      h.p.class("m-0 text-muted text-[1.05rem] text-balance").children(strings.madeHint),
-      notice !== null &&
-        h.p
-          .class("m-0 px-4 py-2 border-3 border-ink rounded-2xl bg-butter text-[0.95rem]")
-          .attr("role", "status")
-          .children(notice),
-      h.div.class("flex flex-wrap justify-center gap-3").children(
-        h.button
-          .class(button("primary", "gap-2"), "min-h-14 px-5 font-display text-[1.15rem]")
-          .attr("type", "button")
-          .on("click", StickerMakerMessage.ClickedMakeAnother())
-          .children(Icon(h, "plus"), strings.makeAnother),
-        h.button
-          .class(button("plain", "gap-2"), "min-h-14 px-5 font-display text-[1.15rem]")
-          .attr("type", "button")
-          .on("click", StickerMakerMessage.PickedView({ view: "mine" }))
-          .children(Icon(h, "gallery"), strings.mine)
-      )
-    )
+  return h.section.class(`flex-1 min-h-0 overflow-y-auto p-1 ${ui.hideScrollbar}`).children(
+    FinishCard(h, {
+      look: "showcase",
+      title: strings.made,
+      detail: strings.madeHint,
+      art: [
+        h.div
+          .class(
+            "grid place-items-center flex-none w-[min(44%,calc(100dvh-220px),380px)] aspect-square border-3 border-ink rounded-5xl shadow-hard-6 motion-safe:animate-swirl tall:w-[min(78vw,40dvh,380px)]",
+            checker
+          )
+          .children(h.img.class("block size-full").attrs({ src: image, alt: strings.mySticker }))
+      ],
+      extra: [
+        notice !== null &&
+          h.p
+            .class("m-0 px-4 py-2 border-3 border-ink rounded-2xl bg-butter text-[0.95rem]")
+            .attr("role", "status")
+            .children(notice)
+      ],
+      actions: [
+        BigButton(h, {
+          icon: "plus",
+          label: strings.makeAnother,
+          message: StickerMakerMessage.ClickedMakeAnother(),
+          tone: "primary"
+        }),
+        BigButton(h, {
+          icon: "gallery",
+          label: strings.mine,
+          message: StickerMakerMessage.PickedView({ view: "mine" })
+        })
+      ]
+    })
+  )
 }
 
 const StickerMakerDef = Html.component({

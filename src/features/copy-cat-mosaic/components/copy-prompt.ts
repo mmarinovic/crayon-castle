@@ -20,7 +20,7 @@ export const promptOf = (model: CopyCatMosaicModel, text: Text): string => {
     case "look":
       return strings.sayLook
     case "done":
-      return wonText(model, text)
+      return doneTitle(model, text)
     case "playing":
       if (model.wobble.length > 0) {
         return strings.sayWobbly
@@ -50,11 +50,16 @@ export const wonText = (model: CopyCatMosaicModel, text: Text): string => {
         : plural(text, strings.won, count)
 }
 
+export const doneTitle = (model: CopyCatMosaicModel, text: Text): string =>
+  !model.together && model.rounds > 0 && model.rounds % config.roundsPerSession === 0
+    ? fill(text.strings.games[Game].sessionDone, { count: config.roundsPerSession })
+    : wonText(model, text)
+
 const RoundDots = (h: Html.H<CopyCatMosaicMessage>, model: CopyCatMosaicModel, text: Text) => {
   const done = model.rounds % config.roundsPerSession
   const shownDone = model.phase === "done" && done === 0 && model.rounds > 0 ? config.roundsPerSession : done
   return h.div
-    .class("flex-none flex items-center gap-1 compact:hidden")
+    .class("flex-none flex items-center gap-1", model.phase !== "done" && "compact:hidden")
     .attrs({
       role: "img",
       "aria-label": fill(text.strings.games[Game].round, {
@@ -84,18 +89,33 @@ const SpeakButton = (h: Html.H<CopyCatMosaicMessage>, label: string) =>
     .on("click", CopyCatMosaicMessage.ClickedSpeak())
     .children(Icon(h, "speechBubble", "size-6"))
 
+const WonSparkle = (h: Html.H<CopyCatMosaicMessage>) =>
+  h.span
+    .key("won")
+    .class("flex-1 flex justify-center")
+    .attr("aria-hidden", "true")
+    .children(
+      h.span
+        .class(
+          "grid place-items-center size-11 border-3 border-ink rounded-full bg-sun shadow-hard-2 motion-safe:animate-swirl compact:size-9"
+        )
+        .children(Icon(h, "sparkle", "size-7 compact:size-6"))
+    )
+
 export const CopyPromptBar = (h: Html.H<CopyCatMosaicMessage>, model: CopyCatMosaicModel, text: Text, speak: boolean) =>
   h.div
     .class(`flex items-center gap-2.5 min-h-14 px-2 py-1.5 ${ui.strip} compact:min-h-12 compact:gap-2 compact:py-1`)
     .children(
       speak && SpeakButton(h, text.strings.games[Game].speak),
-      h.p
-        .key(`${model.phase}-${model.wobbles}`)
-        .class(
-          "m-0 flex-1 min-w-0 font-display text-[1.15rem] leading-tight text-balance motion-safe:animate-swirl compact:text-[0.95rem]",
-          !speak && "pl-2"
-        )
-        .attr("role", "status")
-        .children(promptOf(model, text)),
+      model.phase === "done"
+        ? WonSparkle(h)
+        : h.p
+            .key(`${model.phase}-${model.wobbles}`)
+            .class(
+              "m-0 flex-1 min-w-0 font-display text-[1.15rem] leading-tight text-balance motion-safe:animate-swirl compact:text-[0.95rem]",
+              !speak && "pl-2"
+            )
+            .attr("role", "status")
+            .children(promptOf(model, text)),
       !model.together && model.phase !== "ready" && RoundDots(h, model, text)
     )
