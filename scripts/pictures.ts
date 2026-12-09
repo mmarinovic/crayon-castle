@@ -141,7 +141,12 @@ const packList = ordered.map(({ id, pack, translations }) => ({
   cover: pack.cover ?? entries.find((entry) => entry.theme === id)?.id ?? "",
   translations
 }))
-const pictures = entries.sort((a, b) => packIds.indexOf(a.theme) - packIds.indexOf(b.theme) || a.id.localeCompare(b.id))
+const pictures = entries.sort(
+  (a, b) =>
+    packIds.indexOf(a.theme) - packIds.indexOf(b.theme) ||
+    (b.added ?? "").localeCompare(a.added ?? "") ||
+    a.id.localeCompare(b.id)
+)
 
 const versionOf = (svg: string) => createHash("sha256").update(svg).digest("hex").slice(0, 10)
 const coverIds = new Set(packList.map((pack) => pack.cover))
@@ -151,7 +156,7 @@ await mkdir(new URL("covers/", artFolder), { recursive: true })
 await mkdir(new URL("examples/", artFolder), { recursive: true })
 await mkdir(new URL("guides/", artFolder), { recursive: true })
 const catalog = []
-for (const { svg, guide: guideShapes, ...entry } of pictures) {
+for (const { svg, guide: guideShapes, added: _added, ...entry } of pictures) {
   const version = versionOf(svg)
   const exampleFile = new URL(`${entry.theme}/examples/${entry.id}.png`, folder)
   const sharpFile = new URL(`${entry.theme}/examples/${entry.id}.webp`, folder)

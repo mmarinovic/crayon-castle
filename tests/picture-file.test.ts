@@ -30,8 +30,14 @@ test("a valid file becomes a picture in the pack of its folder", () => {
     svg: `<circle cx="200" cy="200" r="80"/>`,
     guide: null,
     finish: null,
+    added: null,
     translations: {}
   })
+})
+
+test("added keeps the day a picture joined, and rejects other formats", () => {
+  assert.equal(read(file(`<circle r="5"/>`, 'added: "2026-12-09"')).entry?.added, "2026-12-09")
+  assert.match(messages(file(`<circle r="5"/>`, "added: last week")), /added must be a date as YYYY-MM-DD/)
 })
 
 test("metadata is optional", () => {

@@ -40,6 +40,7 @@ pictures/
 | `level`   | no       | `simple` (default) for little kids, or `detailed` for older kids. Detailed pictures get a badge |
 | `tags`    | no       | Extra search words, like `[snail, shell, leaf]`                                                 |
 | `author`  | no       | Your GitHub name, so we can thank you                                                           |
+| `added`   | no       | The day it was added, like `"2026-12-09"`. The newest pictures come first in their pack         |
 
 The folder decides the pack, so there's no category to fill in.
 

@@ -12,6 +12,7 @@ export interface Problem {
 }
 
 const MonthDay = Schema.String.check(Schema.isPattern(/^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/))
+const AddedDay = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/
 
 export const Pack = Schema.Struct({
   name: Schema.String,
@@ -28,7 +29,8 @@ const Metadata = Schema.Struct({
   level: Schema.optionalKey(Schema.Literals(Levels)),
   tags: Schema.optionalKey(Schema.Array(Schema.String)),
   author: Schema.optionalKey(Schema.String),
-  finish: Schema.optionalKey(Schema.String)
+  finish: Schema.optionalKey(Schema.String),
+  added: Schema.optionalKey(Schema.String.check(Schema.isPattern(AddedDay)))
 })
 
 export interface PictureEntry {
@@ -40,6 +42,7 @@ export interface PictureEntry {
   readonly svg: string
   readonly guide: string | null
   readonly finish: string | null
+  readonly added: string | null
   readonly translations: Readonly<Record<string, PictureTranslation>>
 }
 
@@ -102,13 +105,20 @@ const readMetadata = (block: string, problem: (message: string) => void) => {
         translations: readTranslations(parsed, PictureTranslation, "name, tags and finish", problem)
       }
     }
-    const fields: { readonly level?: unknown; readonly tags?: unknown; readonly author?: unknown } =
-      typeof parsed === "object" && parsed !== null ? parsed : {}
+    const fields: {
+      readonly level?: unknown
+      readonly tags?: unknown
+      readonly author?: unknown
+      readonly added?: unknown
+    } = typeof parsed === "object" && parsed !== null ? parsed : {}
     if (fields.level !== undefined && !isLevel(fields.level)) {
       problem(`level must be one of ${Levels.join(", ")}`)
     }
     if (fields.tags !== undefined && !Array.isArray(fields.tags)) {
       problem("tags must be a list, for example: tags: [forest, autumn]")
+    }
+    if (fields.added !== undefined && !(typeof fields.added === "string" && AddedDay.test(fields.added))) {
+      problem('added must be a date as YYYY-MM-DD in quotes, like added: "2026-12-09"')
     }
     return undefined
   } catch {
@@ -200,6 +210,7 @@ export const readPictureFile = (options: {
       svg,
       guide,
       finish: metadata.finish ?? null,
+      added: metadata.added ?? null,
       translations: metadata.translations
     }
   }
