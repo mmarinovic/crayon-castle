@@ -20,7 +20,7 @@ export interface LibraryBarOptions {
 export const LibraryBar = (h: Html.H<LibraryMessage>, options: LibraryBarOptions, text: Text) =>
   h.header
     .class(
-      "sticky top-[env(safe-area-inset-top,0px)] z-4 flex flex-wrap items-center gap-3 narrow:gap-2.5 pt-3.5 pb-2.5 bg-bg"
+      "sticky top-[env(safe-area-inset-top,0px)] z-4 flex flex-wrap items-center gap-3 narrow:gap-2.5 -ml-(--gutter-left) -mr-(--gutter-right) pt-3.5 pb-2.5 pl-(--gutter-left) pr-(--gutter-right) bg-bg"
     )
     .children(
       Button(h, { onPress: LibraryMessage.ClickedHome() })
