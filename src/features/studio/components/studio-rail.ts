@@ -10,9 +10,9 @@ import { button, ui } from "../../../styles/ui.ts"
 import { StudioMessage } from "../studio-message.ts"
 
 const railItem =
-  "flex flex-col items-center justify-center gap-0.5 w-16 min-h-[60px] py-1.5 px-0.5 rounded-2xl compact:w-[50px] compact:min-h-[52px]"
+  "flex flex-col items-center justify-center gap-0.5 w-16 min-h-[60px] py-1.5 px-0.5 rounded-2xl compact:w-auto compact:min-w-[44px] compact:px-0.5 compact:min-h-[52px]"
 const railIcon = "flex-none size-[26px]"
-const railLabel = "text-[0.78rem] leading-[1.1]"
+const railLabel = "text-[0.78rem] leading-[1.1] whitespace-nowrap compact:text-[0.7rem]"
 const menuItem =
   "flex items-center gap-2.5 min-h-12 py-1.5 px-3 rounded-xl text-base text-left whitespace-nowrap hover:bg-snow"
 
@@ -60,7 +60,7 @@ export interface StudioRailOptions {
 export const StudioRail = (h: Html.H<StudioMessage>, options: StudioRailOptions, text: Text) =>
   h.nav
     .class(
-      `[grid-area:rail] self-center flex flex-col items-center gap-1.5 py-2 px-1.5 ${ui.tray} compact:flex-row compact:self-stretch compact:justify-around compact:py-1 compact:rounded-3xl`
+      `[grid-area:rail] self-center flex flex-col items-center gap-1.5 py-2 px-1.5 ${ui.tray} compact:flex-row compact:self-stretch compact:justify-around compact:gap-1 compact:px-1 compact:py-1 compact:rounded-3xl`
     )
     .children(
       ToggleGroup(h, {
@@ -69,7 +69,11 @@ export const StudioRail = (h: Html.H<StudioMessage>, options: StudioRailOptions,
         onEmit: ({ value }) => pickedMode(value),
         view: (toggleGroup) =>
           toggleGroup
-            .root(h.div.class("flex flex-col compact:flex-row gap-1.5").attr("aria-label", text.strings.ui.howToColor))
+            .root(
+              h.div
+                .class("flex flex-col compact:flex-row gap-1.5 compact:gap-0")
+                .attr("aria-label", text.strings.ui.howToColor)
+            )
             .children(
               Modes.map((mode) =>
                 toggleGroup
