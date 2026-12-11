@@ -90,7 +90,7 @@ const dockBadge =
   "absolute -right-1.5 -bottom-1.5 grid place-items-center size-6 rounded-full border-2 border-ink bg-card text-ink"
 
 export const PadDock = <M, C extends View.Children<M>>(h: Html.H<M>, children: C) =>
-  h.div.class(`flex items-center gap-2 p-1.5 ${ui.panel}`).children(children)
+  h.div.class(`flex items-center gap-2 small:gap-1.5 p-1.5 ${ui.panel}`).children(children)
 
 export const DockSwatch = <M>(
   h: Html.H<M>,
@@ -104,7 +104,7 @@ export const DockSwatch = <M>(
 ) =>
   h.button
     .class(
-      "relative flex-none size-14 p-0 border-3 border-ink rounded-full shadow-hard-3 disabled:opacity-40",
+      "relative flex-none size-14 small:size-12 p-0 border-3 border-ink rounded-full shadow-hard-3 disabled:opacity-40",
       ui.press
     )
     .attrs({
@@ -131,7 +131,7 @@ export const DockTool = <M, C extends View.Children<M>>(
 ) =>
   h.button
     .class(
-      "relative grid place-items-center flex-none size-14 p-0.5 border-3 border-ink rounded-2xl bg-sun shadow-hard-3 disabled:opacity-40",
+      "relative grid place-items-center flex-none size-14 small:size-12 p-0.5 border-3 border-ink rounded-2xl bg-sun shadow-hard-3 disabled:opacity-40",
       ui.press
     )
     .attrs({
@@ -160,8 +160,10 @@ export const DockButton = <M>(
   h.button
     .class(
       button(options.tone ?? "plain", "gap-2"),
-      "justify-center min-h-14 text-[1.05rem] font-display disabled:opacity-40",
-      options.grow === true ? "flex-1 min-w-14 px-3" : "flex-none w-14 px-0",
+      "justify-center min-h-14 small:min-h-12 text-[1.05rem] font-display disabled:opacity-40",
+      options.grow === true
+        ? "flex-1 min-w-14 small:min-w-12 px-3"
+        : "flex-[0_1_56px] small:flex-[0_1_48px] min-w-9 px-0",
       options.glow === true && "outline-4 outline-offset-2 outline-sun motion-safe:animate-nudge"
     )
     .attrs({ type: "button", "aria-label": options.label, title: options.label })
