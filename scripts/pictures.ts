@@ -4,6 +4,7 @@ import { copyFile, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promi
 import { Schema } from "effect"
 import { parse as parseYaml } from "yaml"
 import { toGuideDocument, toSvgDocument } from "../src/catalog/svg-document.ts"
+import { AppConfig } from "../src/config.ts"
 import { measureAreas } from "./lib/area-check.ts"
 import { Pack, readPictureFile } from "./lib/picture-file.ts"
 import { PackTranslation, readTranslations } from "./lib/translations.ts"
@@ -152,7 +153,7 @@ const versionOf = (svg: string) => createHash("sha256").update(svg).digest("hex"
 const coverIds = new Set(packList.map((pack) => pack.cover))
 
 await rm(artFolder, { recursive: true, force: true })
-await mkdir(new URL("covers/", artFolder), { recursive: true })
+await mkdir(new URL(AppConfig.art.coversFolder, artFolder), { recursive: true })
 await mkdir(new URL("examples/", artFolder), { recursive: true })
 await mkdir(new URL("guides/", artFolder), { recursive: true })
 const catalog = []
@@ -169,7 +170,7 @@ for (const { svg, guide: guideShapes, added: _added, ...entry } of pictures) {
   }
   await writeFile(new URL(`${entry.id}.svg`, artFolder), toSvgDocument(svg, ArtSize))
   if (coverIds.has(entry.id)) {
-    await writeFile(new URL(`covers/${entry.id}.svg`, artFolder), toSvgDocument(svg, ArtSize))
+    await writeFile(new URL(`${AppConfig.art.coversFolder}${entry.id}.svg`, artFolder), toSvgDocument(svg, ArtSize))
   }
   const guide = guideShapes === null ? null : versionOf(guideShapes)
   if (guideShapes !== null) {
