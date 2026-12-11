@@ -4,7 +4,7 @@
 
 <h1 align="center">Crayon Castle</h1>
 
-<p align="center">A free castle of coloring, painting and drawing games for kids. No ads, no accounts, nothing sent anywhere.</p>
+<p align="center">A free castle of coloring, painting and drawing games for kids. No ads, no accounts, no cookies. The only thing sent anywhere is an anonymous count of page views.</p>
 
 <p align="center"><a href="https://crayoncastle.app">crayoncastle.app</a></p>
 
