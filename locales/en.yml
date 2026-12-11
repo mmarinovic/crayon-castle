@@ -13,7 +13,7 @@ ui:
   galleryTab: My gallery
   packsLabel: Picture packs
   homeTitle: What do you want to color today?
-  homeIntro: Pick a pack, then a picture. Tap an area to fill it with color, or paint with your finger. Everything you color is saved on this device, and nothing is sent anywhere.
+  homeIntro: Pick a pack, then a picture. Tap an area to fill it with color, or paint with your finger. Everything you color is saved only on this device.
   sourceCode: Source code on GitHub
   aboutTitle: About Crayon Castle
   aboutBody: Free games for kids to learn through colors, music, letters and puzzles, with no ads and no accounts. It's open source, and anyone can add new pictures, games or a new language.
@@ -164,7 +164,7 @@ ui:
   localNoAccounts: No sign-up, no accounts
   localNoAccountsBody: Nobody asks for a name, an email or a password.
   localNoTracking: No ads, no tracking
-  localNoTrackingBody: No ads, no analytics, nothing watching what your child does.
+  localNoTrackingBody: No ads, no cookies, nothing watching what your child does. We only count page views, anonymously.
   localOnDevice: Everything stays here
   localOnDeviceBody: There is no server. Pictures, colors and drawings are saved only on this device.
   localOpenSource: Open source

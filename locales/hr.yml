@@ -14,7 +14,7 @@ ui:
   galleryTab: Moja galerija
   packsLabel: Paketi slika
   homeTitle: Što želiš danas bojati?
-  homeIntro: Odaberi paket, pa sliku. Dodirni dio slike da ga obojiš ili slikaj prstom. Sve što obojiš ostaje na ovom uređaju i nikamo se ne šalje.
+  homeIntro: Odaberi paket, pa sliku. Dodirni dio slike da ga obojiš ili slikaj prstom. Sve što obojiš ostaje samo na ovom uređaju.
   sourceCode: Izvorni kod na GitHubu
   aboutTitle: O aplikaciji Crayon Castle
   aboutBody: Besplatne igre u kojima djeca uče kroz boje, glazbu, slova i zagonetke, bez reklama i bez računa. Otvorenog je koda i svatko može dodati nove slike, igre ili novi jezik.
@@ -168,7 +168,7 @@ ui:
   localNoAccounts: Bez prijave i računa
   localNoAccountsBody: Nitko ne traži ime, e-mail ni lozinku.
   localNoTracking: Bez reklama i praćenja
-  localNoTrackingBody: Bez reklama, bez analitike, ništa ne prati što dijete radi.
+  localNoTrackingBody: Bez reklama i kolačića, ništa ne prati što dijete radi. Samo anonimno brojimo posjete stranicama.
   localOnDevice: Sve ostaje ovdje
   localOnDeviceBody: Nema poslužitelja. Slike, boje i crteži spremaju se samo na ovom uređaju.
   localOpenSource: Otvoreni kod
