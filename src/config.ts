@@ -28,7 +28,7 @@ export const AppConfig = {
   art: {
     folder: "/art/",
     relativeFolder: "art/",
-    coversFolder: "covers/",
+    coversFolder: "pack-covers/",
     examplesFolder: "examples/",
     guidesFolder: "guides/"
   },
