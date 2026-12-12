@@ -79,6 +79,8 @@ export const Finishes: ReadonlyArray<Finish> = [
 
 export const MaxCustomColors = 6
 
+export const FoldedInkCount = 7
+
 export const FinishesFollowingCrayon: ReadonlyArray<Finish> = [
   "stripes",
   "dots",

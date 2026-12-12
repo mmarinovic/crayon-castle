@@ -3,7 +3,7 @@ import { ColoringMode, Finish, HexColor, Ink } from "./coloring.ts"
 import { CategoryIds } from "../generated/catalog.ts"
 import { LanguageCode } from "./language.ts"
 import { StickerId } from "./ids.ts"
-import { MaxCustomColors } from "../constants/palette.ts"
+import { FoldedInkCount, MaxCustomColors } from "../constants/palette.ts"
 import { asHexColor } from "../engine/color.ts"
 
 export const ThemeFilter = Schema.Literals(["all", "mine", ...CategoryIds, "custom"])
@@ -21,7 +21,8 @@ const PreferenceFields = {
   voice: Schema.Boolean.pipe(Schema.withDecodingDefaultKey(Effect.succeed(false))),
   bar: Schema.Boolean.pipe(Schema.withDecodingDefaultKey(Effect.succeed(true))),
   tray: Schema.Boolean.pipe(Schema.withDecodingDefaultKey(Effect.succeed(true))),
-  customColors: Schema.Array(HexColor)
+  customColors: Schema.Array(HexColor),
+  recentInks: Schema.Array(Ink).pipe(Schema.withDecodingDefaultKey(Effect.succeed([])))
 }
 
 export const Preferences = Schema.Struct({ ...PreferenceFields, language: LanguageCode })
@@ -42,6 +43,7 @@ export const DefaultPreferences: Preferences = {
   bar: true,
   tray: true,
   customColors: [],
+  recentInks: [],
   language: "en"
 }
 
@@ -59,3 +61,6 @@ export const withCustomColor = (
   )
   return { ink, customColors }
 }
+
+export const withRecentInk = (recent: ReadonlyArray<Ink>, ink: Ink): ReadonlyArray<Ink> =>
+  ink === "eraser" ? recent : [ink, ...recent.filter((existing) => existing !== ink)].slice(0, FoldedInkCount)

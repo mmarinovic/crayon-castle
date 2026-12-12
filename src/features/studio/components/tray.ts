@@ -3,7 +3,15 @@ import { TrayTab } from "../../../components/tray-toggle.ts"
 import { ToggleGroup } from "@effect/ui-kit"
 import { fill, plural } from "../../../i18n/text.ts"
 import type { Text } from "../../../i18n/text.ts"
-import { BrushSizes, Crayons, Finishes, PaintCorners, Pigments, StickerSizes } from "../../../constants/palette.ts"
+import {
+  BrushSizes,
+  Crayons,
+  Finishes,
+  FoldedInkCount,
+  PaintCorners,
+  Pigments,
+  StickerSizes
+} from "../../../constants/palette.ts"
 import { dropCount, mixPaint } from "../../../engine/mix.ts"
 import type { Drops } from "../../../engine/mix.ts"
 import type { SizeOption } from "../../../constants/palette.ts"
@@ -155,7 +163,7 @@ const CrayonPicker = (
           h.div
             .class(
               sheet,
-              "grid-cols-[repeat(3,44px)] tall:grid-rows-[repeat(3,44px)] tall:auto-cols-[44px] compact:gap-2 tall:folded:grid-rows-[44px] tall:min-w-0 tall:flex-1"
+              "grid-cols-[repeat(3,44px)] tall:grid-rows-[repeat(3,44px)] tall:auto-cols-[44px] compact:gap-2 tall:min-w-0 tall:flex-1 tall:folded:hidden"
             )
             .attr("aria-label", text.strings.ui.crayons)
         )
@@ -310,6 +318,44 @@ const SizePicker = (
       )
   })
 
+const foldedSwatch =
+  "flex-1 min-w-0 max-w-11 aspect-square p-0 border-3 border-ink rounded-full transition-transform duration-120 data-pressed:z-1 data-pressed:scale-108 data-pressed:shadow-picked motion-reduce:transition-none"
+
+const FoldedRow = (h: Html.H<StudioMessage>, ink: Ink, recentInks: ReadonlyArray<Ink>, text: Text) => {
+  const inks = [ink, ...recentInks, ...Crayons.map((crayon) => crayon.ink)]
+    .filter((value, index, all) => all.indexOf(value) === index)
+    .slice(0, FoldedInkCount)
+  return h.div
+    .class("hidden tall:folded:flex flex-1 min-w-0 items-center justify-between gap-1.5 p-1")
+    .attrs({ role: "group", "aria-label": text.strings.ui.crayons })
+    .children(
+      inks.map((value) => {
+        const crayon = Crayons.find((candidate) => candidate.ink === value)
+        return h.button
+          .key(value)
+          .class(
+            foldedSwatch,
+            value === Eraser &&
+              "grid place-items-center bg-[repeating-linear-gradient(45deg,#fff_0_6px,#e4e8f5_6px_12px)]"
+          )
+          .attrs({
+            type: "button",
+            "aria-label":
+              value === Eraser
+                ? text.strings.ui.eraser
+                : crayon === undefined
+                  ? value
+                  : nameOf(text.strings.crayons, crayon.id),
+            "aria-pressed": String(value === ink),
+            "data-pressed": value === ink ? "" : undefined
+          })
+          .style({ background: value === Eraser ? undefined : value })
+          .on("click", StudioMessage.PickedCrayon({ ink: value }))
+          .children(value === Eraser && Icon(h, "eraser"))
+      })
+    )
+}
+
 const extra = "contents tall:folded:hidden"
 const folding = "contents tall:flex tall:flex-row-reverse tall:items-start tall:gap-1.5 tall:min-w-0"
 
@@ -317,6 +363,7 @@ export const Tray = (
   h: Html.H<StudioMessage>,
   settings: ToolSettings,
   customColors: ReadonlyArray<Exclude<Ink, "eraser">>,
+  recentInks: ReadonlyArray<Ink>,
   magicOpen: boolean,
   mix: MixState,
   text: Text,
@@ -367,7 +414,13 @@ export const Tray = (
       settings.mode === "sticker" &&
         h.div.class(folding).children(TrayTab(h), StickerPicker(h, settings.sticker, stickers, text)),
       (settings.mode === "fill" || settings.mode === "brush") &&
-        h.div.class(folding).children(TrayTab(h), CrayonPicker(h, settings, customColors, magicOpen, mix.open, text)),
+        h.div
+          .class(folding)
+          .children(
+            TrayTab(h),
+            CrayonPicker(h, settings, customColors, magicOpen, mix.open, text),
+            FoldedRow(h, settings.ink, recentInks, text)
+          ),
       h.p
         .class("m-0 text-muted text-[0.9rem] leading-[1.4] tall:hidden")
         .children(text.strings.modes[settings.mode].hint)

@@ -12,7 +12,7 @@ import { ArtworkTag } from "../../domain/artwork.ts"
 import type { BoardChange, Finish, ToolSettings } from "../../domain/coloring.ts"
 import { GalleryTag } from "../../domain/gallery.ts"
 import type { Picture } from "../../domain/picture.ts"
-import { withCustomColor, Preferences } from "../../domain/preferences.ts"
+import { withCustomColor, withRecentInk, Preferences } from "../../domain/preferences.ts"
 import { PlayCue, cueIf } from "../../commands/play-cue.ts"
 import { GetPicture } from "../../queries/get-picture.ts"
 import { ListMyStickers } from "../../queries/list-my-stickers.ts"
@@ -220,8 +220,12 @@ const finishOf = (result: AsyncResult.AsyncResult<Picture, unknown>, text: Text)
     onSuccess: ({ value }) => pictureFinish(value, text.language)
   })
 
-const requestPreferences = (preferences: Preferences, change: Partial<Preferences>) =>
-  StudioEvents.RequestedPreferences({ preferences: { ...preferences, ...change } })
+const requestPreferences = (preferences: Preferences, change: Partial<Preferences>) => {
+  const next = { ...preferences, ...change }
+  return StudioEvents.RequestedPreferences({
+    preferences: next.ink === preferences.ink ? next : { ...next, recentInks: withRecentInk(next.recentInks, next.ink) }
+  })
+}
 
 const finishForNewCrayon = ($: {
   readonly model: { readonly panel: "none" | "magic" | "mix" }
@@ -377,6 +381,7 @@ export const StudioPageNoDeps = StudioDef.make({
           h,
           settingsOf(preferences, model.penErase),
           preferences.customColors,
+          preferences.recentInks,
           model.panel === "magic",
           {
             open: model.panel === "mix",
