@@ -320,7 +320,7 @@ export const Tray = (
 ) =>
   h.aside
     .class(
-      `[grid-area:tray] flex flex-col gap-3.5 w-[196px] min-h-0 p-3 overflow-y-auto ${ui.tray} tall:w-auto tall:gap-1.5 tall:p-1 tall:overflow-visible ${ui.hideScrollbar}`
+      `[grid-area:tray] flex flex-col gap-3.5 w-[196px] min-h-0 p-3 overflow-y-auto ${ui.tray} tall:w-auto tall:gap-1.5 tall:p-1 tall:overflow-visible tall:folded:hidden ${ui.hideScrollbar}`
     )
     .children(
       settings.mode === "brush" &&

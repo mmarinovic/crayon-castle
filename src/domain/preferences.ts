@@ -20,6 +20,7 @@ const PreferenceFields = {
   inspire: Schema.Boolean.pipe(Schema.withDecodingDefaultKey(Effect.succeed(false))),
   voice: Schema.Boolean.pipe(Schema.withDecodingDefaultKey(Effect.succeed(false))),
   bar: Schema.Boolean.pipe(Schema.withDecodingDefaultKey(Effect.succeed(true))),
+  tray: Schema.Boolean.pipe(Schema.withDecodingDefaultKey(Effect.succeed(true))),
   customColors: Schema.Array(HexColor)
 }
 
@@ -39,6 +40,7 @@ export const DefaultPreferences: Preferences = {
   inspire: false,
   voice: false,
   bar: true,
+  tray: true,
   customColors: [],
   language: "en"
 }

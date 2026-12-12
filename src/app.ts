@@ -22,6 +22,7 @@ import { HasVoice } from "./queries/has-voice.ts"
 import { HowToPlay } from "./components/how-to-play.ts"
 import { GameLoading } from "./components/game-loading.ts"
 import { PictureId } from "./domain/ids.ts"
+import { TrayToggle } from "./components/tray-toggle.ts"
 
 const StudioPage = Component.lazy("StudioPage", () =>
   import("./features/studio/studio-page.ts").then((module) => module.StudioPage)
@@ -47,7 +48,8 @@ const AppMessage = UiSchema.TaggedEnum({
   RequestedLanguage: { language: LanguageCode },
   RequestedVoice: { voice: Schema.Boolean },
   RequestedBar: { bar: Schema.Boolean },
-  RequestedSound: { sound: Schema.Boolean }
+  RequestedSound: { sound: Schema.Boolean },
+  ToggledTray: {}
 })
 type AppMessage = typeof AppMessage.Type
 
@@ -145,6 +147,13 @@ const Nav = (h: Html.H<AppMessage>, route: AppRoute, preferences: Preferences) =
     }
   })
 
+const Fold = (h: Html.H<AppMessage>, preferences: Preferences) =>
+  TrayToggle(h, {
+    shown: preferences.tray,
+    label: textFor(preferences.language).strings.ui.foldColors,
+    message: AppMessage.ToggledTray()
+  })
+
 const go = (route: AppRoute) => Router.push(AppRoute, route).pipe(Command.asNoop)
 
 const themeOf = (route: AppRoute): ThemeFilter => (route._tag === "Pack" ? route.params.pack : "all")
@@ -183,6 +192,10 @@ export const AppNoDeps = Html.component({
       const preferences = { ...$.model.preferences, bar }
       return $.evolve({ preferences }).run(SavePreferences.make({ preferences }))
     },
+    ToggledTray: ($) => {
+      const preferences = { ...$.model.preferences, tray: !$.model.preferences.tray }
+      return $.evolve({ preferences }).run(SavePreferences.make({ preferences }))
+    },
     RequestedSound: ($, { sound }) => {
       const preferences = { ...$.model.preferences, sound }
       return $.evolve({ preferences }).run(SavePreferences.make({ preferences })).run(SetDocumentSounds.make({ sound }))
@@ -206,6 +219,7 @@ export const AppNoDeps = Html.component({
             }
           }),
           HowToPlay(h, "coloring-pages", preferences),
+          Fold(h, preferences),
           Nav(h, route, preferences)
         )
       : route._tag === "Game"
@@ -215,6 +229,7 @@ export const AppNoDeps = Html.component({
               preferences: (preferences) => AppMessage.RequestedStudioPreferences({ preferences })
             }),
             HowToPlay(h, route.params.game, preferences),
+            Fold(h, preferences),
             Nav(h, route, preferences)
           )
         : route._tag === "MixingLab"
@@ -227,6 +242,7 @@ export const AppNoDeps = Html.component({
                 }
               }),
               HowToPlay(h, "mixing-lab", preferences),
+              Fold(h, preferences),
               Nav(h, route, preferences)
             )
           : h.div.children(

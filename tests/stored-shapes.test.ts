@@ -141,12 +141,12 @@ const oldPreferences = {
   language: "hr"
 }
 
-test("preferences saved before inspire, voice and the bar choice existed still load with their defaults", () =>
+test("preferences saved before inspire, voice, the bar and the colors tray choices existed still load with their defaults", () =>
   run(
     { preferences: JSON.stringify(oldPreferences) },
     Effect.gen(function* () {
       const preferences = yield* (yield* PreferencesStore).load
-      assert.deepEqual(preferences, { ...oldPreferences, inspire: false, voice: false, bar: true })
+      assert.deepEqual(preferences, { ...oldPreferences, inspire: false, voice: false, bar: true, tray: true })
     })
   ))
 

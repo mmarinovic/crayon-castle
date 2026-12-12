@@ -18,6 +18,7 @@ import { PadSettings, SymmetryPads } from "../../services/symmetry-pads.ts"
 import { button, ui } from "../../styles/ui.ts"
 import { BasicInks } from "../../constants/basic-colors.ts"
 import type { HexColor } from "../../domain/coloring.ts"
+import { TrayTab } from "../tray-toggle.ts"
 
 const AttachPad = Mount.makeStream(
   "AttachPad",
@@ -79,10 +80,11 @@ export const PadLayout = <
       h.div
         .class(
           `[grid-area:side] flex flex-col gap-3 w-[min(372px,38vw)] min-h-0 overflow-y-auto p-3 ${ui.panel} tall:w-auto tall:gap-2 tall:p-2 tall:overflow-visible`,
-          options.dock !== undefined && "tall:hidden",
+          options.dock === undefined ? "tall:folded:hidden" : "tall:hidden",
           ui.hideScrollbar
         )
         .children(options.side),
+      options.dock === undefined && TrayTab(h, "[grid-area:side]"),
       options.dock !== undefined && h.div.class("[grid-area:side] hidden min-w-0 tall:block").children(options.dock)
     )
 

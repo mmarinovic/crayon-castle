@@ -35,6 +35,7 @@ import { StudioEvents, StudioMessage } from "./studio-message.ts"
 import { CelebrateBoard } from "../../commands/celebrate.ts"
 import { exportFile, galleryImage, saveToGallery } from "../../commands/save-artwork.ts"
 import { PictureId } from "../../domain/ids.ts"
+import { TrayTab } from "../../components/tray-toggle.ts"
 
 class SaveArtwork extends Command.Service<SaveArtwork>()("studio/SaveArtwork", {
   args: { pictureId: PictureId },
@@ -385,6 +386,7 @@ export const StudioPageNoDeps = StudioDef.make({
           text,
           trayStickers(h.queries.myStickers)
         ),
+        TrayTab(h, "[grid-area:tray]"),
         StartOverDialog(h, model.startOverOpen, text),
         FinishedDialog(
           h,

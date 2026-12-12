@@ -5,6 +5,7 @@
 @custom-variant compact (@media (max-width: 640px));
 @custom-variant small (@media (max-width: 600px));
 @custom-variant playing (&:where(body:has([data-playing]) *));
+@custom-variant folded (&:where(body:has(#tray-toggle:checked) *));
 
 @theme {
   --color-*: initial;
