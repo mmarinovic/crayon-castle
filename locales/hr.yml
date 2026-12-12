@@ -88,7 +88,7 @@ ui:
   howToPlay: Kako se igra
   hideBar: Sakrij traku
   showBar: Prikaži traku
-  foldColors: Sakrij boje
+  foldColors: Prikaži manje boja
   grownUpTitle: Za odrasle
   grownUpHint: Postavke su za odrasle. Odgovori da ih otvoriš.
   grownUpQuestion: "Koliko je {a} + {b}?"

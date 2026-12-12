@@ -85,7 +85,7 @@ ui:
   howToPlay: How to play
   hideBar: Hide the bar
   showBar: Show the bar
-  foldColors: Hide the colors
+  foldColors: Show fewer colors
   grownUpTitle: For grown-ups
   grownUpHint: Settings are for grown-ups. Answer to open them.
   grownUpQuestion: "What is {a} + {b}?"

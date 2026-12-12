@@ -2,7 +2,6 @@ import { Mount } from "@effect/ui"
 import type { View } from "@effect/ui"
 import type { Html } from "@effect/ui/html"
 import { ui } from "../../styles/ui.ts"
-import { TrayTab } from "../tray-toggle.ts"
 import { TrackDrops } from "../../board/gestures/wheel-drag.ts"
 import type { DropReport } from "../../board/gestures/wheel-drag.ts"
 
@@ -41,9 +40,8 @@ export const PanelLayout = <
       .children(options.stage),
     h.div
       .class(
-        `[grid-area:side] self-center flex flex-col gap-3 w-[min(340px,34vw)] p-3 ${ui.panel} tall:self-stretch tall:w-auto tall:gap-2 tall:p-2 tall:rounded-3xl tall:folded:hidden`
+        `[grid-area:side] self-center flex flex-col gap-3 w-[min(340px,34vw)] p-3 ${ui.panel} tall:self-stretch tall:w-auto tall:gap-2 tall:p-2 tall:rounded-3xl`
       )
-      .children(options.side),
-    TrayTab(h, "[grid-area:side]")
+      .children(options.side)
   )
 }

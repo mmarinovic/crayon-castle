@@ -14,14 +14,10 @@ export const TrayToggle = <M>(
     .on("change", options.message)
 
 const tab =
-  "hidden tall:flex z-10 items-center justify-center gap-1 justify-self-start self-end ml-5 h-8 min-w-16 px-2 translate-y-[calc(100%-3px)] border-3 border-t-0 border-ink rounded-b-2xl bg-card cursor-pointer select-none folded:ml-0 folded:self-start folded:translate-y-0 folded:h-11 folded:px-3 folded:border-t-3 folded:rounded-2xl folded:shadow-hard-3 active:scale-95 motion-reduce:transition-none"
+  "hidden tall:grid place-items-center flex-none size-11 border-3 border-ink rounded-2xl bg-sun shadow-hard-3 cursor-pointer select-none active:scale-95 motion-reduce:transition-none"
 
-export const TrayTab = <M>(h: Html.H<M>, area: string) =>
+export const TrayTab = <M>(h: Html.H<M>) =>
   h.label
-    .class(area, tab)
+    .class(tab)
     .attrs({ for: TrayToggleId, "aria-hidden": "true" })
-    .children(
-      Icon(h, "palette", "size-5 folded:size-6"),
-      Icon(h, "chevronDown", "size-5 folded:hidden"),
-      Icon(h, "chevronUp", "hidden size-6 folded:block")
-    )
+    .children(Icon(h, "chevronDown", "size-6 folded:hidden"), Icon(h, "chevronUp", "hidden size-6 folded:block"))

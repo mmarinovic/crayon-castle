@@ -1,4 +1,5 @@
 import type { Html } from "@effect/ui/html"
+import { TrayTab } from "../../../components/tray-toggle.ts"
 import { ToggleGroup } from "@effect/ui-kit"
 import { fill, plural } from "../../../i18n/text.ts"
 import type { Text } from "../../../i18n/text.ts"
@@ -154,7 +155,7 @@ const CrayonPicker = (
           h.div
             .class(
               sheet,
-              "grid-cols-[repeat(3,44px)] tall:grid-rows-[repeat(3,44px)] tall:auto-cols-[44px] compact:gap-2"
+              "grid-cols-[repeat(3,44px)] tall:grid-rows-[repeat(3,44px)] tall:auto-cols-[44px] compact:gap-2 tall:folded:grid-rows-[44px] tall:min-w-0 tall:flex-1"
             )
             .attr("aria-label", text.strings.ui.crayons)
         )
@@ -257,7 +258,7 @@ const StickerPicker = (h: Html.H<StudioMessage>, sticker: StickerId, stickers: R
           h.div
             .class(
               sheet,
-              "grid-cols-[repeat(2,64px)] tall:grid-rows-[repeat(2,64px)] tall:auto-cols-[64px] compact:grid-rows-[repeat(2,56px)] compact:auto-cols-[56px]"
+              "grid-cols-[repeat(2,64px)] tall:grid-rows-[repeat(2,64px)] tall:auto-cols-[64px] compact:grid-rows-[repeat(2,56px)] compact:auto-cols-[56px] tall:folded:grid-rows-[64px] compact:folded:grid-rows-[56px] tall:min-w-0 tall:flex-1"
             )
             .attr("aria-label", text.strings.ui.stickers)
         )
@@ -309,6 +310,9 @@ const SizePicker = (
       )
   })
 
+const extra = "contents tall:folded:hidden"
+const folding = "contents tall:flex tall:flex-row-reverse tall:items-start tall:gap-1.5 tall:min-w-0"
+
 export const Tray = (
   h: Html.H<StudioMessage>,
   settings: ToolSettings,
@@ -320,39 +324,50 @@ export const Tray = (
 ) =>
   h.aside
     .class(
-      `[grid-area:tray] flex flex-col gap-3.5 w-[196px] min-h-0 p-3 overflow-y-auto ${ui.tray} tall:w-auto tall:gap-1.5 tall:p-1 tall:overflow-visible tall:folded:hidden ${ui.hideScrollbar}`
+      `[grid-area:tray] flex flex-col gap-3.5 w-[196px] min-h-0 p-3 overflow-y-auto ${ui.tray} tall:w-auto tall:gap-1.5 tall:p-1 tall:overflow-visible ${ui.hideScrollbar}`
     )
     .children(
       settings.mode === "brush" &&
-        SizePicker(
-          h,
-          {
-            key: "brush-size",
-            label: text.strings.ui.brush,
-            sizes: BrushSizes,
-            current: settings.brushSize,
-            toMessage: (px) => StudioMessage.PickedBrushSize({ px })
-          },
-          text
+        h.div.class(extra).children(
+          SizePicker(
+            h,
+            {
+              key: "brush-size",
+              label: text.strings.ui.brush,
+              sizes: BrushSizes,
+              current: settings.brushSize,
+              toMessage: (px) => StudioMessage.PickedBrushSize({ px })
+            },
+            text
+          )
         ),
       settings.mode === "sticker" &&
-        SizePicker(
-          h,
-          {
-            key: "sticker-size",
-            label: text.strings.ui.size,
-            sizes: StickerSizes,
-            current: settings.stickerSize,
-            toMessage: (px) => StudioMessage.PickedStickerSize({ px })
-          },
-          text
+        h.div.class(extra).children(
+          SizePicker(
+            h,
+            {
+              key: "sticker-size",
+              label: text.strings.ui.size,
+              sizes: StickerSizes,
+              current: settings.stickerSize,
+              toMessage: (px) => StudioMessage.PickedStickerSize({ px })
+            },
+            text
+          )
         ),
       settings.mode === "pen" && PenPicker(h, settings.penErase, text),
-      settings.mode !== "sticker" && settings.mode !== "pen" && magicOpen && FinishPicker(h, settings, text),
-      settings.mode !== "sticker" && settings.mode !== "pen" && mix.open && MixingPot(h, mix.drops, text),
-      settings.mode === "sticker" && StickerPicker(h, settings.sticker, stickers, text),
+      settings.mode !== "sticker" &&
+        settings.mode !== "pen" &&
+        magicOpen &&
+        h.div.class(extra).children(FinishPicker(h, settings, text)),
+      settings.mode !== "sticker" &&
+        settings.mode !== "pen" &&
+        mix.open &&
+        h.div.class(extra).children(MixingPot(h, mix.drops, text)),
+      settings.mode === "sticker" &&
+        h.div.class(folding).children(TrayTab(h), StickerPicker(h, settings.sticker, stickers, text)),
       (settings.mode === "fill" || settings.mode === "brush") &&
-        CrayonPicker(h, settings, customColors, magicOpen, mix.open, text),
+        h.div.class(folding).children(TrayTab(h), CrayonPicker(h, settings, customColors, magicOpen, mix.open, text)),
       h.p
         .class("m-0 text-muted text-[0.9rem] leading-[1.4] tall:hidden")
         .children(text.strings.modes[settings.mode].hint)
