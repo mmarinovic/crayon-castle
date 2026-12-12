@@ -146,7 +146,14 @@ test("preferences saved before inspire, voice, the bar, the colors tray and rece
     { preferences: JSON.stringify(oldPreferences) },
     Effect.gen(function* () {
       const preferences = yield* (yield* PreferencesStore).load
-      assert.deepEqual(preferences, { ...oldPreferences, inspire: false, voice: false, bar: true, tray: true, recentInks: [] })
+      assert.deepEqual(preferences, {
+        ...oldPreferences,
+        inspire: false,
+        voice: false,
+        bar: true,
+        tray: true,
+        recentInks: []
+      })
     })
   ))
 
