@@ -2,6 +2,8 @@ import type { Html } from "@effect/ui/html"
 import { Schema } from "effect"
 import { AppConfig } from "../../config.ts"
 import { Pictures, findPicture } from "../../catalog/pictures.ts"
+import { SeasonalThemes } from "../../catalog/packs.ts"
+import type { Picture } from "../../domain/picture.ts"
 import { Icon } from "../icon.ts"
 import type { GalleryItem } from "../../domain/gallery.ts"
 import type { LanguageCode } from "../../i18n/text.ts"
@@ -22,23 +24,30 @@ export type PictureChoice = typeof PictureChoice.Type
 const skipped: ReadonlyArray<string> = AppConfig.pictureOfTheDay.skipPacks
 
 const withExamples = Pictures.filter((picture) => picture.example !== null && !skipped.includes(picture.theme))
+const inSeason = withExamples.filter((picture) => SeasonalThemes.includes(picture.theme))
+const offSeason = withExamples.filter((picture) => !SeasonalThemes.includes(picture.theme))
+
+const pickExamples = (seed: number, count: number): ReadonlyArray<Picture> => {
+  const random = seededRandom(seed)
+  const seasonal = shuffle(inSeason, random).slice(0, Math.round(count * AppConfig.seasonalPickerShare))
+  const rest = shuffle(offSeason, random).slice(0, count - seasonal.length)
+  return shuffle([...seasonal, ...rest], random)
+}
 
 export const exampleChoices = (seed: number, count: number, language: LanguageCode): ReadonlyArray<PictureChoice> =>
-  shuffle(withExamples, seededRandom(seed))
-    .slice(0, count)
-    .flatMap((picture) =>
-      picture.example === null
-        ? []
-        : [
-            {
-              key: `example:${picture.id}`,
-              image: picture.example,
-              thumb: picture.exampleThumb ?? picture.example,
-              pictureId: picture.id,
-              name: pictureName(picture, language)
-            }
-          ]
-    )
+  pickExamples(seed, count).flatMap((picture) =>
+    picture.example === null
+      ? []
+      : [
+          {
+            key: `example:${picture.id}`,
+            image: picture.example,
+            thumb: picture.exampleThumb ?? picture.example,
+            pictureId: picture.id,
+            name: pictureName(picture, language)
+          }
+        ]
+  )
 
 export const galleryChoices = (items: ReadonlyArray<GalleryItem>, builtInOnly: boolean): ReadonlyArray<PictureChoice> =>
   items.flatMap((item) =>

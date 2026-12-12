@@ -55,6 +55,7 @@ export const AppConfig = {
   mixingLab: { matchDistance: 0.06, closeDistance: 0.14, keptColors: 12, hintLookahead: 6 },
   reveal: { stars: 22, durationMs: 2400, dialogDelayMs: 1600 },
   pictureOfTheDay: { skipPacks: ["alphabet-hr", "alphabet-en"] },
+  seasonalPickerShare: 0.6,
   appIconSize: 256,
   serviceWorkerUrl: "/sw.js",
   staleChunkReloadGapMs: 10_000,

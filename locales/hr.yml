@@ -112,6 +112,8 @@ ui:
   castleTitle: Dobro došli u dvorac!
   castleIntro: Igre u kojima djeca uče kroz boje, glazbu, slova i zagonetke. Odaberi sobu i igraj se!
   roomsLabel: Sobe
+  seasonLabel: Blagdansko vrijeme
+  seasonColor: Oboji sada
   appCount:
     one: "{count} igra"
     few: "{count} igre"

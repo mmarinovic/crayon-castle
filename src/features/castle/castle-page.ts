@@ -15,6 +15,7 @@ import { LocalBadge } from "./components/local-badge.ts"
 import { LocalSheet } from "./components/local-sheet.ts"
 import { AppCards } from "./components/app-cards.ts"
 import { RoomCards } from "./components/room-cards.ts"
+import { SeasonCards } from "./components/season-card.ts"
 import { roomBadge, RoomTones } from "./components/room-tones.ts"
 
 const title = "m-0 font-display text-[clamp(1.8rem,4.5vw,2.6rem)] leading-[1.05] text-balance"
@@ -48,6 +49,7 @@ const Home = (h: Html.H<CastleMessage>, text: Text) => [
       h.h1.class(title).children(text.strings.ui.castleTitle),
       h.p.class(intro).children(text.strings.ui.castleIntro)
     ),
+  ...SeasonCards(h, text),
   RoomCards(h, text)
 ]
 

@@ -109,6 +109,8 @@ ui:
   castleTitle: Welcome to the castle!
   castleIntro: Games for kids to learn through colors, music, letters and puzzles. Pick a room and play!
   roomsLabel: Rooms
+  seasonLabel: Holiday time
+  seasonColor: Color now
   appCount:
     one: "{count} thing to do"
     other: "{count} things to do"

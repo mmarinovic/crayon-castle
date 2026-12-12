@@ -49,6 +49,8 @@ export const ThemeIds: ReadonlyArray<ThemeFilter> = [
 
 export const SeasonalThemes: ReadonlyArray<ThemeFilter> = seasonal.map((category) => category.id)
 
+export const SeasonalPacks: ReadonlyArray<(typeof Categories)[number]> = seasonal
+
 export const themeWords = (theme: ThemeId, text: Text): ReadonlyArray<string> => {
   if (theme === "custom") {
     return [

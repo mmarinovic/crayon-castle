@@ -175,3 +175,10 @@ export const CastleApps: ReadonlyArray<CastleApp> = [
 ]
 
 export const appsIn = (room: RoomId): ReadonlyArray<CastleApp> => CastleApps.filter((app) => app.room === room)
+
+const SeasonApps = new Map<string, ReadonlyArray<CastleAppId>>([
+  ["christmas", ["snowman-stack", "jigsaw", "memory", "spot-the-difference"]]
+])
+
+export const seasonAppsFor = (pack: string): ReadonlyArray<CastleApp> =>
+  (SeasonApps.get(pack) ?? []).flatMap((id) => CastleApps.filter((app) => app.id === id))

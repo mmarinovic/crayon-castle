@@ -31,6 +31,9 @@ export interface PackText {
 export const packName = (pack: PackText, language: LanguageCode): string =>
   pack.translations[language]?.name ?? pack.label
 
+export const packDescription = (pack: PackText, language: LanguageCode): string =>
+  pack.translations[language]?.description ?? pack.description
+
 export const packWords = (pack: PackText, language: LanguageCode): ReadonlyArray<string> => [
   ...pack.words,
   ...(pack.translations[language]?.words ?? [])
